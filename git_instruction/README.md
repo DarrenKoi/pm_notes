@@ -38,7 +38,7 @@ claude.ai Artifact로 게시한 읽기 전용 페이지입니다 (비공개, 소
 - [Git 고급 학습](https://claude.ai/artifact/3a5PuxmVGHhWcoZoCQrhPr)
 - [에이전트와 Git](https://claude.ai/artifact/5CzyBcxkVy6Mx1xHxgM8Vb)
 
-deck을 고친 뒤 다시 게시하려면 로 를 만들고 각 을 같은 Artifact 주소에 게시합니다.
+deck을 고친 뒤 다시 게시하려면 `python tools/build_study_pages.py`로 `_study/`를 만들고 각 `index.html`을 같은 Artifact 주소에 게시합니다.
 
 ## deck 여는 법
 
