@@ -29,6 +29,17 @@ note_kind: "목차"
 | - | [명령어 요약](./cheatsheet.md) | 전원 | 세 과정 명령을 한 장에 |
 | - | [사내 배포본 수정 안내](./internal-edit-guide.md) | 배포 담당, 사내 LLM | 사내 값 채우는 절차와 위치 |
 
+## 휴대폰, 태블릿에서 공부하기
+
+claude.ai Artifact로 게시한 읽기 전용 페이지입니다 (비공개, 소유자만 열람). deck 화면, 절 목록, 장별 설명(발표자 노트)을 한 페이지에 담았습니다.
+
+- [Git 초급 학습](https://claude.ai/artifact/9XVzsXCXQ9JiKrn53JhpUU)
+- [Git 중급 학습](https://claude.ai/artifact/TCG8DY3CazdsJjrnAY8dmA)
+- [Git 고급 학습](https://claude.ai/artifact/3a5PuxmVGHhWcoZoCQrhPr)
+- [에이전트와 Git](https://claude.ai/artifact/5CzyBcxkVy6Mx1xHxgM8Vb)
+
+deck을 고친 뒤 다시 게시하려면 로 를 만들고 각 을 같은 Artifact 주소에 게시합니다.
+
 ## deck 여는 법
 
 - `.bento.html` 파일을 내려받아 Chrome 또는 Edge로 열면 됨. 인터넷 연결 없이 동작

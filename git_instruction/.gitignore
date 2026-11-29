@@ -1,3 +1,5 @@
 # 사내 값이 들어간 파일 (공개 저장소에 올리지 않음)
 *_사내용.*
 tools/internal-values.json
+# 공부용 페이지 생성물 (Artifact 게시용)
+_study/
