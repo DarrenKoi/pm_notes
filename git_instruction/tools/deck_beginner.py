@@ -189,7 +189,7 @@ git config --global --list""", 20)
         ["만료", "만료일 지정 가능 (기본 없음)", "만료일 필수, 만료 후 재발급"],
         ["추천 상황", "명령어(CLI), VS Code 위주", "GitHub Desktop, 키 설정이 어려운 PC"],
     ], [1.6, 4, 4], 18)
-    s.text(X0, 600, W, 50, "주소의 gitlab.example.com 자리는 사내 GitLab 주소로 바꿔 입력 " + check("사내 GitLab 주소, 팀 공지 위치"), 19)
+    s.text(X0, 600, W, 50, "이 자료의 저장소 주소는 모두 사내 GitLab <code>gitlab.example.com</code> 기준", 19)
     S.append(s)
 
     s = Slide("ssh", "SSH 키는 PC마다 한 번 만듭니다. 비밀키는 PC에 두고, .pub로 끝나는 공개키만 GitLab에 붙여 넣습니다. 마지막 ssh -T 명령으로 Welcome 문구가 나오면 성공입니다.")

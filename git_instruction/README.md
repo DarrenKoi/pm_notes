@@ -21,7 +21,7 @@ note_kind: "목차"
 
 | 순서 | 자료 | 대상 | 내용 |
 |---|---|---|---|
-| 0 | [팀 규칙](./00-team-rules.md) | 전원 | 브랜치 이름, 커밋 메시지, MR 규칙 (초안) |
+| 0 | [팀 규칙](./00-team-rules.md) | 전원 | 브랜치 이름, 커밋 메시지, MR 규칙, 에이전트 사용 |
 | 1 | [초급 deck](./01-git-beginner.bento.html) | Git을 처음 쓰는 사람 | 개념, 설치와 설정(SSH, PAT), 매일 쓰는 흐름, .gitignore, 기초 되돌리기, GitLab 화면, VS Code와 GitHub Desktop |
 | 2 | [중급 deck](./02-git-intermediate.bento.html) | 혼자 커밋, push가 익숙한 사람 | 브랜치, Merge Request, 충돌 해결, merge와 squash와 rebase, stash와 log, 이슈 연동, revert와 reset, 태그와 릴리스 |
 | 3 | [고급 deck](./03-git-advanced.bento.html) | 저장소 담당자, 리뷰어 | interactive rebase, cherry-pick, bisect, reflog, GitLab CI/CD, pre-commit, LFS, 사고 대응, 권한과 보호 브랜치와 승인 규칙 |
@@ -35,15 +35,29 @@ note_kind: "목차"
 - 목차 장의 카드를 누르면 해당 절로 이동
 - 장마다 발표자 노트(Speaker notes)에 설명 문장이 들어 있음
 
-## 사내 환경에 맞춰 바꿀 것
+## 사내 환경
 
-자료 안의 `⟨확인: ...⟩` 자리는 사내 기준을 확인해 채웁니다.
+반영한 것 (2026-11-30 확인)
 
-- 저장소 주소의 `gitlab.example.com`: 사내 GitLab 주소
-- 사내 공용 Runner 유무, CI 이미지 레지스트리
-- pre-commit hook 저장소 접근 (사내망에서 GitHub 접근 가능 여부)
+- 사내 GitLab은 유료 에디션, SSH와 PAT 모두 사용 가능
+- CI는 DT팀이 관리하는 사내 공용 Runner 사용
+- 사내망은 GitHub public 저장소만 접근 가능 (pre-commit hook 예시는 public)
+- glab(GitLab CLI) 설치 가능
+- 팀 규칙은 비개발자가 많은 조직이라 널리 쓰이는 관례를 그대로 따름
+
+아직 `⟨확인⟩`으로 남긴 것
+
 - Secret push protection 사용 가능 여부 (Ultimate 기능)
-- 팀 규칙 초안의 브랜치 접두어, 승인 인원, merge 방식
+- CI 이미지 레지스트리, 사내 보고 절차, GitLab 버전별 메뉴
+- VS Code GitLab Workflow 확장 설치 허용 여부, 사내 에이전트의 지침 파일과 skill 폴더 위치
+
+## 사내 배포본
+
+이 저장소는 공개 저장소라 사내 주소를 넣지 않고 `gitlab.example.com`으로 적습니다. 팀에 나눠 줄 때는 사내 주소를 넣은 사본을 만듭니다. 사본은 `.gitignore`로 커밋에서 빠집니다.
+
+```bash
+GITLAB_HOST=<사내 GitLab 주소> python tools/build_decks.py   # *_사내용.bento.html 생성
+```
 
 ## deck 고치는 법
 

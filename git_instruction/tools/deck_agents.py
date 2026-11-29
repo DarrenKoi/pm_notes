@@ -209,7 +209,7 @@ description: 작업 브랜치를 올리고 GitLab MR을 만들 때 사용.
      --title "<제목>" --description "<설명>"
 5. MR 주소를 보여 주고 끝낸다""", 15, lh=1.42)
     s.card(X0 + 732, BODY_Y + 8, 420, 330, "glab (GitLab CLI)",
-           "- GitLab 공식 명령줄 도구<br>- 사내 GitLab 연결:<br>&nbsp;&nbsp;<code>glab auth login --hostname gitlab.example.com</code><br>- PAT 필요 (api 권한)<br>- 설치 허용 여부 " + check("사내 설치 목록"), 16)
+           "- GitLab 공식 명령줄 도구<br>- 사내 GitLab 연결:<br>&nbsp;&nbsp;<code>glab auth login --hostname gitlab.example.com</code><br>- PAT 필요 (api 권한)<br>- 사내 PC 설치 가능", 16)
     s.rect(X0, BODY_Y + 358, W, 150, INK, r=10)
     s.text(X0 + 28, BODY_Y + 374, W - 56, 120,
            "glab을 못 쓰면: push 후 출력되는 MR 생성 주소와 MR 설명 문안만 받고, 화면에서 직접 생성<br>"
@@ -265,7 +265,7 @@ Co-authored-by: Coding Agent <agent@example.com>""", 17)
            "- 에이전트가 쓴 코드도 책임자는 커밋한 사람: 작성자 이름은 사람으로 유지<br>"
            "- 문제가 생겼을 때 에이전트 작업 비율, 리뷰 강도를 돌아볼 근거<br>"
            "- 라벨로 에이전트 참여 MR만 모아 리뷰 시간, 되돌림 횟수 비교 가능<br>"
-           "- 표시 여부와 형식은 팀 합의 " + check("팀 규칙"), 18)
+           "- 팀 기준: 에이전트가 붙이는 Co-authored-by 줄은 유지, MR 라벨은 선택", 18)
     S.append(s)
 
     # ---------- 07 ----------

@@ -224,7 +224,7 @@ b2c3 HEAD@{3}: checkout: moving ...""", 14, lh=1.55)
         ["pipeline", "push 한 번에 만들어지는 작업 묶음 (Build > Pipelines)"],
         ["stage", "작업 단계. 앞 단계가 성공해야 다음 단계 실행"],
         ["job", "실제 실행되는 작업 하나 (명령어 목록)"],
-        ["Runner", "job을 실행하는 서버. 공용(Instance), 그룹, 프로젝트 전용 " + check("사내 공용 Runner 유무")],
+        ["Runner", "job을 실행하는 서버. 사내는 DT팀이 관리하는 공용 Runner 사용 (그룹, 프로젝트 전용도 가능)"],
     ], [1, 4], 17)
     S.append(s)
 
@@ -308,7 +308,7 @@ repos:
         args: ["--maxkb=5000"]""", 15, lh=1.42)
     s.card(X0 + 652, 400, 500, 240, "설치와 주의",
            "<code>pip install pre-commit</code><br><code>pre-commit install</code> (저장소마다 1회)<br>"
-           "- 첫 실행 때 hook 저장소를 인터넷에서 받음 " + check("사내망에서 GitHub 접근, 미러")
+           "- 첫 실행 때 hook 저장소를 GitHub에서 받음 (사내망은 public 저장소만 접근, 위 예시는 public)"
            + "<br>- <code>--no-verify</code>로 건너뛸 수 있어 CI에서 같은 검사 반복", 16)
     S.append(s)
 
@@ -375,7 +375,7 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     s.page("예방: 세 겹 방어", "PC에서 두 번, " + blue("서버에서 한 번") + " 걸러냄")
     layers = [("1. .gitignore", ".env, *.key, secret 설정 파일을 처음부터 제외", "초급 4절"),
               ("2. pre-commit", "detect-private-key 등으로 커밋 순간 검사", "고급 5절"),
-              ("3. GitLab 서버", "Secret push protection: 비밀 값이 든 push 거부 (Ultimate 기능)" + " " + check("사내 라이선스"), "관리자 설정")]
+              ("3. GitLab 서버", "Secret push protection: 비밀 값이 든 push 거부 (Ultimate 기능)" + " " + check("사내 사용 가능 여부"), "관리자 설정")]
     for i, (h, b, ref) in enumerate(layers):
         y = BODY_Y + 20 + i * 140
         w = W - i * 120
@@ -427,7 +427,7 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     ], [2, 2.2, 3], 17)
     s.card(X0, BODY_Y + 330, W, 178, "같이 켜 둘 Merge checks (Settings > Merge requests)",
            "- Pipelines must succeed: CI 실패 시 merge 불가<br>- All threads must be resolved: 리뷰 코멘트가 모두 해결돼야 merge<br>"
-           "- Merge method와 Squash 기본값: 중급 4절 팀 합의 내용 반영", 18)
+           "- Merge method와 Squash 기본값: 중급 4절 팀 기준 반영", 18)
     S.append(s)
 
     s = Slide("approve", "사내 GitLab은 유료 에디션이라 승인 규칙을 쓸 수 있습니다. 승인 인원을 정하고, CODEOWNERS 파일로 경로별 담당자를 지정하면 그 파일을 건드린 MR은 담당자 승인이 있어야 merge 됩니다.")
@@ -450,7 +450,7 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     ], [1.4, 2.4], 15)
     s.card(X0, BODY_Y + 358, W, 150, "도입 순서 제안",
            "1. 보호 브랜치와 Merge checks 먼저 적용&nbsp;&nbsp;&nbsp;2. 승인 1명 규칙&nbsp;&nbsp;&nbsp;3. 핵심 경로만 CODEOWNERS 지정<br>"
-           "처음부터 규칙을 많이 걸면 MR이 막혀 우회하게 됨 " + check("팀 승인 인원, 담당자"), 18)
+           "처음부터 규칙을 많이 걸면 MR이 막혀 우회하게 됨. 승인 인원은 1명으로 시작", 18)
     S.append(s)
 
     s = Slide("checklist", "새 프로젝트를 만들 때 확인할 설정 목록입니다. 저장소 담당자가 이 표를 보고 한 번에 설정하면 됩니다.")

@@ -144,7 +144,7 @@ def build():
         ["fix/", "버그, 잘못된 값 수정", "fix/chart-axis-unit"],
         ["docs/", "문서만 변경", "docs/install-guide"],
     ], [1.2, 2.4, 3], 18)
-    s.text(X0, 650, W, 30, "접두어, 이름 형식은 00-team-rules.md에서 팀이 확정 " + check("팀 합의"), 16, color=SUB)
+    s.text(X0, 650, W, 30, "널리 쓰이는 관례를 그대로 따름. 상세는 00-team-rules.md", 16, color=SUB)
     S.append(s)
 
     # ---------- 02 MR ----------
@@ -339,7 +339,7 @@ git commit
         s.text(x0 + 16, BODY_Y + 260, cw - 32, 60, desc, 16, color=SUB, align="center", lh=1.4)
     s.table(X0, BODY_Y + 344, W, 164, [
         ["GitLab 설정 위치", "Settings > Merge requests > Merge method, Squash commits when merging"],
-        ["팀 권장안 (초안)", "Merge commit + MR 단위 squash 허용: 이력은 MR 하나당 커밋 하나, 갈래는 남김 " + check("팀 합의")],
+        ["팀 기준", "GitLab 기본값 Merge commit + Squash commits 권장: MR 하나가 커밋 하나로 남고 갈래도 남음"],
     ], [1, 3.2], 17, bold_first=True)
     S.append(s)
 
@@ -446,7 +446,7 @@ git push --force-with-lease   # rebase 후에는 강제 push 필요 (--force 대
             s.text(x + 28, BODY_Y + 76 + j * 96, cw - 56, 60, c, 17)
     s.line(X0 + 2 * (cw + 24) - 120, BODY_Y + 330, X0 + 2 * (cw + 24) + 60, BODY_Y + 330, BLUE, 2, march=True)
     s.text(X0 + 2 * (cw + 24) - 220, BODY_Y + 344, 360, 26, "끌어서 이동 = 라벨 변경", 16, True, BLUE, align="center")
-    s.text(X0, BODY_Y + 448, W, 60, "칸으로 쓸 라벨(To Do, Doing 등)은 그룹 단위로 만들어 두면 프로젝트마다 같은 보드 구성 가능 " + check("팀 라벨 체계"), 18, lh=1.45)
+    s.text(X0, BODY_Y + 448, W, 60, "칸 라벨은 GitLab 보드 기본 예시대로 To Do, Doing 사용. 그룹 단위로 만들어 두면 프로젝트마다 같은 보드 구성 가능", 18, lh=1.45)
     S.append(s)
 
     # ---------- 07 되돌리기 ----------
@@ -536,7 +536,7 @@ git switch --detach v1.0.0   # 그 버전 보기""", 17)
     s.card(X0 + 652, BODY_Y + 8, 500, 280, "만드는 순서",
            "1. 배포할 커밋에 태그 push<br>2. Deploy > Releases > New release<br>3. 태그 선택, 제목 입력<br>4. 변경 내역에 MR 번호(!번호) 나열<br>5. 첨부 링크 추가 후 Create release", 18)
     s.card(X0 + 652, BODY_Y + 308, 500, 200, "팀 운영 제안",
-           "- 배포할 때마다 릴리스 작성<br>- 변경 내역은 MR 제목을 그대로 사용<br>- 릴리스 노트 양식 통일 " + check("팀 합의"), 18)
+           "- 배포할 때마다 릴리스 작성<br>- 변경 내역은 MR 제목을 그대로 사용<br>- 새 기능, 수정 두 묶음으로 작성", 18)
     S.append(s)
 
     # ---------- 요약 ----------

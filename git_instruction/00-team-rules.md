@@ -4,9 +4,9 @@ last_updated: 2026-11-30
 note_kind: "팀 규칙 초안"
 ---
 
-# 팀 Git 규칙 (초안)
+# 팀 Git 규칙
 
-> 브랜치, 커밋, MR을 팀이 같은 방식으로 쓰기 위한 최소 규칙. `⟨확인⟩` 자리는 팀 합의 후 채움.
+> 브랜치, 커밋, MR을 팀이 같은 방식으로 쓰기 위한 최소 규칙. 비개발자가 많은 조직이므로 널리 쓰이는 관례를 그대로 따름.
 
 ## 왜 필요한가
 
@@ -26,7 +26,7 @@ note_kind: "팀 규칙 초안"
 | `fix/` | 버그, 잘못된 값 수정 | `fix/chart-axis-unit` |
 | `docs/` | 문서만 변경 | `docs/install-guide` |
 
-이슈 번호를 이름에 넣을지 ⟨확인: 예 `feature/42-login`⟩
+이슈 번호는 넣지 않아도 됨. 이슈 화면의 Create branch로 만들면 GitLab이 붙이는 `42-제목` 형식도 허용
 
 ## 2. 커밋
 
@@ -35,7 +35,7 @@ note_kind: "팀 규칙 초안"
 - 이유가 필요하면 한 줄 띄우고 본문에 작성
 - 관련 이슈는 `#번호`로 언급
 - 비밀번호, 토큰, 원본 데이터는 커밋 금지 (`.gitignore`에 등록)
-- 제목 형식 ⟨확인: 한국어 자유 문장 / `feat:`, `fix:` 같은 접두어 사용 여부⟩
+- 제목은 한국어 자유 문장. `feat:`, `fix:` 같은 접두어는 쓰지 않아도 됨
 
 ## 3. Merge Request
 
@@ -44,8 +44,8 @@ note_kind: "팀 규칙 초안"
 - 작업 중이면 제목 앞 `Draft:`
 - 한 MR에 한 가지 목적, 변경 400줄 안쪽 권장
 - 리뷰 코멘트는 반영 후 Resolve, 모든 스레드 해결 후 merge
-- 승인 인원 ⟨확인: 1명⟩, 작성자 자기 승인 금지
-- merge 방식 ⟨확인: Merge commit + squash 허용 / Fast-forward⟩
+- 승인 인원 1명, 작성자 자기 승인 금지
+- merge 방식은 GitLab 기본값 Merge commit, Squash commits 권장
 
 ## 4. rebase와 force push
 
@@ -83,4 +83,4 @@ note_kind: "팀 규칙 초안"
 - 요청에는 범위(브랜치, 경로, 이슈), 커밋 단위, 멈출 지점("보여 줘", "push는 하지 마")을 함께 적음
 - MR은 Draft로 만들고 Ready 전환과 merge는 사람이
 - 에이전트용 토큰은 사람 토큰과 분리, 최소 권한, 만료일 지정
-- 에이전트 참여 표시 ⟨확인: 커밋 `Co-authored-by` 줄, MR 라벨 `agent-assisted` 사용 여부⟩
+- 에이전트 참여 표시: 에이전트가 붙이는 `Co-authored-by` 줄은 지우지 않음. MR 라벨 `agent-assisted`는 선택

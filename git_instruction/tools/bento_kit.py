@@ -7,6 +7,7 @@
 import html as _html
 import json
 import math
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -257,7 +258,21 @@ BLOCK = re.compile(r'(<script type="application/bento\+json" id="bento-doc">)(.*
 
 
 def write_deck(path, title, subject, slides):
+    """deck 파일을 쓴다. GITLAB_HOST 환경변수가 있으면 사내 주소를 넣은 *_사내용 사본도 쓴다 (gitignore)."""
     path = Path(path)
+    doc = {"format": "bento/slides", "version": 1, "title": title,
+           "size": {"width": 1280, "height": 720},
+           "theme": {"background": WHITE, "color": INK, "accent": BLUE, "fontFamily": F},
+           "meta": {"subject": subject, "keywords": "git, gitlab"},
+           "slides": [s.out() for s in slides]}
+    _write(path, doc, None)
+    host = os.environ.get("GITLAB_HOST")
+    if host:
+        _write(path.with_name(path.name.replace(".bento.html", "_사내용.bento.html")), doc, host)
+
+
+def _write(path, doc, host):
+    doc = dict(doc)
     if path.exists():
         shell = path.read_text(encoding="utf-8")
     else:
@@ -266,16 +281,13 @@ def write_deck(path, title, subject, slides):
     m = BLOCK.search(shell)
     assert m, "bento-doc 블록 없음"
     old = json.loads(m.group(2)) if m.group(2).strip() else {}
-    doc = {"format": "bento/slides", "version": 1, "title": title,
-           "size": {"width": 1280, "height": 720},
-           "theme": {"background": WHITE, "color": INK, "accent": BLUE, "fontFamily": F},
-           "meta": {"subject": subject, "keywords": "git, gitlab"},
-           "slides": [s.out() for s in slides]}
     if path.exists() and old.get("docId"):   # 이미 만든 deck이면 문서 identity 유지
         doc["docId"] = old["docId"]
     body = json.dumps(doc, ensure_ascii=False, indent=1)
+    if host:
+        body = body.replace("gitlab.example.com", host)
     for bad in ("—", "·"):
         assert bad not in body, f"금지 기호 {bad!r} 포함"
     body = body.replace("<", "\\u003c")
     path.write_text(shell[:m.start(2)] + body + shell[m.end(2):], encoding="utf-8")
-    print(f"{path.name}: {len(slides)}장")
+    print(f"{path.name}: {len(doc['slides'])}장")
