@@ -27,6 +27,7 @@ note_kind: "목차"
 | 3 | [고급 deck](./03-git-advanced.bento.html) | 저장소 담당자, 리뷰어 | interactive rebase, cherry-pick, bisect, reflog, GitLab CI/CD, pre-commit, LFS, 사고 대응, 권한과 보호 브랜치와 승인 규칙 |
 | 4 | [에이전트와 Git deck](./04-git-with-agents.bento.html) | 코딩 에이전트에게 Git을 맡기는 사람 | 명령 허용 기준, AGENTS.md Git 규칙, 상황별 프롬프트, commit과 mr skill, 권한과 안전장치, worktree, 복구 |
 | - | [명령어 요약](./cheatsheet.md) | 전원 | 세 과정 명령을 한 장에 |
+| - | [사내 배포본 수정 안내](./internal-edit-guide.md) | 배포 담당, 사내 LLM | 사내 값 채우는 절차와 위치 |
 
 ## deck 여는 법
 
@@ -53,10 +54,12 @@ note_kind: "목차"
 
 ## 사내 배포본
 
-이 저장소는 공개 저장소라 사내 주소를 넣지 않고 `gitlab.example.com`으로 적습니다. 팀에 나눠 줄 때는 사내 주소를 넣은 사본을 만듭니다. 사본은 `.gitignore`로 커밋에서 빠집니다.
+이 저장소는 공개 저장소라 사내 주소와 사내 값을 넣지 않고 `gitlab.example.com`, `⟨확인⟩`으로 적습니다. 팀에 나눠 줄 때는 사내 값을 넣은 `*_사내용.bento.html` 사본을 만듭니다. 절차, 채울 값, 위치는 [사내 배포본 수정 안내](./internal-edit-guide.md)에 있습니다 (사내 LLM이 그대로 따라 할 수 있게 작성).
 
 ```bash
-GITLAB_HOST=<사내 GitLab 주소> python tools/build_decks.py   # *_사내용.bento.html 생성
+cp tools/internal-values.example.json tools/internal-values.json   # 값 채우기
+python tools/build_decks.py                                        # *_사내용 사본 생성
+python tools/list_checks.py 01-git-beginner_사내용.bento.html       # 남은 자리 확인
 ```
 
 ## deck 고치는 법

@@ -7,7 +7,6 @@
 import html as _html
 import json
 import math
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -254,11 +253,14 @@ def _fit_warn(sid, el):
 
 # ---------- 파일 쓰기 ----------
 
+# 사내 값 파일: 공개 저장소에 올리지 않는 값 (gitignore). 형식은 internal-values.example.json
+VALUES = Path(__file__).with_name("internal-values.json")
+
 BLOCK = re.compile(r'(<script type="application/bento\+json" id="bento-doc">)(.*?)(</script>)', re.S)
 
 
 def write_deck(path, title, subject, slides):
-    """deck 파일을 쓴다. GITLAB_HOST 환경변수가 있으면 사내 주소를 넣은 *_사내용 사본도 쓴다 (gitignore)."""
+    """deck 파일을 쓴다. tools/internal-values.json 이 있으면 사내 값을 넣은 *_사내용 사본도 쓴다 (gitignore)."""
     path = Path(path)
     doc = {"format": "bento/slides", "version": 1, "title": title,
            "size": {"width": 1280, "height": 720},
@@ -266,12 +268,13 @@ def write_deck(path, title, subject, slides):
            "meta": {"subject": subject, "keywords": "git, gitlab"},
            "slides": [s.out() for s in slides]}
     _write(path, doc, None)
-    host = os.environ.get("GITLAB_HOST")
-    if host:
-        _write(path.with_name(path.name.replace(".bento.html", "_사내용.bento.html")), doc, host)
+    if VALUES.exists():
+        vals = json.loads(VALUES.read_text(encoding="utf-8"))
+        vals = {k: v for k, v in vals.items() if v and not k.startswith("_")}  # 빈 값은 ⟨확인⟩ 그대로 둠
+        _write(path.with_name(path.name.replace(".bento.html", "_사내용.bento.html")), doc, vals)
 
 
-def _write(path, doc, host):
+def _write(path, doc, vals):
     doc = dict(doc)
     if path.exists():
         shell = path.read_text(encoding="utf-8")
@@ -284,8 +287,8 @@ def _write(path, doc, host):
     if path.exists() and old.get("docId"):   # 이미 만든 deck이면 문서 identity 유지
         doc["docId"] = old["docId"]
     body = json.dumps(doc, ensure_ascii=False, indent=1)
-    if host:
-        body = body.replace("gitlab.example.com", host)
+    for key, val in (vals or {}).items():
+        body = body.replace(key, json.dumps(val, ensure_ascii=False)[1:-1])
     for bad in ("—", "·"):
         assert bad not in body, f"금지 기호 {bad!r} 포함"
     body = body.replace("<", "\\u003c")

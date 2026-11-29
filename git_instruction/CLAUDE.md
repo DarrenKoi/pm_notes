@@ -16,5 +16,6 @@
 - Bento 텍스트는 `b, i, u, s, code, br`만 남김. 글자 색 지정(`span style`)은 지워지므로 강조는 밑줄과 볼드
 - 사내 GitLab은 유료 에디션 (승인 규칙, CODEOWNERS 사용 가능). SSH와 PAT 모두 사용 가능
 - 공개 저장소이므로 사내 주소, 비밀값은 넣지 않음. 주소는 `gitlab.example.com`, 미확정 값은 `⟨확인: 무엇을⟩`
-- 사내 주소가 든 배포본은 `GITLAB_HOST=... python tools/build_decks.py`로 만드는 `*_사내용.bento.html` (gitignore, 커밋 금지)
+- 사내 값은 `tools/internal-values.json`(gitignore)에만 적고 `python tools/build_decks.py`로 `*_사내용.bento.html`을 만듦. 절차는 `internal-edit-guide.md`
+- deck에 `⟨확인⟩` 자리를 새로 넣거나 바꾸면 `python tools/list_checks.py --skeleton`으로 키를 확인해 `tools/internal-values.example.json`과 `internal-edit-guide.md` 표를 같이 고침
 - GitLab 메뉴 이름과 위치는 바뀌는 일이 잦으므로 새로 적을 때 공식 문서로 확인
