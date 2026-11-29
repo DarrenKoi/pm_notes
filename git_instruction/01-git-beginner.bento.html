@@ -1617,17 +1617,17 @@
      "id": "why-24",
      "type": "text",
      "x": 680,
-     "y": 602,
+     "y": 576,
      "w": 512,
-     "h": 54,
-     "html": "- 누가, 언제, 무엇을 바꿨는지 자동 기록\u003cbr>- 어느 시점으로든 되돌리기 가능",
-     "fontSize": 18,
+     "h": 80,
+     "html": "- 누가, 언제, 무엇을 바꿨는지 커밋마다 기록\u003cbr>- 커밋한 시점으로 되돌리기 가능\u003cbr>- pptx, xlsx는 버전 보관만 (내용 비교, 병합은 텍스트 파일)",
+     "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
      "align": "left",
      "valign": "top",
-     "lineHeight": 1.4,
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     }
@@ -1637,7 +1637,7 @@
    "id": "commit",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "커밋은 그 시점 파일 전체의 스냅샷입니다. 각 커밋은 바로 앞 커밋을 가리키고, 고유 번호인 해시를 가집니다. HEAD는 지금 내가 보고 있는 커밋입니다.",
+   "notes": "커밋은 스테이징에 담긴 그 시점 저장소 전체의 스냅샷입니다. 이 예의 각 커밋은 바로 앞 커밋을 가리키고, 고유 번호인 해시를 가집니다. HEAD는 보통 지금 작업 중인 브랜치를 가리키고, 새 커밋을 하면 브랜치와 함께 앞으로 갑니다.",
    "elements": [
     {
      "id": "title",
@@ -1665,7 +1665,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "커밋 하나 = 그 시점 \u003cu>파일 전체의 스냅샷\u003c/u> + 누가, 언제, 왜",
+     "html": "커밋 하나 = \u003cu>스테이징에 담긴 그 시점 저장소의 스냅샷\u003c/u> + 누가, 언제, 왜",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -2099,7 +2099,7 @@
      "y": 501,
      "w": 330,
      "h": 131,
-     "html": "커밋마다 붙는 고유 번호\u003cbr>앞 7자리만 써도 구분됨",
+     "html": "커밋마다 붙는 고유 번호\u003cbr>보통 앞 7자리 정도로 표시",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -2231,7 +2231,7 @@
      "y": 501,
      "w": 330,
      "h": 131,
-     "html": "지금 내가 보고 있는 커밋\u003cbr>새 커밋은 HEAD 뒤에 붙음",
+     "html": "보통 현재 브랜치를 가리킴\u003cbr>새 커밋을 하면 함께 이동",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -2840,7 +2840,7 @@
          "html": "Use Visual Studio Code as Git's default editor"
         },
         {
-         "html": "커밋 메시지를 익숙한 편집기에서 작성 (기본값 Vim은 종료 방법부터 어려움)"
+         "html": "커밋 메시지를 익숙한 편집기에서 작성 (VS Code를 먼저 설치해야 목록에 보임)"
         }
        ]
       },
@@ -2854,7 +2854,7 @@
          "html": "Override: main"
         },
         {
-         "html": "GitLab 기본 브랜치 이름과 통일"
+         "html": "새로 만드는(git init) 저장소의 첫 브랜치 이름. clone한 저장소는 원격 설정을 따름"
         }
        ]
       },
@@ -3052,7 +3052,7 @@
      "y": 221,
      "w": 408,
      "h": 231,
-     "html": "\u003cb>user.name\u003c/b>: 커밋 작성자 이름\u003cbr>\u003cb>user.email\u003c/b>: GitLab 계정 이메일\u003cbr>\u003cb>core.autocrlf\u003c/b>: 줄바꿈 자동 변환\u003cbr>\u003cb>init.defaultBranch\u003c/b>: 새 저장소 기본 브랜치\u003cbr>\u003cb>--global\u003c/b>: 이 PC 전체에 적용",
+     "html": "\u003cb>user.name\u003c/b>: 커밋 작성자 표시 이름\u003cbr>\u003cb>user.email\u003c/b>: GitLab 계정 이메일\u003cbr>\u003cb>core.autocrlf\u003c/b>: 줄바꿈 변환 (.gitattributes 우선)\u003cbr>\u003cb>init.defaultBranch\u003c/b>: 새 저장소 첫 브랜치\u003cbr>\u003cb>--global\u003c/b>: 이 Windows 사용자 전체",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -3085,7 +3085,7 @@
      "y": 494,
      "w": 1104,
      "h": 130,
-     "html": "\u003cb>주의\u003c/b>\u003cbr>- 이메일이 GitLab 계정과 다르면 GitLab 화면에서 커밋 작성자가 연결되지 않음\u003cbr>- 저장소 하나만 다르게 쓰려면 그 폴더에서 --global 없이 실행",
+     "html": "\u003cb>주의\u003c/b>\u003cbr>- user.email은 GitLab 계정에 등록, 확인된 이메일 사용 (다르면 GitLab 화면에서 작성자 연결 안 됨)\u003cbr>- 이름, 이메일은 커밋에 남는 표시일 뿐, 서버 접속 인증은 다음 장의 SSH 또는 PAT",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -3226,7 +3226,7 @@
          "bold": true
         },
         {
-         "html": "만료일 지정 가능 (기본 없음)"
+         "html": "만료일 지정 가능 (등록 화면이 기본값 제안)"
         },
         {
          "html": "만료일 필수, 만료 후 재발급"
@@ -3402,7 +3402,7 @@
      "y": 174,
      "w": 732,
      "h": 84,
-     "html": "ssh-keygen&nbsp;-t&nbsp;ed25519&nbsp;-C&nbsp;\"gildong@company.com\"\u003cbr>#&nbsp;저장&nbsp;위치,&nbsp;암호는&nbsp;Enter로&nbsp;기본값",
+     "html": "ssh-keygen&nbsp;-t&nbsp;ed25519&nbsp;-C&nbsp;\"gildong@company.com\"\u003cbr>#&nbsp;저장&nbsp;위치는&nbsp;Enter,&nbsp;암호(passphrase)&nbsp;설정&nbsp;권장\u003cbr>#&nbsp;이미&nbsp;키가&nbsp;있어&nbsp;덮어쓸지&nbsp;물으면&nbsp;n",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -3616,7 +3616,7 @@
      "y": 430,
      "w": 732,
      "h": 84,
-     "html": "오른쪽&nbsp;위&nbsp;프로필&nbsp;&gt;&nbsp;Edit&nbsp;profile&nbsp;&gt;&nbsp;SSH&nbsp;Keys\u003cbr>&gt;&nbsp;Add&nbsp;new&nbsp;key&nbsp;&gt;&nbsp;붙여&nbsp;넣기&nbsp;&gt;&nbsp;Add&nbsp;key",
+     "html": "프로필&nbsp;&gt;&nbsp;Edit&nbsp;profile&nbsp;&gt;&nbsp;(Access&nbsp;&gt;)&nbsp;SSH&nbsp;keys\u003cbr>&gt;&nbsp;Add&nbsp;new&nbsp;key&nbsp;&gt;&nbsp;붙여&nbsp;넣기,&nbsp;만료일&nbsp;확인&nbsp;&gt;&nbsp;Add&nbsp;key",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -3723,7 +3723,7 @@
      "y": 558,
      "w": 732,
      "h": 84,
-     "html": "ssh&nbsp;-T&nbsp;git@gitlab.example.com\u003cbr>#&nbsp;Welcome&nbsp;to&nbsp;GitLab,&nbsp;@gildong!&nbsp;나오면&nbsp;성공",
+     "html": "ssh&nbsp;-T&nbsp;git@gitlab.example.com\u003cbr>#&nbsp;첫&nbsp;접속의&nbsp;지문(fingerprint)&nbsp;질문:&nbsp;안내받은&nbsp;값과&nbsp;같으면&nbsp;yes\u003cbr>#&nbsp;Welcome&nbsp;to&nbsp;GitLab,&nbsp;@gildong!&nbsp;나오면&nbsp;성공",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -3839,7 +3839,7 @@
      "y": 222,
      "w": 528,
      "h": 260,
-     "html": "1. 프로필 > Edit profile > Access tokens\u003cbr>2. Add new token\u003cbr>3. 이름, 만료일 입력\u003cbr>4. 권한: \u003cb>read_repository, write_repository\u003c/b>\u003cbr>5. Create 후 토큰 바로 복사 (다시 볼 수 없음)",
+     "html": "1. 프로필 > Edit profile > (Access >) Personal access tokens\u003cbr>2. Add new token\u003cbr>3. 이름, 만료일 입력\u003cbr>4. 권한: clone만 \u003cb>read_repository\u003c/b>, push까지 \u003cb>write_repository\u003c/b>\u003cbr>5. 만든 뒤 토큰 바로 복사 (다시 볼 수 없음)",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -3905,7 +3905,7 @@
      "y": 222,
      "w": 528,
      "h": 260,
-     "html": "1. https 주소로 clone\u003cbr>2. 로그인 창이 뜨면\u003cbr>&nbsp;&nbsp;&nbsp;사용자 이름: GitLab 아이디\u003cbr>&nbsp;&nbsp;&nbsp;비밀번호: \u003cb>발급한 토큰\u003c/b>\u003cbr>3. Git Credential Manager가 저장, 다음부터 묻지 않음",
+     "html": "1. https 주소로 clone\u003cbr>2. 로그인 창이 뜨면\u003cbr>&nbsp;&nbsp;&nbsp;사용자 이름: GitLab 아이디\u003cbr>&nbsp;&nbsp;&nbsp;비밀번호: \u003cb>발급한 토큰\u003c/b>\u003cbr>3. Git for Windows 기본 Git Credential Manager가 저장 (설정에 따라 다름)",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -4116,7 +4116,7 @@
      "y": 174,
      "w": 560,
      "h": 202,
-     "html": "cd&nbsp;C:\\work\u003cbr>git&nbsp;clone&nbsp;git@gitlab.example.com:team/report.git\u003cbr>cd&nbsp;report\u003cbr>git&nbsp;status",
+     "html": "cd&nbsp;/c/work&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;Git&nbsp;Bash&nbsp;기준&nbsp;(CMD는&nbsp;cd&nbsp;/d&nbsp;C:\\work)\u003cbr>git&nbsp;clone&nbsp;git@gitlab.example.com:team/report.git\u003cbr>cd&nbsp;report\u003cbr>git&nbsp;status",
      "fontSize": 20,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -4241,6 +4241,204 @@
      "align": "left",
      "valign": "top",
      "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "auth-error",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "연결이 안 될 때는 오류 문구로 원인을 좁힙니다. SSH는 키, HTTPS는 저장된 자격 증명과 토큰부터 봅니다. 토큰을 다시 만들어도 프로젝트 권한이 없으면 해결되지 않습니다. 오류를 공유할 때는 주소에 토큰이 들어 있지 않은지 먼저 확인합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "연결이 안 될 때",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "오류 문구로 원인을 좁힘: SSH는 \u003cu>키\u003c/u>, HTTPS는 \u003cu>저장된 자격 증명과 토큰\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "auth-error-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 400,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 2.4
+      },
+      {
+       "w": 3
+      },
+      {
+       "w": 2.6
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "오류, 상황"
+        },
+        {
+         "html": "먼저 볼 것"
+        },
+        {
+         "html": "해결"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "처음 접속 시 지문(fingerprint) 질문",
+         "bold": true
+        },
+        {
+         "html": "안내받은 GitLab 지문과 같은지"
+        },
+        {
+         "html": "같을 때만 yes"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "Permission denied (publickey)",
+         "bold": true
+        },
+        {
+         "html": "\u003ccode>git remote -v\u003c/code> 주소가 git@ 인지, 등록한 공개키"
+        },
+        {
+         "html": "\u003ccode>ssh -T\u003c/code>로 확인, 공개키 다시 등록"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "HTTPS Authentication failed",
+         "bold": true
+        },
+        {
+         "html": "Windows 자격 증명 관리자에 남은 옛 정보"
+        },
+        {
+         "html": "git:https://... 항목 삭제 후 새 PAT 입력"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "토큰 만료, 권한 부족",
+         "bold": true
+        },
+        {
+         "html": "PAT 만료일, read/write_repository 권한"
+        },
+        {
+         "html": "새 토큰 발급"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "403, repository not found",
+         "bold": true
+        },
+        {
+         "html": "프로젝트 멤버인지, 주소 오타"
+        },
+        {
+         "html": "담당자에게 권한 요청"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 10,
+      "fontSize": 17,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "auth-error-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 580,
+     "w": 1152,
+     "h": 80,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "auth-error-3",
+     "type": "text",
+     "x": 88,
+     "y": 580,
+     "w": 1104,
+     "h": 80,
+     "html": "주소에 토큰을 넣지 않음 (https://토큰@... 형식은 설정과 이력에 남음)\u003cbr>오류를 메신저에 붙여 넣기 전 토큰, 비밀번호가 들어 있지 않은지 확인",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#FFFFFF",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     }
@@ -5568,7 +5766,7 @@
      "y": 560,
      "w": 1112,
      "h": 102,
-     "html": "git&nbsp;add&nbsp;report.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;파일&nbsp;하나\u003cbr>git&nbsp;add&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;바뀐&nbsp;파일&nbsp;전부&nbsp;(먼저&nbsp;git&nbsp;status로&nbsp;확인)",
+     "html": "git&nbsp;add&nbsp;report.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;파일&nbsp;하나\u003cbr>git&nbsp;add&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;현재&nbsp;폴더&nbsp;아래&nbsp;변경&nbsp;전부&nbsp;(삭제&nbsp;포함)\u003cbr>git&nbsp;diff&nbsp;--staged&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;담긴&nbsp;변경&nbsp;확인",
      "fontSize": 17,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -6764,7 +6962,7 @@
      "y": 560,
      "w": 1112,
      "h": 102,
-     "html": "git&nbsp;push\u003cbr>#&nbsp;처음&nbsp;올리는&nbsp;브랜치는&nbsp;git&nbsp;push&nbsp;-u&nbsp;origin&nbsp;main",
+     "html": "git&nbsp;push\u003cbr>#&nbsp;처음&nbsp;올리는&nbsp;브랜치:&nbsp;git&nbsp;push&nbsp;-u&nbsp;origin&nbsp;브랜치이름\u003cbr>#&nbsp;지금&nbsp;브랜치&nbsp;이름:&nbsp;git&nbsp;branch&nbsp;--show-current",
      "fontSize": 17,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -7362,7 +7560,7 @@
      "y": 560,
      "w": 1112,
      "h": 102,
-     "html": "git&nbsp;pull\u003cbr>#&nbsp;=&nbsp;git&nbsp;fetch&nbsp;(받아오기)&nbsp;+&nbsp;git&nbsp;merge&nbsp;(합치기)",
+     "html": "git&nbsp;pull\u003cbr>#&nbsp;받아오기(fetch)&nbsp;후&nbsp;지금&nbsp;브랜치에&nbsp;합치기\u003cbr>#&nbsp;갈라졌다(divergent)는&nbsp;오류가&nbsp;나면&nbsp;중급&nbsp;과정의&nbsp;합치기&nbsp;절차",
      "fontSize": 17,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -7379,7 +7577,7 @@
    "id": "status",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "git status는 지금 상태를 알려 주는 명령입니다. 무엇을 하기 전에 status 부터 보는 습관을 들이면 실수가 크게 줄어듭니다. 출력은 세 덩어리로 나눠 읽습니다.",
+   "notes": "git status는 지금 상태를 알려 주는 명령입니다. 출력 예시는 설명을 위해 힌트 일부를 줄였습니다. GitLab과의 비교는 마지막으로 fetch 한 시점 기준이라, 최신으로 확인하려면 git fetch 후 다시 봅니다. 무엇을 하기 전에 status 부터 보는 습관을 들이면 실수가 크게 줄어듭니다. 출력은 세 덩어리로 나눠 읽습니다.",
    "elements": [
     {
      "id": "title",
@@ -7441,7 +7639,7 @@
      "y": 174,
      "w": 600,
      "h": 472,
-     "html": "$&nbsp;git&nbsp;status\u003cbr>On&nbsp;branch&nbsp;main\u003cbr>Your&nbsp;branch&nbsp;is&nbsp;up&nbsp;to&nbsp;date&nbsp;with&nbsp;'origin/main'.\u003cbr>\u003cbr>Changes&nbsp;to&nbsp;be&nbsp;committed:\u003cbr>&nbsp;&nbsp;(use&nbsp;\"git&nbsp;restore&nbsp;--staged&nbsp;&lt;file&gt;...\"&nbsp;to&nbsp;unstage)\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modified:&nbsp;&nbsp;&nbsp;report.md\u003cbr>\u003cbr>Changes&nbsp;not&nbsp;staged&nbsp;for&nbsp;commit:\u003cbr>&nbsp;&nbsp;(use&nbsp;\"git&nbsp;add&nbsp;&lt;file&gt;...\"&nbsp;to&nbsp;update&nbsp;...)\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modified:&nbsp;&nbsp;&nbsp;analysis.py\u003cbr>\u003cbr>Untracked&nbsp;files:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notes.txt",
+     "html": "\\$&nbsp;git&nbsp;status\u003cbr>On&nbsp;branch&nbsp;main\u003cbr>Your&nbsp;branch&nbsp;is&nbsp;up&nbsp;to&nbsp;date&nbsp;with&nbsp;'origin/main'.\u003cbr>\u003cbr>Changes&nbsp;to&nbsp;be&nbsp;committed:\u003cbr>&nbsp;&nbsp;(use&nbsp;\"git&nbsp;restore&nbsp;--staged&nbsp;&lt;file&gt;...\"&nbsp;to&nbsp;unstage)\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modified:&nbsp;&nbsp;&nbsp;report.md\u003cbr>\u003cbr>Changes&nbsp;not&nbsp;staged&nbsp;for&nbsp;commit:\u003cbr>&nbsp;&nbsp;(use&nbsp;\"git&nbsp;add&nbsp;&lt;file&gt;...\"&nbsp;to&nbsp;update&nbsp;...)\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modified:&nbsp;&nbsp;&nbsp;analysis.py\u003cbr>\u003cbr>Untracked&nbsp;files:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notes.txt",
      "fontSize": 17,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -7493,7 +7691,7 @@
      "y": 192,
      "w": 420,
      "h": 31,
-     "html": "지금 브랜치와 GitLab 대비 상태",
+     "html": "마지막 fetch 기준 GitLab과 비교",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -7515,7 +7713,7 @@
      "y": 228,
      "w": 420,
      "h": 30,
-     "html": "ahead 2 = push 안 한 커밋 2개",
+     "html": "ahead 2: 안 올린 커밋 2개",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8348,7 +8546,7 @@
    "id": "msg",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "커밋 메시지는 나중에 이력을 찾는 유일한 단서입니다. 무엇을 했는지 한 줄로 적고, 이유가 필요하면 한 줄 띄우고 본문에 적습니다. 한 커밋에는 한 가지 변경만 담습니다.",
+   "notes": "커밋 메시지는 나중에 변경의 목적과 이유를 찾는 가장 중요한 단서입니다. 무엇을 했는지 한 줄로 적고, 이유가 필요하면 한 줄 띄우고 본문에 적습니다. 한 커밋에는 한 가지 변경만 담습니다.",
    "elements": [
     {
      "id": "title",
@@ -8581,6 +8779,189 @@
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "windows",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "Windows에서 처음 Git을 쓰면 자주 보는 현상입니다. 대부분 파일이 잘못된 것이 아니라 표시나 설정 문제입니다. 특히 모든 줄이 바뀐 것으로 보이면 줄바꿈 문제이니 내용을 고치기 전에 확인합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "Windows에서 자주 만나는 현상",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "대부분 \u003cu>파일 문제가 아니라 표시, 설정 문제\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "windows-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 400,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 2.6
+      },
+      {
+       "w": 2
+      },
+      {
+       "w": 3.4
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "현상"
+        },
+        {
+         "html": "원인"
+        },
+        {
+         "html": "확인, 해결"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "한 줄만 고쳤는데 모든 줄이 바뀜",
+         "bold": true
+        },
+        {
+         "html": "줄바꿈(CRLF, LF) 차이"
+        },
+        {
+         "html": "\u003ccode>git ls-files --eol\u003c/code>, 저장소의 .gitattributes 확인"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "한글 파일명이 \\354\\225... 로 보임",
+         "bold": true
+        },
+        {
+         "html": "경로 표시 방식"
+        },
+        {
+         "html": "\u003ccode>git config --global core.quotepath false\u003c/code>"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "Filename too long",
+         "bold": true
+        },
+        {
+         "html": "Windows 경로 길이 제한"
+        },
+        {
+         "html": "\u003ccode>git config --global core.longpaths true\u003c/code>"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "공백이 있는 경로에서 명령 실패",
+         "bold": true
+        },
+        {
+         "html": "인자가 나뉘어 전달됨"
+        },
+        {
+         "html": "경로를 따옴표로 감쌈 \"내 문서/보고서.md\""
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "엑셀, pptx가 열려 있어 실패",
+         "bold": true
+        },
+        {
+         "html": "파일 잠김"
+        },
+        {
+         "html": "파일을 닫고 다시 실행"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 10,
+      "fontSize": 17,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "windows-2",
+     "type": "text",
+     "x": 64,
+     "y": 582,
+     "w": 1152,
+     "h": 60,
+     "html": "이상하면 바로 고치지 말고 \u003ccode>git status\u003c/code>, \u003ccode>git diff\u003c/code>로 무엇이 바뀌었는지부터 확인",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
      "color": "#262626",
      "align": "left",
      "valign": "top",
@@ -8872,7 +9253,7 @@
          "bold": true
         },
         {
-         "html": "secret으로 시작하는 파일"
+         "html": "config/ 아래 secret으로 시작하는 파일"
         }
        ]
       },
@@ -8883,7 +9264,7 @@
          "bold": true
         },
         {
-         "html": "앞 규칙의 예외 (올림)"
+         "html": "*.csv 뒤에 두면 예외 (폴더째 제외했으면 불가)"
         }
        ]
       }
@@ -8923,7 +9304,7 @@
      "y": 468,
      "w": 520,
      "h": 186,
-     "html": "\u003cb>이미 커밋한 파일은 계속 추적됨\u003c/b>\u003cbr>\u003ccode>git rm --cached data/raw.csv\u003c/code>\u003cbr>로 추적을 끊고 커밋\u003cbr>비밀번호를 올렸다면 고급 과정 사고 대응 참고",
+     "html": "\u003cb>이미 커밋한 파일은 계속 추적됨\u003c/b>\u003cbr>\u003ccode>git rm --cached data/raw.csv\u003c/code>\u003cbr>로 추적을 끊고 커밋\u003cbr>팀원이 pull 하면 그 PC의 파일이 지워질 수 있어 미리 공지\u003cbr>비밀번호를 올렸다면 고급 과정 사고 대응",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9172,7 +9553,7 @@
          "html": "git restore report.md"
         },
         {
-         "html": "마지막 커밋 상태로 파일 복구 (수정 내용 사라짐)"
+         "html": "add 하지 않은 수정을 버림 (add 한 내용은 남음)"
         }
        ]
       },
@@ -9197,10 +9578,10 @@
          "bold": true
         },
         {
-         "html": "git commit --amend -m \"새 메시지\""
+         "html": "git commit --amend --only -m \"새 메시지\""
         },
         {
-         "html": "마지막 커밋을 새 메시지로 교체"
+         "html": "메시지만 교체 (--only: 스테이징 내용은 넣지 않음)"
         }
        ]
       },
@@ -9214,7 +9595,7 @@
          "html": "git add 빠진파일\u003cbr>git commit --amend --no-edit"
         },
         {
-         "html": "마지막 커밋에 파일 추가"
+         "html": "마지막 커밋에 파일 추가 (먼저 git diff --staged로 범위 확인)"
         }
        ]
       }
@@ -9254,7 +9635,7 @@
      "y": 552,
      "w": 1104,
      "h": 80,
-     "html": "git restore 파일명은 저장하지 않은 수정을 지움: 실행 전 git status, git diff로 확인\u003cbr>amend는 커밋을 새로 만듦: 이미 push 한 커밋에는 쓰지 않음",
+     "html": "git restore 파일명은 add 하지 않은 수정을 지움: 실행 전 git diff 파일명으로 확인\u003cbr>amend는 커밋을 새로 만듦: 이미 push 한 커밋에는 쓰지 않음",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9899,7 +10280,7 @@
    "id": "gitlab-ui",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "GitLab 프로젝트 화면의 왼쪽 메뉴입니다. 버전마다 이름이 조금 다를 수 있지만 Code, Plan, Build 묶음은 같습니다. 초급에서는 파란색 표시만 알면 됩니다.",
+   "notes": "GitLab 프로젝트 화면의 왼쪽 메뉴입니다. 버전마다 이름이 조금 다릅니다. 예를 들어 최신 버전은 Issues가 Work items로 합쳐졌습니다. 그래도 Code, Plan, Build 묶음은 같습니다. 초급에서는 파란색 표시만 알면 됩니다.",
    "elements": [
     {
      "id": "title",
@@ -10030,7 +10411,7 @@
      "y": 285,
      "w": 260,
      "h": 30,
-     "html": "&nbsp;&nbsp;&nbsp;&nbsp;Issues",
+     "html": "&nbsp;&nbsp;&nbsp;&nbsp;Issues (Work items)",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -10302,7 +10683,7 @@
       {
        "cells": [
         {
-         "html": "파일 한 줄씩 작성자 보기",
+         "html": "줄마다 마지막으로 바꾼 커밋, 사람",
          "bold": true
         },
         {
@@ -10317,7 +10698,7 @@
          "bold": true
         },
         {
-         "html": "Plan > Issues > New issue"
+         "html": "Plan > Issues > New issue (최신: Plan > Work items)"
         }
        ]
       },
@@ -10684,10 +11065,10 @@
      "id": "gui-compare-2",
      "type": "text",
      "x": 64,
-     "y": 580,
+     "y": 570,
      "w": 1152,
-     "h": 60,
-     "html": "VS Code에 GitLab 공식 확장 \u003cb>GitLab Workflow\u003c/b>를 설치하면 MR, 이슈, 파이프라인도 편집기에서 확인 가능 \u003cb>⟨확인: 사내 확장 설치 허용 여부⟩\u003c/b>",
+     "h": 80,
+     "html": "VS Code에 GitLab 공식 확장 \u003cb>GitLab\u003c/b> (GitLab.gitlab-workflow)을 설치하고 사내 주소와 PAT(api 권한)로 연결하면 MR, 이슈, 파이프라인도 편집기에서 확인 가능 \u003cb>⟨확인: 사내 확장 설치 허용 여부⟩\u003c/b>",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -11069,7 +11450,7 @@
          "bold": true
         },
         {
-         "html": "git diff (좌우 비교 화면)"
+         "html": "Changes: git diff\u003cbr>Staged: git diff --staged"
         }
        ]
       },
@@ -11233,7 +11614,7 @@
      "y": 219,
      "w": 238,
      "h": 233,
-     "html": "File > Clone repository > \u003cb>URL\u003c/b> 탭\u003cbr>https 주소 붙여 넣기 > Clone\u003cbr>로그인 창: 아이디 + PAT",
+     "html": "File > Clone repository > \u003cb>URL\u003c/b> 탭\u003cbr>https 주소 붙여 넣기 > Clone\u003cbr>아이디, 비밀번호 창이 뜨면 비밀번호에 PAT",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -11527,7 +11908,7 @@
      "y": 219,
      "w": 238,
      "h": 233,
-     "html": "위쪽 Push origin (= git push)\u003cbr>Fetch origin, Pull origin (= git pull)",
+     "html": "Push origin (= git push)\u003cbr>Fetch origin (= git fetch, 확인만)\u003cbr>Pull origin (= git pull)",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -11787,13 +12168,13 @@
          "bold": true
         },
         {
-         "html": "git config --global user.name"
+         "html": "git config --global user.name \"이름\""
         },
         {
          "html": "커밋 메시지 수정"
         },
         {
-         "html": "git commit --amend"
+         "html": "git commit --amend --only -m"
         }
        ]
       },

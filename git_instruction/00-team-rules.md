@@ -45,7 +45,7 @@ note_kind: "팀 규칙 초안"
 - 한 MR에 한 가지 목적, 변경 400줄 안쪽 권장
 - 리뷰 코멘트는 반영 후 Resolve, 모든 스레드 해결 후 merge
 - 승인 인원 1명, 작성자 자기 승인 금지
-- merge 방식은 GitLab 기본값 Merge commit, Squash commits 권장
+- merge 방식은 GitLab 기본값 Merge commit, Squash 권장 (MR 하나가 squash 커밋과 merge 커밋으로 남음)
 
 ## 4. rebase와 force push
 
@@ -57,9 +57,9 @@ note_kind: "팀 규칙 초안"
 
 고급 deck의 "새 프로젝트 설정 점검표" 장과 같은 내용입니다.
 
-1. README, `.gitignore` 첫 커밋
+1. README로 초기화, 생성 후 `.gitignore` 커밋
 2. 멤버와 역할 (팀원 Developer, 담당자 Maintainer)
-3. main 보호, force push 금지
+3. main 보호, force push 금지 (Settings > Repository > Branch rules)
 4. Merge method, Squash 기본값
 5. Pipelines must succeed, All threads must be resolved
 6. 승인 규칙, `.gitlab/CODEOWNERS`

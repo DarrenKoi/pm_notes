@@ -58,10 +58,10 @@ def flow_slide(sid, step, notes):
     s.text(cx + 8, by + 150, bw - 60, 64, chip[1], 18, True, valign="middle", id="chip-t",
            align="center")
     cmd = {0: "# 매일 쓰는 흐름\ngit add report.md     # 1. 고르기\ngit commit -m \"보고서 표 추가\"   # 2. 기록\ngit push              # 3. 올리기",
-           1: "git add report.md      # 파일 하나\ngit add .              # 바뀐 파일 전부 (먼저 git status로 확인)",
+           1: "git add report.md      # 파일 하나\ngit add .              # 현재 폴더 아래 변경 전부 (삭제 포함)\ngit diff --staged      # 담긴 변경 확인",
            2: "git commit -m \"보고서 표 추가\"\n# 메시지는 무엇을 했는지 한 줄로",
-           3: "git push\n# 처음 올리는 브랜치는 git push -u origin main",
-           4: "git pull\n# = git fetch (받아오기) + git merge (합치기)"}[step]
+           3: "git push\n# 처음 올리는 브랜치: git push -u origin 브랜치이름\n# 지금 브랜치 이름: git branch --show-current",
+           4: "git pull\n# 받아오기(fetch) 후 지금 브랜치에 합치기\n# 갈라졌다(divergent)는 오류가 나면 중급 과정의 합치기 절차"}[step]
     s.code(X0, 546, W, 130, cmd, 17, id="flow-code")
     return s
 
@@ -104,11 +104,11 @@ def build():
         s.dot(hx + 12, y + 12, 24, BLUE if i == 0 else WHITE, "none" if i == 0 else INK, 0 if i == 0 else 3)
         s.text(hx + 44, y - 4, 440, 30, f"<b>{m}</b>", 20)
         s.text(hx + 44, y + 26, 440, 26, f"{h}  {who}", 16, color=SUB, font=MONO)
-    s.text(X0 + cw + 32 + 24, BODY_Y + 450, cw - 48, 54, "- 누가, 언제, 무엇을 바꿨는지 자동 기록<br>- 어느 시점으로든 되돌리기 가능", 18, lh=1.4)
+    s.text(X0 + cw + 32 + 24, BODY_Y + 424, cw - 48, 80, "- 누가, 언제, 무엇을 바꿨는지 커밋마다 기록<br>- 커밋한 시점으로 되돌리기 가능<br>- pptx, xlsx는 버전 보관만 (내용 비교, 병합은 텍스트 파일)", 17, lh=1.45)
     S.append(s)
 
-    s = Slide("commit", "커밋은 그 시점 파일 전체의 스냅샷입니다. 각 커밋은 바로 앞 커밋을 가리키고, 고유 번호인 해시를 가집니다. HEAD는 지금 내가 보고 있는 커밋입니다.")
-    s.page("커밋: 이력의 한 단위", "커밋 하나 = 그 시점 " + blue("파일 전체의 스냅샷") + " + 누가, 언제, 왜")
+    s = Slide("commit", "커밋은 스테이징에 담긴 그 시점 저장소 전체의 스냅샷입니다. 이 예의 각 커밋은 바로 앞 커밋을 가리키고, 고유 번호인 해시를 가집니다. HEAD는 보통 지금 작업 중인 브랜치를 가리키고, 새 커밋을 하면 브랜치와 함께 앞으로 갑니다.")
+    s.page("커밋: 이력의 한 단위", "커밋 하나 = " + blue("스테이징에 담긴 그 시점 저장소의 스냅샷") + " + 누가, 언제, 왜")
     xs = [180, 440, 700, 960]
     labels = [("a1b2c3d", "초안 작성"), ("b2c3d4e", "표 서식 정리"), ("c3d4e5f", "3장 수치 수정"), ("e4f5a6b", "결론 장표 추가")]
     for i, x in enumerate(xs):
@@ -125,9 +125,9 @@ def build():
     s.line(960, 238, 960, 272, INK, 2)
     s.text(X0, 222, 400, 30, "← 화살표는 바로 앞 커밋을 가리킴", 17, color=SUB)
     cw = (W - 64) // 3
-    for i, (h, b) in enumerate([("해시 (hash)", "커밋마다 붙는 고유 번호<br>앞 7자리만 써도 구분됨"),
+    for i, (h, b) in enumerate([("해시 (hash)", "커밋마다 붙는 고유 번호<br>보통 앞 7자리 정도로 표시"),
                                 ("메시지", "무엇을 했는지 한 줄 설명<br>나중에 이력을 찾는 기준"),
-                                ("HEAD", "지금 내가 보고 있는 커밋<br>새 커밋은 HEAD 뒤에 붙음")]):
+                                ("HEAD", "보통 현재 브랜치를 가리킴<br>새 커밋을 하면 함께 이동")]):
         s.card(X0 + i * (cw + 32), 440, cw, 200, h, b, 19)
     S.append(s)
 
@@ -156,8 +156,8 @@ def build():
     s.page("Git for Windows 설치", "대부분 기본값, " + blue("아래 네 화면") + "만 확인")
     s.table(X0, BODY_Y + 8, W, 400, [
         ["설치 화면", "고를 항목", "이유"],
-        ["Choosing the default editor", "Use Visual Studio Code as Git's default editor", "커밋 메시지를 익숙한 편집기에서 작성 (기본값 Vim은 종료 방법부터 어려움)"],
-        ["Adjusting the name of the initial branch", "Override: main", "GitLab 기본 브랜치 이름과 통일"],
+        ["Choosing the default editor", "Use Visual Studio Code as Git's default editor", "커밋 메시지를 익숙한 편집기에서 작성 (VS Code를 먼저 설치해야 목록에 보임)"],
+        ["Adjusting the name of the initial branch", "Override: main", "새로 만드는(git init) 저장소의 첫 브랜치 이름. clone한 저장소는 원격 설정을 따름"],
         ["Choosing HTTPS transport backend", "Use the native Windows Secure Channel library", "Windows 인증서 저장소 사용 (사내 인증서 오류 감소)"],
         ["Configuring the line ending conversions", "Checkout Windows-style, commit Unix-style", "Windows와 Linux 사이 줄바꿈 차이 자동 처리"],
     ], [3, 3.3, 4], 18)
@@ -174,9 +174,9 @@ git config --global init.defaultBranch main
 # 확인
 git config --global --list""", 20)
     s.card(X0 + 712, BODY_Y + 8, 440, 300, "각 줄의 의미",
-           "<b>user.name</b>: 커밋 작성자 이름<br><b>user.email</b>: GitLab 계정 이메일<br><b>core.autocrlf</b>: 줄바꿈 자동 변환<br><b>init.defaultBranch</b>: 새 저장소 기본 브랜치<br><b>--global</b>: 이 PC 전체에 적용", 19)
+           "<b>user.name</b>: 커밋 작성자 표시 이름<br><b>user.email</b>: GitLab 계정 이메일<br><b>core.autocrlf</b>: 줄바꿈 변환 (.gitattributes 우선)<br><b>init.defaultBranch</b>: 새 저장소 첫 브랜치<br><b>--global</b>: 이 Windows 사용자 전체", 19)
     s.rect(X0, 480, W, 150, MIST, "none", 0, 8)
-    s.text(X0 + 24, 494, W - 48, 130, "<b>주의</b><br>- 이메일이 GitLab 계정과 다르면 GitLab 화면에서 커밋 작성자가 연결되지 않음<br>- 저장소 하나만 다르게 쓰려면 그 폴더에서 --global 없이 실행", 20, lh=1.5)
+    s.text(X0 + 24, 494, W - 48, 130, "<b>주의</b><br>- user.email은 GitLab 계정에 등록, 확인된 이메일 사용 (다르면 GitLab 화면에서 작성자 연결 안 됨)<br>- 이름, 이메일은 커밋에 남는 표시일 뿐, 서버 접속 인증은 다음 장의 SSH 또는 PAT", 20, lh=1.5)
     S.append(s)
 
     s = Slide("auth", "GitLab에 접속하는 방법은 SSH 키와 PAT 두 가지이고 사내에서 둘 다 됩니다. 처음에는 하나만 정해서 쓰면 됩니다. CLI 위주면 SSH, GitHub Desktop을 쓰면 PAT를 권합니다.")
@@ -186,7 +186,7 @@ git config --global --list""", 20)
         ["원리", "내 PC의 키 쌍으로 본인 확인", "GitLab에서 발급한 토큰을 비밀번호처럼 사용"],
         ["저장소 주소", "git@gitlab.example.com:그룹/프로젝트.git", "https://gitlab.example.com/그룹/프로젝트.git"],
         ["최초 설정", "키 생성 후 GitLab에 공개키 등록", "GitLab에서 토큰 발급, 첫 push 때 입력"],
-        ["만료", "만료일 지정 가능 (기본 없음)", "만료일 필수, 만료 후 재발급"],
+        ["만료", "만료일 지정 가능 (등록 화면이 기본값 제안)", "만료일 필수, 만료 후 재발급"],
         ["추천 상황", "명령어(CLI), VS Code 위주", "GitHub Desktop, 키 설정이 어려운 PC"],
     ], [1.6, 4, 4], 18)
     s.text(X0, 600, W, 50, "이 자료의 저장소 주소는 모두 사내 GitLab <code>gitlab.example.com</code> 기준", 19)
@@ -194,10 +194,10 @@ git config --global --list""", 20)
 
     s = Slide("ssh", "SSH 키는 PC마다 한 번 만듭니다. 비밀키는 PC에 두고, .pub로 끝나는 공개키만 GitLab에 붙여 넣습니다. 마지막 ssh -T 명령으로 Welcome 문구가 나오면 성공입니다.")
     s.page("SSH 키 설정", "PC에는 " + blue("비밀키") + ", GitLab에는 " + blue("공개키(.pub)") + "만")
-    steps = [("1", "키 생성 (Git Bash)", 'ssh-keygen -t ed25519 -C "gildong@company.com"\n# 저장 위치, 암호는 Enter로 기본값'),
+    steps = [("1", "키 생성 (Git Bash)", 'ssh-keygen -t ed25519 -C "gildong@company.com"\n# 저장 위치는 Enter, 암호(passphrase) 설정 권장\n# 이미 키가 있어 덮어쓸지 물으면 n'),
              ("2", "공개키 복사", "cat ~/.ssh/id_ed25519.pub\n# ssh-ed25519 AAAA... 로 시작하는 한 줄 전체 복사"),
-             ("3", "GitLab에 등록", "오른쪽 위 프로필 > Edit profile > SSH Keys\n> Add new key > 붙여 넣기 > Add key"),
-             ("4", "연결 확인", "ssh -T git@gitlab.example.com\n# Welcome to GitLab, @gildong! 나오면 성공")]
+             ("3", "GitLab에 등록", "프로필 > Edit profile > (Access >) SSH keys\n> Add new key > 붙여 넣기, 만료일 확인 > Add key"),
+             ("4", "연결 확인", "ssh -T git@gitlab.example.com\n# 첫 접속의 지문(fingerprint) 질문: 안내받은 값과 같으면 yes\n# Welcome to GitLab, @gildong! 나오면 성공")]
     for i, (n, h, c) in enumerate(steps):
         y = BODY_Y + 8 + i * 128
         s.dot(X0 + 24, y + 40, 44, BLUE)
@@ -211,9 +211,9 @@ git config --global --list""", 20)
     s = Slide("pat", "PAT는 GitLab 화면에서 발급합니다. 저장소 읽기, 쓰기 권한 두 개만 주고 만료일을 정합니다. 토큰은 발급 화면에서 한 번만 보이니 바로 복사해 두세요. 첫 push 때 비밀번호 자리에 넣으면 Windows가 기억합니다.")
     s.page("PAT 발급과 사용", "토큰은 " + blue("비밀번호와 같음") + ": 공유, 커밋, 메신저 전송 금지")
     s.card(X0, BODY_Y + 8, 560, 330, "발급 (GitLab 화면)",
-           "1. 프로필 > Edit profile > Access tokens<br>2. Add new token<br>3. 이름, 만료일 입력<br>4. 권한: <b>read_repository, write_repository</b><br>5. Create 후 토큰 바로 복사 (다시 볼 수 없음)", 20)
+           "1. 프로필 > Edit profile > (Access >) Personal access tokens<br>2. Add new token<br>3. 이름, 만료일 입력<br>4. 권한: clone만 <b>read_repository</b>, push까지 <b>write_repository</b><br>5. 만든 뒤 토큰 바로 복사 (다시 볼 수 없음)", 20)
     s.card(X0 + 592, BODY_Y + 8, 560, 330, "사용 (첫 clone 또는 push)",
-           "1. https 주소로 clone<br>2. 로그인 창이 뜨면<br>&nbsp;&nbsp;&nbsp;사용자 이름: GitLab 아이디<br>&nbsp;&nbsp;&nbsp;비밀번호: <b>발급한 토큰</b><br>3. Git Credential Manager가 저장, 다음부터 묻지 않음", 20)
+           "1. https 주소로 clone<br>2. 로그인 창이 뜨면<br>&nbsp;&nbsp;&nbsp;사용자 이름: GitLab 아이디<br>&nbsp;&nbsp;&nbsp;비밀번호: <b>발급한 토큰</b><br>3. Git for Windows 기본 Git Credential Manager가 저장 (설정에 따라 다름)", 20)
     s.rect(X0, 512, W, 128, INK, r=8)
     s.text(X0 + 24, 526, W - 48, 100, "토큰이 노출되면 즉시 GitLab에서 Revoke 후 재발급<br>만료되면 Windows 자격 증명 관리자에서 git:https://gitlab... 항목 삭제 후 새 토큰 입력", 20, color=WHITE, lh=1.6)
     S.append(s)
@@ -226,7 +226,7 @@ git config --global --list""", 20)
     s.text(X0 + 340, BODY_Y + 60, 150, 44, "Code ▾", 20, True, WHITE, align="center", valign="middle")
     s.rect(X0 + 40, BODY_Y + 116, 450, 108, WHITE, LINE, 1, 6)
     s.text(X0 + 56, BODY_Y + 124, 420, 96, "Clone with SSH<br><code>git@gitlab.example.com:...</code><br>Clone with HTTPS<br><code>https://gitlab.example.com/...</code>", 16, lh=1.45)
-    s.code(X0 + 552, BODY_Y + 8, 600, 230, """cd C:\\work
+    s.code(X0 + 552, BODY_Y + 8, 600, 230, """cd /c/work          # Git Bash 기준 (CMD는 cd /d C:\\work)
 git clone git@gitlab.example.com:team/report.git
 cd report
 git status""", 20)
@@ -239,6 +239,20 @@ git status""", 20)
            "- origin: clone한 원격 저장소의 기본 이름<br>- 폴더를 옮겨도 .git만 있으면 이력 유지<br>- 바탕화면, OneDrive 동기화 폴더는 피함", 19)
     S.append(s)
 
+    s = Slide("auth-error", "연결이 안 될 때는 오류 문구로 원인을 좁힙니다. SSH는 키, HTTPS는 저장된 자격 증명과 토큰부터 봅니다. 토큰을 다시 만들어도 프로젝트 권한이 없으면 해결되지 않습니다. 오류를 공유할 때는 주소에 토큰이 들어 있지 않은지 먼저 확인합니다.")
+    s.page("연결이 안 될 때", "오류 문구로 원인을 좁힘: SSH는 " + blue("키") + ", HTTPS는 " + blue("저장된 자격 증명과 토큰"))
+    s.table(X0, BODY_Y + 8, W, 400, [
+        ["오류, 상황", "먼저 볼 것", "해결"],
+        ["처음 접속 시 지문(fingerprint) 질문", "안내받은 GitLab 지문과 같은지", "같을 때만 yes"],
+        ["Permission denied (publickey)", "<code>git remote -v</code> 주소가 git@ 인지, 등록한 공개키", "<code>ssh -T</code>로 확인, 공개키 다시 등록"],
+        ["HTTPS Authentication failed", "Windows 자격 증명 관리자에 남은 옛 정보", "git:https://... 항목 삭제 후 새 PAT 입력"],
+        ["토큰 만료, 권한 부족", "PAT 만료일, read/write_repository 권한", "새 토큰 발급"],
+        ["403, repository not found", "프로젝트 멤버인지, 주소 오타", "담당자에게 권한 요청"],
+    ], [2.4, 3, 2.6], 17)
+    s.rect(X0, BODY_Y + 428, W, 80, INK, r=8)
+    s.text(X0 + 24, BODY_Y + 428, W - 48, 80, "주소에 토큰을 넣지 않음 (https://토큰@... 형식은 설정과 이력에 남음)<br>오류를 메신저에 붙여 넣기 전 토큰, 비밀번호가 들어 있지 않은지 확인", 18, color=WHITE, valign="middle", lh=1.6)
+    S.append(s)
+
     # ---------- 03 매일 쓰는 흐름 ----------
     S.append(section("sec3", "03", "매일 쓰는 흐름", "status, add, commit, push, pull 다섯 개면 초급 업무의 대부분",
                      "세 번째 절이 초급의 핵심입니다. 파일 하나가 네 공간을 어떻게 지나가는지 차례로 봅니다."))
@@ -248,7 +262,7 @@ git status""", 20)
     S.append(flow_slide("flow3", 3, "git push로 GitLab에 올려야 팀원이 볼 수 있습니다. 커밋은 자주, push는 작업 단위가 끝날 때 해도 됩니다."))
     S.append(flow_slide("flow4", 4, "반대로 팀원이 올린 변경은 git pull로 받습니다. 작업 시작 전에 pull 부터 하는 습관이 충돌을 줄입니다."))
 
-    s = Slide("status", "git status는 지금 상태를 알려 주는 명령입니다. 무엇을 하기 전에 status 부터 보는 습관을 들이면 실수가 크게 줄어듭니다. 출력은 세 덩어리로 나눠 읽습니다.")
+    s = Slide("status", "git status는 지금 상태를 알려 주는 명령입니다. 출력 예시는 설명을 위해 힌트 일부를 줄였습니다. GitLab과의 비교는 마지막으로 fetch 한 시점 기준이라, 최신으로 확인하려면 git fetch 후 다시 봅니다. 무엇을 하기 전에 status 부터 보는 습관을 들이면 실수가 크게 줄어듭니다. 출력은 세 덩어리로 나눠 읽습니다.")
     s.page("git status 읽는 법", "명령 전후로 " + blue("git status") + " 확인이 실수를 줄이는 첫 습관")
     s.code(X0, BODY_Y + 8, 640, 500, """$ git status
 On branch main
@@ -264,7 +278,7 @@ Changes not staged for commit:
 
 Untracked files:
         notes.txt""", 17, lh=1.55)
-    notes = [(BODY_Y + 30, "지금 브랜치와 GitLab 대비 상태", "ahead 2 = push 안 한 커밋 2개"),
+    notes = [(BODY_Y + 30, "마지막 fetch 기준 GitLab과 비교", "ahead 2: 안 올린 커밋 2개"),
              (BODY_Y + 148, "Changes to be committed", "add 완료, 다음 커밋에 들어감"),
              (BODY_Y + 266, "Changes not staged", "고쳤지만 아직 add 안 함"),
              (BODY_Y + 384, "Untracked files", "Git이 처음 보는 새 파일")]
@@ -298,7 +312,7 @@ git commit -m "3장 매출 표 갱신"
 git push""", 19)
     S.append(s)
 
-    s = Slide("msg", "커밋 메시지는 나중에 이력을 찾는 유일한 단서입니다. 무엇을 했는지 한 줄로 적고, 이유가 필요하면 한 줄 띄우고 본문에 적습니다. 한 커밋에는 한 가지 변경만 담습니다.")
+    s = Slide("msg", "커밋 메시지는 나중에 변경의 목적과 이유를 찾는 가장 중요한 단서입니다. 무엇을 했는지 한 줄로 적고, 이유가 필요하면 한 줄 띄우고 본문에 적습니다. 한 커밋에는 한 가지 변경만 담습니다.")
     s.page("커밋 메시지 작성", "제목 한 줄에 " + blue("무엇을 했는지") + ", 필요하면 본문에 이유")
     s.table(X0, BODY_Y + 8, 680, 340, [
         ["나쁜 예", "좋은 예"],
@@ -316,6 +330,19 @@ Refs #42""", 18)
     s.text(X0 + 712, BODY_Y + 356, 440, 30, "제목, 빈 줄, 본문, 이슈 번호 순서", 16, color=SUB, align="center")
     s.card(X0, 540, W, 110, "규칙",
            "- 제목은 50자 안쪽, 마침표 없음&nbsp;&nbsp;&nbsp;- 한 커밋에 한 가지 변경&nbsp;&nbsp;&nbsp;- 팀 규칙은 00-team-rules.md 참고", 19)
+    S.append(s)
+
+    s = Slide("windows", "Windows에서 처음 Git을 쓰면 자주 보는 현상입니다. 대부분 파일이 잘못된 것이 아니라 표시나 설정 문제입니다. 특히 모든 줄이 바뀐 것으로 보이면 줄바꿈 문제이니 내용을 고치기 전에 확인합니다.")
+    s.page("Windows에서 자주 만나는 현상", "대부분 " + blue("파일 문제가 아니라 표시, 설정 문제"))
+    s.table(X0, BODY_Y + 8, W, 400, [
+        ["현상", "원인", "확인, 해결"],
+        ["한 줄만 고쳤는데 모든 줄이 바뀜", "줄바꿈(CRLF, LF) 차이", "<code>git ls-files --eol</code>, 저장소의 .gitattributes 확인"],
+        ["한글 파일명이 \\354\\225... 로 보임", "경로 표시 방식", "<code>git config --global core.quotepath false</code>"],
+        ["Filename too long", "Windows 경로 길이 제한", "<code>git config --global core.longpaths true</code>"],
+        ["공백이 있는 경로에서 명령 실패", "인자가 나뉘어 전달됨", "경로를 따옴표로 감쌈 \"내 문서/보고서.md\""],
+        ["엑셀, pptx가 열려 있어 실패", "파일 잠김", "파일을 닫고 다시 실행"],
+    ], [2.6, 2, 3.4], 17)
+    s.text(X0, BODY_Y + 430, W, 60, "이상하면 바로 고치지 말고 <code>git status</code>, <code>git diff</code>로 무엇이 바뀌었는지부터 확인", 19, True, lh=1.45)
     S.append(s)
 
     # ---------- 04 gitignore ----------
@@ -346,11 +373,11 @@ __pycache__/
         ["패턴", "뜻"],
         ["data/", "data 폴더 전체"],
         ["*.csv", "확장자가 csv인 모든 파일"],
-        ["config/secret*", "secret으로 시작하는 파일"],
-        ["!sample.csv", "앞 규칙의 예외 (올림)"],
+        ["config/secret*", "config/ 아래 secret으로 시작하는 파일"],
+        ["!sample.csv", "*.csv 뒤에 두면 예외 (폴더째 제외했으면 불가)"],
     ], [1.2, 2], 18)
     s.rect(X0 + 592, BODY_Y + 304, 560, 204, MIST, ORANGE, 2, 8)
-    s.text(X0 + 612, BODY_Y + 316, 520, 186, "<b>이미 커밋한 파일은 계속 추적됨</b><br><code>git rm --cached data/raw.csv</code><br>로 추적을 끊고 커밋<br>비밀번호를 올렸다면 고급 과정 사고 대응 참고", 19, lh=1.55)
+    s.text(X0 + 612, BODY_Y + 316, 520, 186, "<b>이미 커밋한 파일은 계속 추적됨</b><br><code>git rm --cached data/raw.csv</code><br>로 추적을 끊고 커밋<br>팀원이 pull 하면 그 PC의 파일이 지워질 수 있어 미리 공지<br>비밀번호를 올렸다면 고급 과정 사고 대응", 19, lh=1.55)
     S.append(s)
 
     # ---------- 05 되돌리기 ----------
@@ -361,13 +388,13 @@ __pycache__/
     s.page("상황별 되돌리기", "모두 " + blue("push 전") + "에만 사용, push 후는 중급 과정 revert")
     s.table(X0, BODY_Y + 8, W, 360, [
         ["상황", "명령", "결과"],
-        ["파일 수정을 취소하고 싶음 (add 전)", "git restore report.md", "마지막 커밋 상태로 파일 복구 (수정 내용 사라짐)"],
+        ["파일 수정을 취소하고 싶음 (add 전)", "git restore report.md", "add 하지 않은 수정을 버림 (add 한 내용은 남음)"],
         ["add를 취소하고 싶음", "git restore --staged report.md", "스테이징에서만 빼고 파일 수정은 유지"],
-        ["방금 커밋 메시지를 고치고 싶음", "git commit --amend -m \"새 메시지\"", "마지막 커밋을 새 메시지로 교체"],
-        ["방금 커밋에 파일 하나를 빠뜨림", "git add 빠진파일<br>git commit --amend --no-edit", "마지막 커밋에 파일 추가"],
+        ["방금 커밋 메시지를 고치고 싶음", "git commit --amend --only -m \"새 메시지\"", "메시지만 교체 (--only: 스테이징 내용은 넣지 않음)"],
+        ["방금 커밋에 파일 하나를 빠뜨림", "git add 빠진파일<br>git commit --amend --no-edit", "마지막 커밋에 파일 추가 (먼저 git diff --staged로 범위 확인)"],
     ], [3, 3.4, 3.6], 18)
     s.rect(X0, 540, W, 100, INK, r=8)
-    s.text(X0 + 24, 552, W - 48, 80, "git restore 파일명은 저장하지 않은 수정을 지움: 실행 전 git status, git diff로 확인<br>amend는 커밋을 새로 만듦: 이미 push 한 커밋에는 쓰지 않음", 19, color=WHITE, lh=1.6)
+    s.text(X0 + 24, 552, W - 48, 80, "git restore 파일명은 add 하지 않은 수정을 지움: 실행 전 git diff 파일명으로 확인<br>amend는 커밋을 새로 만듦: 이미 push 한 커밋에는 쓰지 않음", 19, color=WHITE, lh=1.6)
     S.append(s)
 
     s = Slide("amend", "amend는 마지막 커밋을 고치는 것처럼 보이지만 실제로는 새 커밋으로 바꿔 끼웁니다. 해시가 바뀌기 때문에 이미 push 한 커밋에 쓰면 팀원 이력과 어긋납니다.")
@@ -392,10 +419,10 @@ __pycache__/
     S.append(section("sec6", "06", "GitLab 화면", "자주 쓰는 메뉴가 어디 있는지",
                      "여섯 번째 절은 GitLab 웹 화면입니다. 왼쪽 메뉴 몇 개만 알면 대부분 찾을 수 있습니다."))
 
-    s = Slide("gitlab-ui", "GitLab 프로젝트 화면의 왼쪽 메뉴입니다. 버전마다 이름이 조금 다를 수 있지만 Code, Plan, Build 묶음은 같습니다. 초급에서는 파란색 표시만 알면 됩니다.")
+    s = Slide("gitlab-ui", "GitLab 프로젝트 화면의 왼쪽 메뉴입니다. 버전마다 이름이 조금 다릅니다. 예를 들어 최신 버전은 Issues가 Work items로 합쳐졌습니다. 그래도 Code, Plan, Build 묶음은 같습니다. 초급에서는 파란색 표시만 알면 됩니다.")
     s.page("GitLab 프로젝트 화면", "왼쪽 메뉴의 " + blue("Code, Plan") + " 두 묶음이 초급의 대부분")
     s.rect(X0, BODY_Y + 8, 300, 500, MIST, LINE, 1, 8)
-    menu = [("프로젝트 이름", True, False), ("Manage", False, False), ("Plan", True, False), ("  Issues", False, True),
+    menu = [("프로젝트 이름", True, False), ("Manage", False, False), ("Plan", True, False), ("  Issues (Work items)", False, True),
             ("  Issue boards", False, False), ("Code", True, False), ("  Merge requests", False, True), ("  Repository", False, True),
             ("  Branches", False, False), ("  Commits", False, True), ("Build", True, False), ("  Pipelines", False, False), ("Settings", True, False)]
     for i, (m, head, hot) in enumerate(menu):
@@ -407,8 +434,8 @@ __pycache__/
         ["하고 싶은 일", "메뉴"],
         ["파일 내용 보기, 내려받기", "Code > Repository"],
         ["누가 언제 무엇을 바꿨는지", "Code > Commits (커밋을 누르면 변경 내용)"],
-        ["파일 한 줄씩 작성자 보기", "파일 화면 > Blame"],
-        ["할 일, 요청 등록", "Plan > Issues > New issue"],
+        ["줄마다 마지막으로 바꾼 커밋, 사람", "파일 화면 > Blame"],
+        ["할 일, 요청 등록", "Plan > Issues > New issue (최신: Plan > Work items)"],
         ["리뷰 요청 (중급)", "Code > Merge requests"],
         ["저장소 주소 복사", "프로젝트 첫 화면 > Code 버튼"],
         ["팀원 권한 확인", "Manage > Members"],
@@ -429,7 +456,7 @@ __pycache__/
         ["한계", "메뉴가 많아 처음엔 낯섦", "GitLab MR, 이슈 기능 없음 (웹에서 처리)"],
         ["추천", "Python 등 코드 작업자", "문서, 데이터 위주 사용자"],
     ], [1.4, 3, 3], 19)
-    s.text(X0, 580, W, 60, "VS Code에 GitLab 공식 확장 <b>GitLab Workflow</b>를 설치하면 MR, 이슈, 파이프라인도 편집기에서 확인 가능 " + check("사내 확장 설치 허용 여부"), 18, lh=1.45)
+    s.text(X0, 570, W, 80, "VS Code에 GitLab 공식 확장 <b>GitLab</b> (GitLab.gitlab-workflow)을 설치하고 사내 주소와 PAT(api 권한)로 연결하면 MR, 이슈, 파이프라인도 편집기에서 확인 가능 " + check("사내 확장 설치 허용 여부"), 18, lh=1.45)
     S.append(s)
 
     s = Slide("vscode", "VS Code 왼쪽의 소스 제어 아이콘(Ctrl+Shift+G)을 누르면 이 화면이 나옵니다. 더하기 버튼이 add, 메시지 입력 후 Commit 버튼이 commit, Sync Changes가 pull과 push를 한 번에 합니다.")
@@ -455,7 +482,7 @@ __pycache__/
         ["파일 옆 + 버튼", "git add 파일"],
         ["Staged Changes 목록", "git status 의 to be committed"],
         ["메시지 입력 + ✓ Commit", "git commit -m"],
-        ["파일 클릭", "git diff (좌우 비교 화면)"],
+        ["파일 클릭", "Changes: git diff<br>Staged: git diff --staged"],
         ["Sync Changes", "git pull 후 git push"],
         ["M, U 표시", "Modified (수정), Untracked (새 파일)"],
         ["Ctrl+Shift+P > Git: Clone", "git clone"],
@@ -464,10 +491,10 @@ __pycache__/
 
     s = Slide("desktop", "GitHub Desktop은 GitLab 계정 로그인 기능이 없어서 URL 탭으로 clone 합니다. 로그인 창이 뜨면 비밀번호 자리에 PAT를 넣습니다. 이후 체크박스, Commit 버튼, Push origin 버튼 순서로 씁니다.")
     s.page("GitHub Desktop으로 GitLab 쓰기", "clone은 " + blue("URL 탭") + ", 비밀번호 자리에는 " + blue("PAT"))
-    steps = [("1", "clone", "File > Clone repository > <b>URL</b> 탭<br>https 주소 붙여 넣기 > Clone<br>로그인 창: 아이디 + PAT"),
+    steps = [("1", "clone", "File > Clone repository > <b>URL</b> 탭<br>https 주소 붙여 넣기 > Clone<br>아이디, 비밀번호 창이 뜨면 비밀번호에 PAT"),
              ("2", "변경 고르기", "왼쪽 Changes 탭에서<br>올릴 파일만 체크 (= git add)"),
              ("3", "커밋", "왼쪽 아래 Summary에 메시지<br>Commit to main 버튼 (= git commit)"),
-             ("4", "올리기, 받기", "위쪽 Push origin (= git push)<br>Fetch origin, Pull origin (= git pull)")]
+             ("4", "올리기, 받기", "Push origin (= git push)<br>Fetch origin (= git fetch, 확인만)<br>Pull origin (= git pull)")]
     cw = (W - 3 * 24) // 4
     for i, (n, h, b) in enumerate(steps):
         x = X0 + i * (cw + 24)
@@ -489,7 +516,7 @@ __pycache__/
         ["커밋할 파일 고르기", "git add 파일", "이력 보기", "git log --oneline"],
         ["기록", "git commit -m \"메시지\"", "수정 취소", "git restore 파일"],
         ["올리기", "git push", "add 취소", "git restore --staged 파일"],
-        ["사용자 등록", "git config --global user.name", "커밋 메시지 수정", "git commit --amend"],
+        ["사용자 등록", "git config --global user.name \"이름\"", "커밋 메시지 수정", "git commit --amend --only -m"],
         ["올리지 않을 파일", ".gitignore 에 적기", "추적 끊기", "git rm --cached 파일"],
     ], [1.5, 2.2, 1.5, 2.4], 18)
     S.append(s)

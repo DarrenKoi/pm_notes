@@ -52,7 +52,8 @@ def code_html(src):
     out = []
     for ln in src.strip("\n").split("\n"):
         esc = _html.escape(ln, quote=False)
-        out.append(esc.replace(" ", "&nbsp;"))  # 공백을 그대로 살림 (주석 정렬)
+        # 공백을 그대로 살림 (주석 정렬). $ 두 개가 한 줄에 있으면 Bento가 수식으로 그리므로 \$ 로 막음
+        out.append(esc.replace(" ", "&nbsp;").replace("$", "\\$"))
     return "<br>".join(out)
 
 

@@ -32,10 +32,10 @@ note_kind: "사내 배포본 수정 안내"
 | 키 | 넣을 값 | 쓰이는 곳 |
 |---|---|---|
 | `gitlab.example.com` | 사내 GitLab 주소 (도메인만, `https://` 없이) | 모든 deck의 저장소 주소, SSH 확인 명령, glab 로그인 |
-| `⟨확인: 사내 확장 설치 허용 여부⟩` | VS Code GitLab Workflow 확장 설치 가능 여부 한 줄 (예: "사내 설치 가능") | 초급 GUI 도구 비교 장 |
+| `⟨확인: 사내 확장 설치 허용 여부⟩` | VS Code GitLab 확장(GitLab.gitlab-workflow) 설치 가능 여부 한 줄 (예: "사내 설치 가능") | 초급 GUI 도구 비교 장 |
 | `⟨확인: 사내 레지스트리⟩` | CI에 쓸 Docker 이미지 위치 한 줄 (예: "사내 레지스트리 python 이미지 사용") | 고급 .gitlab-ci.yml 예시 장 |
 | `⟨확인: 사내 보고 절차⟩` | 비밀값 유출 시 보고할 곳 한 줄 (예: "정보보안팀 신고") | 고급 사고 대응 장 |
-| `⟨확인: 사내 GitLab 버전⟩` | 사내 GitLab 버전에 Repository maintenance 정리 기능이 있는지 한 줄 | 고급 사고 대응 장 |
+| `⟨확인: 사내 GitLab 버전⟩` | 사내 GitLab에서 Repository maintenance의 Remove blobs, Redact text를 쓸 수 있는지 한 줄 | 고급 사고 대응 장 |
 | `⟨확인: 사내 사용 가능 여부⟩` | Secret push protection 사용 가능 여부 한 줄 (예: "사내 사용 불가, 1, 2겹으로 대응") | 고급 예방 장 |
 | `⟨확인: 사내 에이전트별 파일명⟩` | 사내 에이전트가 읽는 지침 파일 이름 (예: "사내 pi는 AGENTS.md") | 에이전트 deck 지침 파일 장 |
 | `⟨확인: 에이전트별 skill 폴더⟩` | 사내 에이전트의 skill 폴더 위치 | 에이전트 deck skill 장 |

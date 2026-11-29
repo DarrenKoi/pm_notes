@@ -2294,7 +2294,7 @@
      "y": 250,
      "w": 244,
      "h": 334,
-     "html": "\u003ccode>git add .\u003c/code>\u003cbr>\u003ccode>git commit -m \"...\"\u003c/code>\u003cbr>\u003cbr>feature/login 이름표만 앞으로\u003cbr>main은 c3d4에 그대로",
+     "html": "\u003ccode>git add 파일\u003c/code>\u003cbr>\u003ccode>git diff --staged\u003c/code>\u003cbr>\u003ccode>git commit -m \"...\"\u003c/code>\u003cbr>\u003cbr>feature/login 이름표만 앞으로\u003cbr>main은 c3d4에 그대로",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -2796,7 +2796,7 @@
      "y": 250,
      "w": 244,
      "h": 334,
-     "html": "팀원 MR이 main에 merge 됨\u003cbr>\u003cbr>내 브랜치와 main이 갈라짐\u003cbr>내 PC의 main은 \u003ccode>git pull\u003c/code> 해야 갱신",
+     "html": "팀원 MR이 main에 merge 됨\u003cbr>\u003cbr>내 브랜치와 main이 갈라짐\u003cbr>GitLab 최신은 \u003ccode>git fetch origin\u003c/code> 후 \u003ccode>origin/main\u003c/code>으로 확인 (내 PC의 main은 그대로)",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -2831,7 +2831,7 @@
    "id": "br4",
    "background": "#FFFFFF",
    "transition": "morph",
-   "notes": "merge는 두 갈래를 합치는 커밋을 하나 만듭니다. 실무에서는 직접 merge 하지 않고 GitLab Merge Request의 Merge 버튼으로 합칩니다.",
+   "notes": "두 갈래가 모두 앞으로 갔으면 merge는 둘을 합치는 커밋을 하나 만듭니다. main이 그대로였다면 커밋 없이 이름표만 앞으로 옮깁니다(fast-forward). 실무에서는 직접 merge 하지 않고 GitLab Merge Request의 Merge 버튼으로 합칩니다.",
    "elements": [
     {
      "id": "title",
@@ -3361,7 +3361,7 @@
      "y": 250,
      "w": 244,
      "h": 334,
-     "html": "\u003ccode>git switch main\u003c/code>\u003cbr>\u003ccode>git merge feature/login\u003c/code>\u003cbr>\u003cbr>양쪽 이력이 모두 남음\u003cbr>merge 후 feature 브랜치는 삭제",
+     "html": "\u003ccode>git switch main\u003c/code>\u003cbr>\u003ccode>git merge feature/login\u003c/code>\u003cbr>\u003cbr>두 갈래 모두 전진했으면 merge 커밋 생성\u003cbr>한쪽만 전진했으면 이름표만 이동 (fast-forward)",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -3534,7 +3534,7 @@
          "bold": true
         },
         {
-         "html": "\u003ccode>git switch feature/login\u003c/code>\u003cbr>\u003ccode>git merge main\u003c/code>"
+         "html": "\u003ccode>git fetch origin\u003c/code>\u003cbr>\u003ccode>git merge origin/main\u003c/code>"
         },
         {
          "html": "-"
@@ -3558,7 +3558,7 @@
       {
        "cells": [
         {
-         "html": "GitLab에서 지워진 브랜치 정리",
+         "html": "지워진 원격 브랜치의 로컬 기록 정리",
          "bold": true
         },
         {
@@ -4750,7 +4750,7 @@
      "y": 270,
      "w": 150,
      "h": 90,
-     "html": "main 반영,\u003cbr>브랜치 자동 삭제",
+     "html": "main 반영,\u003cbr>소스 브랜치 삭제(옵션)",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -4822,7 +4822,7 @@
      "y": 484,
      "w": 1112,
      "h": 152,
-     "html": "$&nbsp;git&nbsp;push&nbsp;-u&nbsp;origin&nbsp;feature/login\u003cbr>...\u003cbr>remote:&nbsp;To&nbsp;create&nbsp;a&nbsp;merge&nbsp;request&nbsp;for&nbsp;feature/login,&nbsp;visit:\u003cbr>remote:&nbsp;&nbsp;&nbsp;https://gitlab.example.com/team/report/-/merge_requests/new?merge_request[source_branch]=feature/login",
+     "html": "\\$&nbsp;git&nbsp;push&nbsp;-u&nbsp;origin&nbsp;feature/login\u003cbr>...\u003cbr>remote:&nbsp;To&nbsp;create&nbsp;a&nbsp;merge&nbsp;request&nbsp;for&nbsp;feature/login,&nbsp;visit:\u003cbr>remote:&nbsp;&nbsp;&nbsp;https://gitlab.example.com/team/report/-/merge_requests/new?merge_request[source_branch]=feature/login",
      "fontSize": 16,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -5032,7 +5032,7 @@
      "x": 656,
      "y": 508,
      "w": 560,
-     "h": 46,
+     "h": 44,
      "fill": "#D9D9D9",
      "stroke": "none",
      "strokeWidth": 0,
@@ -5046,9 +5046,9 @@
      "x": 672,
      "y": 518,
      "w": 528,
-     "h": 30,
+     "h": 28,
      "html": "명령으로 바로 MR 만들기",
-     "fontSize": 18,
+     "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
      "color": "#262626",
@@ -5062,11 +5062,11 @@
      "id": "mr-write-7",
      "type": "text",
      "x": 672,
-     "y": 566,
+     "y": 564,
      "w": 528,
-     "h": 86,
-     "html": "\u003ccode>git push -o merge_request.create\u003c/code>\u003cbr>\u003ccode>&nbsp;&nbsp;-o merge_request.target=main\u003c/code>",
-     "fontSize": 17,
+     "h": 88,
+     "html": "한 줄 명령 (처음 올리는 브랜치)\u003cbr>\u003ccode>git push -u -o merge_request.create -o merge_request.target=main origin feature/login\u003c/code>",
+     "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
@@ -5454,7 +5454,7 @@
          "bold": true
         },
         {
-         "html": "MR 오른쪽 위 Approve"
+         "html": "MR 위젯의 Approve 버튼"
         }
        ]
       },
@@ -5465,7 +5465,7 @@
          "bold": true
         },
         {
-         "html": "Start a review 후 Submit"
+         "html": "Start a review, Add to review 후 오른쪽 위 Your review에서 제출"
         }
        ]
       }
@@ -5482,6 +5482,203 @@
       "color": "#262626",
       "radius": 6
      }
+    }
+   ]
+  },
+  {
+   "id": "mr-blocked",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "승인을 받았는데도 Merge 버튼이 눌리지 않을 때가 있습니다. MR 화면 아래 merge 위젯에 이유가 적혀 있으니 위에서부터 차례로 확인합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "Merge 버튼이 안 눌릴 때",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "MR 화면 \u003cu>merge 위젯의 안내 문구\u003c/u>부터 확인",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "mr-blocked-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.3
+      },
+      {
+       "w": 2.6
+      },
+      {
+       "w": 2.6
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "확인 순서"
+        },
+        {
+         "html": "원인"
+        },
+        {
+         "html": "해결"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "1. Draft",
+         "bold": true
+        },
+        {
+         "html": "제목 앞 Draft: 상태"
+        },
+        {
+         "html": "Mark as ready"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "2. 충돌",
+         "bold": true
+        },
+        {
+         "html": "main과 같은 곳을 고침"
+        },
+        {
+         "html": "충돌 해결 후 push (3절)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "3. 파이프라인",
+         "bold": true
+        },
+        {
+         "html": "실패, 실행 중, 또는 필요한 파이프라인이 없음"
+        },
+        {
+         "html": "실패한 job 로그 확인 후 수정 push"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "4. 스레드",
+         "bold": true
+        },
+        {
+         "html": "해결 안 된 리뷰 코멘트"
+        },
+        {
+         "html": "반영 후 Resolve thread"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "5. 승인",
+         "bold": true
+        },
+        {
+         "html": "필요 승인 수 부족"
+        },
+        {
+         "html": "리뷰어에게 요청"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "6. 권한",
+         "bold": true
+        },
+        {
+         "html": "보호 브랜치 merge 권한 없음"
+        },
+        {
+         "html": "Maintainer에게 merge 요청"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 10,
+      "fontSize": 17,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "mr-blocked-2",
+     "type": "text",
+     "x": 64,
+     "y": 600,
+     "w": 1152,
+     "h": 60,
+     "html": "웹에서 Apply suggestion으로 고쳤다면 소스 브랜치가 앞으로 감: 내 PC에서는 \u003ccode>git pull\u003c/code> 후 작업",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
     }
    ]
   },
@@ -5636,7 +5833,7 @@
    "id": "cf-why",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "같은 파일이라도 다른 줄을 고치면 Git이 알아서 합칩니다. 같은 줄을 서로 다르게 고쳤을 때만 충돌이 납니다. 이때 Git은 멈추고 사람이 고르기를 기다립니다.",
+   "notes": "같은 파일이라도 떨어진 다른 줄을 고치면 보통 Git이 알아서 합칩니다. 같은 줄을 서로 다르게 고친 경우가 대표적인 충돌이고, 바로 붙은 줄이나 한쪽은 수정하고 다른 쪽은 지운 경우도 충돌합니다. 이때 Git은 멈추고 사람이 고르기를 기다립니다.",
    "elements": [
     {
      "id": "title",
@@ -5664,7 +5861,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "\u003cu>같은 파일의 같은 줄\u003c/u>을 양쪽에서 다르게 고쳤을 때만",
+     "html": "Git이 자동으로 합칠 수 없을 때. 대표는 \u003cu>같은 줄을 서로 다르게 수정\u003c/u>",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -5876,11 +6073,11 @@
      "id": "cf-why-13",
      "type": "text",
      "x": 64,
-     "y": 622,
-     "w": 340,
-     "h": 60,
-     "html": "다른 줄을 고친 경우:\u003cbr>자동으로 합쳐짐",
-     "fontSize": 17,
+     "y": 572,
+     "w": 360,
+     "h": 100,
+     "html": "떨어진 다른 줄: 보통 자동으로 합쳐짐\u003cbr>붙어 있는 줄, 수정과 삭제, 바이너리 파일: 충돌 가능",
+     "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#595959",
@@ -5896,7 +6093,7 @@
    "id": "cf-mark",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "충돌이 나면 파일 안에 이런 표시가 생깁니다. 위쪽이 지금 내 브랜치, 아래쪽이 합치려는 쪽입니다. 표시 세 줄을 지우고 남길 내용만 남긴 뒤 add, commit 하면 해결입니다.",
+   "notes": "이 그림은 feature/login 브랜치에서 git merge origin/main 을 실행한 장면입니다. 위쪽이 지금 내 브랜치, 아래쪽이 합치려는 쪽입니다. rebase 중에는 위아래 의미가 반대이니 주의합니다. 표시 세 줄을 지우고 남길 내용만 남긴 뒤 add, commit 하면 해결입니다.",
    "elements": [
     {
      "id": "title",
@@ -6240,8 +6437,8 @@
      "y": 532,
      "w": 428,
      "h": 112,
-     "html": "git&nbsp;add&nbsp;config.py\u003cbr>git&nbsp;commit\u003cbr>#&nbsp;merge&nbsp;커밋&nbsp;메시지&nbsp;자동&nbsp;작성됨",
-     "fontSize": 18,
+     "html": "git&nbsp;add&nbsp;config.py\u003cbr>git&nbsp;merge&nbsp;--continue&nbsp;&nbsp;&nbsp;#&nbsp;또는&nbsp;git&nbsp;commit\u003cbr>#&nbsp;그만두기:&nbsp;git&nbsp;merge&nbsp;--abort\u003cbr>#&nbsp;rebase&nbsp;중이면&nbsp;git&nbsp;rebase&nbsp;--continue",
+     "fontSize": 17,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
      "color": "#262626",
@@ -6524,9 +6721,9 @@
      "type": "shape",
      "shape": "rect",
      "x": 64,
-     "y": 484,
+     "y": 478,
      "w": 1152,
-     "h": 176,
+     "h": 190,
      "fill": "#FFFFFF",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -6539,9 +6736,9 @@
      "type": "shape",
      "shape": "rect",
      "x": 64,
-     "y": 484,
+     "y": 478,
      "w": 1152,
-     "h": 47,
+     "h": 46,
      "fill": "#D9D9D9",
      "stroke": "none",
      "strokeWidth": 0,
@@ -6553,11 +6750,11 @@
      "id": "cf-tool-12",
      "type": "text",
      "x": 80,
-     "y": 494,
+     "y": 488,
      "w": 1120,
-     "h": 31,
+     "h": 30,
      "html": "충돌 줄이는 습관",
-     "fontSize": 19,
+     "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
      "color": "#262626",
@@ -6571,10 +6768,596 @@
      "id": "cf-tool-13",
      "type": "text",
      "x": 80,
-     "y": 543,
+     "y": 536,
      "w": 1120,
-     "h": 109,
-     "html": "- 작업 시작 전과 MR 올리기 전에 main 최신 내용을 내 브랜치에 반영 (\u003ccode>git pull\u003c/code>, \u003ccode>git merge main\u003c/code>)\u003cbr>- MR을 작게, 오래 열어 두지 않기 (브랜치 수명 며칠 이내)\u003cbr>- 같은 파일을 크게 고칠 때는 미리 팀에 공유",
+     "h": 124,
+     "html": "- 작업 시작 전과 MR 올리기 전에 main 최신 내용을 내 브랜치에 반영 (\u003ccode>git fetch\u003c/code>, \u003ccode>git merge origin/main\u003c/code>)\u003cbr>- MR을 작게, 오래 열어 두지 않기 (브랜치 수명 며칠 이내), 같은 파일을 크게 고칠 때는 미리 공유\u003cbr>- 웹에서 Resolve conflicts, Apply suggestion을 썼으면 내 PC 브랜치는 \u003ccode>git pull\u003c/code>로 갱신 후 작업",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "cf-lab",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "둘씩 짝을 지어 충돌을 직접 만들어 보는 실습입니다. 같은 시작점에서 같은 줄을 서로 다르게 고치고, 한 사람의 MR을 먼저 merge 한 뒤 다른 사람이 해결합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "충돌 실습 순서",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "같은 시작점, 같은 줄, \u003cu>먼저 merge 할 사람\u003c/u>을 정하고 시작",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "cf-lab-1",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 160,
+     "w": 211,
+     "h": 250,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 0
+     }
+    },
+    {
+     "id": "cf-lab-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 160,
+     "w": 211,
+     "h": 44,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 0
+     }
+    },
+    {
+     "id": "cf-lab-3",
+     "type": "text",
+     "x": 80,
+     "y": 170,
+     "w": 179,
+     "h": 28,
+     "html": "1. A, B",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 0
+     }
+    },
+    {
+     "id": "cf-lab-4",
+     "type": "text",
+     "x": 80,
+     "y": 216,
+     "w": 179,
+     "h": 186,
+     "html": "같은 main에서 각자 브랜치\u003cbr>같은 줄을 다른 값으로",
+     "fontSize": 16,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 0
+     }
+    },
+    {
+     "id": "cf-lab-5",
+     "type": "shape",
+     "shape": "line",
+     "x": 277.0,
+     "y": 280.0,
+     "w": 20.0,
+     "h": 4,
+     "fill": "#0B3C8F",
+     "stroke": "#0B3C8F",
+     "strokeWidth": 2,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
+    },
+    {
+     "id": "cf-lab-6",
+     "type": "shape",
+     "shape": "rect",
+     "x": 299,
+     "y": 160,
+     "w": 211,
+     "h": 250,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 1
+     }
+    },
+    {
+     "id": "cf-lab-7",
+     "type": "shape",
+     "shape": "rect",
+     "x": 299,
+     "y": 160,
+     "w": 211,
+     "h": 44,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 1
+     }
+    },
+    {
+     "id": "cf-lab-8",
+     "type": "text",
+     "x": 315,
+     "y": 170,
+     "w": 179,
+     "h": 28,
+     "html": "2. A",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 1
+     }
+    },
+    {
+     "id": "cf-lab-9",
+     "type": "text",
+     "x": 315,
+     "y": 216,
+     "w": 179,
+     "h": 186,
+     "html": "MR 올리고\u003cbr>먼저 merge",
+     "fontSize": 16,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 1
+     }
+    },
+    {
+     "id": "cf-lab-10",
+     "type": "shape",
+     "shape": "line",
+     "x": 512.0,
+     "y": 280.0,
+     "w": 20.0,
+     "h": 4,
+     "fill": "#0B3C8F",
+     "stroke": "#0B3C8F",
+     "strokeWidth": 2,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
+    },
+    {
+     "id": "cf-lab-11",
+     "type": "shape",
+     "shape": "rect",
+     "x": 534,
+     "y": 160,
+     "w": 211,
+     "h": 250,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 2
+     }
+    },
+    {
+     "id": "cf-lab-12",
+     "type": "shape",
+     "shape": "rect",
+     "x": 534,
+     "y": 160,
+     "w": 211,
+     "h": 44,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 2
+     }
+    },
+    {
+     "id": "cf-lab-13",
+     "type": "text",
+     "x": 550,
+     "y": 170,
+     "w": 179,
+     "h": 28,
+     "html": "3. B",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#FFFFFF",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 2
+     }
+    },
+    {
+     "id": "cf-lab-14",
+     "type": "text",
+     "x": 550,
+     "y": 216,
+     "w": 179,
+     "h": 186,
+     "html": "\u003ccode>git fetch\u003c/code>\u003cbr>\u003ccode>git merge origin/main\u003c/code>\u003cbr>충돌 발생",
+     "fontSize": 16,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 2
+     }
+    },
+    {
+     "id": "cf-lab-15",
+     "type": "shape",
+     "shape": "line",
+     "x": 747.0,
+     "y": 280.0,
+     "w": 20.0,
+     "h": 4,
+     "fill": "#0B3C8F",
+     "stroke": "#0B3C8F",
+     "strokeWidth": 2,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
+    },
+    {
+     "id": "cf-lab-16",
+     "type": "shape",
+     "shape": "rect",
+     "x": 769,
+     "y": 160,
+     "w": 211,
+     "h": 250,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 3
+     }
+    },
+    {
+     "id": "cf-lab-17",
+     "type": "shape",
+     "shape": "rect",
+     "x": 769,
+     "y": 160,
+     "w": 211,
+     "h": 44,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 3
+     }
+    },
+    {
+     "id": "cf-lab-18",
+     "type": "text",
+     "x": 785,
+     "y": 170,
+     "w": 179,
+     "h": 28,
+     "html": "4. B",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 3
+     }
+    },
+    {
+     "id": "cf-lab-19",
+     "type": "text",
+     "x": 785,
+     "y": 216,
+     "w": 179,
+     "h": 186,
+     "html": "\u003ccode>git status\u003c/code>\u003cbr>표시 정리, 테스트",
+     "fontSize": 16,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 3
+     }
+    },
+    {
+     "id": "cf-lab-20",
+     "type": "shape",
+     "shape": "line",
+     "x": 982.0,
+     "y": 280.0,
+     "w": 20.0,
+     "h": 4,
+     "fill": "#0B3C8F",
+     "stroke": "#0B3C8F",
+     "strokeWidth": 2,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
+    },
+    {
+     "id": "cf-lab-21",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1004,
+     "y": 160,
+     "w": 211,
+     "h": 250,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 4
+     }
+    },
+    {
+     "id": "cf-lab-22",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1004,
+     "y": 160,
+     "w": 211,
+     "h": 44,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 4
+     }
+    },
+    {
+     "id": "cf-lab-23",
+     "type": "text",
+     "x": 1020,
+     "y": 170,
+     "w": 179,
+     "h": 28,
+     "html": "5. B",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 4
+     }
+    },
+    {
+     "id": "cf-lab-24",
+     "type": "text",
+     "x": 1020,
+     "y": 216,
+     "w": 179,
+     "h": 186,
+     "html": "\u003ccode>git add\u003c/code>\u003cbr>\u003ccode>git merge --continue\u003c/code>\u003cbr>push, MR merge",
+     "fontSize": 16,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1,
+     "fx": {
+      "enter": "fade-up",
+      "order": 4
+     }
+    },
+    {
+     "id": "cf-lab-25",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 434,
+     "w": 1152,
+     "h": 226,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "cf-lab-26",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 434,
+     "w": 1152,
+     "h": 47,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "cf-lab-27",
+     "type": "text",
+     "x": 80,
+     "y": 444,
+     "w": 1120,
+     "h": 31,
+     "html": "막히면",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "cf-lab-28",
+     "type": "text",
+     "x": 80,
+     "y": 493,
+     "w": 1120,
+     "h": 159,
+     "html": "- 진행 중인 merge 취소: \u003ccode>git merge --abort\u003c/code> (merge 시작 전 상태로)\u003cbr>- 어떤 파일이 충돌인지: \u003ccode>git status\u003c/code>의 both modified\u003cbr>- 해결 뒤 확인: \u003ccode>git diff --staged\u003c/code>로 최종 내용, 표시(&lt;&lt;&lt;&lt;&lt;&lt;&lt;)가 남지 않았는지",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -6766,7 +7549,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "코드 결과는 같고 \u003cu>이력 모양\u003c/u>만 다름",
+     "html": "보통 코드 결과는 같고 \u003cu>이력 모양\u003c/u>이 다름",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -7161,7 +7944,7 @@
      "y": 172,
      "w": 330,
      "h": 33,
-     "html": "rebase (fast-forward)",
+     "html": "fast-forward (rebase 후)",
      "fontSize": 21,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -7335,10 +8118,10 @@
       {
        "cells": [
         {
-         "html": "GitLab 설정 위치"
+         "html": "GitLab 설정"
         },
         {
-         "html": "Settings > Merge requests > Merge method, Squash commits when merging"
+         "html": "Settings > Merge requests: Merge method (Merge commit, semi-linear, Fast-forward)와 Squash 옵션은 따로 설정"
         }
        ]
       },
@@ -7349,7 +8132,7 @@
          "bold": true
         },
         {
-         "html": "GitLab 기본값 Merge commit + Squash commits 권장: MR 하나가 커밋 하나로 남고 갈래도 남음"
+         "html": "GitLab 기본값 Merge commit + Squash 권장: MR 하나가 squash 커밋 1개와 merge 커밋으로 남음"
         }
        ]
       }
@@ -7567,8 +8350,8 @@
      "y": 446,
      "w": 1112,
      "h": 200,
-     "html": "git&nbsp;switch&nbsp;feature/login\u003cbr>git&nbsp;fetch&nbsp;origin\u003cbr>git&nbsp;rebase&nbsp;origin/main&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;충돌&nbsp;나면&nbsp;해결&nbsp;후&nbsp;git&nbsp;add,&nbsp;git&nbsp;rebase&nbsp;--continue\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;그만두려면&nbsp;git&nbsp;rebase&nbsp;--abort\u003cbr>git&nbsp;push&nbsp;--force-with-lease&nbsp;&nbsp;&nbsp;#&nbsp;rebase&nbsp;후에는&nbsp;강제&nbsp;push&nbsp;필요&nbsp;(--force&nbsp;대신&nbsp;사용)",
-     "fontSize": 18,
+     "html": "git&nbsp;switch&nbsp;feature/login\u003cbr>git&nbsp;fetch&nbsp;origin\u003cbr>git&nbsp;rebase&nbsp;origin/main&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;충돌&nbsp;나면&nbsp;해결&nbsp;후&nbsp;git&nbsp;add,&nbsp;git&nbsp;rebase&nbsp;--continue\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;그만두려면&nbsp;git&nbsp;rebase&nbsp;--abort\u003cbr>git&nbsp;push&nbsp;-u&nbsp;origin&nbsp;feature/login&nbsp;&nbsp;&nbsp;#&nbsp;아직&nbsp;안&nbsp;올린&nbsp;브랜치면&nbsp;일반&nbsp;push\u003cbr>#&nbsp;이미&nbsp;올린&nbsp;브랜치를&nbsp;rebase&nbsp;했다면:&nbsp;git&nbsp;push&nbsp;--force-with-lease&nbsp;(--force&nbsp;대신)",
+     "fontSize": 17,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
      "color": "#262626",
@@ -8050,7 +8833,7 @@
      "y": 218,
      "w": 226,
      "h": 174,
-     "html": "\u003ccode>git switch main\u003c/code>\u003cbr>수정, 커밋, push",
+     "html": "\u003ccode>git switch -c fix/urgent origin/main\u003c/code>\u003cbr>수정, 커밋, push, MR",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8226,17 +9009,17 @@
          "html": "\u003ccode>git stash pop\u003c/code>"
         },
         {
-         "html": "가장 최근 것을 꺼내고 목록에서 삭제"
+         "html": "가장 최근 것을 꺼내고 목록에서 삭제 (충돌 나면 목록에 남음)"
         }
        ]
       },
       {
        "cells": [
         {
-         "html": "\u003ccode>git stash apply stash@{1}\u003c/code>"
+         "html": "\u003ccode>git stash apply 'stash@{1}'\u003c/code>"
         },
         {
-         "html": "특정 항목을 꺼내되 목록에는 남김"
+         "html": "특정 항목을 꺼내되 목록에는 남김 (PowerShell은 따옴표 필요)"
         }
        ]
       }
@@ -8322,7 +9105,7 @@
      "y": 174,
      "w": 520,
      "h": 272,
-     "html": "$&nbsp;git&nbsp;log&nbsp;--oneline&nbsp;--graph&nbsp;-6\u003cbr>*&nbsp;&nbsp;&nbsp;9f8e7d6&nbsp;Merge&nbsp;branch&nbsp;'feature/login'\u003cbr>|\\\u003cbr>|&nbsp;*&nbsp;f2b3c4d&nbsp;로그인&nbsp;실패&nbsp;문구&nbsp;추가\u003cbr>|&nbsp;*&nbsp;f1a2b3c&nbsp;로그인&nbsp;화면&nbsp;추가\u003cbr>*&nbsp;|&nbsp;d4e5f6a&nbsp;차트&nbsp;축&nbsp;단위&nbsp;수정\u003cbr>|/\u003cbr>*&nbsp;c3d4e5f&nbsp;3장&nbsp;매출&nbsp;표&nbsp;갱신",
+     "html": "\\$&nbsp;git&nbsp;log&nbsp;--oneline&nbsp;--graph&nbsp;-6\u003cbr>*&nbsp;&nbsp;&nbsp;9f8e7d6&nbsp;Merge&nbsp;branch&nbsp;'feature/login'\u003cbr>|\\\u003cbr>|&nbsp;*&nbsp;f2b3c4d&nbsp;로그인&nbsp;실패&nbsp;문구&nbsp;추가\u003cbr>|&nbsp;*&nbsp;f1a2b3c&nbsp;로그인&nbsp;화면&nbsp;추가\u003cbr>*&nbsp;|&nbsp;d4e5f6a&nbsp;차트&nbsp;축&nbsp;단위&nbsp;수정\u003cbr>|/\u003cbr>*&nbsp;c3d4e5f&nbsp;3장&nbsp;매출&nbsp;표&nbsp;갱신",
      "fontSize": 16,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -8410,10 +9193,10 @@
       {
        "cells": [
         {
-         "html": "\u003ccode>git diff main..feature/login\u003c/code>"
+         "html": "\u003ccode>git diff origin/main...feature/login\u003c/code>"
         },
         {
-         "html": "두 브랜치 차이"
+         "html": "브랜치가 바꾼 내용 (MR 기준)"
         },
         {
          "html": "Code > Compare revisions"
@@ -8720,7 +9503,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "MR 설명의 \u003cu>Closes #42\u003c/u>: merge 되면 이슈 자동 종료",
+     "html": "MR 설명의 \u003cu>Closes #42\u003c/u>: 기본 브랜치에 merge 되면 이슈 자동 종료",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -9204,7 +9987,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "Plan > Issue boards: \u003cu>라벨 = 칸\u003c/u>, 카드를 끌면 라벨 변경",
+     "html": "라벨 칸으로 끌면 라벨 변경, \u003cu>Closed로 끌면 이슈 종료\u003c/u>",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -9595,7 +10378,7 @@
      "y": 600,
      "w": 1152,
      "h": 60,
-     "html": "칸 라벨은 GitLab 보드 기본 예시대로 To Do, Doing 사용. 그룹 단위로 만들어 두면 프로젝트마다 같은 보드 구성 가능",
+     "html": "Plan > Issue boards. To Do, Doing은 라벨 칸, Open과 Closed는 상태 칸 (Closed로 옮기면 실제로 닫힘). 그룹 보드는 여러 프로젝트 이슈를 한 화면에",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -10465,7 +11248,7 @@
          "html": "push 전, 내 PC에서만 정리"
         },
         {
-         "html": "이미 push 한 커밋, main에 들어간 커밋"
+         "html": "이미 push 한 커밋 (보호된 main이면 되돌리기 브랜치에서 실행 후 MR)"
         }
        ]
       }
@@ -10629,7 +11412,7 @@
          "html": "취소"
         },
         {
-         "html": "\u003cb>삭제\u003c/b>"
+         "html": "\u003cb>대상 커밋 내용으로 덮어씀\u003c/b>"
         },
         {
          "html": "변경을 완전히 버릴 때 (주의)"
@@ -10672,7 +11455,7 @@
      "y": 498,
      "w": 1096,
      "h": 150,
-     "html": "실수로 reset --hard 했다면: 커밋했던 내용은 \u003ccode>git reflog\u003c/code>로 되살릴 수 있음 (고급 과정)\u003cbr>커밋하지 않은 변경은 Git에 기록이 없어 되살릴 수 없음\u003cbr>MR merge를 되돌릴 때는 GitLab MR 화면의 Revert 버튼 (새 MR 생성)",
+     "html": "실수로 reset --hard 했다면: 커밋했던 내용은 \u003ccode>git reflog\u003c/code>로 되살릴 수 있음 (고급 과정)\u003cbr>커밋하지 않은 변경은 복구 보장 안 됨\u003cbr>MR merge 되돌리기: MR 화면 Revert > Start a new merge request (보호된 main은 MR로)",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -10836,7 +11619,7 @@
    "id": "tag",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "태그는 움직이지 않는 이름표입니다. 브랜치 이름표는 커밋할 때마다 앞으로 가지만 태그는 처음 붙인 커밋에 고정됩니다. 버전 번호는 주, 부, 수 세 자리로 매깁니다.",
+   "notes": "태그는 움직이지 않는 이름표입니다. 브랜치 이름표는 커밋할 때마다 앞으로 가지만 태그는 처음 붙인 커밋에 머뭅니다. 기술적으로 옮길 수는 있지만 배포 태그는 옮기지 않는 것이 규칙입니다. 태그로 과거 버전을 보면 detached HEAD 상태가 되므로, 보기만 하고 git switch - 로 돌아옵니다. 버전 번호는 주, 부, 수 세 자리로 매깁니다.",
    "elements": [
     {
      "id": "title",
@@ -11246,7 +12029,7 @@
          "bold": true
         },
         {
-         "html": "기능 추가"
+         "html": "호환되는 기능 추가"
         },
         {
          "html": "1.4.2 → 1.5.0"
@@ -11260,7 +12043,7 @@
          "bold": true
         },
         {
-         "html": "버그 수정"
+         "html": "호환되는 버그 수정"
         },
         {
          "html": "1.4.2 → 1.4.3"
@@ -11303,8 +12086,8 @@
      "y": 434,
      "w": 520,
      "h": 192,
-     "html": "git&nbsp;tag&nbsp;-a&nbsp;v1.1.0&nbsp;-m&nbsp;\"12월&nbsp;배포\"\u003cbr>git&nbsp;push&nbsp;origin&nbsp;v1.1.0\u003cbr>git&nbsp;tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;목록\u003cbr>git&nbsp;switch&nbsp;--detach&nbsp;v1.0.0&nbsp;&nbsp;&nbsp;#&nbsp;그&nbsp;버전&nbsp;보기",
-     "fontSize": 17,
+     "html": "git&nbsp;tag&nbsp;-a&nbsp;v1.1.0&nbsp;배포커밋해시&nbsp;-m&nbsp;\"12월&nbsp;배포\"\u003cbr>git&nbsp;push&nbsp;origin&nbsp;v1.1.0\u003cbr>git&nbsp;tag&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;목록\u003cbr>git&nbsp;switch&nbsp;--detach&nbsp;v1.0.0&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;그&nbsp;버전&nbsp;보기\u003cbr>git&nbsp;switch&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;원래&nbsp;브랜치로\u003cbr>#&nbsp;detached&nbsp;상태&nbsp;커밋은&nbsp;브랜치에&nbsp;안&nbsp;이어짐\u003cbr>#&nbsp;고칠&nbsp;거면&nbsp;git&nbsp;switch&nbsp;-c&nbsp;fix/v1.0.0&nbsp;v1.0.0",
+     "fontSize": 15,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
      "color": "#262626",
@@ -11320,7 +12103,7 @@
    "id": "release",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "GitLab 릴리스는 태그에 설명과 첨부 파일을 붙인 배포 기록입니다. 무엇이 바뀌었는지 사용자에게 알리는 문서 역할을 합니다. Deploy 메뉴의 Releases에서 만듭니다.",
+   "notes": "GitLab 릴리스는 태그에 설명과 첨부 파일을 붙인 배포 기록입니다. 무엇이 바뀌었는지 사용자에게 알리는 문서 역할을 합니다. Deploy 메뉴의 Releases에서 만듭니다. 릴리스는 게시 기록이고, 실제 서버 배포 성공 여부는 Operate 메뉴의 Environments에서 확인합니다.",
    "elements": [
     {
      "id": "title",
@@ -11517,7 +12300,7 @@
      "y": 219,
      "w": 468,
      "h": 213,
-     "html": "1. 배포할 커밋에 태그 push\u003cbr>2. Deploy > Releases > New release\u003cbr>3. 태그 선택, 제목 입력\u003cbr>4. 변경 내역에 MR 번호(!번호) 나열\u003cbr>5. 첨부 링크 추가 후 Create release",
+     "html": "1. Deploy > Releases > New release\u003cbr>2. 기존 태그 선택 또는 새 태그 생성\u003cbr>3. 제목, 변경 내역 (MR 번호 !번호)\u003cbr>4. 첨부 링크 추가 후 Create release",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -11739,7 +12522,7 @@
          "bold": true
         },
         {
-         "html": "\u003ccode>git merge main\u003c/code>"
+         "html": "\u003ccode>git fetch\u003c/code>, \u003ccode>git merge origin/main\u003c/code>"
         },
         {
          "html": "줄별 작성자"

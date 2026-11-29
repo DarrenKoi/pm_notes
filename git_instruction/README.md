@@ -50,7 +50,8 @@ note_kind: "목차"
 
 - Secret push protection 사용 가능 여부 (Ultimate 기능)
 - CI 이미지 레지스트리, 사내 보고 절차, GitLab 버전별 메뉴
-- VS Code GitLab Workflow 확장 설치 허용 여부, 사내 에이전트의 지침 파일과 skill 폴더 위치
+- VS Code GitLab 확장 설치 허용 여부, 사내 에이전트의 지침 파일과 skill 폴더 위치
+- GitLab 메뉴 이름은 최신 버전(19.x) 기준으로 적고 옛 이름을 괄호에 병기. 사내 버전과 다르면 사내 화면 기준으로 읽음
 
 ## 사내 배포본
 

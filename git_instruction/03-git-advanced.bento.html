@@ -1483,7 +1483,7 @@
      "y": 394,
      "w": 1112,
      "h": 232,
-     "html": "$&nbsp;git&nbsp;log&nbsp;--oneline&nbsp;main..HEAD\u003cbr>e5e5e5e&nbsp;fix\u003cbr>d4d4d4d&nbsp;로그인&nbsp;검증&nbsp;추가\u003cbr>c3c3c3c&nbsp;오타&nbsp;수정\u003cbr>b2b2b2b&nbsp;wip\u003cbr>a1a1a1a&nbsp;로그인&nbsp;화면&nbsp;추가",
+     "html": "\\$&nbsp;git&nbsp;log&nbsp;--oneline&nbsp;main..HEAD\u003cbr>e5e5e5e&nbsp;fix\u003cbr>d4d4d4d&nbsp;로그인&nbsp;검증&nbsp;추가\u003cbr>c3c3c3c&nbsp;오타&nbsp;수정\u003cbr>b2b2b2b&nbsp;wip\u003cbr>a1a1a1a&nbsp;로그인&nbsp;화면&nbsp;추가",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -1791,7 +1791,7 @@
      "y": 286,
      "w": 560,
      "h": 272,
-     "html": "$&nbsp;git&nbsp;rebase&nbsp;-i&nbsp;main\u003cbr>\u003cbr>pick&nbsp;&nbsp;&nbsp;a1a1a1a&nbsp;로그인&nbsp;화면&nbsp;추가\u003cbr>fixup&nbsp;&nbsp;b2b2b2b&nbsp;wip\u003cbr>fixup&nbsp;&nbsp;c3c3c3c&nbsp;오타&nbsp;수정\u003cbr>pick&nbsp;&nbsp;&nbsp;d4d4d4d&nbsp;로그인&nbsp;검증&nbsp;추가\u003cbr>fixup&nbsp;&nbsp;e5e5e5e&nbsp;fix",
+     "html": "\\$&nbsp;git&nbsp;branch&nbsp;backup-before-rebase&nbsp;&nbsp;&nbsp;#&nbsp;원본&nbsp;보존\u003cbr>\\$&nbsp;git&nbsp;fetch&nbsp;origin&nbsp;&amp;&amp;&nbsp;git&nbsp;rebase&nbsp;-i&nbsp;origin/main\u003cbr>\u003cbr>pick&nbsp;&nbsp;&nbsp;a1a1a1a&nbsp;로그인&nbsp;화면&nbsp;추가\u003cbr>fixup&nbsp;&nbsp;b2b2b2b&nbsp;wip\u003cbr>fixup&nbsp;&nbsp;c3c3c3c&nbsp;오타&nbsp;수정\u003cbr>pick&nbsp;&nbsp;&nbsp;d4d4d4d&nbsp;로그인&nbsp;검증&nbsp;추가\u003cbr>fixup&nbsp;&nbsp;e5e5e5e&nbsp;fix",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -1838,7 +1838,7 @@
          "bold": true
         },
         {
-         "html": "그대로 둠"
+         "html": "변경, 메시지 유지 (기반이 바뀌면 새 해시)"
         }
        ]
       },
@@ -2061,7 +2061,7 @@
      "y": 394,
      "w": 560,
      "h": 122,
-     "html": "$&nbsp;git&nbsp;log&nbsp;--oneline&nbsp;main..HEAD\u003cbr>f7f7f7f&nbsp;로그인&nbsp;검증&nbsp;추가\u003cbr>f6f6f6f&nbsp;로그인&nbsp;화면&nbsp;추가",
+     "html": "\\$&nbsp;git&nbsp;log&nbsp;--oneline&nbsp;main..HEAD\u003cbr>f7f7f7f&nbsp;로그인&nbsp;검증&nbsp;추가\u003cbr>f6f6f6f&nbsp;로그인&nbsp;화면&nbsp;추가",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -2094,7 +2094,7 @@
      "x": 696,
      "y": 380,
      "w": 520,
-     "h": 47,
+     "h": 46,
      "fill": "#262626",
      "stroke": "none",
      "strokeWidth": 0,
@@ -2108,9 +2108,9 @@
      "x": 712,
      "y": 390,
      "w": 488,
-     "h": 31,
+     "h": 30,
      "html": "주의",
-     "fontSize": 19,
+     "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
      "color": "#FFFFFF",
@@ -2124,11 +2124,11 @@
      "id": "ri2-4",
      "type": "text",
      "x": 712,
-     "y": 439,
+     "y": 438,
      "w": 488,
-     "h": 193,
-     "html": "- 공유 브랜치(main 등)에는 사용 금지\u003cbr>- 중간에 문제가 생기면 \u003ccode>git rebase --abort\u003c/code>\u003cbr>- 올린 뒤에는\u003cbr>&nbsp;&nbsp;\u003ccode>git push --force-with-lease\u003c/code>",
-     "fontSize": 18,
+     "h": 194,
+     "html": "- 공유 브랜치(main 등)에는 사용 금지\u003cbr>- 충돌: 해결 후 \u003ccode>git add\u003c/code>, \u003ccode>git rebase --continue\u003c/code>\u003cbr>- 그만두기: \u003ccode>git rebase --abort\u003c/code>\u003cbr>- 이미 올린 브랜치면 원격에 남의 커밋이 없는지 확인 후 \u003ccode>git push --force-with-lease\u003c/code>",
+     "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
@@ -2324,7 +2324,7 @@
    "id": "cp",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "cherry-pick은 다른 브랜치의 커밋 하나를 복사해 지금 브랜치에 붙입니다. 배포 브랜치에 긴급 수정 하나만 옮길 때 씁니다. 복사본이라 해시가 다르고, -x 옵션을 주면 원본 해시를 메시지에 남깁니다.",
+   "notes": "cherry-pick은 다른 브랜치의 커밋 하나를 복사해 지금 브랜치에 붙입니다. 배포 브랜치에 긴급 수정 하나만 옮길 때 씁니다. release 브랜치도 보호되어 있으면 작업 브랜치에서 cherry-pick 한 뒤 MR로 반영합니다. 옮길 커밋이 앞선 다른 변경에 기대고 있으면 충돌하거나 동작하지 않을 수 있으니 테스트합니다. 복사본이라 해시가 다르고, -x 옵션을 주면 원본 해시를 메시지에 남깁니다.",
    "elements": [
     {
      "id": "title",
@@ -2758,8 +2758,8 @@
      "y": 394,
      "w": 412,
      "h": 122,
-     "html": "git&nbsp;switch&nbsp;release/1.1\u003cbr>git&nbsp;cherry-pick&nbsp;-x&nbsp;fix9해시\u003cbr>git&nbsp;push",
-     "fontSize": 18,
+     "html": "git&nbsp;fetch&nbsp;origin\u003cbr>git&nbsp;switch&nbsp;-c&nbsp;backport/fix9&nbsp;origin/release/1.1\u003cbr>git&nbsp;cherry-pick&nbsp;-x&nbsp;fix9해시\u003cbr>git&nbsp;push&nbsp;-u&nbsp;origin&nbsp;backport/fix9\u003cbr>#&nbsp;release/1.1&nbsp;대상으로&nbsp;MR",
+     "fontSize": 15,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
      "color": "#262626",
@@ -3419,7 +3419,7 @@
      "y": 414,
      "w": 700,
      "h": 152,
-     "html": "git&nbsp;bisect&nbsp;start\u003cbr>git&nbsp;bisect&nbsp;bad&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;지금(16)은&nbsp;문제&nbsp;있음\u003cbr>git&nbsp;bisect&nbsp;good&nbsp;v1.2.0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;이&nbsp;버전(1)은&nbsp;정상",
+     "html": "git&nbsp;bisect&nbsp;start&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;작업&nbsp;폴더를&nbsp;깨끗이&nbsp;한&nbsp;뒤\u003cbr>git&nbsp;bisect&nbsp;bad&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;지금(16)은&nbsp;문제&nbsp;있음\u003cbr>git&nbsp;bisect&nbsp;good&nbsp;v1.2.0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;이&nbsp;버전(1)은&nbsp;정상\u003cbr>#&nbsp;검사&nbsp;중에는&nbsp;detached&nbsp;HEAD:&nbsp;여기서&nbsp;커밋하지&nbsp;않음",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -3485,7 +3485,7 @@
      "y": 458,
      "w": 348,
      "h": 174,
-     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run pytest tests/test_x.py\u003c/code>\u003cbr>성공이면 좋음, 실패면 나쁨으로 판정",
+     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run 검사스크립트\u003c/code>\u003cbr>종료 코드 0: 좋음, 125: 건너뜀, 그 밖의 1~127: 나쁨\u003cbr>검사할 수 없는 커밋은 \u003ccode>git bisect skip\u003c/code>",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -4246,7 +4246,7 @@
      "y": 458,
      "w": 348,
      "h": 174,
-     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run pytest tests/test_x.py\u003c/code>\u003cbr>성공이면 좋음, 실패면 나쁨으로 판정",
+     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run 검사스크립트\u003c/code>\u003cbr>종료 코드 0: 좋음, 125: 건너뜀, 그 밖의 1~127: 나쁨\u003cbr>검사할 수 없는 커밋은 \u003ccode>git bisect skip\u003c/code>",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -5007,7 +5007,7 @@
      "y": 458,
      "w": 348,
      "h": 174,
-     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run pytest tests/test_x.py\u003c/code>\u003cbr>성공이면 좋음, 실패면 나쁨으로 판정",
+     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run 검사스크립트\u003c/code>\u003cbr>종료 코드 0: 좋음, 125: 건너뜀, 그 밖의 1~127: 나쁨\u003cbr>검사할 수 없는 커밋은 \u003ccode>git bisect skip\u003c/code>",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -5702,7 +5702,7 @@
      "y": 414,
      "w": 700,
      "h": 152,
-     "html": "#&nbsp;5,&nbsp;6번&nbsp;검사&nbsp;후\u003cbr>6a7b8c9&nbsp;is&nbsp;the&nbsp;first&nbsp;bad&nbsp;commit\u003cbr>git&nbsp;bisect&nbsp;reset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;원래&nbsp;브랜치로&nbsp;복귀",
+     "html": "#&nbsp;6번&nbsp;bad,&nbsp;5번&nbsp;good&nbsp;표시&nbsp;후\u003cbr>6a7b8c9...&nbsp;is&nbsp;the&nbsp;first&nbsp;bad&nbsp;commit&nbsp;&nbsp;&nbsp;(실제는&nbsp;전체&nbsp;해시)\u003cbr>git&nbsp;bisect&nbsp;reset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;원래&nbsp;브랜치로&nbsp;복귀",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -5768,7 +5768,7 @@
      "y": 458,
      "w": 348,
      "h": 174,
-     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run pytest tests/test_x.py\u003c/code>\u003cbr>성공이면 좋음, 실패면 나쁨으로 판정",
+     "html": "검사 스크립트가 있으면\u003cbr>\u003ccode>git bisect run 검사스크립트\u003c/code>\u003cbr>종료 코드 0: 좋음, 125: 건너뜀, 그 밖의 1~127: 나쁨\u003cbr>검사할 수 없는 커밋은 \u003ccode>git bisect skip\u003c/code>",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -5950,7 +5950,7 @@
    "id": "reflog",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "reset --hard로 커밋을 날렸어도 그 커밋은 바로 지워지지 않습니다. reflog에 HEAD가 지나간 자리가 모두 남아 있어서, 그 해시로 브랜치를 만들거나 reset 하면 복구됩니다. 기본 보관 기간은 90일입니다.",
+   "notes": "reset --hard로 커밋을 날렸어도 그 커밋은 바로 지워지지 않습니다. reflog에 HEAD가 지나간 자리가 모두 남아 있어서, 그 해시로 브랜치를 만들면 복구됩니다. reflog는 내 PC에만 있는 기록이고, 기본 보관 기간은 90일, 어느 브랜치에서도 닿지 않는 기록은 30일입니다.",
    "elements": [
     {
      "id": "title",
@@ -5978,7 +5978,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "커밋했던 내용은 \u003cu>reflog의 해시\u003c/u>로 되살림 (기본 90일 보관)",
+     "html": "커밋했던 내용은 \u003cu>reflog의 해시\u003c/u>로 되살림 (보관 기본 30~90일)",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -6241,7 +6241,7 @@
      "y": 174,
      "w": 372,
      "h": 202,
-     "html": "$&nbsp;git&nbsp;reflog\u003cbr>c3d4&nbsp;HEAD@{0}:&nbsp;reset:&nbsp;moving&nbsp;to&nbsp;HEAD~1\u003cbr>d4e5&nbsp;HEAD@{1}:&nbsp;commit:&nbsp;결과&nbsp;표&nbsp;추가\u003cbr>c3d4&nbsp;HEAD@{2}:&nbsp;commit:&nbsp;그래프&nbsp;수정\u003cbr>b2c3&nbsp;HEAD@{3}:&nbsp;checkout:&nbsp;moving&nbsp;...",
+     "html": "\\$&nbsp;git&nbsp;reflog\u003cbr>c3d4&nbsp;HEAD@{0}:&nbsp;reset:&nbsp;moving&nbsp;to&nbsp;HEAD~1\u003cbr>d4e5&nbsp;HEAD@{1}:&nbsp;commit:&nbsp;결과&nbsp;표&nbsp;추가\u003cbr>c3d4&nbsp;HEAD@{2}:&nbsp;commit:&nbsp;그래프&nbsp;수정\u003cbr>b2c3&nbsp;HEAD@{3}:&nbsp;checkout:&nbsp;moving&nbsp;...",
      "fontSize": 14,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -6323,10 +6323,10 @@
          "bold": true
         },
         {
-         "html": "\u003ccode>git reset --hard HEAD@{1}\u003c/code>"
+         "html": "\u003ccode>git reset --hard HEAD@{1}\u003c/code> (PowerShell은 'HEAD@{1}')"
         },
         {
-         "html": "main이 다시 d4e5를 가리킴"
+         "html": "main이 다시 d4e5를 가리킴. 작업 중 변경은 덮어씀"
         }
        ]
       },
@@ -6337,10 +6337,10 @@
          "bold": true
         },
         {
-         "html": "reflog에서 그 브랜치 마지막 해시 확인 후 \u003ccode>git branch 이름 해시\u003c/code>"
+         "html": "HEAD reflog에서 그 브랜치에 있던 커밋 해시 확인 후 \u003ccode>git branch 이름 해시\u003c/code>"
         },
         {
-         "html": "브랜치 복원"
+         "html": "브랜치 복원 (브랜치 자체의 reflog는 함께 지워짐)"
         }
        ]
       }
@@ -6953,7 +6953,7 @@
          "bold": true
         },
         {
-         "html": "push 한 번에 만들어지는 작업 묶음 (Build > Pipelines)"
+         "html": "push, MR, 태그 같은 이벤트와 rules에 따라 만들어지는 job 묶음 (Build > Pipelines)"
         }
        ]
       },
@@ -6964,7 +6964,7 @@
          "bold": true
         },
         {
-         "html": "작업 단계. 앞 단계가 성공해야 다음 단계 실행"
+         "html": "작업 단계. 기본은 앞 단계가 성공해야 다음 단계 실행 (needs로 바꿀 수 있음)"
         }
        ]
       },
@@ -6986,7 +6986,7 @@
          "bold": true
         },
         {
-         "html": "job을 실행하는 서버. 사내는 DT팀이 관리하는 공용 Runner 사용 (그룹, 프로젝트 전용도 가능)"
+         "html": "job을 실행하는 서버. 사내는 DT팀 관리 공용 Runner. job이 pending에서 멈추면 Runner 태그, untagged 허용 여부 확인"
         }
        ]
       }
@@ -7010,7 +7010,7 @@
    "id": "ci-yml",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "가장 단순한 .gitlab-ci.yml 예입니다. stages로 순서를 정하고, 각 job에 실행할 명령과 실행 조건을 적습니다. rules는 언제 이 job을 돌릴지 정합니다.",
+   "notes": "가장 단순한 .gitlab-ci.yml 예입니다. stages로 순서를 정하고, 각 job에 실행할 명령과 실행 조건을 적습니다. rules는 언제 이 job을 돌릴지 정합니다. 이 예에서 MR을 열기 전 일반 브랜치 push에는 job이 없습니다. 태그 파이프라인에서도 test가 먼저 돌도록 test에 태그 조건을 넣었습니다. image는 최상위 대신 default 아래에 둡니다. 공용 Runner가 Docker 이미지를 쓰는 방식인지는 DT팀 안내로 확인합니다.",
    "elements": [
     {
      "id": "title",
@@ -7072,7 +7072,7 @@
      "y": 174,
      "w": 580,
      "h": 472,
-     "html": "stages:\u003cbr>&nbsp;&nbsp;-&nbsp;test\u003cbr>&nbsp;&nbsp;-&nbsp;deploy\u003cbr>\u003cbr>image:&nbsp;python:3.11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;사내&nbsp;레지스트리&nbsp;이미지로&nbsp;교체\u003cbr>\u003cbr>test:\u003cbr>&nbsp;&nbsp;stage:&nbsp;test\u003cbr>&nbsp;&nbsp;script:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;pip&nbsp;install&nbsp;-r&nbsp;requirements.txt\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;pytest&nbsp;-q\u003cbr>&nbsp;&nbsp;rules:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;$CI_PIPELINE_SOURCE&nbsp;==&nbsp;\"merge_request_event\"\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;$CI_COMMIT_BRANCH&nbsp;==&nbsp;\"main\"\u003cbr>\u003cbr>deploy:\u003cbr>&nbsp;&nbsp;stage:&nbsp;deploy\u003cbr>&nbsp;&nbsp;script:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;./deploy.sh\u003cbr>&nbsp;&nbsp;rules:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;$CI_COMMIT_TAG",
+     "html": "stages:\u003cbr>&nbsp;&nbsp;-&nbsp;test\u003cbr>&nbsp;&nbsp;-&nbsp;deploy\u003cbr>default:\u003cbr>&nbsp;&nbsp;image:&nbsp;python:3.11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;사내&nbsp;레지스트리&nbsp;이미지로&nbsp;교체\u003cbr>\u003cbr>test:\u003cbr>&nbsp;&nbsp;stage:&nbsp;test\u003cbr>&nbsp;&nbsp;script:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;pip&nbsp;install&nbsp;-r&nbsp;requirements.txt\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;pytest&nbsp;-q\u003cbr>&nbsp;&nbsp;rules:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;\\$CI_PIPELINE_SOURCE&nbsp;==&nbsp;\"merge_request_event\"\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;\\$CI_COMMIT_BRANCH&nbsp;==&nbsp;\\$CI_DEFAULT_BRANCH\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;\\$CI_COMMIT_TAG\u003cbr>\u003cbr>deploy:\u003cbr>&nbsp;&nbsp;stage:&nbsp;deploy\u003cbr>&nbsp;&nbsp;script:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;./deploy.sh\u003cbr>&nbsp;&nbsp;rules:\u003cbr>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;if:&nbsp;\\$CI_PIPELINE_SOURCE&nbsp;==&nbsp;\"push\"&nbsp;&amp;&amp;&nbsp;\\$CI_COMMIT_TAG",
      "fontSize": 15,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -7088,7 +7088,7 @@
      "type": "shape",
      "shape": "rect",
      "x": 716,
-     "y": 172,
+     "y": 168,
      "w": 500,
      "h": 66,
      "fill": "#F2F2F2",
@@ -7102,7 +7102,7 @@
      "id": "ci-yml-4",
      "type": "text",
      "x": 734,
-     "y": 178,
+     "y": 174,
      "w": 470,
      "h": 29,
      "html": "stages",
@@ -7120,7 +7120,7 @@
      "id": "ci-yml-5",
      "type": "text",
      "x": 734,
-     "y": 206,
+     "y": 202,
      "w": 470,
      "h": 26,
      "html": "실행 순서",
@@ -7139,7 +7139,7 @@
      "type": "shape",
      "shape": "rect",
      "x": 716,
-     "y": 248,
+     "y": 240,
      "w": 500,
      "h": 66,
      "fill": "#F2F2F2",
@@ -7153,10 +7153,10 @@
      "id": "ci-yml-7",
      "type": "text",
      "x": 734,
-     "y": 254,
+     "y": 246,
      "w": 470,
      "h": 29,
-     "html": "image",
+     "html": "default: image",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 700,
@@ -7171,7 +7171,7 @@
      "id": "ci-yml-8",
      "type": "text",
      "x": 734,
-     "y": 282,
+     "y": 274,
      "w": 470,
      "h": 26,
      "html": "job이 돌 Docker 이미지 \u003cb>⟨확인: 사내 레지스트리⟩\u003c/b>",
@@ -7190,7 +7190,7 @@
      "type": "shape",
      "shape": "rect",
      "x": 716,
-     "y": 352,
+     "y": 348,
      "w": 500,
      "h": 66,
      "fill": "#F2F2F2",
@@ -7204,7 +7204,7 @@
      "id": "ci-yml-10",
      "type": "text",
      "x": 734,
-     "y": 358,
+     "y": 354,
      "w": 470,
      "h": 29,
      "html": "script",
@@ -7222,7 +7222,7 @@
      "id": "ci-yml-11",
      "type": "text",
      "x": 734,
-     "y": 386,
+     "y": 382,
      "w": 470,
      "h": 26,
      "html": "실행할 명령 (실패하면 job 실패)",
@@ -7241,7 +7241,7 @@
      "type": "shape",
      "shape": "rect",
      "x": 716,
-     "y": 432,
+     "y": 426,
      "w": 500,
      "h": 66,
      "fill": "#F2F2F2",
@@ -7255,7 +7255,7 @@
      "id": "ci-yml-13",
      "type": "text",
      "x": 734,
-     "y": 438,
+     "y": 432,
      "w": 470,
      "h": 29,
      "html": "rules",
@@ -7273,10 +7273,10 @@
      "id": "ci-yml-14",
      "type": "text",
      "x": 734,
-     "y": 466,
+     "y": 460,
      "w": 470,
      "h": 26,
-     "html": "MR일 때와 main일 때만 실행",
+     "html": "MR, 기본 브랜치, 태그에서 실행",
      "fontSize": 15,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -7292,7 +7292,7 @@
      "type": "shape",
      "shape": "rect",
      "x": 716,
-     "y": 572,
+     "y": 562,
      "w": 500,
      "h": 66,
      "fill": "#F2F2F2",
@@ -7306,7 +7306,7 @@
      "id": "ci-yml-16",
      "type": "text",
      "x": 734,
-     "y": 578,
+     "y": 568,
      "w": 470,
      "h": 29,
      "html": "deploy rules",
@@ -7324,10 +7324,10 @@
      "id": "ci-yml-17",
      "type": "text",
      "x": 734,
-     "y": 606,
+     "y": 596,
      "w": 470,
      "h": 26,
-     "html": "태그를 push 했을 때만 배포",
+     "html": "태그 push 때 test 다음에 배포",
      "fontSize": 15,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -7537,7 +7537,7 @@
          "bold": true
         },
         {
-         "html": "Settings > Merge requests > Merge checks"
+         "html": "Settings > Merge requests > Merge checks (파이프라인이 없어도 막힐 수 있음)"
         }
        ]
       },
@@ -7632,7 +7632,7 @@
      "y": 491,
      "w": 1120,
      "h": 161,
-     "html": "- 처음에는 test job 하나로 시작 (문법 검사, 단위 테스트)\u003cbr>- 비밀번호, 토큰은 yml에 쓰지 않고 CI 변수로 (Masked 체크, main 전용이면 Protected)\u003cbr>- 오래 걸리는 설치는 cache로 재사용, 결과 파일은 artifacts로 보관\u003cbr>- yml 문법 확인: Build > Pipeline editor 의 Validate",
+     "html": "- 처음에는 test job 하나로 시작 (문법 검사, 단위 테스트)\u003cbr>- 비밀번호, 토큰은 yml에 쓰지 않고 CI 변수로. Masked는 로그 노출만 줄임, 보호 브랜치 전용이면 Protected\u003cbr>- 오래 걸리는 설치는 cache로 재사용, 결과 파일은 artifacts로 보관\u003cbr>- yml 문법 확인: Build > Pipeline editor 의 Validate",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -7933,7 +7933,7 @@
      "y": 244,
      "w": 260,
      "h": 90,
-     "html": "비밀키 포함 여부\u003cbr>대용량 파일\u003cbr>코드 형식",
+     "html": "개인키 포함 여부\u003cbr>대용량 파일\u003cbr>(코드 형식 검사 추가 가능)",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8130,7 +8130,7 @@
      "y": 456,
      "w": 468,
      "h": 176,
-     "html": "\u003ccode>pip install pre-commit\u003c/code>\u003cbr>\u003ccode>pre-commit install\u003c/code> (저장소마다 1회)\u003cbr>- 첫 실행 때 hook 저장소를 GitHub에서 받음 (사내망은 public 저장소만 접근, 위 예시는 public)\u003cbr>- \u003ccode>--no-verify\u003c/code>로 건너뛸 수 있어 CI에서 같은 검사 반복",
+     "html": "\u003ccode>pip install pre-commit\u003c/code>\u003cbr>\u003ccode>pre-commit install\u003c/code> (저장소마다 1회)\u003cbr>- 첫 실행 때 hook 저장소를 GitHub에서 받음 (사내망은 public 저장소만 접근, 위 예시는 public)\u003cbr>- \u003ccode>--no-verify\u003c/code>로 건너뛸 수 있어 CI에서 \u003ccode>pre-commit run --all-files\u003c/code>로 다시 검사",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8294,7 +8294,7 @@
    "id": "lfs",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "Git은 파일의 모든 버전을 보관합니다. 100MB 모델 파일을 열 번 고치면 저장소는 1GB가 되고, clone 하는 사람 모두가 그걸 받습니다. 큰 파일은 LFS로 따로 보관하거나 저장소 밖에 둡니다.",
+   "notes": "Git은 커밋한 파일의 과거 버전을 이력에 계속 보관합니다. 100MB 모델 파일을 열 번 고치면 원본 합으로 1GB이고, 압축이 되더라도 clone 하는 사람 모두가 무거운 이력을 받습니다. LFS 파일 대신 짧은 포인터 파일만 보이면 git lfs pull 로 받습니다. 큰 파일은 LFS로 따로 보관하거나 저장소 밖에 둡니다.",
    "elements": [
     {
      "id": "title",
@@ -8322,7 +8322,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "모든 버전이 남아 \u003cu>clone 할 때마다 전체를 받음\u003c/u>",
+     "html": "과거 버전도 이력에 남아 \u003cu>새 clone이 무거워짐\u003c/u>",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -8415,7 +8415,7 @@
      "y": 468,
      "w": 560,
      "h": 30,
-     "html": "100MB 파일을 10번 수정했을 때 저장소 크기 (단순 계산)",
+     "html": "100MB 파일 10개 버전의 원본 합 (압축 때문에 실제 크기는 다름)",
      "fontSize": 15,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8546,14 +8546,14 @@
      "y": 536,
      "w": 1112,
      "h": 110,
-     "html": "git&nbsp;lfs&nbsp;install&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;PC마다&nbsp;1회\u003cbr>git&nbsp;lfs&nbsp;track&nbsp;\"*.pt\"&nbsp;\"*.onnx\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;.gitattributes&nbsp;에&nbsp;기록됨\u003cbr>git&nbsp;add&nbsp;.gitattributes&nbsp;model.pt&nbsp;&amp;&amp;&nbsp;git&nbsp;commit&nbsp;-m&nbsp;\"모델&nbsp;LFS&nbsp;관리\"\u003cbr>git&nbsp;lfs&nbsp;migrate&nbsp;import&nbsp;--include=\"*.pt\"&nbsp;&nbsp;&nbsp;#&nbsp;이미&nbsp;커밋한&nbsp;파일까지&nbsp;옮김&nbsp;(이력&nbsp;재작성,&nbsp;팀&nbsp;공지&nbsp;필요)",
-     "fontSize": 15,
+     "html": "git&nbsp;lfs&nbsp;install&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;PC마다&nbsp;1회&nbsp;(git&nbsp;lfs&nbsp;version&nbsp;으로&nbsp;설치&nbsp;확인)\u003cbr>git&nbsp;lfs&nbsp;track&nbsp;\"*.pt\"&nbsp;\"*.onnx\"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;.gitattributes&nbsp;에&nbsp;기록됨\u003cbr>git&nbsp;add&nbsp;.gitattributes&nbsp;model.pt&nbsp;&amp;&amp;&nbsp;git&nbsp;commit&nbsp;-m&nbsp;\"모델&nbsp;LFS&nbsp;관리\"\u003cbr>git&nbsp;lfs&nbsp;migrate&nbsp;info&nbsp;--include-ref=refs/heads/main&nbsp;&nbsp;&nbsp;#&nbsp;이미&nbsp;커밋한&nbsp;큰&nbsp;파일&nbsp;확인\u003cbr>#&nbsp;공유한&nbsp;이력&nbsp;전환은&nbsp;git&nbsp;lfs&nbsp;migrate&nbsp;import&nbsp;(이력&nbsp;재작성,&nbsp;팀&nbsp;합의&nbsp;필요)",
+     "fontSize": 14,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
      "color": "#262626",
      "align": "left",
      "valign": "top",
-     "lineHeight": 1.45,
+     "lineHeight": 1.4,
      "rotation": 0,
      "opacity": 1
     }
@@ -8710,7 +8710,7 @@
    "id": "leak",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "비밀 값이 GitLab에 올라갔다면 누군가 이미 받아 갔다고 가정해야 합니다. 그래서 첫 단계는 그 값을 무효로 만드는 것입니다. 이력 삭제는 그다음이고, 팀원 모두의 다시 clone이 필요합니다.",
+   "notes": "비밀 값이 GitLab에 올라갔다면 누군가 이미 받아 갔다고 가정해야 합니다. 그래서 첫 단계는 그 값을 무효로 만드는 것입니다. 교체는 앞으로의 사용을 막을 뿐이라, 이미 쓰였는지는 보안 담당이 로그로 확인합니다. GitLab 서버 쪽 정리는 Owner가 Repository maintenance의 Remove blobs, Redact text로 하고, 팀원은 안 올린 작업을 보존한 뒤 다시 clone 합니다.",
    "elements": [
     {
      "id": "title",
@@ -8817,7 +8817,7 @@
      "y": 218,
      "w": 179,
      "h": 164,
-     "html": "토큰 Revoke, 비밀번호 변경\u003cbr>이것만으로 피해 차단",
+     "html": "토큰 Revoke, 비밀번호 변경\u003cbr>앞으로의 사용 차단",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8915,7 +8915,7 @@
      "y": 218,
      "w": 179,
      "h": 164,
-     "html": "보안 담당, 저장소 Maintainer에 공유 \u003cb>⟨확인: 사내 보고 절차⟩\u003c/b>",
+     "html": "보안 담당에 위치, 해시 공유 (값 원문 제외) \u003cb>⟨확인: 사내 보고 절차⟩\u003c/b>",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8991,7 +8991,7 @@
      "y": 170,
      "w": 179,
      "h": 30,
-     "html": "3. 이력에서 제거",
+     "html": "3. GitLab 정리",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -9013,7 +9013,7 @@
      "y": 218,
      "w": 179,
      "h": 164,
-     "html": "git filter-repo 로\u003cbr>파일이나 문자열 제거",
+     "html": "Owner가 Repository maintenance의 Remove blobs, Redact text",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9089,7 +9089,7 @@
      "y": 170,
      "w": 179,
      "h": 30,
-     "html": "4. 강제 push",
+     "html": "4. 로컬 이력 정리",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -9111,7 +9111,7 @@
      "y": 218,
      "w": 179,
      "h": 164,
-     "html": "보호 브랜치 force push\u003cbr>잠시 허용 후 다시 금지",
+     "html": "필요 시 filter-repo 후 강제 push (보호 설정 일시 조정)",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9187,7 +9187,7 @@
      "y": 170,
      "w": 179,
      "h": 30,
-     "html": "5. 팀원 재clone",
+     "html": "5. 재clone",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -9209,7 +9209,7 @@
      "y": 218,
      "w": 179,
      "h": 164,
-     "html": "기존 로컬 저장소 폐기\u003cbr>새로 clone",
+     "html": "안 올린 작업 보존 후 새로 clone",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9246,7 +9246,7 @@
      "y": 428,
      "w": 660,
      "h": 218,
-     "html": "pip&nbsp;install&nbsp;git-filter-repo\u003cbr>git&nbsp;clone&nbsp;git@gitlab.example.com:team/report.git&nbsp;fresh\u003cbr>cd&nbsp;fresh\u003cbr>git&nbsp;filter-repo&nbsp;--invert-paths&nbsp;--path&nbsp;config/secret.env\u003cbr>#&nbsp;&nbsp;&nbsp;또는&nbsp;문자열만:&nbsp;git&nbsp;filter-repo&nbsp;--replace-text&nbsp;replace.txt\u003cbr>git&nbsp;remote&nbsp;add&nbsp;origin&nbsp;git@gitlab.example.com:team/report.git\u003cbr>git&nbsp;push&nbsp;--force&nbsp;--all&nbsp;&amp;&amp;&nbsp;git&nbsp;push&nbsp;--force&nbsp;--tags",
+     "html": "#&nbsp;4단계가&nbsp;필요할&nbsp;때만&nbsp;(GitLab&nbsp;정리&nbsp;기능을&nbsp;못&nbsp;쓰는&nbsp;경우&nbsp;등)\u003cbr>pip&nbsp;install&nbsp;git-filter-repo\u003cbr>git&nbsp;clone&nbsp;git@gitlab.example.com:team/report.git&nbsp;fresh\u003cbr>cd&nbsp;fresh\u003cbr>git&nbsp;filter-repo&nbsp;--invert-paths&nbsp;--path&nbsp;config/secret.env\u003cbr>#&nbsp;&nbsp;&nbsp;또는&nbsp;문자열만:&nbsp;git&nbsp;filter-repo&nbsp;--replace-text&nbsp;replace.txt\u003cbr>git&nbsp;remote&nbsp;add&nbsp;origin&nbsp;git@gitlab.example.com:team/report.git\u003cbr>git&nbsp;push&nbsp;--force&nbsp;--all&nbsp;&amp;&amp;&nbsp;git&nbsp;push&nbsp;--force&nbsp;--tags",
      "fontSize": 15,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
@@ -9312,7 +9312,7 @@
      "y": 469,
      "w": 388,
      "h": 183,
-     "html": "- MR 변경 화면, 포크에 남을 수 있음\u003cbr>- Settings > Repository > Repository maintenance 의 정리 기능 \u003cb>⟨확인: 사내 GitLab 버전⟩\u003c/b>\u003cbr>- filter-repo 후 origin 설정이 지워지므로 다시 추가",
+     "html": "- MR diff, 댓글, CI 로그, artifact, 포크에 남을 수 있어 따로 확인\u003cbr>- Settings > Repository > Repository maintenance 의 Remove blobs, Redact text \u003cb>⟨확인: 사내 GitLab 버전⟩\u003c/b>\u003cbr>- filter-repo 후 origin 설정이 지워지므로 다시 추가",
      "fontSize": 15,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9502,7 +9502,7 @@
      "y": 370,
      "w": 812,
      "h": 50,
-     "html": "detect-private-key 등으로 커밋 순간 검사",
+     "html": "detect-private-key(개인키), gitleaks(토큰 패턴) 등으로 커밋 순간 검사",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -9587,7 +9587,7 @@
      "y": 510,
      "w": 692,
      "h": 50,
-     "html": "Secret push protection: 비밀 값이 든 push 거부 (Ultimate 기능) \u003cb>⟨확인: 사내 사용 가능 여부⟩\u003c/b>",
+     "html": "Secret push protection: 지원 패턴의 비밀 값이 든 push 거부 (Ultimate, 프로젝트별 활성화) \u003cb>⟨확인: 사내 사용 가능 여부⟩\u003c/b>",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -10004,7 +10004,7 @@
      "y": 472,
      "w": 560,
      "h": 80,
-     "html": "Manage > Members 에서 사람 또는 그룹 단위로 초대\u003cbr>만료일을 지정하면 외부 협력사 권한 관리가 쉬움",
+     "html": "Manage > Members 에서 사람 또는 그룹 단위로 초대\u003cbr>만료일을 지정하면 외부 협력사 권한 관리가 쉬움\u003cbr>권한 회수 때는 프로젝트와 상위 그룹 모두 확인",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -10085,7 +10085,7 @@
          "bold": true
         },
         {
-         "html": "브랜치 push, MR 생성"
+         "html": "보호되지 않은 브랜치 push, MR 생성"
         },
         {
          "html": "팀원 기본"
@@ -10099,7 +10099,7 @@
          "bold": true
         },
         {
-         "html": "보호 브랜치 merge, 프로젝트 설정"
+         "html": "프로젝트 설정, 보호 브랜치 규칙 관리"
         },
         {
          "html": "저장소 담당자"
@@ -10187,7 +10187,7 @@
      "y": 160,
      "w": 1152,
      "h": 30,
-     "html": "Settings > Repository > Protected branches",
+     "html": "Settings > Repository > Branch rules (옛 버전: Protected branches)",
      "fontSize": 18,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 700,
@@ -10389,7 +10389,7 @@
    "id": "approve",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "사내 GitLab은 유료 에디션이라 승인 규칙을 쓸 수 있습니다. 승인 인원을 정하고, CODEOWNERS 파일로 경로별 담당자를 지정하면 그 파일을 건드린 MR은 담당자 승인이 있어야 merge 됩니다.",
+   "notes": "사내 GitLab은 유료 에디션이라 승인 규칙을 쓸 수 있습니다. 승인 인원을 정하고, CODEOWNERS 파일로 경로별 담당자를 지정합니다. 담당자 승인이 강제되려면 CODEOWNERS가 보호된 대상 브랜치에 있고, 그 브랜치 규칙에서 Code owner approval이 켜져 있어야 합니다. 같은 섹션 안에서는 마지막으로 맞는 줄만 적용되므로, 두 그룹 승인이 모두 필요하면 섹션을 나눕니다.",
    "elements": [
     {
      "id": "title",
@@ -10451,14 +10451,14 @@
      "y": 174,
      "w": 540,
      "h": 302,
-     "html": "#&nbsp;.gitlab/CODEOWNERS\u003cbr>#&nbsp;경로&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;담당자\u003cbr>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@team-lead\u003cbr>/src/vision/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@gildong&nbsp;@younghee\u003cbr>/.gitlab-ci.yml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@infra-owner\u003cbr>*.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@doc-owner\u003cbr>\u003cbr>[DB]\u003cbr>/migrations/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@db-owner",
-     "fontSize": 17,
+     "html": "#&nbsp;.gitlab/CODEOWNERS\u003cbr>#&nbsp;같은&nbsp;섹션&nbsp;안에서는&nbsp;마지막으로&nbsp;맞는&nbsp;줄&nbsp;적용\u003cbr>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@team-lead\u003cbr>/.gitlab-ci.yml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@infra-owner\u003cbr>\u003cbr>[Vision]\u003cbr>/src/vision/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@gildong&nbsp;@younghee\u003cbr>\u003cbr>[Docs]\u003cbr>*.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@doc-owner",
+     "fontSize": 16,
      "fontFamily": "Consolas, 'D2Coding', 'SF Mono', Menlo, monospace",
      "fontWeight": 400,
      "color": "#262626",
      "align": "left",
      "valign": "top",
-     "lineHeight": 1.5,
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     },
@@ -10520,18 +10520,29 @@
          "bold": true
         },
         {
-         "html": "금지 권장 (Prevent approval by author)"
+         "html": "금지 (Prevent approval by merge request creator)"
         }
        ]
       },
       {
        "cells": [
         {
-         "html": "새 push 시 승인 초기화",
+         "html": "새 변경 시 다시 승인",
          "bold": true
         },
         {
-         "html": "켬 권장 (Remove all approvals when commits are added)"
+         "html": "켬 (Remove all approvals when commits are added to the source branch)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "MR에서 규칙 수정",
+         "bold": true
+        },
+        {
+         "html": "금지 (Prevent editing approval rules in merge requests)"
         }
        ]
       }
@@ -10703,10 +10714,10 @@
          "bold": true
         },
         {
-         "html": "README, .gitignore 첫 커밋"
+         "html": "README로 초기화, 생성 후 .gitignore 커밋"
         },
         {
-         "html": "프로젝트 생성 화면 옵션"
+         "html": "프로젝트 생성 화면, 첫 커밋"
         }
        ]
       },
@@ -10734,7 +10745,7 @@
          "html": "main 보호, force push 금지"
         },
         {
-         "html": "Settings > Repository > Protected branches"
+         "html": "Settings > Repository > Branch rules"
         }
        ]
       },
@@ -11111,7 +11122,7 @@
      "y": 291,
      "w": 330,
      "h": 171,
-     "html": "rebase -i, cherry-pick, bisect, reflog\u003cbr>공유 브랜치에서는 쓰지 않음",
+     "html": "이력 재작성(rebase -i)은 내 브랜치에서만\u003cbr>복구 reflog, 원인 찾기 bisect",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -11261,7 +11272,7 @@
      "y": 520,
      "w": 1152,
      "h": 60,
-     "html": "실습 과제: 연습 저장소에 보호 브랜치, 파이프라인 1개, CODEOWNERS를 설정하고 MR 하나를 통과시키기",
+     "html": "실습: 작성자, 리뷰어 두 명이 연습 저장소에서 CI 실패로 merge 막힘 → 수정 후 통과 → CODEOWNERS 승인 → merge",
      "fontSize": 21,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,

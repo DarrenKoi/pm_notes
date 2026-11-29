@@ -58,13 +58,13 @@ def bisect_slide(sid, step, notes):
         px = x0 + pick * (cw + gap) + cw / 2
         s.line(px, 214, px, 246, ORANGE, 3, id="bs-arrow")
         s.text(px - 90, 180, 180, 30, "결과: 6번" if step == 3 else "검사", 17, True, align="center", id="bs-pick")
-    code = {0: "git bisect start\ngit bisect bad              # 지금(16)은 문제 있음\ngit bisect good v1.2.0      # 이 버전(1)은 정상",
+    code = {0: "git bisect start            # 작업 폴더를 깨끗이 한 뒤\ngit bisect bad              # 지금(16)은 문제 있음\ngit bisect good v1.2.0      # 이 버전(1)은 정상\n# 검사 중에는 detached HEAD: 여기서 커밋하지 않음",
             1: "# Git이 8번 커밋을 꺼내 줌 → 테스트\ngit bisect bad              # 8번도 문제 있음 → 원인은 2~8 사이",
             2: "# Git이 4번 커밋을 꺼내 줌 → 테스트\ngit bisect good             # 4번은 정상 → 원인은 5~8 사이",
-            3: "# 5, 6번 검사 후\n6a7b8c9 is the first bad commit\ngit bisect reset            # 원래 브랜치로 복귀"}[step]
+            3: "# 6번 bad, 5번 good 표시 후\n6a7b8c9... is the first bad commit   (실제는 전체 해시)\ngit bisect reset            # 원래 브랜치로 복귀"}[step]
     s.code(X0, 400, 740, 180, code, 18, id="bs-code")
     s.card(X0 + 772, 400, 380, 240, "자동으로 돌리기",
-           "검사 스크립트가 있으면<br><code>git bisect run pytest tests/test_x.py</code><br>성공이면 좋음, 실패면 나쁨으로 판정", 17, id="bs-card")
+           "검사 스크립트가 있으면<br><code>git bisect run 검사스크립트</code><br>종료 코드 0: 좋음, 125: 건너뜀, 그 밖의 1~127: 나쁨<br>검사할 수 없는 커밋은 <code>git bisect skip</code>", 17, id="bs-card")
     s.text(X0, 600, 740, 40, "파랑: 좋음&nbsp;&nbsp;&nbsp;검정: 나쁨&nbsp;&nbsp;&nbsp;흰색: 아직 후보&nbsp;&nbsp;&nbsp;회색: 후보에서 제외", 16, color=SUB, id="bs-legend")
     return s
 
@@ -107,7 +107,8 @@ a1a1a1a 로그인 화면 추가""", 18, id="ri-code")
     s.transition = "morph"
     chip_row(s, [("a", "로그인 화면<br>추가", "keep"), ("b", "wip", "fix"), ("c", "오타 수정", "fix"),
                  ("d", "로그인 검증<br>추가", "keep"), ("e", "fix", "fix")], 160, "ri-")
-    s.code(X0, 272, 600, 300, """$ git rebase -i main
+    s.code(X0, 272, 600, 300, """$ git branch backup-before-rebase   # 원본 보존
+$ git fetch origin && git rebase -i origin/main
 
 pick   a1a1a1a 로그인 화면 추가
 fixup  b2b2b2b wip
@@ -116,7 +117,7 @@ pick   d4d4d4d 로그인 검증 추가
 fixup  e5e5e5e fix""", 18, id="ri-code")
     s.table(X0 + 632, 272, 520, 368, [
         ["명령", "뜻"],
-        ["pick", "그대로 둠"],
+        ["pick", "변경, 메시지 유지 (기반이 바뀌면 새 해시)"],
         ["reword", "메시지만 고침"],
         ["squash", "위 커밋에 합치고 메시지도 합침"],
         ["fixup", "위 커밋에 합치고 메시지는 버림"],
@@ -133,7 +134,7 @@ fixup  e5e5e5e fix""", 18, id="ri-code")
 f7f7f7f 로그인 검증 추가
 f6f6f6f 로그인 화면 추가""", 18, id="ri-code")
     s.card(X0 + 632, 380, 520, 260, "주의",
-           "- 공유 브랜치(main 등)에는 사용 금지<br>- 중간에 문제가 생기면 <code>git rebase --abort</code><br>- 올린 뒤에는<br>&nbsp;&nbsp;<code>git push --force-with-lease</code>", 18, dark=True)
+           "- 공유 브랜치(main 등)에는 사용 금지<br>- 충돌: 해결 후 <code>git add</code>, <code>git rebase --continue</code><br>- 그만두기: <code>git rebase --abort</code><br>- 이미 올린 브랜치면 원격에 남의 커밋이 없는지 확인 후 <code>git push --force-with-lease</code>", 17, dark=True)
     s.code(X0, 550, 600, 90, """# 미리 표시해 두면 자동 정리
 git commit --fixup a1a1a1a
 git rebase -i --autosquash main""", 15, lh=1.35)
@@ -143,7 +144,7 @@ git rebase -i --autosquash main""", 15, lh=1.35)
     S.append(section("sec2", "02", "cherry-pick, bisect", "필요한 커밋만 옮기기, 문제 커밋 찾기",
                      "두 번째 절은 cherry-pick과 bisect입니다. 둘 다 자주 쓰지는 않지만 필요할 때 시간을 크게 줄여 줍니다."))
 
-    s = Slide("cp", "cherry-pick은 다른 브랜치의 커밋 하나를 복사해 지금 브랜치에 붙입니다. 배포 브랜치에 긴급 수정 하나만 옮길 때 씁니다. 복사본이라 해시가 다르고, -x 옵션을 주면 원본 해시를 메시지에 남깁니다.")
+    s = Slide("cp", "cherry-pick은 다른 브랜치의 커밋 하나를 복사해 지금 브랜치에 붙입니다. 배포 브랜치에 긴급 수정 하나만 옮길 때 씁니다. release 브랜치도 보호되어 있으면 작업 브랜치에서 cherry-pick 한 뒤 MR로 반영합니다. 옮길 커밋이 앞선 다른 변경에 기대고 있으면 충돌하거나 동작하지 않을 수 있으니 테스트합니다. 복사본이라 해시가 다르고, -x 옵션을 주면 원본 해시를 메시지에 남깁니다.")
     s.page("cherry-pick: 커밋 하나만 옮기기", "브랜치 전체가 아닌 " + blue("커밋 하나를 복사") + " (새 해시)")
     MY, RY = 260, 440
     xs = [180, 330, 480, 630, 780]
@@ -160,9 +161,11 @@ git rebase -i --autosquash main""", 15, lh=1.35)
     tag(s, 480, RY + 50, "release/1.1", False, w=150)
     s.line(640, MY + 50, 500, RY - 26, BLUE, 2, march=True)
     s.text(600, 330, 200, 30, "cherry-pick", 17, True, BLUE, font=MONO)
-    s.code(X0 + 700, 380, 452, 150, """git switch release/1.1
+    s.code(X0 + 700, 380, 452, 150, """git fetch origin
+git switch -c backport/fix9 origin/release/1.1
 git cherry-pick -x fix9해시
-git push""", 18)
+git push -u origin backport/fix9
+# release/1.1 대상으로 MR""", 15)
     s.text(X0 + 700, 546, 452, 90, "충돌 시: 해결 후 <code>git add</code>, <code>git cherry-pick --continue</code><br>중단: <code>git cherry-pick --abort</code>", 16, lh=1.5)
     S.append(s)
 
@@ -175,8 +178,8 @@ git push""", 18)
     S.append(section("sec3", "03", "reflog", "reset --hard로 날린 커밋도 되살리기",
                      "세 번째 절은 reflog입니다. Git은 HEAD가 움직인 기록을 따로 남겨 두기 때문에, 커밋했던 내용은 대부분 되살릴 수 있습니다."))
 
-    s = Slide("reflog", "reset --hard로 커밋을 날렸어도 그 커밋은 바로 지워지지 않습니다. reflog에 HEAD가 지나간 자리가 모두 남아 있어서, 그 해시로 브랜치를 만들거나 reset 하면 복구됩니다. 기본 보관 기간은 90일입니다.")
-    s.page("reflog: HEAD가 지나간 기록", "커밋했던 내용은 " + blue("reflog의 해시") + "로 되살림 (기본 90일 보관)")
+    s = Slide("reflog", "reset --hard로 커밋을 날렸어도 그 커밋은 바로 지워지지 않습니다. reflog에 HEAD가 지나간 자리가 모두 남아 있어서, 그 해시로 브랜치를 만들면 복구됩니다. reflog는 내 PC에만 있는 기록이고, 기본 보관 기간은 90일, 어느 브랜치에서도 닿지 않는 기록은 30일입니다.")
+    s.page("reflog: HEAD가 지나간 기록", "커밋했던 내용은 " + blue("reflog의 해시") + "로 되살림 (보관 기본 30~90일)")
     xs = [180, 330, 480, 630]
     for i in range(3):
         edge(s, (xs[i], 260), (xs[i + 1], 260), GRAY if i == 2 else DARK, dashed=(i == 2))
@@ -193,8 +196,8 @@ b2c3 HEAD@{3}: checkout: moving ...""", 14, lh=1.55)
     s.table(X0, 410, W, 230, [
         ["복구 방법", "명령", "결과"],
         ["새 브랜치로 살리기 (안전)", "<code>git branch rescue d4e5</code>", "rescue 브랜치가 d4e5를 가리킴, 지금 브랜치는 그대로"],
-        ["지금 브랜치를 되돌리기", "<code>git reset --hard HEAD@{1}</code>", "main이 다시 d4e5를 가리킴"],
-        ["지운 브랜치 살리기", "reflog에서 그 브랜치 마지막 해시 확인 후 <code>git branch 이름 해시</code>", "브랜치 복원"],
+        ["지금 브랜치를 되돌리기", "<code>git reset --hard HEAD@{1}</code> (PowerShell은 'HEAD@{1}')", "main이 다시 d4e5를 가리킴. 작업 중 변경은 덮어씀"],
+        ["지운 브랜치 살리기", "HEAD reflog에서 그 브랜치에 있던 커밋 해시 확인 후 <code>git branch 이름 해시</code>", "브랜치 복원 (브랜치 자체의 reflog는 함께 지워짐)"],
     ], [2, 3, 3.4], 16)
     S.append(s)
 
@@ -221,20 +224,20 @@ b2c3 HEAD@{3}: checkout: moving ...""", 14, lh=1.55)
     s.line(X0 + 844, 265, X0 + 896, 265, BLUE, 2, march=True)
     s.table(X0, 380, W, 260, [
         ["용어", "뜻"],
-        ["pipeline", "push 한 번에 만들어지는 작업 묶음 (Build > Pipelines)"],
-        ["stage", "작업 단계. 앞 단계가 성공해야 다음 단계 실행"],
+        ["pipeline", "push, MR, 태그 같은 이벤트와 rules에 따라 만들어지는 job 묶음 (Build > Pipelines)"],
+        ["stage", "작업 단계. 기본은 앞 단계가 성공해야 다음 단계 실행 (needs로 바꿀 수 있음)"],
         ["job", "실제 실행되는 작업 하나 (명령어 목록)"],
-        ["Runner", "job을 실행하는 서버. 사내는 DT팀이 관리하는 공용 Runner 사용 (그룹, 프로젝트 전용도 가능)"],
+        ["Runner", "job을 실행하는 서버. 사내는 DT팀 관리 공용 Runner. job이 pending에서 멈추면 Runner 태그, untagged 허용 여부 확인"],
     ], [1, 4], 17)
     S.append(s)
 
-    s = Slide("ci-yml", "가장 단순한 .gitlab-ci.yml 예입니다. stages로 순서를 정하고, 각 job에 실행할 명령과 실행 조건을 적습니다. rules는 언제 이 job을 돌릴지 정합니다.")
+    s = Slide("ci-yml", "가장 단순한 .gitlab-ci.yml 예입니다. stages로 순서를 정하고, 각 job에 실행할 명령과 실행 조건을 적습니다. rules는 언제 이 job을 돌릴지 정합니다. 이 예에서 MR을 열기 전 일반 브랜치 push에는 job이 없습니다. 태그 파이프라인에서도 test가 먼저 돌도록 test에 태그 조건을 넣었습니다. image는 최상위 대신 default 아래에 둡니다. 공용 Runner가 Docker 이미지를 쓰는 방식인지는 DT팀 안내로 확인합니다.")
     s.page(".gitlab-ci.yml 예시", "저장소 맨 위에 두면 " + blue("다음 push부터 자동 실행"))
     s.code(X0, BODY_Y + 8, 620, 500, """stages:
   - test
   - deploy
-
-image: python:3.11        # 사내 레지스트리 이미지로 교체
+default:
+  image: python:3.11      # 사내 레지스트리 이미지로 교체
 
 test:
   stage: test
@@ -243,17 +246,18 @@ test:
     - pytest -q
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
 
 deploy:
   stage: deploy
   script:
     - ./deploy.sh
   rules:
-    - if: $CI_COMMIT_TAG""", 15, lh=1.38)
-    notes = [(BODY_Y + 20, "stages", "실행 순서"), (BODY_Y + 96, "image", "job이 돌 Docker 이미지 " + check("사내 레지스트리")),
-             (BODY_Y + 200, "script", "실행할 명령 (실패하면 job 실패)"), (BODY_Y + 280, "rules", "MR일 때와 main일 때만 실행"),
-             (BODY_Y + 420, "deploy rules", "태그를 push 했을 때만 배포")]
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_TAG""", 15, lh=1.38)
+    notes = [(BODY_Y + 16, "stages", "실행 순서"), (BODY_Y + 88, "default: image", "job이 돌 Docker 이미지 " + check("사내 레지스트리")),
+             (BODY_Y + 196, "script", "실행할 명령 (실패하면 job 실패)"), (BODY_Y + 274, "rules", "MR, 기본 브랜치, 태그에서 실행"),
+             (BODY_Y + 410, "deploy rules", "태그 push 때 test 다음에 배포")]
     for y, h, b in notes:
         s.rect(X0 + 652, y, 500, 66, MIST, "none", 0, 8)
         s.text(X0 + 670, y + 6, 470, 28, h, 18, True, font=MONO)
@@ -271,12 +275,12 @@ deploy:
     s.text(X0 + 20, BODY_Y + 200, 520, 40, "실패한 job을 누르면 실행 로그 확인", 16, color=SUB)
     s.table(X0 + 592, BODY_Y + 8, 560, 250, [
         ["설정", "위치"],
-        ["Pipelines must succeed", "Settings > Merge requests > Merge checks"],
+        ["Pipelines must succeed", "Settings > Merge requests > Merge checks (파이프라인이 없어도 막힐 수 있음)"],
         ["비밀 값 (토큰 등)", "Settings > CI/CD > Variables (Masked, Protected)"],
         ["실행 이력", "Build > Pipelines, Build > Jobs"],
     ], [1.4, 2.2], 16)
     s.card(X0, BODY_Y + 280, W, 228, "운영 팁",
-           "- 처음에는 test job 하나로 시작 (문법 검사, 단위 테스트)<br>- 비밀번호, 토큰은 yml에 쓰지 않고 CI 변수로 (Masked 체크, main 전용이면 Protected)<br>"
+           "- 처음에는 test job 하나로 시작 (문법 검사, 단위 테스트)<br>- 비밀번호, 토큰은 yml에 쓰지 않고 CI 변수로. Masked는 로그 노출만 줄임, 보호 브랜치 전용이면 Protected<br>"
            "- 오래 걸리는 설치는 cache로 재사용, 결과 파일은 artifacts로 보관<br>- yml 문법 확인: Build > Pipeline editor 의 Validate", 18)
     S.append(s)
 
@@ -291,7 +295,7 @@ deploy:
     s.line(X0 + 204, 265, X0 + 300, 265, BLUE, 2, march=True)
     s.rect(X0 + 304, 190, 280, 150, BLUE_PALE, BLUE, 2, 10)
     s.text(X0 + 314, 204, 260, 30, "pre-commit 검사", 20, True, BLUE, align="center")
-    s.text(X0 + 314, 244, 260, 90, "비밀키 포함 여부<br>대용량 파일<br>코드 형식", 16, color=SUB, align="center")
+    s.text(X0 + 314, 244, 260, 90, "개인키 포함 여부<br>대용량 파일<br>(코드 형식 검사 추가 가능)", 16, color=SUB, align="center")
     s.line(X0 + 588, 230, X0 + 700, 200, DARK, 2)
     s.line(X0 + 588, 300, X0 + 700, 330, ORANGE, 2)
     s.rect(X0 + 704, 170, 260, 60, INK, r=10)
@@ -309,15 +313,15 @@ repos:
     s.card(X0 + 652, 400, 500, 240, "설치와 주의",
            "<code>pip install pre-commit</code><br><code>pre-commit install</code> (저장소마다 1회)<br>"
            "- 첫 실행 때 hook 저장소를 GitHub에서 받음 (사내망은 public 저장소만 접근, 위 예시는 public)"
-           + "<br>- <code>--no-verify</code>로 건너뛸 수 있어 CI에서 같은 검사 반복", 16)
+           + "<br>- <code>--no-verify</code>로 건너뛸 수 있어 CI에서 <code>pre-commit run --all-files</code>로 다시 검사", 16)
     S.append(s)
 
     # ---------- 06 LFS ----------
     S.append(section("sec6", "06", "대용량 파일", "Git에 넣을 것과 넣지 않을 것",
                      "여섯 번째 절은 대용량 파일입니다. Git은 모든 버전을 영원히 보관하기 때문에 큰 파일 하나가 저장소 전체를 무겁게 만듭니다."))
 
-    s = Slide("lfs", "Git은 파일의 모든 버전을 보관합니다. 100MB 모델 파일을 열 번 고치면 저장소는 1GB가 되고, clone 하는 사람 모두가 그걸 받습니다. 큰 파일은 LFS로 따로 보관하거나 저장소 밖에 둡니다.")
-    s.page("큰 파일이 문제인 이유", "모든 버전이 남아 " + blue("clone 할 때마다 전체를 받음"))
+    s = Slide("lfs", "Git은 커밋한 파일의 과거 버전을 이력에 계속 보관합니다. 100MB 모델 파일을 열 번 고치면 원본 합으로 1GB이고, 압축이 되더라도 clone 하는 사람 모두가 무거운 이력을 받습니다. LFS 파일 대신 짧은 포인터 파일만 보이면 git lfs pull 로 받습니다. 큰 파일은 LFS로 따로 보관하거나 저장소 밖에 둡니다.")
+    s.page("큰 파일이 문제인 이유", "과거 버전도 이력에 남아 " + blue("새 clone이 무거워짐"))
     vals = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
     s.add({"id": "lfs-chart", "type": "chart", "x": X0, "y": BODY_Y + 8, "w": 560, "h": 300, "rotation": 0, "opacity": 1,
            "preset": "bar", "option": {"xAxis": {"type": "category", "data": [f"{i}회" for i in range(1, 11)],
@@ -327,7 +331,7 @@ repos:
                                        "series": [{"type": "bar", "data": vals, "itemStyle": {"color": BLUE, "borderRadius": 3}}],
                                        "tooltip": {"trigger": "item", "formatter": "{b}: {c}MB"}},
            "fx": {"enter": "fade-up"}})
-    s.text(X0, BODY_Y + 316, 560, 30, "100MB 파일을 10번 수정했을 때 저장소 크기 (단순 계산)", 15, color=SUB, align="center")
+    s.text(X0, BODY_Y + 316, 560, 30, "100MB 파일 10개 버전의 원본 합 (압축 때문에 실제 크기는 다름)", 15, color=SUB, align="center")
     s.table(X0 + 592, BODY_Y + 8, 560, 340, [
         ["파일", "보관 방법"],
         ["코드, 설정, 문서", "Git"],
@@ -336,30 +340,32 @@ repos:
         ["원본 데이터, 결과물", "저장소 밖 (공유 스토리지 등)"],
         ["설치 파일, 압축 파일", "GitLab 릴리스 첨부 또는 패키지 저장소"],
     ], [1.8, 2], 16)
-    s.code(X0, BODY_Y + 370, W, 138, """git lfs install                     # PC마다 1회
+    s.code(X0, BODY_Y + 370, W, 138, """git lfs install                     # PC마다 1회 (git lfs version 으로 설치 확인)
 git lfs track "*.pt" "*.onnx"       # .gitattributes 에 기록됨
 git add .gitattributes model.pt && git commit -m "모델 LFS 관리"
-git lfs migrate import --include="*.pt"   # 이미 커밋한 파일까지 옮김 (이력 재작성, 팀 공지 필요)""", 15, lh=1.45)
+git lfs migrate info --include-ref=refs/heads/main   # 이미 커밋한 큰 파일 확인
+# 공유한 이력 전환은 git lfs migrate import (이력 재작성, 팀 합의 필요)""", 14, lh=1.4)
     S.append(s)
 
     # ---------- 07 사고 대응 ----------
     S.append(section("sec7", "07", "사고 대응", "비밀번호, 토큰을 커밋했을 때",
                      "일곱 번째 절은 사고 대응입니다. 비밀번호나 토큰을 커밋했을 때 순서를 지키는 것이 중요합니다. 가장 먼저 할 일은 이력 삭제가 아니라 비밀 값 교체입니다."))
 
-    s = Slide("leak", "비밀 값이 GitLab에 올라갔다면 누군가 이미 받아 갔다고 가정해야 합니다. 그래서 첫 단계는 그 값을 무효로 만드는 것입니다. 이력 삭제는 그다음이고, 팀원 모두의 다시 clone이 필요합니다.")
+    s = Slide("leak", "비밀 값이 GitLab에 올라갔다면 누군가 이미 받아 갔다고 가정해야 합니다. 그래서 첫 단계는 그 값을 무효로 만드는 것입니다. 교체는 앞으로의 사용을 막을 뿐이라, 이미 쓰였는지는 보안 담당이 로그로 확인합니다. GitLab 서버 쪽 정리는 Owner가 Repository maintenance의 Remove blobs, Redact text로 하고, 팀원은 안 올린 작업을 보존한 뒤 다시 clone 합니다.")
     s.page("비밀 값 커밋 시 대응 순서", "1순위는 이력 삭제가 아니라 " + blue("비밀 값 즉시 교체"))
-    steps = [("1", "즉시 교체", "토큰 Revoke, 비밀번호 변경<br>이것만으로 피해 차단", True),
-             ("2", "보고", "보안 담당, 저장소 Maintainer에 공유 " + check("사내 보고 절차"), False),
-             ("3", "이력에서 제거", "git filter-repo 로<br>파일이나 문자열 제거", False),
-             ("4", "강제 push", "보호 브랜치 force push<br>잠시 허용 후 다시 금지", False),
-             ("5", "팀원 재clone", "기존 로컬 저장소 폐기<br>새로 clone", False)]
+    steps = [("1", "즉시 교체", "토큰 Revoke, 비밀번호 변경<br>앞으로의 사용 차단", True),
+             ("2", "보고", "보안 담당에 위치, 해시 공유 (값 원문 제외) " + check("사내 보고 절차"), False),
+             ("3", "GitLab 정리", "Owner가 Repository maintenance의 Remove blobs, Redact text", False),
+             ("4", "로컬 이력 정리", "필요 시 filter-repo 후 강제 push (보호 설정 일시 조정)", False),
+             ("5", "재clone", "안 올린 작업 보존 후 새로 clone", False)]
     cw = (W - 4 * 24) // 5
     for i, (n, h, b, dark) in enumerate(steps):
         x = X0 + i * (cw + 24)
         s.card(x, BODY_Y + 8, cw, 230, f"{n}. {h}", b, 16, dark=dark, fx={"enter": "fade-up", "order": i}, head_size=18)
         if i < 4:
             s.line(x + cw + 2, BODY_Y + 120, x + cw + 22, BODY_Y + 120, BLUE, 2)
-    s.code(X0, BODY_Y + 262, 700, 246, """pip install git-filter-repo
+    s.code(X0, BODY_Y + 262, 700, 246, """# 4단계가 필요할 때만 (GitLab 정리 기능을 못 쓰는 경우 등)
+pip install git-filter-repo
 git clone git@gitlab.example.com:team/report.git fresh
 cd fresh
 git filter-repo --invert-paths --path config/secret.env
@@ -367,15 +373,15 @@ git filter-repo --invert-paths --path config/secret.env
 git remote add origin git@gitlab.example.com:team/report.git
 git push --force --all && git push --force --tags""", 15, lh=1.5)
     s.card(X0 + 732, BODY_Y + 262, 420, 246, "남는 흔적",
-           "- MR 변경 화면, 포크에 남을 수 있음<br>- Settings > Repository > Repository maintenance 의 정리 기능 " + check("사내 GitLab 버전")
+           "- MR diff, 댓글, CI 로그, artifact, 포크에 남을 수 있어 따로 확인<br>- Settings > Repository > Repository maintenance 의 Remove blobs, Redact text " + check("사내 GitLab 버전")
            + "<br>- filter-repo 후 origin 설정이 지워지므로 다시 추가", 15)
     S.append(s)
 
     s = Slide("prevent", "사고는 막는 편이 훨씬 쌉니다. 세 겹으로 막습니다. .gitignore로 파일 자체를 빼고, pre-commit으로 커밋 순간 검사하고, GitLab 서버에서 push를 막습니다.")
     s.page("예방: 세 겹 방어", "PC에서 두 번, " + blue("서버에서 한 번") + " 걸러냄")
     layers = [("1. .gitignore", ".env, *.key, secret 설정 파일을 처음부터 제외", "초급 4절"),
-              ("2. pre-commit", "detect-private-key 등으로 커밋 순간 검사", "고급 5절"),
-              ("3. GitLab 서버", "Secret push protection: 비밀 값이 든 push 거부 (Ultimate 기능)" + " " + check("사내 사용 가능 여부"), "관리자 설정")]
+              ("2. pre-commit", "detect-private-key(개인키), gitleaks(토큰 패턴) 등으로 커밋 순간 검사", "고급 5절"),
+              ("3. GitLab 서버", "Secret push protection: 지원 패턴의 비밀 값이 든 push 거부 (Ultimate, 프로젝트별 활성화) " + check("사내 사용 가능 여부"), "관리자 설정")]
     for i, (h, b, ref) in enumerate(layers):
         y = BODY_Y + 20 + i * 140
         w = W - i * 120
@@ -403,20 +409,20 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     s.line(X0 + 130, BODY_Y + 190, X0 + 130, BODY_Y + 236, DARK, 2)
     s.rect(X0, BODY_Y + 240, 260, 52, MIST, LINE, 1, 10)
     s.text(X0, BODY_Y + 240, 260, 52, "프로젝트: sem-align", 17, True, align="center", valign="middle")
-    s.text(X0, BODY_Y + 320, 560, 80, "Manage > Members 에서 사람 또는 그룹 단위로 초대<br>만료일을 지정하면 외부 협력사 권한 관리가 쉬움", 16, color=SUB, lh=1.5)
+    s.text(X0, BODY_Y + 320, 560, 80, "Manage > Members 에서 사람 또는 그룹 단위로 초대<br>만료일을 지정하면 외부 협력사 권한 관리가 쉬움<br>권한 회수 때는 프로젝트와 상위 그룹 모두 확인", 16, color=SUB, lh=1.5)
     s.table(X0 + 592, BODY_Y + 8, 560, 500, [
         ["역할", "할 수 있는 일", "대상"],
         ["Guest", "이슈 보기, 작성", "-"],
         ["Reporter", "코드 읽기, clone", "열람만 필요한 사람"],
-        ["Developer", "브랜치 push, MR 생성", "팀원 기본"],
-        ["Maintainer", "보호 브랜치 merge, 프로젝트 설정", "저장소 담당자"],
+        ["Developer", "보호되지 않은 브랜치 push, MR 생성", "팀원 기본"],
+        ["Maintainer", "프로젝트 설정, 보호 브랜치 규칙 관리", "저장소 담당자"],
         ["Owner", "그룹 삭제, 결제, 전체 권한", "그룹 관리자"],
     ], [1.2, 2.2, 1.6], 16)
     S.append(s)
 
     s = Slide("protect", "보호 브랜치 설정입니다. main에는 아무도 직접 push 하지 못하게 하고, merge는 Maintainer 이상만, force push는 끕니다. 이 설정이 있어야 모든 변경이 MR을 거칩니다.")
     s.page("보호 브랜치 설정", "main은 " + blue("직접 push 금지, MR로만 반영"))
-    s.text(X0, BODY_Y + 8, W, 30, "Settings > Repository > Protected branches", 18, True, font=MONO)
+    s.text(X0, BODY_Y + 8, W, 30, "Settings > Repository > Branch rules (옛 버전: Protected branches)", 18, True, font=MONO)
     s.table(X0, BODY_Y + 50, W, 260, [
         ["항목", "권장 값", "이유"],
         ["Branch", "main (필요하면 release/*)", "배포 기준 브랜치"],
@@ -430,23 +436,25 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
            "- Merge method와 Squash 기본값: 중급 4절 팀 기준 반영", 18)
     S.append(s)
 
-    s = Slide("approve", "사내 GitLab은 유료 에디션이라 승인 규칙을 쓸 수 있습니다. 승인 인원을 정하고, CODEOWNERS 파일로 경로별 담당자를 지정하면 그 파일을 건드린 MR은 담당자 승인이 있어야 merge 됩니다.")
+    s = Slide("approve", "사내 GitLab은 유료 에디션이라 승인 규칙을 쓸 수 있습니다. 승인 인원을 정하고, CODEOWNERS 파일로 경로별 담당자를 지정합니다. 담당자 승인이 강제되려면 CODEOWNERS가 보호된 대상 브랜치에 있고, 그 브랜치 규칙에서 Code owner approval이 켜져 있어야 합니다. 같은 섹션 안에서는 마지막으로 맞는 줄만 적용되므로, 두 그룹 승인이 모두 필요하면 섹션을 나눕니다.")
     s.page("승인 규칙과 CODEOWNERS", "경로별 담당자를 지정해 " + blue("해당 파일 변경은 담당자 승인 필수"))
     s.code(X0, BODY_Y + 8, 580, 330, """# .gitlab/CODEOWNERS
-# 경로                 담당자
+# 같은 섹션 안에서는 마지막으로 맞는 줄 적용
 *                      @team-lead
-/src/vision/           @gildong @younghee
 /.gitlab-ci.yml        @infra-owner
-*.md                   @doc-owner
 
-[DB]
-/migrations/           @db-owner""", 17, lh=1.5)
+[Vision]
+/src/vision/           @gildong @younghee
+
+[Docs]
+*.md                   @doc-owner""", 16, lh=1.45)
     s.table(X0 + 612, BODY_Y + 8, 540, 330, [
         ["설정", "위치, 값"],
         ["승인 규칙", "Settings > Merge requests > Merge request approvals"],
         ["필요 승인 수", "규칙마다 지정 (예: 1명)"],
-        ["작성자 자기 승인", "금지 권장 (Prevent approval by author)"],
-        ["새 push 시 승인 초기화", "켬 권장 (Remove all approvals when commits are added)"],
+        ["작성자 자기 승인", "금지 (Prevent approval by merge request creator)"],
+        ["새 변경 시 다시 승인", "켬 (Remove all approvals when commits are added to the source branch)"],
+        ["MR에서 규칙 수정", "금지 (Prevent editing approval rules in merge requests)"],
     ], [1.4, 2.4], 15)
     s.card(X0, BODY_Y + 358, W, 150, "도입 순서 제안",
            "1. 보호 브랜치와 Merge checks 먼저 적용&nbsp;&nbsp;&nbsp;2. 승인 1명 규칙&nbsp;&nbsp;&nbsp;3. 핵심 경로만 CODEOWNERS 지정<br>"
@@ -457,9 +465,9 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     s.page("새 프로젝트 설정 점검표", "저장소 담당자가 " + blue("프로젝트 생성 직후") + " 한 번에 설정")
     s.table(X0, BODY_Y + 8, W, 500, [
         ["순서", "설정", "위치"],
-        ["1", "README, .gitignore 첫 커밋", "프로젝트 생성 화면 옵션"],
+        ["1", "README로 초기화, 생성 후 .gitignore 커밋", "프로젝트 생성 화면, 첫 커밋"],
         ["2", "멤버와 역할 (팀원 Developer)", "Manage > Members"],
-        ["3", "main 보호, force push 금지", "Settings > Repository > Protected branches"],
+        ["3", "main 보호, force push 금지", "Settings > Repository > Branch rules"],
         ["4", "Merge method, Squash 기본값", "Settings > Merge requests"],
         ["5", "Pipelines must succeed, 스레드 해결 필수", "Settings > Merge requests > Merge checks"],
         ["6", "승인 규칙, CODEOWNERS", "Settings > Merge requests, .gitlab/CODEOWNERS"],
@@ -488,11 +496,11 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     s = Slide("end", "고급 과정까지 마쳤습니다. 저장소 설정은 팀 규칙 문서와 함께 정리하고, 처음 도입하는 팀원에게는 초급 과정부터 안내해 주세요.")
     s.page("정리", "개인 도구는 " + blue("내 브랜치에서만") + ", 팀 규칙은 " + blue("GitLab 설정으로 강제"))
     cw = (W - 64) // 3
-    for i, (h, b) in enumerate([("이력 다루기", "rebase -i, cherry-pick, bisect, reflog<br>공유 브랜치에서는 쓰지 않음"),
+    for i, (h, b) in enumerate([("이력 다루기", "이력 재작성(rebase -i)은 내 브랜치에서만<br>복구 reflog, 원인 찾기 bisect"),
                                 ("자동 검사", "pre-commit (PC)<br>CI 파이프라인 (서버)"),
                                 ("저장소 운영", "보호 브랜치, Merge checks,<br>승인 규칙, CODEOWNERS")]):
         s.card(X0 + i * (cw + 32), 230, cw, 240, h, b, 19, dark=(i == 2))
-    s.text(X0, 520, W, 60, "실습 과제: 연습 저장소에 보호 브랜치, 파이프라인 1개, CODEOWNERS를 설정하고 MR 하나를 통과시키기", 21, True, align="center")
+    s.text(X0, 520, W, 60, "실습: 작성자, 리뷰어 두 명이 연습 저장소에서 CI 실패로 merge 막힘 → 수정 후 통과 → CODEOWNERS 승인 → merge", 21, True, align="center")
     S.append(s)
 
     write_deck(OUT, "Git 고급: 이력 관리와 자동화", "Git 고급", S)
