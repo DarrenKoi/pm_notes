@@ -13,7 +13,7 @@ note_kind: "목차"
 ## 왜 이 폴더가 있는가
 
 - 팀원마다 Git 숙련도가 달라 브랜치, MR, 충돌 처리 방식이 사람마다 다름
-- 사내 GitLab(유료 에디션)의 보호 브랜치, 승인 규칙, CI/CD를 팀 단위로 쓰려면 공통 기준 필요
+- 사내 GitLab(Premium)의 보호 브랜치, 승인 규칙, CI/CD를 팀 단위로 쓰려면 공통 기준 필요
 - 코딩 에이전트가 커밋, push, MR을 대신 하는 일이 늘어 무엇을 맡기고 무엇을 사람이 확인할지 기준 필요
 - 명령어 목록보다 그림으로 이해하는 편이 빠르므로 발표 자료는 Bento(HTML) deck으로 작성
 
@@ -51,7 +51,8 @@ deck을 고친 뒤 다시 게시하려면 `python tools/build_study_pages.py`로
 
 반영한 것 (2026-11-30 확인)
 
-- 사내 GitLab은 유료 에디션, SSH와 PAT 모두 사용 가능
+- 사내 GitLab은 19.5.4 EE, Premium (Ultimate 기능 불가), SSH와 PAT 모두 사용 가능
+- glab 1.133.0, 일반 사용자 권한 (관리자 API 403)
 - CI는 DT팀이 관리하는 사내 공용 Runner 사용
 - 사내망은 GitHub public 저장소만 접근 가능 (pre-commit hook 예시는 public)
 - glab(GitLab CLI) 설치 가능
@@ -59,7 +60,6 @@ deck을 고친 뒤 다시 게시하려면 `python tools/build_study_pages.py`로
 
 아직 `⟨확인⟩`으로 남긴 것
 
-- Secret push protection 사용 가능 여부 (Ultimate 기능)
 - CI 이미지 레지스트리, 사내 보고 절차, GitLab 버전별 메뉴
 - VS Code GitLab 확장 설치 허용 여부, 사내 에이전트의 지침 파일과 skill 폴더 위치
 - GitLab 메뉴 이름은 최신 버전(19.x) 기준으로 적고 옛 이름을 괄호에 병기. 사내 버전과 다르면 사내 화면 기준으로 읽음

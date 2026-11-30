@@ -14,7 +14,7 @@
 - 문체와 장표 스타일은 `my-task/style-guide.md`와 같은 기준: 목록과 표는 개조식(명사형 종결, 마침표 없음), 서술과 발표자 노트는 ~입니다/~습니다, 질문형 제목 금지, em dash와 가운데 점 금지 (`write_deck`이 검사)
 - 색: 흰 바탕, 검정 글자, 진한 파랑(`#0B3C8F`) 하나. 주황은 주의와 `⟨확인⟩`에만
 - Bento 텍스트는 `b, i, u, s, code, br`만 남김. 글자 색 지정(`span style`)은 지워지므로 강조는 밑줄과 볼드
-- 사내 GitLab은 유료 에디션 (승인 규칙, CODEOWNERS 사용 가능). SSH와 PAT 모두 사용 가능
+- 사내 GitLab은 19.5.4 EE, Premium (승인 규칙, CODEOWNERS, push rules 사용 가능, Secret push protection 등 Ultimate 기능은 불가). SSH와 PAT 모두 사용 가능
 - 공개 저장소이므로 사내 주소, 비밀값은 넣지 않음. 주소는 `gitlab.example.com`, 미확정 값은 `⟨확인: 무엇을⟩`
 - 사내 값은 `tools/internal-values.json`(gitignore)에만 적고 `python tools/build_decks.py`로 `*_사내용.bento.html`을 만듦. 절차는 `internal-edit-guide.md`
 - deck에 `⟨확인⟩` 자리를 새로 넣거나 바꾸면 `python tools/list_checks.py --skeleton`으로 키를 확인해 `tools/internal-values.example.json`과 `internal-edit-guide.md` 표를 같이 고침
