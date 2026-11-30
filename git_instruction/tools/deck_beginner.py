@@ -74,7 +74,7 @@ def build():
 
     S.append(toc("toc", "초급 과정 구성", [
         ("01", "Git의 개념", "저장소, 커밋, 로컬과 원격", "sec1"),
-        ("02", "설치와 설정", "Git for Windows, SSH와 PAT, clone", "sec2"),
+        ("02", "설치와 설정", "Git 설치, SSH와 PAT, clone", "sec2"),
         ("03", "매일 쓰는 흐름", "status, add, commit, push, pull", "sec3"),
         ("04", ".gitignore", "올리지 않을 파일 지정", "sec4"),
         ("05", "기초 되돌리기", "restore, commit --amend", "sec5"),
@@ -149,32 +149,36 @@ def build():
     S.append(s)
 
     # ---------- 02 설치와 설정 ----------
-    S.append(section("sec2", "02", "설치와 설정", "Git for Windows 설치, 사용자 정보, GitLab 인증, clone",
+    S.append(section("sec2", "02", "설치와 설정", "Git 설치, 사용자 정보, GitLab 인증, clone",
                      "두 번째 절은 처음 한 번만 하는 준비입니다. 설치, 이름 등록, GitLab 인증, 저장소 받기 순서입니다."))
 
-    s = Slide("install", "Git for Windows 설치 화면은 대부분 기본값으로 넘기면 됩니다. 아래 네 화면만 확인하세요. 특히 HTTPS 화면에서 Windows 인증서 저장소를 고르면 사내 인증서 문제를 줄일 수 있습니다.")
-    s.page("Git for Windows 설치", "대부분 기본값, " + blue("아래 네 화면") + "만 확인")
-    s.table(X0, BODY_Y + 8, W, 400, [
-        ["설치 화면", "고를 항목", "이유"],
-        ["Choosing the default editor", "Use Visual Studio Code as Git's default editor", "커밋 메시지를 익숙한 편집기에서 작성 (VS Code를 먼저 설치해야 목록에 보임)"],
-        ["Adjusting the name of the initial branch", "Override: main", "새로 만드는(git init) 저장소의 첫 브랜치 이름. clone한 저장소는 원격 설정을 따름"],
-        ["Choosing HTTPS transport backend", "Use the native Windows Secure Channel library", "Windows 인증서 저장소 사용 (사내 인증서 오류 감소)"],
-        ["Configuring the line ending conversions", "Checkout Windows-style, commit Unix-style", "Windows와 Linux 사이 줄바꿈 차이 자동 처리"],
-    ], [3, 3.3, 4], 18)
-    s.text(X0, 580, W, 60, "설치 확인: 명령 프롬프트나 Git Bash에서 <b>git --version</b> 입력 후 버전 번호가 나오면 완료", 20, lh=1.4)
+    s = Slide("install", "Git 공식 사이트에서 설치 파일을 받아 설치합니다. 설치 화면의 선택지는 모두 기본값 그대로 Next를 누르면 됩니다. 설치가 끝나면 명령 프롬프트를 열고 git --version을 입력해 버전 번호가 나오는지 확인합니다.")
+    s.page("Git 설치", "공식 사이트에서 받아 " + blue("기본값으로 설치") + ", CMD에서 확인")
+    steps = [("1", "내려받기", "<b>git-scm.com</b> 접속<br>Downloads > Windows<br>설치 파일(.exe) 받기"),
+             ("2", "설치", "설치 파일 실행<br>모든 화면 기본값 그대로<br>Next > Install > Finish"),
+             ("3", "설치 확인", "명령 프롬프트(CMD) 열기<br>(시작 > cmd 입력 > Enter)<br>아래 명령 입력")]
+    cw = (W - 2 * 32) // 3
+    for i, (n, h, b) in enumerate(steps):
+        x = X0 + i * (cw + 32)
+        s.card(x, BODY_Y + 8, cw, 250, f"{n}. {h}", b, 20, dark=(i == 2), fx={"enter": "fade-up", "order": i})
+        if i < 2:
+            s.line(x + cw + 4, BODY_Y + 133, x + cw + 28, BODY_Y + 133, DARK, 2)
+    s.code(X0, 430, 640, 150, """C:\\Users\\gildong> git --version
+git version 2.xx.x.windows.x""", 20)
+    s.card(X0 + 672, 430, 480, 150, "확인 결과",
+           "- 버전 번호가 나오면 설치 완료<br>- 'git'은(는) 내부 또는 외부 명령... 이 나오면 CMD를 닫고 새로 열어 다시 입력", 18)
     S.append(s)
 
-    s = Slide("config", "커밋에는 작성자 이름과 이메일이 기록됩니다. GitLab 계정 이메일과 같게 넣어야 GitLab 화면에서 내 커밋으로 연결됩니다. --global은 이 PC의 모든 저장소에 적용한다는 뜻입니다.")
+    s = Slide("config", "명령 프롬프트를 열고 따옴표 안에 본인 이름과 회사 메일 주소를 넣어 입력합니다. 이름은 보통 메일 주소의 @ 앞 아이디를 씁니다. 커밋에는 이 이름과 이메일이 기록됩니다. GitLab 계정 이메일과 같게 넣어야 GitLab 화면에서 내 커밋으로 연결됩니다. --global은 이 PC의 모든 저장소에 적용한다는 뜻입니다. 나머지 설정은 바꾸지 않고 기본값으로 둡니다.")
     s.page("최초 설정: 사용자 정보", "커밋에 남는 이름과 이메일은 " + blue("GitLab 계정과 동일") + "하게")
-    s.code(X0, BODY_Y + 8, 680, 300, """git config --global user.name "홍길동"
-git config --global user.email "gildong@company.com"
-git config --global core.autocrlf true
-git config --global init.defaultBranch main
+    s.code(X0, BODY_Y + 8, 680, 300, """# 명령 프롬프트(CMD)에서 입력
+git config --global user.name "gildong.hong"
+git config --global user.email "gildong.hong@company.com"
 
 # 확인
 git config --global --list""", 20)
-    s.card(X0 + 712, BODY_Y + 8, 440, 300, "각 줄의 의미",
-           "<b>user.name</b>: 커밋 작성자 표시 이름<br><b>user.email</b>: GitLab 계정 이메일<br><b>core.autocrlf</b>: 줄바꿈 변환 (.gitattributes 우선)<br><b>init.defaultBranch</b>: 새 저장소 첫 브랜치<br><b>--global</b>: 이 Windows 사용자 전체", 19)
+    s.card(X0 + 712, BODY_Y + 8, 440, 300, "내 값으로 바꿀 부분",
+           "<b>user.name</b>: 메일 주소의 @ 앞 아이디<br><b>user.email</b>: 본인 회사 메일 주소<br>따옴표 안만 내 값으로 바꿔 입력<br><b>--global</b>: 이 PC의 모든 저장소에 적용<br><br>그 외 설정은 기본값 그대로 사용", 19)
     s.rect(X0, 480, W, 150, MIST, "none", 0, 8)
     s.text(X0 + 24, 494, W - 48, 130, "<b>주의</b><br>- user.email은 GitLab 계정에 등록, 확인된 이메일 사용 (다르면 GitLab 화면에서 작성자 연결 안 됨)<br>- 이름, 이메일은 커밋에 남는 표시일 뿐, 서버 접속 인증은 다음 장의 SSH 또는 PAT", 20, lh=1.5)
     S.append(s)
@@ -192,20 +196,21 @@ git config --global --list""", 20)
     s.text(X0, 600, W, 50, "이 자료의 저장소 주소는 모두 사내 GitLab <code>gitlab.example.com</code> 기준", 19)
     S.append(s)
 
-    s = Slide("ssh", "SSH 키는 PC마다 한 번 만듭니다. 비밀키는 PC에 두고, .pub로 끝나는 공개키만 GitLab에 붙여 넣습니다. 마지막 ssh -T 명령으로 Welcome 문구가 나오면 성공입니다.")
+    s = Slide("ssh", "SSH 키는 PC마다 한 번 만듭니다. ssh-keygen을 실행하면 저장 위치와 암호를 묻는데, 특별한 이유가 없으면 Enter만 세 번 눌러 기본값으로 넘깁니다. 키는 C 드라이브 사용자 폴더 아래 .ssh 폴더에 두 파일로 생깁니다. 비밀키는 PC에 두고, .pub로 끝나는 공개키만 GitLab에 붙여 넣습니다. 마지막 ssh -T 명령으로 Welcome 문구가 나오면 성공입니다.")
     s.page("SSH 키 설정", "PC에는 " + blue("비밀키") + ", GitLab에는 " + blue("공개키(.pub)") + "만")
-    steps = [("1", "키 생성 (Git Bash)", 'ssh-keygen -t ed25519 -C "gildong@company.com"\n# 저장 위치는 Enter, 암호(passphrase) 설정 권장\n# 이미 키가 있어 덮어쓸지 물으면 n'),
-             ("2", "공개키 복사", "cat ~/.ssh/id_ed25519.pub\n# ssh-ed25519 AAAA... 로 시작하는 한 줄 전체 복사"),
-             ("3", "GitLab에 등록", "프로필 > Edit profile > (Access >) SSH keys\n> Add new key > 붙여 넣기, 만료일 확인 > Add key"),
-             ("4", "연결 확인", "ssh -T git@gitlab.example.com\n# 첫 접속의 지문(fingerprint) 질문: 안내받은 값과 같으면 yes\n# Welcome to GitLab, @gildong! 나오면 성공")]
-    for i, (n, h, c) in enumerate(steps):
-        y = BODY_Y + 8 + i * 128
-        s.dot(X0 + 24, y + 40, 44, BLUE)
-        s.text(X0 + 2, y + 18, 44, 44, n, 22, True, WHITE, align="center", valign="middle")
-        s.text(X0 + 64, y + 22, 300, 40, h, 22, True)
-        s.code(X0 + 380, y, W - 380, 112, c, 18, fx={"enter": "fade-up", "order": i})
+    steps = [("1", "키 생성 (CMD)", 'ssh-keygen -t ed25519 -C "gildong.hong@company.com"\n# 저장 위치 질문: Enter (기본 위치)\n# 암호(passphrase) 질문 두 번: Enter, Enter (특별한 이유 없으면 비워 둠)\n# 이미 키가 있어 덮어쓸지 물으면 n', 132),
+             ("2", "저장 위치", "C:\\Users\\[본인사번]\\.ssh\\\n  id_ed25519       ← 비밀키 (PC에만, 공유 금지)\n  id_ed25519.pub   ← 공개키 (GitLab에 등록)", 108),
+             ("3", "공개키 복사, 등록", "type C:\\Users\\[본인사번]\\.ssh\\id_ed25519.pub\n# ssh-ed25519 AAAA... 한 줄 전체 복사\n# 프로필 > Edit profile > SSH keys > Add new key > 붙여 넣기", 108),
+             ("4", "연결 확인", "ssh -T git@gitlab.example.com\n# 처음 접속할 때 계속할지 물으면 yes\n# Welcome to GitLab, @gildong.hong! 나오면 성공", 108)]
+    y = BODY_Y + 4
+    for i, (n, h, c, hh) in enumerate(steps):
+        s.dot(X0 + 24, y + 36, 44, BLUE)
+        s.text(X0 + 2, y + 14, 44, 44, n, 22, True, WHITE, align="center", valign="middle")
+        s.text(X0 + 64, y + 18, 300, 40, h, 22, True)
+        s.code(X0 + 360, y, W - 360, hh, c, 17, fx={"enter": "fade-up", "order": i})
         if i < 3:
-            s.line(X0 + 24, y + 64, X0 + 24, y + 144, GRAY, 2, False)
+            s.line(X0 + 24, y + 60, X0 + 24, y + hh + 14, GRAY, 2, False)
+        y += hh + 12
     S.append(s)
 
     s = Slide("pat", "PAT는 GitLab 화면에서 발급합니다. 저장소 읽기, 쓰기 권한 두 개만 주고 만료일을 정합니다. 토큰은 발급 화면에서 한 번만 보이니 바로 복사해 두세요. 첫 push 때 비밀번호 자리에 넣으면 Windows가 기억합니다.")
@@ -213,7 +218,7 @@ git config --global --list""", 20)
     s.card(X0, BODY_Y + 8, 560, 330, "발급 (GitLab 화면)",
            "1. 프로필 > Edit profile > (Access >) Personal access tokens<br>2. Add new token<br>3. 이름, 만료일 입력<br>4. 권한: clone만 <b>read_repository</b>, push까지 <b>write_repository</b><br>5. 만든 뒤 토큰 바로 복사 (다시 볼 수 없음)", 20)
     s.card(X0 + 592, BODY_Y + 8, 560, 330, "사용 (첫 clone 또는 push)",
-           "1. https 주소로 clone<br>2. 로그인 창이 뜨면<br>&nbsp;&nbsp;&nbsp;사용자 이름: GitLab 아이디<br>&nbsp;&nbsp;&nbsp;비밀번호: <b>발급한 토큰</b><br>3. Git for Windows 기본 Git Credential Manager가 저장 (설정에 따라 다름)", 20)
+           "1. https 주소로 clone<br>2. 로그인 창이 뜨면<br>&nbsp;&nbsp;&nbsp;사용자 이름: GitLab 아이디<br>&nbsp;&nbsp;&nbsp;비밀번호: <b>발급한 토큰</b><br>3. Git 설치 때 함께 들어간 Git Credential Manager가 저장 (설정에 따라 다름)", 20)
     s.rect(X0, 512, W, 128, INK, r=8)
     s.text(X0 + 24, 526, W - 48, 100, "토큰이 노출되면 즉시 GitLab에서 Revoke 후 재발급<br>만료되면 Windows 자격 증명 관리자에서 git:https://gitlab... 항목 삭제 후 새 토큰 입력", 20, color=WHITE, lh=1.6)
     S.append(s)
@@ -243,7 +248,6 @@ git status""", 20)
     s.page("연결이 안 될 때", "오류 문구로 원인을 좁힘: SSH는 " + blue("키") + ", HTTPS는 " + blue("저장된 자격 증명과 토큰"))
     s.table(X0, BODY_Y + 8, W, 400, [
         ["오류, 상황", "먼저 볼 것", "해결"],
-        ["처음 접속 시 지문(fingerprint) 질문", "안내받은 GitLab 지문과 같은지", "같을 때만 yes"],
         ["Permission denied (publickey)", "<code>git remote -v</code> 주소가 git@ 인지, 등록한 공개키", "<code>ssh -T</code>로 확인, 공개키 다시 등록"],
         ["HTTPS Authentication failed", "Windows 자격 증명 관리자에 남은 옛 정보", "git:https://... 항목 삭제 후 새 PAT 입력"],
         ["토큰 만료, 권한 부족", "PAT 만료일, read/write_repository 권한", "새 토큰 발급"],
@@ -265,8 +269,8 @@ git status""", 20)
     s = Slide("status", "git status는 지금 상태를 알려 주는 명령입니다. 출력 예시는 설명을 위해 힌트 일부를 줄였습니다. GitLab과의 비교는 마지막으로 fetch 한 시점 기준이라, 최신으로 확인하려면 git fetch 후 다시 봅니다. 무엇을 하기 전에 status 부터 보는 습관을 들이면 실수가 크게 줄어듭니다. 출력은 세 덩어리로 나눠 읽습니다.")
     s.page("git status 읽는 법", "명령 전후로 " + blue("git status") + " 확인이 실수를 줄이는 첫 습관")
     s.code(X0, BODY_Y + 8, 640, 500, """$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
+On branch master
+Your branch is up to date with 'origin/master'.
 
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
@@ -328,8 +332,9 @@ git push""", 19)
 
 Refs #42""", 18)
     s.text(X0 + 712, BODY_Y + 356, 440, 30, "제목, 빈 줄, 본문, 이슈 번호 순서", 16, color=SUB, align="center")
-    s.card(X0, 540, W, 110, "규칙",
-           "- 제목은 50자 안쪽, 마침표 없음&nbsp;&nbsp;&nbsp;- 한 커밋에 한 가지 변경&nbsp;&nbsp;&nbsp;- 팀 규칙은 00-team-rules.md 참고", 19)
+    s.card(X0, 548, W, 124, "많이 쓰는 규칙",
+           "- 제목은 50자 안쪽, 끝에 마침표 없음&nbsp;&nbsp;&nbsp;- 한 커밋에 한 가지 변경 (오타 수정과 기능 추가는 따로)<br>"
+           "- 무엇을 했는지 동작 중심으로 (수정, 작업 같은 말만 쓰지 않음)&nbsp;&nbsp;&nbsp;- 관련 이슈가 있으면 번호 적기 (Refs #42)", 18)
     S.append(s)
 
     s = Slide("windows", "Windows에서 처음 Git을 쓰면 자주 보는 현상입니다. 대부분 파일이 잘못된 것이 아니라 표시나 설정 문제입니다. 특히 모든 줄이 바뀐 것으로 보이면 줄바꿈 문제이니 내용을 고치기 전에 확인합니다.")
@@ -493,7 +498,7 @@ __pycache__/
     s.page("GitHub Desktop으로 GitLab 쓰기", "clone은 " + blue("URL 탭") + ", 비밀번호 자리에는 " + blue("PAT"))
     steps = [("1", "clone", "File > Clone repository > <b>URL</b> 탭<br>https 주소 붙여 넣기 > Clone<br>아이디, 비밀번호 창이 뜨면 비밀번호에 PAT"),
              ("2", "변경 고르기", "왼쪽 Changes 탭에서<br>올릴 파일만 체크 (= git add)"),
-             ("3", "커밋", "왼쪽 아래 Summary에 메시지<br>Commit to main 버튼 (= git commit)"),
+             ("3", "커밋", "왼쪽 아래 Summary에 메시지<br>Commit to master 버튼 (= git commit)"),
              ("4", "올리기, 받기", "Push origin (= git push)<br>Fetch origin (= git fetch, 확인만)<br>Pull origin (= git pull)")]
     cw = (W - 3 * 24) // 4
     for i, (n, h, b) in enumerate(steps):
@@ -524,8 +529,8 @@ __pycache__/
     s = Slide("next", "초급은 여기까지입니다. 혼자 쓰는 데 익숙해지면 중급 과정에서 브랜치와 Merge Request로 팀과 협업하는 방법을 다룹니다.")
     s.page("다음 단계: 중급 과정", "혼자 쓰기에서 " + blue("팀과 함께 쓰기") + "로")
     cw = (W - 64) // 3
-    for i, (h, b) in enumerate([("브랜치", "main을 건드리지 않고<br>내 작업 공간 따로 만들기"),
-                                ("Merge Request", "GitLab에서 리뷰 받고<br>main에 합치기"),
+    for i, (h, b) in enumerate([("브랜치", "master를 건드리지 않고<br>내 작업 공간 따로 만들기"),
+                                ("Merge Request", "GitLab에서 리뷰 받고<br>master에 합치기"),
                                 ("충돌 해결", "같은 줄을 둘이 고쳤을 때<br>합치는 방법")]):
         s.card(X0 + i * (cw + 32), 230, cw, 240, h, b, 20, dark=(i == 1))
     s.text(X0, 520, W, 60, "실습 과제: 개인 연습 저장소를 만들어 clone, 수정, commit, push를 다섯 번 반복", 22, True, align="center")
