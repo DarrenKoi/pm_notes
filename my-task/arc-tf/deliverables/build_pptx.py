@@ -5,7 +5,8 @@
     python my-task/arc-tf/deliverables/build_pptx.py boss     # team | boss | exec | map 중 하나
 
   boss  담당 임원 보고 (arc-tf-proposal-rev2.pptx, 이전 보고본 arc-tf-proposal.pptx 는 보존): 01 기획안 요약 (왜 해야 하는가부터) + 핵심 개발 방향 1장 (exec와 같은 합본)
-        본 장표 10장(왜 해야 하는가, 왜 TF인가 추가) + 별첨 2장(연도별 대상 장비, 단계별 목표와 업무 전환 효과)
+        본 장표 15장(피드백 8건의 답변을 모두 본 장표에서 답함) + 별첨 3장(각자 추진의 한계, 정량 효과 산출 근거, 확정 예정 사항).
+        rev2 에서만 바뀌는 제목, 문구, 메모 줄은 REV2 플래그로 가른다 (2026-12-01 카운슬)
   team  팀원용 (arc-tf-team-full.pptx): boss deck + 업무 전략 1, 2, 공통 플랫폼 구조, 기술 설계(07) 상세 5장
         + BP사 협업 검토, 현업 엔지니어의 참여 방법, 확장성 근거
   map   피드백 검토 (arc-tf-feedback-map.pptx): 표지 + 피드백 내용 + 피드백별 답변, 검토, 논의 9장 + 추가 논의 사항.
@@ -158,6 +159,7 @@ def message(s, msg, label=None):
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 
+REV2 = False  # build("boss") 가 켠다: rev2(담당 임원 보고본)에서만 제목, 문구, 메모 줄을 바꾸는 자리에 쓴다 (2026-12-01 카운슬)
 TITLE = None  # answer() 가 넣어 두면 다음 slide() 한 번의 제목을 이것으로 바꾼다
 
 
@@ -485,7 +487,7 @@ def s_kanban():  # 일정 칸반
         y += lh + Inches(0.06)
     text(s, M, y + Inches(0.04), W - 2 * M, Inches(0.85),
          [[("6월 목표  ", {"bold": True, "color": BLUE})] + runs_of("장비군별 목표 달성, 공통 플랫폼 베타 배포 (1차 장비군 PC에서 무장애 운영)"),
-          [("12월 목표  ", {"bold": True, "color": BLUE})] + runs_of("단위 작업 목록 중 Agent가 엔지니어 개입 없이 수행에 성공한 비율 **<X>%**, 2차 장비군 합류"),
+          [("12월 목표  ", {"bold": True, "color": BLUE})] + runs_of("단위 작업 목록 중 Agent가 엔지니어 개입 없이 수행에 성공한 비율" + (" (목표값 확정 예정)" if REV2 else " **<X>%**") + ", 2차 장비군 합류"),
           [("2028 진입  ", {"bold": True, "color": BLUE})] + runs_of("12월 목표 달성과 화면 입력 안전 기준 충족")],
          size=12, color=SUB, spacing=1.0, gap=0.3)
 
@@ -503,6 +505,9 @@ def s_safety():  # 안전과 리스크
                 "RCS, Radmin을 SecureVDI를 통하지 않고 바로 사용할 수 있는지 __정책 확인__",
                 "CD-SEM은 SecureVDI를 통하지 않고 사용 중"],
             h=Inches(3.65), size=14)
+    if REV2:  # BP사 협업 검토, 확장성 장의 답변이 리스크에 더하는 것
+        note_line(s, Inches(5.95), "협업 보안", "RCS 업체 협업 시 장비 화면과 녹화 영상 접근은 **보안 절차** 적용", size=13)
+        note_line(s, Inches(6.33), "확장 시", "공정 Recipe 오류는 Wafer에 직접 영향, 승인, 즉시 중단, 허용 조작 기준을 __공정 장비용으로 따로 검토__", size=13)
 
 def s_decision():  # 결정 필요 사항
     s = slide("결정 필요 사항",
@@ -516,6 +521,10 @@ def s_decision():  # 결정 필요 사항
                 "2027-01 전: 공통 프로젝트를 위한 **HCP 환경 및 자원** (현 H200 2장, 2027 하반기 4장 이상 확보)",
                 "2027-01 전: **RCS 녹화 스토리지 접근** 여부 확인, 영상 적재를 위한 **별도 스토리지 DB** 확보"],
             h=Inches(3.4), size=16, arrow=False)
+    if REV2:  # 판정 시점은 승인의 위험을 줄이는 장치, R&D DMI 합의는 조직도 승인의 전제
+        note_line(s, Inches(5.65), "단계 판정", "**2027-06, 2027-12**에 성공 기준으로 판정, 미달 시 __보완, 축소, 중단__ 가운데 하나를 월간 보고에서 승인", size=13)
+        note_line(s, Inches(6.0), "승인 전 확인", "<확인: 장비군 담당 6명 참여에 대한 R&D DMI 합의 절차와 상태>", size=13)
+        note_line(s, Inches(6.35), "확정 예정", "2차 장비군명, 성공 기준 목표값, RCS 업체 협업 범위 등은 별첨(확정 예정 사항)", size=13)
 
 # ---------- 공통 플랫폼 구조 (07 기술 설계 요약) ----------
 def flow(s, items, y, h=Inches(1.1), fills=None, head_size=15, body_size=11):
@@ -673,21 +682,26 @@ def s_exec_roadmap(second_line=False):  # second_line=True(rev2 본 장표): 연
          head_size=20, body_size=15)
     rows = [("시기", "주요 내용", "목표"),
             ("2027 상반기", "1차 장비군 평가와 Pilot 운영, 엔지니어 Recipe 작업 녹화 DB 구축", "1차 장비군 목표 달성, 플랫폼 베타 배포"),
-            ("2027 하반기", "2차 장비군 Weekly 미팅 합류, workflow 구현 및 자동화 테스트", "단위 작업 Agent 수행 성공 비율 <X>%"),
-            ("2028", "보조: 엔지니어 앞에서 반복 입력 대행", "Agent 개입 범위 <N>배, 셋업 시간 <확인>% 단축"),
+            ("2027 하반기", "2차 장비군 Weekly 미팅 합류, workflow 구현 및 자동화 테스트", "단위 작업 Agent 수행 성공 비율" if REV2 else "단위 작업 Agent 수행 성공 비율 <X>%"),
+            ("2028", "보조: 엔지니어 앞에서 반복 입력 대행", "Agent 개입 범위 확대, 셋업 시간 단축 (목표값 2027-07 확정)" if REV2 else "Agent 개입 범위 <N>배, 셋업 시간 <확인>% 단축"),
             ("2029", "자율: Agent가 셋업 진행", "1차 장비군 ARC 적용 비율 90% 이상")]
     table(s, rows, M, COL_Y + fh + Inches(0.14), [Inches(1.9), Inches(6.0), Emu(W - 2 * M - Inches(7.9))], size=14, row_h=Inches(0.45),
           bold_col0=True, border=True, col0_color=INK)
     if second_line:
         note_line(s, Inches(5.95), "2차 장비군", "2026-12 지정, **2027-07 합류**. 순서 기준은 월 의뢰 건수, 건당 셋업 시간, 1차 장비군과 접속 경로가 비슷한 정도", size=13)
-    note_line(s, Inches(6.25 if second_line else 6.2), "확장성", "**화면만으로 조작**(API 불필요), 장비별 코드 없이 장비군을 추가하는 구조로 설계. __2차 장비군 합류 결과(2027-12 확인)로 검증__ 후 공정 장비 확장 검토", size=13)
+    if REV2:  # 2차 장비군, 확장성은 연도별 대상 장비, 확장성 장에서 답함. 성공 기준은 다음 장
+        note_line(s, Inches(6.2), "판정", "2027-06, 2027-12에 성공 기준으로 판정 (다음 장). 2차 장비군과 공정 장비 확장은 연도별 대상 장비, 확장성 장", size=13)
+    else:
+        note_line(s, Inches(6.25 if second_line else 6.2), "확장성", "**화면만으로 조작**(API 불필요), 장비별 코드 없이 장비군을 추가하는 구조로 설계. __2차 장비군 합류 결과(2027-12 확인)로 검증__ 후 공정 장비 확장 검토", size=13)
     note_line(s, Inches(6.55), "측정", "ARC 적용 비율 = ARC 적용 Recipe 수 / 의뢰 Recipe 수 (장비군별 대상 Recipe 기준, 재작업 기준 충족 건만 집계)", size=13)
 
 
 # ---------- 팀장 피드백 반영 (2026-11-23): 01 기획안의 같은 이름 절을 요약 ----------
 def s_why():  # 왜 해야 하는가 (01 1장: 문제, 이 과제를 해야 하는 이유)
     # 2026-11-23 카운슬: 수치는 "2~3명분 (추정)" 한 번만. "하루 2~3건"은 30~60분과 범위를 맞춘 뒤에 넣는다
-    s = slide("왜 해야 하는가",
+    # rev2: 질문형 제목을 쓰지 않음. 추정 수치는 범위(Recipe 셋업 업무 기준)를 붙이고 강조하지 않음 (2026-12-01 카운슬)
+    s = slide("ARC TF 추진 필요성" if REV2 else "왜 해야 하는가",
+              "각자 추진 중인 ARC의 **중복을 없애고 노하우를 합쳐** **Recipe 업무 시간** 단축" if REV2 else
               "각자 추진 중인 ARC의 **중복을 없애고 노하우를 합쳐** **Recipe 업무 시간**을 줄여야 함")
     two_col(s, "지금의 문제", [
                 "**Recipe 셋업과 Tuning이 수작업**: 숙련 엔지니어가 원격 화면에서 __측정, 실패, 재조정을 반복__",
@@ -696,7 +710,8 @@ def s_why():  # 왜 해야 하는가 (01 1장: 문제, 이 과제를 해야 하�
                 "**의뢰가 늘면 셋업 인력도 같이 늘어야 함**: Data 분석, 고도화된 장비 관리에 __쓸 시간이 없음__"],
             "ARC TF로 얻는 것", [
                 "**중복 제거, 노하우 통합**: 공통 플랫폼 하나로 공동 대응, 셋업 방식을 __회사 지식 DB로 축적__",
-                "**Recipe 업무 단축**: 반자동 단계에서 __1명이 2~3명분__ 처리 (추정), 줄인 시간은 Data 분석과 장비 관리 고도화로 전환",
+                ("**Recipe 업무 단축**: 반자동 단계에서 Recipe 셋업 업무 기준 1명이 2~3명분 처리 (추정), 줄인 시간은 Data 분석과 장비 관리 고도화로 전환" if REV2 else
+                 "**Recipe 업무 단축**: 반자동 단계에서 __1명이 2~3명분__ 처리 (추정), 줄인 시간은 Data 분석과 장비 관리 고도화로 전환"),
                 "**지금 시작해야 함**: 숙련 엔지니어의 작업 녹화와 판단 근거(절차, 결정 지점)를 __지금부터 쌓아야__ 2028 보조 단계에 쓸 수 있음",
                 "**단계 판정**: 2027-06 장비군별 목표와 플랫폼 베타, 2027-12 단위 작업 성공 비율로 __보완, 축소, 중단__ 판단"],
             h=Inches(3.95), size=14, before=True)
@@ -704,15 +719,19 @@ def s_why():  # 왜 해야 하는가 (01 1장: 문제, 이 과제를 해야 하�
 
 
 def s_why_tf():  # 추진 방식 비교 (01 5장: 추진 방식 비교, BP사 협업 검토)
-    s = slide("추진 방식 비교: 왜 TF인가",
+    s = slide("추진 방식 비교" if REV2 else "추진 방식 비교: 왜 TF인가",
               "**추진 동력**, **현업 과제 인정**, **두 조직을 잇는 보고 라인**을 위해 TF 필요")
     rows = [("추진 방식", "장점", "한계"),
             ("장비군별 각자 추진 (현재)", "승인 절차 불필요", "화면 조작, 모델 운영, 녹화분 확보를 장비군마다 반복 개발. 노하우 공유 안 됨. 개발 가능한 담당자가 있는 장비군만 진행"),
             ("AX 파트 과제 + 현업 협조 요청", "조직 변경 없음", "현업이 투자한 시간을 인정받지 못함. 본인 과제에 없어 참여 동력 없음"),
             ("BP사 위탁", "내부 인력 부담 감소", "BP사가 장비 API나 DB를 새로 열어 줘야 가능. BP사가 움직일 인센티브 없음 (ARC는 화면 조작 방식이라 API 없이 진행)"),
             ("ARC TF (제안)", "추진 동력, 현업 과제 인정, 두 조직 보고 라인", "2027-12에 2028 운영 형태 판단")]
-    table(s, rows, M, COL_Y, [Inches(3.1), Inches(3.3), Emu(W - 2 * M - Inches(6.4))], size=13, row_h=Inches(0.52),
+    table(s, rows, M, COL_Y, [Inches(3.1), Inches(3.3), Emu(W - 2 * M - Inches(6.4))], size=13, row_h=Inches(0.62 if REV2 else 0.52),
           bold_col0=True, shade=lambda r: r[0].startswith("ARC TF"), border=True)
+    if REV2:  # BP 협업은 다음 장(BP사 협업 검토)에서 답함. R&D DMI 합의는 조직도 승인의 전제라 결정 필요 사항에도 적음
+        note_line(s, Inches(5.6), "TF 운영", "2027-01~12 운영, 참여 시간은 탄력적으로 운영, 현업 엔지니어의 TF 참여를 __본인 과제로 인정__", size=13)
+        note_line(s, Inches(6.1), "R&D DMI 합의", "<확인: 장비군 담당 6명 참여에 대한 R&D DMI 합의 절차와 상태>", size=13)
+        return
     note_line(s, Inches(5.45), "BP 협업", "**RCS 업체**와는 __녹화 DB 접근 경로__ 협업 검토", size=13)
     note_line(s, Inches(5.83), "TF 운영", "2027-01~12 운영, 참여 시간은 탄력적으로 운영, 현업 엔지니어의 TF 참여를 __본인 과제로 인정__", size=13)
     note_line(s, Inches(6.21), "R&D DMI 합의", "<확인: 장비군 담당 6명 참여에 대한 R&D DMI 합의 상태>", size=13)
@@ -736,6 +755,8 @@ def s_bp():  # BP사 협업 검토 상세 (team)
         runs_of("2. 셋업 노하우와 PoC 자산은 __사내에 남겨야 하는 자산__"),
         runs_of("3. 장비 화면과 녹화 영상에 외부 인력이 접근하려면 **보안 절차** 필요")],
         size=14, gap=0.3)
+    if REV2:
+        note_line(s, Inches(6.35), "협업 범위", "RCS 업체와의 협업 범위는 __녹화 DB 접근 경로 확인__ 결과로 확정 (별첨: 확정 예정 사항)", size=13)
 
 
 def s_engineer_role():  # 현업 엔지니어의 참여 방법 (team, 01 6장)
@@ -750,11 +771,26 @@ def s_engineer_role():  # 현업 엔지니어의 참여 방법 (team, 01 6장)
     table(s, rows, M, COL_Y, [Inches(3.0), Inches(6.9), Emu(W - 2 * M - Inches(9.9))], size=14, row_h=Inches(0.48),
           bold_col0=True, border=True)
     note_line(s, Inches(5.25), "비유", "후임에게 **인수인계서**를 쓰는 일과 같음. 코드 작성은 개발 인력이 맡음", size=13)
-    note_line(s, Inches(5.65), "검증", "2026-12 시범: 개발, AI에 익숙하지 않은 엔지니어가 녹화 1건을 라벨링, __소요 시간과 수정률 측정__ <확인>", size=13)
+    note_line(s, Inches(5.65), "검증", "2026-12 시범: 개발, AI에 익숙하지 않은 엔지니어가 녹화 1건을 라벨링, __소요 시간과 수정률 측정__ " + ("<확인: 대상 엔지니어와 녹화 건>" if REV2 else "<확인>"), size=13)
     note_line(s, Inches(6.05), "지원", "별도 교육 과정 없이 **Weekly 미팅**에서 개발 노하우 공유", size=13)
 
 
 def s_equip(backup=False):  # 연도별 대상 장비 (01 4장). backup=True 는 rev2 의 별첨
+    if REV2:  # 2026-12-01 카운슬: 같은 문구가 되풀이되는 1차 3행을 한 행으로 묶어 본 장표에 둠. 90% 는 목표라고 적고 강조하지 않음
+        s = slide("연도별 대상 장비",
+                  "1차 장비군은 2029 ARC 적용 90% 이상 목표, 2차 장비군은 **2027 하반기 합류 후 목표 확정**")
+        rows = [("장비군", "2027 상반기", "2027 하반기", "2028", "2029"),
+                ("1차: CD-SEM, Thickness, Inspection",
+                 "CD-SEM: Align Fail 자동 대응 Agent 현장 배치\nThickness: Film 10 layer 이하 의뢰건 90% 이상 자동화\nInspection: Optical Inspection 장비군 전체로 ARC 확장",
+                 "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상 (목표)"),
+                ("2차: <확인: 장비군명>", "인터뷰, Workflow 조사, 작업 녹화", "7월 Weekly 미팅 합류, Workflow 구현과 자동화 테스트", "합류 후 확정", "합류 후 확정"),
+                ("공정 장비 (확장 검토)", "없음", "2차 합류 결과로 확장 구조 검증 (12월 확인)", "검증 결과를 본 뒤 검토", "검증 결과를 본 뒤 검토")]
+        table(s, rows, M, COL_Y, [Inches(2.4), Inches(4.0), Inches(2.6), Inches(1.6), Emu(W - 2 * M - Inches(10.6))], size=12,
+              row_h=Inches(0.8), bold_col0=True, border=True, col0_color=INK)
+        note_line(s, Inches(5.5), "2차 순서 기준", "월 의뢰 건수, 건당 셋업 시간, 1차 장비군과 접속 경로가 비슷한 정도", size=13)
+        note_line(s, Inches(5.9), "2차 명단", "2026-12에 1차와 함께 지정, 목표는 합류 후 기준선 측정(2027-08)으로 확정", size=13)
+        note_line(s, Inches(6.3), "2029 목표", "ARC 적용 90% 이상은 지향점, 2028~2029 목표 수치는 기준선 측정 후 __2027-07 확정__", size=13)
+        return
     s = slide(("별첨: " if backup else "") + "연도별 대상 장비",
               "1차 장비군은 **2029 ARC 적용 90% 이상**, 2차 장비군은 **2027 하반기 합류** 후 목표 확정")
     rows = [("장비군", "2027 상반기", "2027 하반기", "2028", "2029"),
@@ -785,6 +821,30 @@ def s_effect(backup=False):  # 단계별 목표와 업무 전환 효과 (01 4장
     note_line(s, Inches(6.39), "전환 업무", "확보한 시간은 **Data 분석, 고도화된 장비 관리**, 더 많은 Recipe 의뢰 대응에 사용", size=13)
 
 
+def s_stage():  # rev2 본 장표: 단계별 성공 기준과 업무 전환 효과 (s_goals 의 성공 기준 + s_effect 의 업무 전환 효과, 2026-12-01 카운슬)
+    # 빈칸 규칙: TF 가 운영하며 정할 값은 <X>% 대신 지표 이름과 확정 시점. 환산 수치(건수, 시간)는 별첨에만 둠
+    s = slide("단계별 성공 기준과 업무 전환 효과",
+              "단계마다 성공 기준을 두고 **2027-06, 2027-12에 판정**, 업무 전환 효과는 **2028 보조 단계**부터")
+    rows = [("시기", "푸는 문제", "성공 기준과 판정", "업무 전환 효과"),
+            ("2027 상반기", "단순, 반복 의뢰의 Recipe를 손으로 셋업",
+             "CD-SEM 제안 적중률과 재측정 성공률, Thickness 자동화 비율 90% 이상, Inspection DRB 적용 디바이스 비율 (목표값 2027-01 말 확정). 2027-06 판정",
+             "1차 장비군 목표 3건 달성, 플랫폼 베타, 기준선 측정"),
+            ("2027 하반기", "셋업 노하우가 개인에게만 있음",
+             "단위 작업 목록 가운데 Agent가 엔지니어 개입 없이 성공한 비율 (같은 작업 반복 성공 기준). 2027-12 판정",
+             "시간 절감 없음, 투입 단계 (라벨링, 검토). 절차서와 Recipe 셋업 지식 DB 확보"),
+            ("2028 보조", "반복 입력 때문에 엔지니어가 화면 앞에 묶임",
+             "Agent 개입 범위(Agent 진행 단계 / 전체 셋업 단계), 셋업 시간 단축 (목표값 2027-07 확정)",
+             "Recipe 셋업 업무 기준 1명이 2~3명분 처리 (추정). 확보한 시간은 Data 분석, 고도화된 장비 관리로 전환"),
+            ("2029 자율", "의뢰가 늘면 셋업 인력도 같이 늘어야 함",
+             "ARC 적용 비율(ARC 적용 Recipe 수 / 의뢰 Recipe 수) 1차 장비군 90% 이상 (목표)",
+             "Agent가 셋업 진행, 시간 효과는 2027-07 확정")]
+    table(s, rows, M, COL_Y, [Inches(1.5), Inches(2.9), Inches(4.4), Emu(W - 2 * M - Inches(8.8))], size=12,
+          row_h=Inches(0.68), bold_col0=True, border=True, col0_color=INK)
+    note_line(s, Inches(5.6), "미달 시", "판정 시점마다 **보완, 축소, 중단** 가운데 하나를 정해 월간 보고에서 승인", size=13)
+    note_line(s, Inches(5.97), "순효과", "2027은 투입 단계라 순효과는 2028부터. 기준선(2027-02)의 수작업 시간에서 Agent 실행 로그의 개입, 검토 시간을 빼서 산정", size=13)
+    note_line(s, Inches(6.34), "산출 근거", "건수, 시간 환산은 별첨(정량 효과 산출 근거). 플랫폼 실행 로그로 자동 집계해 **월간 보고**", size=13)
+
+
 def s_extend():  # 확장성 근거 (team, 01 4장)
     s = slide("확장성: 공정 장비로 이어질 수 있는 근거",
               "확장되는 것은 **조작 엔진과 지식화 순서**, **2차 장비군 적용 결과**(2027-12 확인)가 첫 검증")
@@ -799,6 +859,8 @@ def s_extend():  # 확장성 근거 (team, 01 4장)
                 "**첫 검증 (2027-12)**: 2027-07에 합류한 2차 장비군이 장비별 코드 없이 공통 플랫폼에 올라가는지 확인",
                 "검증 뒤 공정 장비 확장 검토. 승인, 즉시 중단, 허용 조작 기준은 __공정 장비용으로 따로 검토__"],
             h=Inches(3.9), size=14, arrow=False)
+    if REV2:
+        note_line(s, Inches(6.2), "검토 시점", "공정 장비 확장의 타당성 검토 시점 <확인: 2027-12 2차 장비군 검증 결과를 본 뒤 정하는 안>", size=13)
 
 
 # ---------- 피드백 검토 deck (map): 피드백 내용 → 피드백별 답변, 검토, 논의 → 추가 논의 사항 ----------
@@ -821,6 +883,22 @@ def s_feedback():
     note_line(s, Inches(6.5), "구성", "다음 장부터 피드백마다 **답변**(제목 아래 한 줄), **검토 내용**(본문), **논의**(맨 아래 줄) 순서", size=13)
 
 
+def s_pending():  # rev2 별첨: 확정 예정 사항 (s_discuss 의 논의 사항을 임원 보고본 표현으로, 2026-12-01 카운슬)
+    s = slide("별첨: 확정 예정 사항",
+              "**수치 근거**, **2차 장비군**, **R&D DMI 합의** 등 8건의 확정 방법")
+    rows = [("#", "확정할 사항", "확정 방법과 시점"),
+            ("1", "R&D DMI 합의: 장비군 담당 6명 참여 <확인: 절차와 상태>", "승인 전 확인. TF 구성과 본인 과제 인정 방법을 확정"),
+            ("2", "2차 장비군명 <확인>", "순서 기준으로 후보를 정해 2026-12에 1차 장비군과 함께 지정"),
+            ("3", "단계별 성공 기준의 목표값", "장비군별 판정 기준 2027-01 말, 2028~2029 목표 2027-07 확정 (기준선 측정 2027-02)"),
+            ("4", "\"하루 2~3건\"과 기존 경험치 \"레시피당 30~60분\"의 범위 차이 <확인>", "건당 대응 범위를 맞춘 뒤 건수, 시간 환산을 다시 계산"),
+            ("5", "1차 장비군 엔지니어 확인 (하루 처리 건수)", "확인 후 \"추정\"을 \"엔지니어 확인 기준\"으로 바꿈"),
+            ("6", "2026-12 시범 검증 (라벨링 소요 시간, 수정률) <확인: 대상 엔지니어와 녹화 건>", "결과로 현업 엔지니어의 참여 부담을 다시 판단"),
+            ("7", "RCS 업체 협업 범위 (녹화 DB 접근 경로)", "접근 경로 확인(R&D MI H/W 담당자) 결과로 협업 여부를 정함"),
+            ("8", "공정 장비 확장의 타당성 검토 시점 <확인>", "2027-12 2차 장비군 검증 결과를 본 뒤 검토")]
+    table(s, rows, M, COL_Y, [Inches(0.5), Inches(6.2), Emu(W - 2 * M - Inches(6.7))], size=13, row_h=Inches(0.48),
+          border=True, col0_color=INK)
+
+
 def s_discuss():
     s = slide("추가 논의가 필요한 사항",
               "답변을 확정하려면 **수치 근거**, **2차 장비군**, **R&D DMI 합의**의 확인이 필요")
@@ -838,7 +916,7 @@ def s_discuss():
 
 
 def s_tf_limits():  # 피드백 2: 각자 추진의 한계와 TF가 필요한 이유 (01 5장)
-    s = slide("장비군별 각자 추진의 한계와 TF가 필요한 이유",
+    s = slide(("별첨: " if REV2 else "") + "장비군별 각자 추진의 한계와 TF가 필요한 이유",
               "각자 추진은 **같은 개발을 장비군 수만큼 반복**, TF로 **동력, 현업 과제 인정, 보고 라인** 확보")
     two_col(s, "장비군별 각자 추진의 한계", [
                 "**같은 개발을 반복**: 화면 조작 엔진, 모델 서빙과 운영, 녹화분 확보, 안전 장치를 장비군마다 따로 만듦",
@@ -856,7 +934,8 @@ def s_tf_limits():  # 피드백 2: 각자 추진의 한계와 TF가 필요한 �
 
 
 def s_quant():  # 피드백 5: 정량 효과 (01 4장 "업무 전환 효과 (정량)"). 추정에서 계산한 값
-    s = slide("업무 전환 효과 (정량)",
+    s = slide("별첨: 정량 효과 산출 근거 (추정)" if REV2 else "업무 전환 효과 (정량)",
+              "처리 건수 증가와 시간 확보는 **같은 효과의 두 표현**, 합산하지 않음 (추정)" if REV2 else
               "반자동(2028) 단계에서 **엔지니어 1명이 2~3명분** 처리, **1명당 하루 4~5시간** 확보 (추정)")
     rows = [("절감분을 쓰는 곳", "현재", "반자동 (2028 보조 단계)", "계산"),
             ("처리 건수를 늘림", "1명 하루 2~3건", "1명 하루 4~9건", "2~3건의 2~3배"),
@@ -872,6 +951,8 @@ def s_quant():  # 피드백 5: 정량 효과 (01 4장 "업무 전환 효과 (정
             ("측정", "플랫폼 실행 로그로 자동 집계해 월간 보고. 수치는 __2027-07 확정__")]:
         note_line(s, y, label, body, size=13)
         y += Inches(0.37)
+    if REV2:
+        note_line(s, y, "확인 필요", "<확인: \"하루 2~3건\"과 기존 경험치 \"레시피당 30~60분\"의 범위 차이>. 1차 장비군 엔지니어에게 하루 처리 건수를 확인한 뒤 다시 계산", size=13)
 
 
 def s_goals():  # 피드백 4: 과정별 목표와 성공 기준 (01 4장 효과 지표와 측정 기준, 7장 장비군별 판정 지표)
@@ -941,9 +1022,12 @@ MAP = [lambda: s_cover("ARC TF 기획안 피드백 검토", "피드백 8건의 �
        answer(8, "안 할 수 없는 Sales Point는 무엇인가", s_why,
               "수치 근거는 \"1명이 2~3명분 (추정)\" 하나임. **기준선 측정(2027-02) 전에 쓸 근거**를 더 확보할지 논의"),
        s_discuss]
-# rev2 (2026-11-23 카운슬): 본 장표 10장 + 별첨 2장. 연도별 대상 장비, 단계별 목표와 업무 전환 효과는 별첨으로 내림
-BOSS = [s_cover, s_why, s_status, s_team, s_why_tf, lambda: s_platform(merged=True), lambda: s_exec_roadmap(second_line=True),
-        s_kanban, s_safety, s_decision, lambda: s_equip(backup=True), lambda: s_effect(backup=True)]  # 업무 전략 1, 2(s_assets, s_where)는 team deck에만 둠
+# rev2 (2026-12-01 카운슬): 본 장표 15장 + 별첨 3장. 피드백 8건의 답변을 모두 본 장표의 제목과 요약문에서 답한다.
+# 순서는 필요성, 방식 비교를 조직도 앞에 둠. 장표에는 "피드백 N", "팀장" 표현을 쓰지 않는다 (대응표는 feedback-response-map.md)
+# 2026-11-23 카운슬의 본 10장 + 별첨 2장 안은 대면 보고가 전제였고 확인되지 않아 뒤집음
+BOSS = [s_cover, s_why, s_status, s_why_tf, s_bp, s_team, lambda: s_platform(merged=True), s_engineer_role,
+        s_exec_roadmap, s_stage, s_equip, s_extend, s_kanban, s_safety, s_decision,
+        s_tf_limits, s_quant, s_pending]  # 업무 전략 1, 2(s_assets, s_where)는 team deck에만 둠
 TEAM = [s_cover, s_why, s_status, s_team, s_why_tf, s_bp, s_engineer_role, s_assets, s_where,
         lambda: s_platform(merged=True), s_offline, s_online, s_gates, s_eval, s_stack,
         s_exec_roadmap, s_equip, s_effect, s_extend, s_kanban, s_safety, s_decision, s_why_not_llm]
@@ -955,7 +1039,9 @@ DECKS = {"boss": ("arc-tf-proposal-rev2.pptx", BOSS), "team": ("arc-tf-team-full
 
 
 def build(target):
+    global REV2
     out_name, slides = DECKS[target]
+    REV2 = target == "boss"
     new_deck()
     for make in slides:
         make()
