@@ -35,15 +35,15 @@ note_kind: "명령어 요약"
 | 브랜치 만들고 이동 | `git switch -c feature/이름` |
 | 브랜치 이동 | `git switch 이름` |
 | 브랜치 목록 | `git branch -a` |
-| main 최신 내용 반영 | `git fetch origin` 후 `git merge origin/main` (또는 내 브랜치만 `git rebase origin/main`) |
+| master 최신 내용 반영 | `git fetch origin` 후 `git merge origin/master` (또는 내 브랜치만 `git rebase origin/master`) |
 | 충돌 해결 후 | `git add 파일`, `git merge --continue` (rebase 중이면 `git rebase --continue`, 취소는 `--abort`) |
 | rebase 그만두기 | `git rebase --abort` |
 | 하던 작업 치우기 | `git stash push -u -m "메모"` |
 | 치운 작업 꺼내기 | `git stash pop` (PowerShell에서 특정 항목은 `git stash apply 'stash@{1}'`) |
 | 이력 그래프 | `git log --oneline --graph --all` |
-| 브랜치가 바꾼 내용 (MR 기준) | `git diff origin/main...feature/이름` |
+| 브랜치가 바꾼 내용 (MR 기준) | `git diff origin/master...feature/이름` |
 | 줄별 작성자 | `git blame -L 10,20 파일` |
-| 올린 커밋 취소 | `git revert 해시` (보호된 main이면 되돌리기 브랜치에서 실행 후 MR) |
+| 올린 커밋 취소 | `git revert 해시` (보호된 master이면 되돌리기 브랜치에서 실행 후 MR) |
 | 올리기 전 커밋 취소 | `git reset HEAD~1` (`--hard`는 대상 커밋 내용으로 덮어씀, 주의) |
 | 태그 | `git tag -a v1.0.0 커밋해시 -m "설명"`, `git push origin v1.0.0` |
 | 지워진 원격 브랜치 정리 | `git fetch --prune` |
@@ -52,8 +52,8 @@ note_kind: "명령어 요약"
 
 | 하고 싶은 일 | 명령 |
 |---|---|
-| 커밋 정리 | `git branch backup-before-rebase` 후 `git rebase -i origin/main` (pick, reword, squash, fixup, drop) |
-| 정리용 커밋 표시 | `git commit --fixup 해시`, `git rebase -i --autosquash main` |
+| 커밋 정리 | `git branch backup-before-rebase` 후 `git rebase -i origin/master` (pick, reword, squash, fixup, drop) |
+| 정리용 커밋 표시 | `git commit --fixup 해시`, `git rebase -i --autosquash master` |
 | 정리 후 올리기 | `git push --force-with-lease` |
 | 커밋 하나 옮기기 | 작업 브랜치에서 `git cherry-pick -x 해시` 후 MR |
 | 원인 커밋 찾기 | `git bisect start`, `git bisect bad`, `git bisect good 태그`, `git bisect reset` |

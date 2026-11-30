@@ -94,7 +94,7 @@ def build():
     s.page("정리 전: 작업 중 커밋", "리뷰어가 읽기 어려운 " + blue("wip, 오타, fix") + " 커밋이 섞임")
     chip_row(s, [("a", "로그인 화면<br>추가", "keep"), ("b", "wip", "fix"), ("c", "오타 수정", "fix"),
                  ("d", "로그인 검증<br>추가", "keep"), ("e", "fix", "fix")], 240, "ri-")
-    s.code(X0, 380, W, 260, """$ git log --oneline main..HEAD
+    s.code(X0, 380, W, 260, """$ git log --oneline master..HEAD
 e5e5e5e fix
 d4d4d4d 로그인 검증 추가
 c3c3c3c 오타 수정
@@ -108,7 +108,7 @@ a1a1a1a 로그인 화면 추가""", 18, id="ri-code")
     chip_row(s, [("a", "로그인 화면<br>추가", "keep"), ("b", "wip", "fix"), ("c", "오타 수정", "fix"),
                  ("d", "로그인 검증<br>추가", "keep"), ("e", "fix", "fix")], 160, "ri-")
     s.code(X0, 272, 600, 300, """$ git branch backup-before-rebase   # 원본 보존
-$ git fetch origin && git rebase -i origin/main
+$ git fetch origin && git rebase -i origin/master
 
 pick   a1a1a1a 로그인 화면 추가
 fixup  b2b2b2b wip
@@ -130,14 +130,14 @@ fixup  e5e5e5e fix""", 18, id="ri-code")
     s.page("정리 후: 의미 단위 두 커밋", "해시가 바뀌므로 올린 브랜치는 " + blue("--force-with-lease") + "로 push")
     s.transition = "morph"
     chip_row(s, [("a", "로그인 화면<br>추가", "new"), ("d", "로그인 검증<br>추가", "new")], 240, "ri-")
-    s.code(X0, 380, 600, 150, """$ git log --oneline main..HEAD
+    s.code(X0, 380, 600, 150, """$ git log --oneline master..HEAD
 f7f7f7f 로그인 검증 추가
 f6f6f6f 로그인 화면 추가""", 18, id="ri-code")
     s.card(X0 + 632, 380, 520, 260, "주의",
-           "- 공유 브랜치(main 등)에는 사용 금지<br>- 충돌: 해결 후 <code>git add</code>, <code>git rebase --continue</code><br>- 그만두기: <code>git rebase --abort</code><br>- 이미 올린 브랜치면 원격에 남의 커밋이 없는지 확인 후 <code>git push --force-with-lease</code>", 17, dark=True)
+           "- 공유 브랜치(master 등)에는 사용 금지<br>- 충돌: 해결 후 <code>git add</code>, <code>git rebase --continue</code><br>- 그만두기: <code>git rebase --abort</code><br>- 이미 올린 브랜치면 원격에 남의 커밋이 없는지 확인 후 <code>git push --force-with-lease</code>", 17, dark=True)
     s.code(X0, 550, 600, 90, """# 미리 표시해 두면 자동 정리
 git commit --fixup a1a1a1a
-git rebase -i --autosquash main""", 15, lh=1.35)
+git rebase -i --autosquash master""", 15, lh=1.35)
     S.append(s)
 
     # ---------- 02 cherry-pick bisect ----------
@@ -152,7 +152,7 @@ git rebase -i --autosquash main""", 15, lh=1.35)
         edge(s, (xs[i], MY), (xs[i + 1], MY))
     for i, x in enumerate(xs):
         node(s, x, MY, "feat" if i == 3 else "old", label=["", "", "", "fix9", ""][i] or None)
-    tag(s, 780, MY - 80, "main", w=80)
+    tag(s, 780, MY - 80, "master", w=80)
     s.text(840, MY - 14, 300, 30, "fix9: 긴급 버그 수정", 17, True, BLUE)
     rx = [180, 330, 480]
     for i in range(2):
@@ -185,7 +185,7 @@ git push -u origin backport/fix9
         edge(s, (xs[i], 260), (xs[i + 1], 260), GRAY if i == 2 else DARK, dashed=(i == 2))
     for i, x in enumerate(xs):
         node(s, x, 260, "ghost" if i == 3 else "old", label=["a1b2", "b2c3", "c3d4", "d4e5"][i])
-    tag(s, 480, 180, "main", w=80)
+    tag(s, 480, 180, "master", w=80)
     s.text(560, 320, 200, 50, "reset --hard 로<br>사라진 것처럼 보임", 15, True, ORANGE, align="center")
     s.code(X0 + 740, BODY_Y + 8, 412, 230, """$ git reflog
 c3d4 HEAD@{0}: reset: moving to HEAD~1
@@ -196,7 +196,7 @@ b2c3 HEAD@{3}: checkout: moving ...""", 14, lh=1.55)
     s.table(X0, 410, W, 230, [
         ["복구 방법", "명령", "결과"],
         ["새 브랜치로 살리기 (안전)", "<code>git branch rescue d4e5</code>", "rescue 브랜치가 d4e5를 가리킴, 지금 브랜치는 그대로"],
-        ["지금 브랜치를 되돌리기", "<code>git reset --hard HEAD@{1}</code> (PowerShell은 'HEAD@{1}')", "main이 다시 d4e5를 가리킴. 작업 중 변경은 덮어씀"],
+        ["지금 브랜치를 되돌리기", "<code>git reset --hard HEAD@{1}</code> (PowerShell은 'HEAD@{1}')", "master가 다시 d4e5를 가리킴. 작업 중 변경은 덮어씀"],
         ["지운 브랜치 살리기", "HEAD reflog에서 그 브랜치에 있던 커밋 해시 확인 후 <code>git branch 이름 해시</code>", "브랜치 복원 (브랜치 자체의 reflog는 함께 지워짐)"],
     ], [2, 3, 3.4], 16)
     S.append(s)
@@ -264,8 +264,8 @@ deploy:
         s.text(X0 + 670, y + 34, 470, 26, b, 15, color=SUB)
     S.append(s)
 
-    s = Slide("ci-mr", "파이프라인 결과는 MR 화면에 표시됩니다. 프로젝트 설정에서 파이프라인이 성공해야만 merge 할 수 있게 막으면, 테스트가 깨진 코드가 main에 들어가지 않습니다. 비밀번호 같은 값은 CI 변수에 넣습니다.")
-    s.page("MR과 연결해 쓰기", "파이프라인 " + blue("성공해야 merge") + " 설정으로 main 보호")
+    s = Slide("ci-mr", "파이프라인 결과는 MR 화면에 표시됩니다. 프로젝트 설정에서 파이프라인이 성공해야만 merge 할 수 있게 막으면, 테스트가 깨진 코드가 master에 들어가지 않습니다. 비밀번호 같은 값은 CI 변수에 넣습니다.")
+    s.page("MR과 연결해 쓰기", "파이프라인 " + blue("성공해야 merge") + " 설정으로 master 보호")
     s.rect(X0, BODY_Y + 8, 560, 250, MIST, LINE, 1, 10)
     s.text(X0 + 20, BODY_Y + 22, 520, 30, "MR !17 로그인 실패 안내", 20, True)
     s.rect(X0 + 20, BODY_Y + 70, 520, 50, WHITE, ORANGE, 2, 8)
@@ -343,7 +343,7 @@ repos:
     s.code(X0, BODY_Y + 370, W, 138, """git lfs install                     # PC마다 1회 (git lfs version 으로 설치 확인)
 git lfs track "*.pt" "*.onnx"       # .gitattributes 에 기록됨
 git add .gitattributes model.pt && git commit -m "모델 LFS 관리"
-git lfs migrate info --include-ref=refs/heads/main   # 이미 커밋한 큰 파일 확인
+git lfs migrate info --include-ref=refs/heads/master   # 이미 커밋한 큰 파일 확인
 # 공유한 이력 전환은 git lfs migrate import (이력 재작성, 팀 합의 필요)""", 14, lh=1.4)
     S.append(s)
 
@@ -420,12 +420,12 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     ], [1.2, 2.2, 1.6], 16)
     S.append(s)
 
-    s = Slide("protect", "보호 브랜치 설정입니다. main에는 아무도 직접 push 하지 못하게 하고, merge는 Maintainer 이상만, force push는 끕니다. 이 설정이 있어야 모든 변경이 MR을 거칩니다.")
-    s.page("보호 브랜치 설정", "main은 " + blue("직접 push 금지, MR로만 반영"))
+    s = Slide("protect", "보호 브랜치 설정입니다. master에는 아무도 직접 push 하지 못하게 하고, merge는 Maintainer 이상만, force push는 끕니다. 이 설정이 있어야 모든 변경이 MR을 거칩니다.")
+    s.page("보호 브랜치 설정", "master는 " + blue("직접 push 금지, MR로만 반영"))
     s.text(X0, BODY_Y + 8, W, 30, "Settings > Repository > Branch rules (옛 버전: Protected branches)", 18, True, font=MONO)
     s.table(X0, BODY_Y + 50, W, 260, [
         ["항목", "권장 값", "이유"],
-        ["Branch", "main (필요하면 release/*)", "배포 기준 브랜치"],
+        ["Branch", "master (필요하면 release/*)", "배포 기준 브랜치"],
         ["Allowed to merge", "Maintainers", "merge 책임자 한정"],
         ["Allowed to push and merge", "No one", "모든 변경이 MR을 거치게"],
         ["Allowed to force push", "끔", "이력 덮어쓰기 방지"],
@@ -467,7 +467,7 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
         ["순서", "설정", "위치"],
         ["1", "README로 초기화, 생성 후 .gitignore 커밋", "프로젝트 생성 화면, 첫 커밋"],
         ["2", "멤버와 역할 (팀원 Developer)", "Manage > Members"],
-        ["3", "main 보호, force push 금지", "Settings > Repository > Branch rules"],
+        ["3", "master 보호, force push 금지", "Settings > Repository > Branch rules"],
         ["4", "Merge method, Squash 기본값", "Settings > Merge requests"],
         ["5", "Pipelines must succeed, 스레드 해결 필수", "Settings > Merge requests > Merge checks"],
         ["6", "승인 규칙, CODEOWNERS", "Settings > Merge requests, .gitlab/CODEOWNERS"],
@@ -481,8 +481,8 @@ git push --force --all && git push --force --tags""", 15, lh=1.5)
     s.page("고급 명령어 요약", "이력을 " + blue("다시 쓰는 명령") + "은 내 브랜치에서만")
     s.table(X0, BODY_Y + 8, W, 500, [
         ["하고 싶은 일", "명령"],
-        ["커밋 정리 (합치기, 메시지 수정)", "<code>git rebase -i main</code>"],
-        ["정리용 커밋 미리 표시", "<code>git commit --fixup 해시</code>, <code>git rebase -i --autosquash main</code>"],
+        ["커밋 정리 (합치기, 메시지 수정)", "<code>git rebase -i master</code>"],
+        ["정리용 커밋 미리 표시", "<code>git commit --fixup 해시</code>, <code>git rebase -i --autosquash master</code>"],
         ["정리 후 올리기", "<code>git push --force-with-lease</code>"],
         ["커밋 하나 옮기기", "<code>git cherry-pick -x 해시</code>"],
         ["원인 커밋 찾기", "<code>git bisect start</code>, <code>bad</code>, <code>good 태그</code>, <code>reset</code>"],

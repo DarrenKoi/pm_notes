@@ -11,13 +11,14 @@ note_kind: "팀 규칙 초안"
 ## 왜 필요한가
 
 - 사람마다 브랜치 이름과 커밋 메시지가 다르면 이력에서 작업을 찾기 어려움
-- main에 직접 push 하면 리뷰 없이 변경이 들어가고, 문제가 생겼을 때 원인 추적이 어려움
+- master에 직접 push 하면 리뷰 없이 변경이 들어가고, 문제가 생겼을 때 원인 추적이 어려움
 - 규칙 대부분은 GitLab 설정(보호 브랜치, Merge checks, 승인 규칙)으로 강제할 수 있음
 
 ## 1. 브랜치
 
-- main은 보호 브랜치. 직접 push 금지, MR로만 반영
-- 작업 브랜치는 main에서 만들고, merge 후 삭제
+- 기본 브랜치 이름은 main, master 혼용. 사내는 주로 master라서 이 문서도 master 기준
+- master는 보호 브랜치. 직접 push 금지, MR로만 반영
+- 작업 브랜치는 master에서 만들고, merge 후 삭제
 - 이름은 `접두어/짧은-설명` (소문자, 하이픈)
 
 | 접두어 | 쓰는 경우 | 예 |
@@ -51,7 +52,7 @@ note_kind: "팀 규칙 초안"
 
 - rebase, `commit --amend`, `rebase -i`는 아직 공유하지 않은 내 브랜치에서만
 - 올린 브랜치를 다시 쓸 때는 `git push --force-with-lease` (`--force` 금지)
-- main, release 브랜치는 force push 금지 (보호 브랜치 설정)
+- master, release 브랜치는 force push 금지 (보호 브랜치 설정)
 
 ## 5. GitLab 프로젝트 설정 (저장소 담당자)
 
@@ -59,7 +60,7 @@ note_kind: "팀 규칙 초안"
 
 1. README로 초기화, 생성 후 `.gitignore` 커밋
 2. 멤버와 역할 (팀원 Developer, 담당자 Maintainer)
-3. main 보호, force push 금지 (Settings > Repository > Branch rules)
+3. master 보호, force push 금지 (Settings > Repository > Branch rules)
 4. Merge method, Squash 기본값
 5. Pipelines must succeed, All threads must be resolved
 6. 승인 규칙, `.gitlab/CODEOWNERS`
@@ -78,7 +79,7 @@ note_kind: "팀 규칙 초안"
 |---|---|
 | 자유 실행 | status, diff, log, show, blame, 새 브랜치, 경로 지정 add, 작업 브랜치 commit, stash |
 | 확인 후 실행 | push, pull, merge, 내 브랜치 rebase, amend, `git add .`, MR 생성 |
-| 사람만 실행 | `push --force`, `reset --hard`, `clean -fd`, `branch -D`, `filter-repo`, main 직접 push, 설정 변경, `--no-verify` |
+| 사람만 실행 | `push --force`, `reset --hard`, `clean -fd`, `branch -D`, `filter-repo`, master 직접 push, 설정 변경, `--no-verify` |
 
 - 요청에는 범위(브랜치, 경로, 이슈), 커밋 단위, 멈출 지점("보여 줘", "push는 하지 마")을 함께 적음
 - MR은 Draft로 만들고 Ready 전환과 merge는 사람이

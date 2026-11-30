@@ -169,7 +169,7 @@ git version 2.xx.x.windows.x""", 20)
            "- 버전 번호가 나오면 설치 완료<br>- 'git'은(는) 내부 또는 외부 명령... 이 나오면 CMD를 닫고 새로 열어 다시 입력", 18)
     S.append(s)
 
-    s = Slide("config", "명령 프롬프트를 열고 따옴표 안에 본인 이름과 회사 메일 주소를 넣어 입력합니다. 이름은 보통 메일 주소의 @ 앞 아이디를 씁니다. 커밋에는 이 이름과 이메일이 기록됩니다. GitLab 계정 이메일과 같게 넣어야 GitLab 화면에서 내 커밋으로 연결됩니다. --global은 이 PC의 모든 저장소에 적용한다는 뜻입니다. 나머지 설정은 바꾸지 않고 기본값으로 둡니다.")
+    s = Slide("config", "명령 프롬프트를 열고 따옴표 안에 본인 이름과 회사 메일 주소를 넣어 입력합니다. 이름은 보통 메일 주소의 @ 앞 아이디를 씁니다. 커밋에는 이 이름과 이메일이 기록됩니다. GitLab 계정 이메일과 같게 넣어야 GitLab 화면에서 내 커밋으로 연결됩니다. --global은 이 PC의 모든 저장소에 적용한다는 뜻입니다. 나머지 설정은 바꾸지 않고 기본값으로 둡니다. 기본 브랜치 이름은 저장소마다 main 또는 master를 쓰는데, 사내에서는 주로 master를 씁니다. 이 자료도 master 기준입니다.")
     s.page("최초 설정: 사용자 정보", "커밋에 남는 이름과 이메일은 " + blue("GitLab 계정과 동일") + "하게")
     s.code(X0, BODY_Y + 8, 680, 300, """# 명령 프롬프트(CMD)에서 입력
 git config --global user.name "gildong.hong"
@@ -178,7 +178,7 @@ git config --global user.email "gildong.hong@company.com"
 # 확인
 git config --global --list""", 20)
     s.card(X0 + 712, BODY_Y + 8, 440, 300, "내 값으로 바꿀 부분",
-           "<b>user.name</b>: 메일 주소의 @ 앞 아이디<br><b>user.email</b>: 본인 회사 메일 주소<br>따옴표 안만 내 값으로 바꿔 입력<br><b>--global</b>: 이 PC의 모든 저장소에 적용<br><br>그 외 설정은 기본값 그대로 사용", 19)
+           "<b>user.name</b>: 메일 주소의 @ 앞 아이디<br><b>user.email</b>: 본인 회사 메일 주소<br>따옴표 안만 내 값으로 바꿔 입력<br><b>--global</b>: 이 PC의 모든 저장소에 적용<br><br>그 외 설정은 기본값 그대로 사용<br>기본 브랜치 이름은 main, master 혼용, <b>사내는 주로 master</b>", 19)
     s.rect(X0, 480, W, 150, MIST, "none", 0, 8)
     s.text(X0 + 24, 494, W - 48, 130, "<b>주의</b><br>- user.email은 GitLab 계정에 등록, 확인된 이메일 사용 (다르면 GitLab 화면에서 작성자 연결 안 됨)<br>- 이름, 이메일은 커밋에 남는 표시일 뿐, 서버 접속 인증은 다음 장의 SSH 또는 PAT", 20, lh=1.5)
     S.append(s)

@@ -8,8 +8,8 @@ OUT = Path(__file__).resolve().parent.parent / "02-git-intermediate.bento.html"
 
 
 def node(s, x, y, kind="old", id=None, d=36, label=None, fx=None):
-    """커밋 점. kind: old(흰 바탕), main(검정), feat(파랑), ghost(회색 점선)."""
-    fill, stroke, sw = {"old": (WHITE, INK, 3), "main": (INK, "none", 0), "feat": (BLUE, "none", 0),
+    """커밋 점. kind: old(흰 바탕), master(검정), feat(파랑), ghost(회색 점선)."""
+    fill, stroke, sw = {"old": (WHITE, INK, 3), "master": (INK, "none", 0), "feat": (BLUE, "none", 0),
                         "ghost": (WHITE, GRAY, 2), "new": (WHITE, BLUE, 3)}[kind]
     s.dot(x, y, d, fill, stroke, sw, id=id, fx=fx)
     if label:
@@ -39,8 +39,8 @@ def branch_slide(sid, step, notes):
     t = {
         0: ("브랜치: 커밋을 가리키는 이름표", "브랜치는 복사본이 아니라 " + blue("커밋 하나를 가리키는 이름표")),
         1: ("브랜치 만들기", "새 브랜치는 " + blue("지금 커밋") + "에 이름표 하나를 더 붙이는 일"),
-        2: ("브랜치에서 커밋", "feature 브랜치에 쌓은 커밋은 " + blue("main에 영향 없음")),
-        3: ("그 사이 main도 진행", "팀원의 작업이 합쳐지며 " + blue("main도 앞으로 이동")),
+        2: ("브랜치에서 커밋", "feature 브랜치에 쌓은 커밋은 " + blue("master에 영향 없음")),
+        3: ("그 사이 master도 진행", "팀원의 작업이 합쳐지며 " + blue("master도 앞으로 이동")),
         4: ("merge: 두 갈래 합치기", "merge 커밋 하나로 " + blue("두 이력을 합침")),
     }[step]
     s = Slide(sid, notes, "none" if step == 0 else "morph")
@@ -60,13 +60,13 @@ def branch_slide(sid, step, notes):
         node(s, *f[1], "feat", id="f1", label="f2b3")
     if step >= 3:
         edge(s, m[2], (710, MY), id="e-m3")
-        node(s, 710, MY, "main", id="m3", label="d4e5")
+        node(s, 710, MY, "master", id="m3", label="d4e5")
     if step >= 4:
         edge(s, (710, MY), (870, MY), id="e-m4")
         edge(s, (710, FY), (870, MY), BLUE, id="e-mg")
-        node(s, 870, MY, "main", id="m4", d=44, label="merge")
+        node(s, 870, MY, "master", id="m4", d=44, label="merge")
     main_x = {0: 430, 1: 430, 2: 430, 3: 710, 4: 870}[step]
-    tag(s, main_x, MY + 62, "main", id="tag-main")
+    tag(s, main_x, MY + 62, "master", id="tag-master")
     if step >= 1:
         fx_ = 430 if step == 1 else 710
         tag(s, fx_, FY - 78 if step >= 2 else MY - 110, "feature/login", False, id="tag-feat", w=170)
@@ -76,14 +76,14 @@ def branch_slide(sid, step, notes):
     s.rect(hx - 40, hy, 80, 30, WHITE, INK, 2, 6, id="head")
     s.text(hx - 40, hy, 80, 30, "HEAD", 14, True, align="center", valign="middle", font=MONO, id="head-t")
     side = {
-        0: ("이름표 두 종류", "<b>main</b>: 팀의 기준 브랜치<br><b>HEAD</b>: 내가 지금 작업 중인 위치<br><br>새 커밋을 하면 HEAD가 가리키는 브랜치 이름표가 앞으로 이동"),
+        0: ("이름표 두 종류", "<b>master</b>: 팀의 기준 브랜치<br><b>HEAD</b>: 내가 지금 작업 중인 위치<br><br>새 커밋을 하면 HEAD가 가리키는 브랜치 이름표가 앞으로 이동"),
         1: ("명령", "<code>git switch -c feature/login</code><br><br>-c: 만들고 바로 이동<br>HEAD가 새 브랜치로 옮겨감<br>파일은 아무것도 바뀌지 않음"),
-        2: ("명령", "<code>git add 파일</code><br><code>git diff --staged</code><br><code>git commit -m \"...\"</code><br><br>feature/login 이름표만 앞으로<br>main은 c3d4에 그대로"),
-        3: ("상황", "팀원 MR이 main에 merge 됨<br><br>내 브랜치와 main이 갈라짐<br>GitLab 최신은 <code>git fetch origin</code> 후 <code>origin/main</code>으로 확인 (내 PC의 main은 그대로)"),
-        4: ("명령 (보통은 MR 버튼)", "<code>git switch main</code><br><code>git merge feature/login</code><br><br>두 갈래 모두 전진했으면 merge 커밋 생성<br>한쪽만 전진했으면 이름표만 이동 (fast-forward)"),
+        2: ("명령", "<code>git add 파일</code><br><code>git diff --staged</code><br><code>git commit -m \"...\"</code><br><br>feature/login 이름표만 앞으로<br>master는 c3d4에 그대로"),
+        3: ("상황", "팀원 MR이 master에 merge 됨<br><br>내 브랜치와 master가 갈라짐<br>GitLab 최신은 <code>git fetch origin</code> 후 <code>origin/master</code>으로 확인 (내 PC의 master는 그대로)"),
+        4: ("명령 (보통은 MR 버튼)", "<code>git switch master</code><br><code>git merge feature/login</code><br><br>두 갈래 모두 전진했으면 merge 커밋 생성<br>한쪽만 전진했으면 이름표만 이동 (fast-forward)"),
     }[step]
     s.card(940, BODY_Y + 40, 276, 400, side[0], side[1], 17, id="side", head_size=18)
-    s.text(X0, 620, 860, 40, "흰 점: 기존 커밋&nbsp;&nbsp;&nbsp;파랑: feature 브랜치 커밋&nbsp;&nbsp;&nbsp;검정: main에 새로 생긴 커밋", 16, color=SUB, id="legend")
+    s.text(X0, 620, 860, 40, "흰 점: 기존 커밋&nbsp;&nbsp;&nbsp;파랑: feature 브랜치 커밋&nbsp;&nbsp;&nbsp;검정: master에 새로 생긴 커밋", 16, color=SUB, id="legend")
     return s
 
 
@@ -105,13 +105,13 @@ def build():
     ], "중급 목차입니다. 1절부터 3절이 협업의 기본이고, 4절부터는 필요할 때 찾아보는 내용입니다."))
 
     # ---------- 01 브랜치 ----------
-    S.append(section("sec1", "01", "브랜치", "main을 건드리지 않고 각자 작업하는 방법",
+    S.append(section("sec1", "01", "브랜치", "master를 건드리지 않고 각자 작업하는 방법",
                      "첫 절은 브랜치입니다. 그래프 하나가 단계마다 어떻게 바뀌는지 따라가 보겠습니다."))
-    S.append(branch_slide("br0", 0, "브랜치는 커밋을 가리키는 이름표일 뿐입니다. 복사본을 만드는 것이 아니라서 만들고 지우는 비용이 거의 없습니다. HEAD는 지금 내가 있는 위치입니다."))
+    S.append(branch_slide("br0", 0, "브랜치는 커밋을 가리키는 이름표일 뿐입니다. 복사본을 만드는 것이 아니라서 만들고 지우는 비용이 거의 없습니다. HEAD는 지금 내가 있는 위치입니다. 기본 브랜치 이름은 main과 master가 섞여 쓰이는데, 사내에서는 주로 master를 쓰므로 이 자료도 master로 적습니다."))
     S.append(branch_slide("br1", 1, "git switch -c로 브랜치를 만들면 지금 커밋에 이름표가 하나 더 붙고 HEAD가 그쪽으로 옮겨갑니다. 파일은 바뀌지 않습니다."))
-    S.append(branch_slide("br2", 2, "이제 커밋하면 feature 이름표만 앞으로 갑니다. main은 그대로라서 내 작업이 팀의 기준을 건드리지 않습니다."))
-    S.append(branch_slide("br3", 3, "그 사이 팀원 작업이 main에 합쳐지면 main도 앞으로 갑니다. 이렇게 이력이 두 갈래로 갈라집니다."))
-    S.append(branch_slide("br4", 4, "두 갈래가 모두 앞으로 갔으면 merge는 둘을 합치는 커밋을 하나 만듭니다. main이 그대로였다면 커밋 없이 이름표만 앞으로 옮깁니다(fast-forward). 실무에서는 직접 merge 하지 않고 GitLab Merge Request의 Merge 버튼으로 합칩니다."))
+    S.append(branch_slide("br2", 2, "이제 커밋하면 feature 이름표만 앞으로 갑니다. master는 그대로라서 내 작업이 팀의 기준을 건드리지 않습니다."))
+    S.append(branch_slide("br3", 3, "그 사이 팀원 작업이 master에 합쳐지면 master도 앞으로 갑니다. 이렇게 이력이 두 갈래로 갈라집니다."))
+    S.append(branch_slide("br4", 4, "두 갈래가 모두 앞으로 갔으면 merge는 둘을 합치는 커밋을 하나 만듭니다. master가 그대로였다면 커밋 없이 이름표만 앞으로 옮깁니다(fast-forward). 실무에서는 직접 merge 하지 않고 GitLab Merge Request의 Merge 버튼으로 합칩니다."))
 
     s = Slide("br-cmd", "브랜치 관련 명령입니다. 예전 자료에는 checkout이 많이 나오는데, 지금은 역할이 나뉜 switch와 restore를 권합니다.")
     s.page("브랜치 명령", "옛 명령 checkout 대신 " + blue("switch") + " 사용 (Git 2.23 이상)")
@@ -119,19 +119,19 @@ def build():
         ["하고 싶은 일", "명령", "예전 방식"],
         ["브랜치 목록 (원격 포함)", "<code>git branch -a</code>", "-"],
         ["새 브랜치 만들고 이동", "<code>git switch -c feature/login</code>", "git checkout -b feature/login"],
-        ["다른 브랜치로 이동", "<code>git switch main</code>", "git checkout main"],
+        ["다른 브랜치로 이동", "<code>git switch master</code>", "git checkout master"],
         ["GitLab에 브랜치 올리기 (처음)", "<code>git push -u origin feature/login</code>", "-"],
-        ["main 최신 내용을 내 브랜치에 반영", "<code>git fetch origin</code><br><code>git merge origin/main</code>", "-"],
+        ["master 최신 내용을 내 브랜치에 반영", "<code>git fetch origin</code><br><code>git merge origin/master</code>", "-"],
         ["다 쓴 브랜치 삭제 (로컬)", "<code>git branch -d feature/login</code>", "-"],
         ["지워진 원격 브랜치의 로컬 기록 정리", "<code>git fetch --prune</code>", "-"],
     ], [2.6, 3.4, 2.6], 18)
     s.text(X0, 612, W, 40, "이동 전 저장 안 한 변경이 있으면 switch가 거부될 수 있음: 커밋하거나 stash (5절)", 18, color=SUB)
     S.append(s)
 
-    s = Slide("br-rule", "팀 브랜치 규칙 초안입니다. main은 보호해서 아무도 직접 push 하지 못하게 하고, 모든 변경은 작업 브랜치와 MR을 거칩니다. 브랜치 이름 접두어는 팀에서 확정합니다.")
-    s.page("팀 브랜치 전략", "main은 " + blue("보호 브랜치") + ", 모든 변경은 작업 브랜치와 MR을 거쳐 반영")
+    s = Slide("br-rule", "팀 브랜치 규칙 초안입니다. master는 보호해서 아무도 직접 push 하지 못하게 하고, 모든 변경은 작업 브랜치와 MR을 거칩니다. 브랜치 이름 접두어는 팀에서 확정합니다.")
+    s.page("팀 브랜치 전략", "master는 " + blue("보호 브랜치") + ", 모든 변경은 작업 브랜치와 MR을 거쳐 반영")
     s.rect(X0, 220, W, 8, INK, r=4)
-    s.text(X0, 184, 300, 30, "main (보호, 직접 push 금지)", 18, True)
+    s.text(X0, 184, 300, 30, "master (보호, 직접 push 금지)", 18, True)
     for i, (x, name) in enumerate([(160, "feature/login"), (520, "fix/chart-axis"), (860, "docs/readme")]):
         s.line(x, 232, x + 40, 330, BLUE, 2, False)
         s.rect(x + 20, 330, 220, 44, BLUE_PALE, BLUE, 2, 8, fx={"enter": "fade-up", "order": i})
@@ -148,14 +148,14 @@ def build():
     S.append(s)
 
     # ---------- 02 MR ----------
-    S.append(section("sec2", "02", "Merge Request", "리뷰를 거쳐 main에 합치는 GitLab의 절차",
+    S.append(section("sec2", "02", "Merge Request", "리뷰를 거쳐 master에 합치는 GitLab의 절차",
                      "두 번째 절은 Merge Request, 줄여서 MR입니다. GitHub의 Pull Request와 같은 개념입니다."))
 
     s = Slide("mr-flow", "MR의 전체 흐름입니다. 브랜치를 push 하고, MR을 만들고, 리뷰를 받아 고치고, 승인 후 merge 합니다. 수정은 같은 브랜치에 push 하면 MR에 자동으로 붙습니다.")
     s.page("MR 전체 흐름", "리뷰 반영은 " + blue("같은 브랜치에 push") + "하면 MR에 자동 반영")
     steps = [("브랜치 push", "git push -u origin<br>feature/login"), ("MR 생성", "제목, 설명,<br>리뷰어 지정"),
              ("리뷰", "줄 단위 코멘트,<br>수정 제안"), ("수정 push", "같은 브랜치에<br>commit, push"),
-             ("승인", "Approve<br>(규칙에 따라 N명)"), ("Merge", "main 반영,<br>소스 브랜치 삭제(옵션)")]
+             ("승인", "Approve<br>(규칙에 따라 N명)"), ("Merge", "master 반영,<br>소스 브랜치 삭제(옵션)")]
     cw = 170
     gap = (W - 6 * cw) / 5
     for i, (h, b) in enumerate(steps):
@@ -199,7 +199,7 @@ Closes #42""", 17, lh=1.45)
         ["Closes #42", "merge 되면 이슈 42 자동 종료"],
     ], [1, 2.6], 17)
     s.card(X0 + 592, BODY_Y + 356, 560, 152, "명령으로 바로 MR 만들기",
-           "한 줄 명령 (처음 올리는 브랜치)<br><code>git push -u -o merge_request.create -o merge_request.target=main origin feature/login</code>", 16)
+           "한 줄 명령 (처음 올리는 브랜치)<br><code>git push -u -o merge_request.create -o merge_request.target=master origin feature/login</code>", 16)
     S.append(s)
 
     s = Slide("mr-review", "리뷰어는 Changes 탭에서 줄마다 코멘트를 남깁니다. 고칠 코드를 직접 제안하면 작성자가 버튼 하나로 반영할 수 있습니다. 모든 스레드가 해결되고 승인되면 merge 합니다.")
@@ -236,7 +236,7 @@ Closes #42""", 17, lh=1.45)
     s.table(X0, BODY_Y + 8, W, 420, [
         ["확인 순서", "원인", "해결"],
         ["1. Draft", "제목 앞 Draft: 상태", "Mark as ready"],
-        ["2. 충돌", "main과 같은 곳을 고침", "충돌 해결 후 push (3절)"],
+        ["2. 충돌", "master와 같은 곳을 고침", "충돌 해결 후 push (3절)"],
         ["3. 파이프라인", "실패, 실행 중, 또는 필요한 파이프라인이 없음", "실패한 job 로그 확인 후 수정 push"],
         ["4. 스레드", "해결 안 된 리뷰 코멘트", "반영 후 Resolve thread"],
         ["5. 승인", "필요 승인 수 부족", "리뷰어에게 요청"],
@@ -251,11 +251,11 @@ Closes #42""", 17, lh=1.45)
 
     s = Slide("cf-why", "같은 파일이라도 떨어진 다른 줄을 고치면 보통 Git이 알아서 합칩니다. 같은 줄을 서로 다르게 고친 경우가 대표적인 충돌이고, 바로 붙은 줄이나 한쪽은 수정하고 다른 쪽은 지운 경우도 충돌합니다. 이때 Git은 멈추고 사람이 고르기를 기다립니다.")
     s.page("충돌이 생기는 경우", "Git이 자동으로 합칠 수 없을 때. 대표는 " + blue("같은 줄을 서로 다르게 수정"))
-    s.code(X0 + 396, BODY_Y + 8, 360, 130, """# 원래 (main)
+    s.code(X0 + 396, BODY_Y + 8, 360, 130, """# 원래 (master)
 TIMEOUT = 30""", 20)
     s.line(X0 + 470, BODY_Y + 140, X0 + 200, BODY_Y + 210, DARK, 2)
     s.line(X0 + 680, BODY_Y + 140, X0 + 950, BODY_Y + 210, DARK, 2)
-    s.code(X0, BODY_Y + 216, 520, 130, """# 팀원 (main에 먼저 merge)
+    s.code(X0, BODY_Y + 216, 520, 130, """# 팀원 (master에 먼저 merge)
 TIMEOUT = 60""", 20)
     s.code(X0 + 632, BODY_Y + 216, 520, 130, """# 나 (feature/login)
 TIMEOUT = 10""", 20)
@@ -266,18 +266,18 @@ TIMEOUT = 10""", 20)
     s.text(X0, BODY_Y + 420, 360, 100, "떨어진 다른 줄: 보통 자동으로 합쳐짐<br>붙어 있는 줄, 수정과 삭제, 바이너리 파일: 충돌 가능", 16, color=SUB)
     S.append(s)
 
-    s = Slide("cf-mark", "이 그림은 feature/login 브랜치에서 git merge origin/main 을 실행한 장면입니다. 위쪽이 지금 내 브랜치, 아래쪽이 합치려는 쪽입니다. rebase 중에는 위아래 의미가 반대이니 주의합니다. 표시 세 줄을 지우고 남길 내용만 남긴 뒤 add, commit 하면 해결입니다.")
+    s = Slide("cf-mark", "이 그림은 feature/login 브랜치에서 git merge origin/master 를 실행한 장면입니다. 위쪽이 지금 내 브랜치, 아래쪽이 합치려는 쪽입니다. rebase 중에는 위아래 의미가 반대이니 주의합니다. 표시 세 줄을 지우고 남길 내용만 남긴 뒤 add, commit 하면 해결입니다.")
     s.page("충돌 표시 읽기", "표시 세 줄(" + blue("&lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;") + ")을 지우고 남길 내용만 남김")
     s.code(X0, BODY_Y + 8, 640, 300, """API_URL = "https://api.example.com"
 <<<<<<< HEAD
 TIMEOUT = 10
 =======
 TIMEOUT = 60
->>>>>>> main
+>>>>>>> master
 RETRY = 3""", 20, lh=1.6)
     for i, (y, h, b) in enumerate([(BODY_Y + 46, "HEAD: 지금 내 브랜치", "내가 고친 내용"),
                                     (BODY_Y + 110, "=======: 구분선", "위와 아래를 나누는 선"),
-                                    (BODY_Y + 174, "main: 합치려는 쪽", "팀원이 고친 내용")]):
+                                    (BODY_Y + 174, "master: 합치려는 쪽", "팀원이 고친 내용")]):
         s.line(X0 + 400, y + 22, X0 + 680, y + 22, BLUE, 2, False)
         s.rect(X0 + 684, y - 4, 468, 56, MIST, "none", 0, 8)
         s.text(X0 + 700, y, 440, 26, h, 18, True)
@@ -300,7 +300,7 @@ git merge --continue   # 또는 git commit
     s.rect(X0 + 20, BODY_Y + 86, 580, 64, "#E3F4E8", "none", 0, 2)
     s.text(X0 + 30, BODY_Y + 90, 560, 60, "&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Current Change)<br>TIMEOUT = 10", 16, font=MONO, lh=1.5)
     s.rect(X0 + 20, BODY_Y + 152, 580, 64, BLUE_PALE, "none", 0, 2)
-    s.text(X0 + 30, BODY_Y + 156, 560, 60, "TIMEOUT = 60<br>&gt;&gt;&gt;&gt;&gt;&gt;&gt; main (Incoming Change)", 16, font=MONO, lh=1.5)
+    s.text(X0 + 30, BODY_Y + 156, 560, 60, "TIMEOUT = 60<br>&gt;&gt;&gt;&gt;&gt;&gt;&gt; master (Incoming Change)", 16, font=MONO, lh=1.5)
     s.text(X0 + 20, BODY_Y + 236, 580, 60, "복잡한 충돌: 오른쪽 아래 Resolve in Merge Editor로 3단 비교 화면", 16, color=SUB)
     s.table(X0 + 652, BODY_Y + 8, 500, 300, [
         ["버튼", "결과"],
@@ -310,15 +310,15 @@ git merge --continue   # 또는 git commit
         ["Compare", "좌우 비교 화면"],
     ], [1.2, 1.6], 17)
     s.card(X0, BODY_Y + 326, W, 190, "충돌 줄이는 습관",
-           "- 작업 시작 전과 MR 올리기 전에 main 최신 내용을 내 브랜치에 반영 (<code>git fetch</code>, <code>git merge origin/main</code>)<br>"
+           "- 작업 시작 전과 MR 올리기 전에 master 최신 내용을 내 브랜치에 반영 (<code>git fetch</code>, <code>git merge origin/master</code>)<br>"
            "- MR을 작게, 오래 열어 두지 않기 (브랜치 수명 며칠 이내), 같은 파일을 크게 고칠 때는 미리 공유<br>"
            "- 웹에서 Resolve conflicts, Apply suggestion을 썼으면 내 PC 브랜치는 <code>git pull</code>로 갱신 후 작업", 17)
     S.append(s)
 
     s = Slide("cf-lab", "둘씩 짝을 지어 충돌을 직접 만들어 보는 실습입니다. 같은 시작점에서 같은 줄을 서로 다르게 고치고, 한 사람의 MR을 먼저 merge 한 뒤 다른 사람이 해결합니다.")
     s.page("충돌 실습 순서", "같은 시작점, 같은 줄, " + blue("먼저 merge 할 사람") + "을 정하고 시작")
-    steps = [("A, B", "같은 main에서 각자 브랜치<br>같은 줄을 다른 값으로"), ("A", "MR 올리고<br>먼저 merge"),
-             ("B", "<code>git fetch</code><br><code>git merge origin/main</code><br>충돌 발생"), ("B", "<code>git status</code><br>표시 정리, 테스트"),
+    steps = [("A, B", "같은 master에서 각자 브랜치<br>같은 줄을 다른 값으로"), ("A", "MR 올리고<br>먼저 merge"),
+             ("B", "<code>git fetch</code><br><code>git merge origin/master</code><br>충돌 발생"), ("B", "<code>git status</code><br>표시 정리, 테스트"),
              ("B", "<code>git add</code><br><code>git merge --continue</code><br>push, MR merge")]
     cw = (W - 4 * 24) // 5
     for i, (who, b) in enumerate(steps):
@@ -340,8 +340,8 @@ git merge --continue   # 또는 git commit
     s.page("합치는 세 방식", "보통 코드 결과는 같고 " + blue("이력 모양") + "이 다름")
     cw = (W - 64) // 3
     for c, (name, desc) in enumerate([("merge commit", "갈래와 커밋이 모두 남음<br>누가 언제 합쳤는지 명확"),
-                                       ("squash", "브랜치 커밋을 하나로 압축<br>main 이력이 깔끔"),
-                                       ("fast-forward (rebase 후)", "브랜치 커밋을 main 끝에 다시 붙임<br>일직선, 해시가 바뀜")]):
+                                       ("squash", "브랜치 커밋을 하나로 압축<br>master 이력이 깔끔"),
+                                       ("fast-forward (rebase 후)", "브랜치 커밋을 master 끝에 다시 붙임<br>일직선, 해시가 바뀜")]):
         x0 = X0 + c * (cw + 32)
         s.rect(x0, BODY_Y + 8, cw, 320, MIST, LINE, 1, 10)
         s.text(x0 + 16, BODY_Y + 20, cw - 32, 30, name, 21, True, align="center")
@@ -353,7 +353,7 @@ git merge --continue   # 또는 git commit
             edge(s, pts[1], fs[0], BLUE, d=26); edge(s, fs[0], fs[1], BLUE, d=26); edge(s, fs[1], pts[2], BLUE, d=26)
             for p in pts[:2]:
                 node(s, *p, "old", d=26)
-            node(s, *pts[2], "main", d=30)
+            node(s, *pts[2], "master", d=30)
             for p in fs:
                 node(s, *p, "feat", d=26)
         elif c == 1:
@@ -379,12 +379,12 @@ git merge --continue   # 또는 git commit
     s = Slide("rebase-rule", "rebase는 커밋을 새로 만들어 해시가 바뀝니다. 그래서 다른 사람이 이미 받아 간 브랜치를 rebase 하면 그 사람의 이력과 어긋납니다. 혼자 쓰는 내 브랜치에서만 씁니다.")
     s.page("rebase 사용 규칙", blue("내 브랜치에서만") + ", 이미 공유한 브랜치에는 금지")
     s.card(X0, BODY_Y + 8, 560, 250, "괜찮은 경우",
-           "- 아직 아무도 받지 않은 내 작업 브랜치<br>- MR 올리기 전에 main 최신 위로 옮기기<br>&nbsp;&nbsp;<code>git rebase main</code><br>- pull 할 때 불필요한 merge 커밋 피하기<br>&nbsp;&nbsp;<code>git pull --rebase</code>", 19)
+           "- 아직 아무도 받지 않은 내 작업 브랜치<br>- MR 올리기 전에 master 최신 위로 옮기기<br>&nbsp;&nbsp;<code>git rebase master</code><br>- pull 할 때 불필요한 merge 커밋 피하기<br>&nbsp;&nbsp;<code>git pull --rebase</code>", 19)
     s.card(X0 + 592, BODY_Y + 8, 560, 250, "금지",
-           "- main 같은 공유 브랜치<br>- 다른 사람이 함께 커밋하는 브랜치<br>- 이미 리뷰 중인 MR 브랜치 (팀 합의 시 예외)", 19, dark=True)
+           "- master 같은 공유 브랜치<br>- 다른 사람이 함께 커밋하는 브랜치<br>- 이미 리뷰 중인 MR 브랜치 (팀 합의 시 예외)", 19, dark=True)
     s.code(X0, BODY_Y + 280, W, 228, """git switch feature/login
 git fetch origin
-git rebase origin/main        # 충돌 나면 해결 후 git add, git rebase --continue
+git rebase origin/master        # 충돌 나면 해결 후 git add, git rebase --continue
                               # 그만두려면 git rebase --abort
 git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
 # 이미 올린 브랜치를 rebase 했다면: git push --force-with-lease (--force 대신)""", 17)
@@ -397,7 +397,7 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
     s = Slide("stash", "작업하던 중에 급한 수정 요청이 오면, 커밋하기 애매한 변경을 stash로 잠시 치워 둡니다. 다른 브랜치에서 일을 마치고 돌아와 pop 하면 그대로 돌아옵니다.")
     s.page("stash: 하던 작업 잠시 치우기", "커밋하기 애매한 변경을 " + blue("서랍에 넣어 두고") + " 다른 브랜치로 이동")
     steps = [("1", "작업 중", "feature/login 에서<br>파일 수정 중"), ("2", "stash", "<code>git stash push -u -m \"로그인 작업중\"</code>"),
-             ("3", "급한 수정", "<code>git switch -c fix/urgent origin/main</code><br>수정, 커밋, push, MR"), ("4", "복귀", "<code>git switch feature/login</code><br><code>git stash pop</code>")]
+             ("3", "급한 수정", "<code>git switch -c fix/urgent origin/master</code><br>수정, 커밋, push, MR"), ("4", "복귀", "<code>git switch feature/login</code><br><code>git stash pop</code>")]
     cw = (W - 3 * 40) // 4
     for i, (n, h, b) in enumerate(steps):
         x = X0 + i * (cw + 40)
@@ -428,7 +428,7 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
         ["<code>git log --oneline --graph</code>", "커밋 목록과 갈래", "Code > Repository graph"],
         ["<code>git diff</code>", "add 전 변경", "-"],
         ["<code>git diff --staged</code>", "add 한 변경", "-"],
-        ["<code>git diff origin/main...feature/login</code>", "브랜치가 바꾼 내용 (MR 기준)", "Code > Compare revisions"],
+        ["<code>git diff origin/master...feature/login</code>", "브랜치가 바꾼 내용 (MR 기준)", "Code > Compare revisions"],
         ["<code>git show f2b3c4d</code>", "커밋 하나의 내용", "Code > Commits > 커밋"],
         ["<code>git blame -L 10,20 app.py</code>", "줄별 마지막 수정자", "파일 화면 > Blame"],
         ["<code>git log -p -- app.py</code>", "파일 하나의 변경 이력", "파일 화면 > History"],
@@ -441,11 +441,11 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
     S.append(section("sec6", "06", "이슈 연동", "할 일, 커밋, MR을 하나로 잇기",
                      "여섯 번째 절은 이슈입니다. 이슈 번호를 커밋과 MR에 적으면 GitLab이 서로를 연결해 줍니다."))
 
-    s = Slide("issue", "이슈에서 시작해 MR로 끝나는 흐름입니다. MR 설명에 Closes와 이슈 번호를 적으면 main에 merge 될 때 이슈가 자동으로 닫힙니다. 번호만 적으면 연결만 되고 닫히지는 않습니다.")
+    s = Slide("issue", "이슈에서 시작해 MR로 끝나는 흐름입니다. MR 설명에 Closes와 이슈 번호를 적으면 master에 merge 될 때 이슈가 자동으로 닫힙니다. 번호만 적으면 연결만 되고 닫히지는 않습니다.")
     s.page("이슈에서 MR까지", "MR 설명의 " + blue("Closes #42") + ": 기본 브랜치에 merge 되면 이슈 자동 종료")
     items = [("이슈 #42", "로그인 실패 원인 안내 필요<br>라벨: bug, 담당: 홍길동", MIST),
              ("MR !17", "설명에 Closes #42<br>커밋 메시지에 #42 언급", BLUE_PALE),
-             ("merge", "main 반영", MIST),
+             ("merge", "master 반영", MIST),
              ("이슈 #42 Closed", "자동 종료, MR 링크 기록", INK)]
     cw = (W - 3 * 48) // 4
     for i, (h, b, bg) in enumerate(items):
@@ -503,7 +503,7 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
         for i, x in enumerate(xs):
             kind = "ghost" if (c == 0 and i == 3) else ("feat" if (c == 1 and i == 4) else "old")
             node(s, x, y, kind, d=34, label=["A", "B", "C", "D", "D⁻¹"][i])
-        tag(s, xs[2] if c == 0 else xs[4], y - 80, "main", w=80)
+        tag(s, xs[2] if c == 0 else xs[4], y - 80, "master", w=80)
         if c == 0:
             s.text(xs[3] - 60, y + 50, 120, 26, "D 사라짐", 15, True, ORANGE, align="center")
         else:
@@ -511,7 +511,7 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
     s.table(X0, BODY_Y + 344, W, 164, [
         ["구분", "reset", "revert"],
         ["명령", "<code>git reset --mixed HEAD~1</code>", "<code>git revert d4e5f6a</code>"],
-        ["쓰는 때", "push 전, 내 PC에서만 정리", "이미 push 한 커밋 (보호된 main이면 되돌리기 브랜치에서 실행 후 MR)"],
+        ["쓰는 때", "push 전, 내 PC에서만 정리", "이미 push 한 커밋 (보호된 master이면 되돌리기 브랜치에서 실행 후 MR)"],
     ], [1, 3, 3], 17)
     S.append(s)
 
@@ -527,7 +527,7 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
     s.text(X0 + 28, BODY_Y + 346, W - 56, 150,
            "실수로 reset --hard 했다면: 커밋했던 내용은 <code>git reflog</code>로 되살릴 수 있음 (고급 과정)<br>"
            "커밋하지 않은 변경은 복구 보장 안 됨<br>"
-           "MR merge 되돌리기: MR 화면 Revert > Start a new merge request (보호된 main은 MR로)", 19, color=WHITE, lh=1.7)
+           "MR merge 되돌리기: MR 화면 Revert > Start a new merge request (보호된 master는 MR로)", 19, color=WHITE, lh=1.7)
     S.append(s)
 
     # ---------- 08 태그와 릴리스 ----------
@@ -540,13 +540,13 @@ git push -u origin feature/login   # 아직 안 올린 브랜치면 일반 push
     for i in range(5):
         edge(s, (xs[i], 300), (xs[i + 1], 300))
     for i, x in enumerate(xs):
-        node(s, x, 300, "main" if i == 5 else "old")
+        node(s, x, 300, "master" if i == 5 else "old")
     for x, t in [(290, "v1.0.0"), (740, "v1.1.0")]:
         s.rect(x - 50, 216, 100, 34, BLUE, r=6)
         s.text(x - 50, 216, 100, 34, t, 16, True, WHITE, align="center", valign="middle", font=MONO)
         s.line(x, 252, x, 278, BLUE, 2)
-    tag(s, 890, 340, "main", w=80)
-    s.text(960, 280, 240, 60, "main은 계속 앞으로<br>태그는 제자리", 16, color=SUB)
+    tag(s, 890, 340, "master", w=80)
+    s.text(960, 280, 240, 60, "master는 계속 앞으로<br>태그는 제자리", 16, color=SUB)
     s.table(X0, 420, 560, 220, [
         ["자리", "올리는 경우", "예"],
         ["주 (MAJOR)", "이전과 호환 안 되는 변경", "1.4.2 → 2.0.0"],
@@ -584,8 +584,8 @@ git switch -                  # 원래 브랜치로
         ["브랜치 만들고 이동", "<code>git switch -c 이름</code>", "하던 작업 치우기", "<code>git stash push -u</code>"],
         ["브랜치 이동", "<code>git switch 이름</code>", "치운 작업 꺼내기", "<code>git stash pop</code>"],
         ["브랜치 처음 올리기", "<code>git push -u origin 이름</code>", "이력 그래프", "<code>git log --oneline --graph</code>"],
-        ["main 내용 반영", "<code>git fetch</code>, <code>git merge origin/main</code>", "줄별 작성자", "<code>git blame 파일</code>"],
-        ["내 브랜치 정리", "<code>git rebase origin/main</code>", "push 한 커밋 취소", "<code>git revert 해시</code>"],
+        ["master 내용 반영", "<code>git fetch</code>, <code>git merge origin/master</code>", "줄별 작성자", "<code>git blame 파일</code>"],
+        ["내 브랜치 정리", "<code>git rebase origin/master</code>", "push 한 커밋 취소", "<code>git revert 해시</code>"],
         ["충돌 해결 후", "<code>git add 파일</code>, <code>git commit</code>", "push 전 커밋 취소", "<code>git reset HEAD~1</code>"],
         ["브랜치 삭제", "<code>git branch -d 이름</code>", "태그 붙이고 올리기", "<code>git tag -a v1.0.0</code>, <code>git push origin v1.0.0</code>"],
     ], [1.4, 2.2, 1.4, 2.6], 16)

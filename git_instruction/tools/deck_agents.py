@@ -42,7 +42,7 @@ def build():
 
     s = Slide("flow", "권장 흐름입니다. 사람은 처음 요청과 마지막 승인을 맡고, 그 사이 반복 작업은 에이전트가 합니다. 에이전트가 만든 MR도 사람이 만든 MR과 똑같이 CI와 리뷰를 거칩니다.")
     s.page("에이전트와 함께 일하는 흐름", "에이전트 MR도 " + blue("같은 CI, 같은 리뷰 규칙") + " 적용")
-    steps = [("사람", "요청", "이슈 번호, 범위,<br>하지 말 것", False), ("에이전트", "브랜치", "feature/... 생성<br>main에서 분기", True),
+    steps = [("사람", "요청", "이슈 번호, 범위,<br>하지 말 것", False), ("에이전트", "브랜치", "feature/... 생성<br>master에서 분기", True),
              ("에이전트", "구현, 커밋", "커밋 계획, staged diff 제시 후 커밋", True), ("사람", "push 승인", "올릴 커밋, MR 대상, 설명 확인", False),
              ("에이전트", "push, Draft MR", "MR 설명 작성<br>CI 규칙대로 실행", True), ("사람", "리뷰, merge", "Ready 전환<br>승인 후 merge", False)]
     cw = 170
@@ -76,7 +76,7 @@ def build():
             ("확인 후 실행", "원격이나 다른 사람에게 영향", BLUE_PALE, BLUE,
              "<code>git push</code> (작업 브랜치)<br><code>git pull</code>, <code>git merge</code><br><code>git rebase</code> (내 브랜치만)<br><code>git commit --amend</code><br><code>git add .</code> (전체)<br><code>git stash</code> (치우기, 꺼내기)<br>MR 생성, 코멘트"),
             ("사람만 실행", "이력 덮어쓰기, 파일 삭제", INK, WHITE,
-             "<code>git push --force</code><br><code>git reset --hard</code><br><code>git clean -fd</code> (새 파일 삭제)<br><code>git branch -D</code><br><code>git filter-repo</code><br>main 직접 push, 설정 변경")]
+             "<code>git push --force</code><br><code>git reset --hard</code><br><code>git clean -fd</code> (새 파일 삭제)<br><code>git branch -D</code><br><code>git filter-repo</code><br>master 직접 push, 설정 변경")]
     for i, (h, sub, bg, col, body) in enumerate(cols):
         x = X0 + i * (cw + 32)
         s.rect(x, BODY_Y + 8, cw, 420, bg, BLUE if i == 1 else ("none" if i == 2 else LINE), 2 if i == 1 else 1, 12,
@@ -95,7 +95,7 @@ def build():
     s.page("지침 파일에 Git 절 넣기", "저장소 맨 위 " + blue("AGENTS.md") + ": 어떤 에이전트를 쓰든 같은 규칙")
     s.code(X0, BODY_Y + 8, 680, 500, """## Git 규칙
 
-- main에서 직접 작업하지 않는다.
+- master에서 직접 작업하지 않는다.
   작업 전 feature/, fix/, docs/ 브랜치를 만든다.
 - 커밋은 한 가지 변경 단위로 작게 나눈다.
 - git add . 대신 파일 경로를 지정한다.
@@ -124,7 +124,7 @@ def build():
         ["모호한 요청", "구체적인 요청"],
         ["git 정리해 줘", "feature/login 브랜치의 변경을 기능 단위 커밋 2~3개로 나눠 줘. 커밋 전에 나눈 계획과 파일 목록부터 보여 줘"],
         ["커밋하고 올려 줘", "src/login 아래 변경만 커밋해 줘. push는 하지 말고 git log --oneline 결과를 보여 줘"],
-        ["충돌 해결해 줘", "main과 merge 충돌 난 파일 목록과 양쪽 내용을 보여 주고, 어느 쪽을 택할지 이유와 함께 제안만 해 줘"],
+        ["충돌 해결해 줘", "master와 merge 충돌 난 파일 목록과 양쪽 내용을 보여 주고, 어느 쪽을 택할지 이유와 함께 제안만 해 줘"],
     ], [1.2, 4], 17)
     cw = (W - 64) // 3
     for i, (h, b) in enumerate([("범위", "브랜치 이름, 경로, 이슈 번호<br>건드리지 말 파일"),
@@ -137,10 +137,10 @@ def build():
     s.page("상황별 요청 예문", "공통점: 실행 전에 " + blue("계획이나 결과를 먼저 보여 달라고") + " 요청")
     s.table(X0, BODY_Y + 8, W, 500, [
         ["상황", "요청 예문"],
-        ["작업 시작", "git status로 하던 작업이 없는지 확인하고, git fetch 후 origin/main에서 이슈 #42용 fix/login-message 브랜치를 만들어 줘. 하던 작업이 있으면 멈추고 알려 줘"],
+        ["작업 시작", "git status로 하던 작업이 없는지 확인하고, git fetch 후 origin/master에서 이슈 #42용 fix/login-message 브랜치를 만들어 줘. 하던 작업이 있으면 멈추고 알려 줘"],
         ["커밋 나누기", "지금 변경을 성격별로 묶어 커밋 계획을 표로 보여 줘. 내가 확인하면 그대로 커밋해 줘"],
         ["커밋 메시지", "staged 변경만 보고 팀 규칙에 맞는 커밋 메시지 3개를 제안해 줘. 커밋은 하지 마"],
-        ["MR 설명", "fetch 후 origin/main 기준 커밋과 변경(git diff origin/main...HEAD)을 보고 무엇을, 왜, 확인 방법 형식으로 써 줘. 이 MR로 끝나는 이슈만 Closes"],
+        ["MR 설명", "fetch 후 origin/master 기준 커밋과 변경(git diff origin/master...HEAD)을 보고 무엇을, 왜, 확인 방법 형식으로 써 줘. 이 MR로 끝나는 이슈만 Closes"],
         ["리뷰 받기 전", "이 브랜치 diff에서 비밀번호, 토큰, 디버그 출력, 큰 파일이 있는지 검사하고 목록만 알려 줘"],
         ["CI 실패", "MR !17 파이프라인 test job 로그를 보고 원인과 고칠 곳을 설명해 줘. 고치기 전에 계획부터"],
         ["실수 복구", "방금 커밋이 사라졌어. git reflog 보여 주고 복구 방법을 제안만 해 줘. 실행은 내가 할게"],
@@ -164,7 +164,7 @@ def build():
     cw = (W - 3 * 24) // 4
     for i, (h, b) in enumerate([("commit", "status 확인, 비밀값 검사,<br>커밋 나누기, 메시지 규칙"),
                                 ("mr", "push, Draft MR 생성,<br>설명 양식 채우기"),
-                                ("sync", "main 최신 반영,<br>충돌 시 보고 후 대기"),
+                                ("sync", "master 최신 반영,<br>충돌 시 보고 후 대기"),
                                 ("release", "태그, 릴리스 노트,<br>변경 MR 목록")]):
         s.card(X0 + i * (cw + 24), BODY_Y + 330, cw, 178, h, b, 16, dark=(i == 0), fx={"enter": "fade-up", "order": i})
     S.append(s)
@@ -179,7 +179,7 @@ description: 변경 사항을 팀 규칙에 맞게 커밋할 때 사용.
 
 1. git rev-parse --show-toplevel, git branch --show-current,
    git status --short --branch 로 위치와 상태 확인
-2. main, detached HEAD, 진행 중인 merge/rebase 면 멈추고 보고
+2. master, detached HEAD, 진행 중인 merge/rebase 면 멈추고 보고
 3. git diff --cached 에 이미 staged 된 변경이 있으면 멈추고 보고
 4. 비밀값 검사: .env, *.key, 토큰 형태 문자열, 5MB 넘는 파일은
    위치만 보여 주고 멈춘다 (값 원문은 출력하지 않음)
@@ -202,12 +202,12 @@ name: mr
 description: 작업 브랜치를 올리고 GitLab MR을 만들 때 사용.
 ---
 
-1. 현재 브랜치가 main 이거나 detached 면 멈춘다
-2. git fetch 후 origin/main..HEAD 커밋과 변경으로 MR 설명 작성
+1. 현재 브랜치가 master 이거나 detached 면 멈춘다
+2. git fetch 후 origin/master..HEAD 커밋과 변경으로 MR 설명 작성
    ## 무엇을 / ## 왜 / ## 확인 방법 / Closes #번호
 3. 올릴 원격, 브랜치, 커밋과 MR 대상, 제목, 설명을 보여 주고 승인 받기
 4. git push -u origin <브랜치>
-5. glab mr create --draft --target-branch main --title "<제목>" --description "<설명>"
+5. glab mr create --draft --target-branch master --title "<제목>" --description "<설명>"
 6. MR 주소를 보여 주고 끝낸다""", 14, lh=1.42)
     s.card(X0 + 732, BODY_Y + 8, 420, 330, "glab (GitLab CLI)",
            "- GitLab 공식 명령줄 도구, 사내 PC 설치 가능<br>- 연결: <code>glab auth login --hostname gitlab.example.com</code> (OAuth 또는 PAT: api, write_repository)<br>- 확인: <code>glab auth status</code><br>- 5번 명령은 한 줄로 (PowerShell은 \\ 줄 이음 불가)", 16)
@@ -221,7 +221,7 @@ description: 작업 브랜치를 올리고 GitLab MR을 만들 때 사용.
     S.append(section("sec6", "06", "권한과 안전장치", "프롬프트는 부탁, 권한 설정과 서버 설정은 강제",
                      "여섯 번째 절은 안전장치입니다. 지침과 프롬프트는 에이전트가 어길 수 있습니다. 반드시 지켜야 하는 것은 도구 권한과 GitLab 설정으로 막습니다."))
 
-    s = Slide("guard", "안전장치를 세 겹으로 둡니다. 에이전트 도구의 권한 설정으로 위험 명령을 막고, 내 PC의 pre-commit으로 비밀값을 막고, 마지막으로 GitLab의 보호 브랜치와 CI가 main을 지킵니다. 에이전트가 규칙을 어겨도 마지막 겹에서 걸립니다.")
+    s = Slide("guard", "안전장치를 세 겹으로 둡니다. 에이전트 도구의 권한 설정으로 위험 명령을 막고, 내 PC의 pre-commit으로 비밀값을 막고, 마지막으로 GitLab의 보호 브랜치와 CI가 master를 지킵니다. 에이전트가 규칙을 어겨도 마지막 겹에서 걸립니다.")
     s.page("세 겹 안전장치", "에이전트가 규칙을 어겨도 " + blue("GitLab 보호 브랜치") + "에서 최종 차단")
     s.text(X0, BODY_Y + 8, 620, 26, "예: Claude Code .claude/settings.json (deny > ask > allow 순서)", 15, True, SUB)
     s.code(X0, BODY_Y + 38, 620, 306, """{
@@ -238,7 +238,7 @@ description: 작업 브랜치를 올리고 GitLab MR을 만들 때 사용.
     s.text(X0, BODY_Y + 350, 620, 44, "도구마다 형식이 다름. Bash 규칙은 PowerShell 도구 호출에는 적용 안 됨", 15, color=SUB)
     layers = [("1. 에이전트 권한", "allow, ask, deny 목록", MIST, INK),
               ("2. pre-commit (PC)", "비밀키, 큰 파일 검사<br>--no-verify 금지", BLUE_PALE, INK),
-              ("3. GitLab (서버)", "main 보호, force push 금지<br>CI 성공, 승인 필수", INK, WHITE)]
+              ("3. GitLab (서버)", "master 보호, force push 금지<br>CI 성공, 승인 필수", INK, WHITE)]
     for i, (h, b, bg, col) in enumerate(layers):
         y = BODY_Y + 8 + i * 130
         s.rect(X0 + 652, y, 500, 114, bg, LINE if i < 2 else "none", 1, 10, fx={"enter": "fade-up", "order": i})
@@ -274,11 +274,11 @@ Co-authored-by: Coding Agent <agent@example.com>""", 17)
     S.append(section("sec7", "07", "병렬 작업과 복구", "에이전트 여러 개를 동시에, 그리고 망쳤을 때",
                      "마지막 절은 에이전트를 여러 개 동시에 돌리는 방법과, 에이전트가 이력을 망쳤을 때 되돌리는 방법입니다."))
 
-    s = Slide("worktree", "에이전트 두 개가 같은 폴더에서 일하면 서로의 변경을 덮어씁니다. 작업 폴더와 스테이징은 폴더마다 따로지만 브랜치 목록과 stash, 설정은 공유합니다. 새 브랜치는 시작점(origin/main)을 꼭 적습니다. git worktree는 저장소 하나에서 브랜치마다 작업 폴더를 따로 만들어 줍니다. 에이전트마다 폴더를 하나씩 주면 서로 부딪치지 않습니다.")
+    s = Slide("worktree", "에이전트 두 개가 같은 폴더에서 일하면 서로의 변경을 덮어씁니다. 작업 폴더와 스테이징은 폴더마다 따로지만 브랜치 목록과 stash, 설정은 공유합니다. 새 브랜치는 시작점(origin/master)을 꼭 적습니다. git worktree는 저장소 하나에서 브랜치마다 작업 폴더를 따로 만들어 줍니다. 에이전트마다 폴더를 하나씩 주면 서로 부딪치지 않습니다.")
     s.page("worktree: 에이전트마다 작업 폴더 따로", "저장소 하나, " + blue("브랜치별 폴더 여러 개"))
     s.rect(X0 + 380, BODY_Y + 8, 390, 90, INK, r=10)
     s.text(X0 + 380, BODY_Y + 8, 390, 90, "report/.git (저장소 하나)", 20, True, WHITE, align="center", valign="middle", font=MONO)
-    for i, (folder, br, who) in enumerate([("report/", "main", "사람"), ("report-login/", "feature/login", "에이전트 A"),
+    for i, (folder, br, who) in enumerate([("report/", "master", "사람"), ("report-login/", "feature/login", "에이전트 A"),
                                            ("report-chart/", "fix/chart-axis", "에이전트 B")]):
         x = X0 + i * 392
         s.line(X0 + 575, BODY_Y + 100, x + 180, BODY_Y + 160, DARK, 2)
@@ -287,7 +287,7 @@ Co-authored-by: Coding Agent <agent@example.com>""", 17)
         s.text(x + 16, BODY_Y + 214, 336, 28, "브랜치: " + br, 16, color=SUB, fx={"enter": "fade-up", "order": i})
         s.text(x + 16, BODY_Y + 248, 336, 30, who, 18, True, BLUE if i else INK, fx={"enter": "fade-up", "order": i})
     s.code(X0, BODY_Y + 318, W, 190, """git fetch origin
-git worktree add --no-track -b feature/login ../report-login origin/main   # 새 브랜치
+git worktree add --no-track -b feature/login ../report-login origin/master   # 새 브랜치
 git worktree add ../report-chart fix/chart-axis     # 기존 브랜치 (한 브랜치는 한 폴더에만)
 git worktree list
 git worktree remove ../report-login                 # 정리 전 미커밋 변경 확인""", 15)
@@ -299,13 +299,13 @@ git worktree remove ../report-login                 # 정리 전 미커밋 변�
         ["상황", "대응"],
         ["작업 브랜치가 엉망", "<code>git status</code>로 남은 변경 확인, 지금 상태는 <code>git branch rescue</code>로 보존, 작업 전 커밋에서 <code>git switch -c retry 해시</code>"],
         ["커밋이 사라짐 (reset)", "<code>git reflog</code>로 해시 확인, <code>git branch rescue 해시</code>"],
-        ["main에 잘못 merge 됨", "MR 화면 Revert > Start a new merge request. CLI는 되돌리기 브랜치에서 <code>git revert</code> (merge 커밋이면 -m 부모 순서 확인)"],
+        ["master에 잘못 merge 됨", "MR 화면 Revert > Start a new merge request. CLI는 되돌리기 브랜치에서 <code>git revert</code> (merge 커밋이면 -m 부모 순서 확인)"],
         ["원격 브랜치를 force push로 덮어씀", "다른 사람 PC나 reflog에 남은 해시로 복구, 보호 브랜치 설정 점검"],
         ["비밀값을 push 함", "고급 과정 사고 대응 순서 (먼저 비밀값 교체)"],
     ], [1.6, 4], 16)
     s.card(X0, BODY_Y + 358, W, 150, "예방 습관",
            "- 큰 작업을 맡기기 전 지금 상태를 커밋해 두기 (체크포인트)<br>"
-           "- 에이전트 작업은 항상 새 브랜치나 worktree에서&nbsp;&nbsp;&nbsp;- 세션이 끝나면 <code>git log --oneline main..HEAD</code>로 결과 확인", 17)
+           "- 에이전트 작업은 항상 새 브랜치나 worktree에서&nbsp;&nbsp;&nbsp;- 세션이 끝나면 <code>git log --oneline master..HEAD</code>로 결과 확인", 17)
     S.append(s)
 
     # ---------- 점검표 ----------
@@ -313,7 +313,7 @@ git worktree remove ../report-login                 # 정리 전 미커밋 변�
     s.page("도입 점검표", "규칙을 " + blue("적고, 설정으로 강제하고, 기록") + "하는 순서")
     s.table(X0, BODY_Y + 8, W, 500, [
         ["순서", "할 일", "참고"],
-        ["1", "GitLab main 보호, force push 금지, CI 성공과 승인 필수", "고급 8절"],
+        ["1", "GitLab master 보호, force push 금지, CI 성공과 승인 필수", "고급 8절"],
         ["2", "AGENTS.md에 Git 규칙 절 추가 (15줄 안쪽)", "3절"],
         ["3", "에이전트 도구 권한: 자유, 확인, 금지 목록 설정", "2절, 6절"],
         ["4", "pre-commit으로 비밀키, 큰 파일 검사", "고급 5절"],
@@ -321,7 +321,7 @@ git worktree remove ../report-login                 # 정리 전 미커밋 변�
         ["6", "상황별 요청 예문을 팀에 공유", "4절"],
         ["7", "에이전트 전용 토큰 발급 (최소 권한, 만료일)", "6절"],
         ["8", "에이전트 참여 표시 방식 합의 (trailer, 라벨)", "6절"],
-        ["9", "실습: staged 변경을 남긴 채 commit skill이 멈추는지, main 직접 push가 막히는지 확인", "5, 6절"],
+        ["9", "실습: staged 변경을 남긴 채 commit skill이 멈추는지, master 직접 push가 막히는지 확인", "5, 6절"],
     ], [0.6, 4.6, 1.2], 16)
     S.append(s)
 
