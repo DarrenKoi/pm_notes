@@ -90,7 +90,9 @@ def runs_of(t):
     for part in MARK.split(t):
         if not part:
             continue
-        if part.startswith("**"):
+        if part.startswith("**__") and part.endswith("__**"):
+            out.append((part[4:-4], {"bold": True, "underline": True}))
+        elif part.startswith("**"):
             out.append((part[2:-2], {"bold": True}))
         elif part.startswith("__"):
             out.append((part[2:-2], {"underline": True}))
@@ -711,9 +713,9 @@ def s_why():  # 왜 해야 하는가 (01 1장: 문제, 이 과제를 해야 하�
             "대응 방안 (ARC TF)", [
                 "**지식 자산화**: 엔지니어의 Recipe 셋업 노하우를 __DB로 저장__",
                 "**중복 개발 제거**: 공통 플랫폼 하나로 장비군 공동 대응",
-                "**Recipe 셋업 업무 간소화**: Recipe 반복 작업을 AI Agent가 대신해 업무 생산성 개선, 셋업 투입 시간을 __Data 분석과 장비 관리 고도화로 전환__",
                 "**지금 시작 필요**: 지식 자산화 없이는 Recipe 생성 영역의 __AI 대체 불가__",
-                "**단계 점검**: 2027-06 장비군별 목표와 플랫폼 베타, 2027-12 단위 작업 성공 비율로 __보완, 축소, 중단__ 판단"],
+                # 2026-12-02 사용자 수정: 최종 목표이므로 맨 아래에 두고 줄 전체를 굵게
+                "**Recipe 셋업 업무 간소화: Recipe 반복 작업을 AI Agent가 대신해 업무 생산성 개선, 셋업 투입 시간을** **__Data 분석과 장비 관리 고도화로 전환__**"],
             h=Inches(3.95), size=14, before=True)
 
 
