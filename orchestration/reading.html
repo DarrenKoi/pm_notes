@@ -70,9 +70,10 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#decisions.example"><span class="num">06</span>결정 정책 (사전 승인)</a></li>
 <li><a href="#oneshot"><span class="num">07</span>퇴근 원샷 프롬프트</a></li>
 <li><a href="#night-setup"><span class="num">08</span>야간 무인 실행 세팅 프롬프트</a></li>
-<li><a href="#taxonomy-index"><span class="num">09</span>에이전트 오케스트레이션 대·중·소분류 목차</a></li>
-<li><a href="#organization-log"><span class="num">10</span>orchestration 정리 기록</a></li>
-<li><a href="#classification-review"><span class="num">11</span>에이전트 오케스트레이션 분류와 Obsidian 검증 기록</a></li>
+<li><a href="#herdr-hourly"><span class="num">09</span>herdr 자동화로 매시간 이어서 하기</a></li>
+<li><a href="#taxonomy-index"><span class="num">10</span>에이전트 오케스트레이션 대·중·소분류 목차</a></li>
+<li><a href="#organization-log"><span class="num">11</span>orchestration 정리 기록</a></li>
+<li><a href="#classification-review"><span class="num">12</span>에이전트 오케스트레이션 분류와 Obsidian 검증 기록</a></li>
 </ol></nav>
 <section class="doc" id="readme"><p class="file"><span class="num">00</span>README.md</p><h1>Pi 오케스트레이션</h1>
 <blockquote>
@@ -142,6 +143,12 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td><a href="#night-setup">야간 세팅</a></td>
 <td>템플릿</td>
 <td>매시간 반복하는 무인 실행. 아직 운영 검증 전</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#herdr-hourly">herdr 자동화로 매시간 이어서 하기</a></td>
+<td>템플릿</td>
+<td>herdr automations로 매시간 같은 프롬프트를 보낼 때. 상태 파일과 로그 구조. 아직 운영 검증 전</td>
 </tr>
 <tr>
 <td>-</td>
@@ -750,7 +757,7 @@ pi                     # 부모 세션 = 오케스트레이터 (HCP-Big)
 <li><a href="./smoke.sh">세팅 점검 스크립트</a> · <a href="./merge-settings.py">설정 병합 스크립트</a></li>
 <li><a href="./settings.snippet.json">역할별 티어 배선</a> · <a href="./subagent-config.snippet.json">런타임 상한</a></li>
 <li><a href="#oneshot">퇴근 원샷 프롬프트</a> · <a href="#decisions.example">결정 정책 템플릿</a></li>
-<li><a href="#night-setup">야간 무인 세팅 프롬프트 (NIGHT-1~5)</a> · <a href="./night-run.ps1">스케줄러 래퍼</a></li>
+<li><a href="#night-setup">야간 무인 세팅 프롬프트 (NIGHT-1~5)</a> · <a href="./night-run.ps1">스케줄러 래퍼</a> · <a href="#herdr-hourly">herdr 매시간 프롬프트</a></li>
 <li><a href="#agents-md.snippet">작업 저장소 AGENTS.md 규칙</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="agentic-coding"><p class="file"><span class="num">01</span>agentic-coding.md</p><h1>에이전틱 코딩(Agentic Coding): 2026년에 정리된 것들</h1>
@@ -2774,7 +2781,592 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <li><a href="#readme">오케스트레이션 개요</a> · <a href="#office-setup">사내 PC 세팅</a></li>
 <li><a href="./night-run.ps1">스케줄러 래퍼</a> · <a href="#decisions.example">결정 정책 템플릿</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="taxonomy-index"><p class="file"><span class="num">09</span>taxonomy-index.md</p><h1>에이전트 오케스트레이션 대·중·소분류 목차</h1>
+<section class="doc" id="herdr-hourly"><p class="file"><span class="num">09</span>herdr-hourly.md</p><h1>herdr 자동화로 매시간 이어서 하기</h1>
+<blockquote>
+<p>herdr 데스크톱 앱의 automations가 매시간 같은 프롬프트를 보낸다. 퇴근하면 세션이 닫히므로 회차마다 새 세션이 뜬다고 보고, 진행 상태는 전부 파일과 git에 둔다. 이 문서에는 스케줄러에 걸 프롬프트, 상태 파일 목록, 로그 구조, 그리고 같은 절차를 스킬로 만드는 방법이 있다.</p>
+</blockquote>
+<p><a href="#night-setup">야간 세팅</a>과 목적이 같다. 차이는 실행기다. 그쪽은 Windows 작업 스케줄러와 <code>night-run.ps1</code> 래퍼가 잠금과 정지를 맡는다. 여기에는 래퍼가 없어서 잠금과 정지 확인을 프롬프트가 직접 한다.</p>
+<p><strong>검증 상태</strong>: 사내 PC의 herdr automations로 돌려 본 적이 없다. 초안을 Codex가 한 번 검토했고(P1 4건, P2 14건, P3 1건) 대부분 반영했다. 반영하지 않은 것은 <a href="#herdr-hourly--알려진-한계">알려진 한계</a>에 적었다. <a href="#herdr-hourly--퇴근-전-확인">퇴근 전 확인</a>을 먼저 한다.</p>
+<h2 id="herdr-hourly--왜-이렇게-하는가-why">왜 이렇게 하는가 (Why)</h2>
+<p>매시간 같은 프롬프트가 오면 에이전트는 매번 "처음 보는 일"로 시작한다. 이전 회차의 대화는 없다. 그래서 세 가지를 프롬프트가 해결해야 한다.</p>
+<ol>
+<li><strong>어디까지 했는지 알아낸다.</strong> 기억이 아니라 파일과 git에서 읽는다.</li>
+<li><strong>같은 일을 두 번 하지 않는다.</strong> 끝난 단위는 표에 완료로 남기고, 커밋 메시지에 단위 ID를 넣어 표가 틀려도 git으로 대조한다.</li>
+<li><strong>끝났으면 멈춘다.</strong> 스케줄러는 계속 깨우므로, 깨어난 에이전트가 첫 단계에서 정지 표시를 보고 아무것도 하지 않아야 한다.</li>
+</ol>
+<p>여기에 무인 실행의 문제 두 가지가 더해진다. 회차가 겹칠 수 있고, 회차가 중간에 죽을 수 있다. 아래 설계는 이 다섯 가지에 하나씩 대응한다.</p>
+<h2 id="herdr-hourly--핵심-개념-what">핵심 개념 (What)</h2>
+<h3 id="herdr-hourly--설계-요점">설계 요점</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>요구</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>매시간 같은 프롬프트</td>
+<td>프롬프트는 고정한다. 작업 내용은 <code>.orch/task.md</code>에 둔다. 작업이 바뀌어도 자동화 설정은 그대로다</td>
+</tr>
+<tr>
+<td>어디까지 했는지 알기</td>
+<td>회차 시작에 <code>.orch/진행상황.md</code>와 <code>git log</code>를 읽는다. 대화 기억은 믿지 않는다</td>
+</tr>
+<tr>
+<td>회차마다 기록</td>
+<td><code>.orch/log.md</code> 끝에 회차 블록을 하나 덧붙인다. 지우거나 고치지 않는다</td>
+</tr>
+<tr>
+<td>다 끝나면 멈추기</td>
+<td>완료하면 <code>.orch/STOP</code>을 만든다. 다음 회차는 첫 단계에서 이 파일을 보고 한 줄만 답하고 끝낸다</td>
+</tr>
+<tr>
+<td>회차 겹침</td>
+<td><code>.orch/run.lock</code>에 시작 시각과 소유 터미널을 적는다. 살아 있는 잠금이 있으면 그 회차는 아무 파일도 건드리지 않고 끝낸다</td>
+</tr>
+<tr>
+<td>중간에 죽은 회차</td>
+<td>단위를 시작하기 전에 <code>진행상황.md</code>의 "지금 하던 것"에 단위와 기준 HEAD를 적는다. 다음 회차가 이것과 git으로 판단한다</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>STOP</code>이 생겨도 자동화는 매시간 계속 프롬프트를 보낸다. 그 회차는 파일 하나를 확인하고 끝난다. 아침에 자동화를 끈다.</p>
+<h3 id="herdr-hourly--끝나는-순서가-중요하다">끝나는 순서가 중요하다</h3>
+<p>회차는 어느 시점에든 죽을 수 있다. 그래서 "죽어도 다음 회차가 복구할 수 있는 순서"로 쓴다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단위를 시작하기 <strong>전에</strong> "지금 하던 것"을 적는다</td>
+<td>구현 중에 죽으면 다음 회차가 무엇을 하다 죽었는지 안다</td>
+</tr>
+<tr>
+<td>커밋 메시지에 <code>[U3]</code>처럼 단위 ID를 넣는다</td>
+<td>커밋 직후, 표를 고치기 전에 죽어도 git에서 그 단위가 끝난 것을 찾는다</td>
+</tr>
+<tr>
+<td>끝낼 때는 <code>진행상황.md</code> → <code>log.md</code> → <code>STOP</code> → <code>run.lock</code> 삭제 순서다</td>
+<td><code>STOP</code>을 먼저 만들면 그 뒤에 죽었을 때 마지막 기록이 영영 빠진다. 다음 회차는 <code>STOP</code>을 보고 아무것도 하지 않기 때문이다</td>
+</tr>
+<tr>
+<td>잠금은 자기 것만 지운다</td>
+<td>늦게 끝난 회차가 다음 회차의 잠금을 지우면 세 번째 회차가 겹친다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herdr-hourly--컨텍스트-500k를-어떻게-쓰나">컨텍스트 500K를 어떻게 쓰나</h3>
+<p>500K는 이 문서가 전제로 받은 값이다. 실제 pi 모델 설정의 <code>contextWindow</code>, 게이트웨이의 요청 크기 한도, 분당 한도(TPM, RPM)는 서로 다른 값이므로 각각 확인한다.</p>
+<ul>
+<li><strong>회차당 단위 하나로 묶지 않는다.</strong> <code>night-setup.md</code>는 회차당 한 단위였다. 여기서는 시간이 남으면 다음 단위를 이어서 한다. 회차 시작에서 30분이 지나면 새 단위를 시작하지 않는다. 단위 하나가 30분 이내이므로 회차는 대체로 한 시간 안에 끝난다.</li>
+<li><strong>상태 파일은 통째로 읽는다.</strong> <code>task.md</code>, <code>진행상황.md</code> 전문과 <code>log.md</code>의 최근 5회차를 읽는다. 요약본을 따로 만들지 않는다. 대신 이 파일들을 짧게 유지한다.</li>
+<li><strong><code>log.md</code> 전체는 읽지 않는다.</strong> 밤새 쌓이는 파일이고, 현재 상태는 <code>진행상황.md</code>에 있다.</li>
+<li><strong>창이 크다고 다 채우지 않는다.</strong> 창이 찰수록 앞의 지시를 잊는다. 긴 테스트 출력과 diff는 필요한 부분만 읽는다. 매 요청에 지금까지의 대화가 다시 실리므로 분당 토큰 한도에도 이쪽이 유리하다.</li>
+<li><strong>검토용 자식은 한 번에 하나만 띄운다.</strong> 부모와 자식이 같은 게이트웨이 한도를 나눠 쓴다. 계산은 <a href="#rate-limits">속도 제한 문서</a>에 있다.</li>
+</ul>
+<h2 id="herdr-hourly--상태-파일">상태 파일</h2>
+<p>전부 작업 워크트리의 <code>.orch/</code> 아래에 둔다. <code>.orch/</code>는 <code>.gitignore</code>에 넣는다(<a href="#night-setup--night-1-워크트리와-orch를-준비한다">NIGHT-1</a>과 같은 준비). 워크트리는 이 작업 전용으로 쓴다. 사람이 같은 워크트리에서 따로 작업하면 에이전트가 누구의 변경인지 구분하지 못한다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th>누가 쓰나</th>
+<th>내용</th>
+<th>수명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task.md</code></td>
+<td>사람 (퇴근 전)</td>
+<td>목표, 범위, 검증 명령, 완료 기준. 에이전트는 읽기만 한다</td>
+<td>작업 내내 고정</td>
+</tr>
+<tr>
+<td><code>진행상황.md</code></td>
+<td>에이전트</td>
+<td>지금 상태. 단위 표, 하던 것, 사람이 결정할 것</td>
+<td>회차마다 덮어쓴다</td>
+</tr>
+<tr>
+<td><code>log.md</code></td>
+<td>에이전트</td>
+<td>회차별 기록</td>
+<td>덧붙이기만 한다</td>
+</tr>
+<tr>
+<td><code>run.lock</code></td>
+<td>에이전트</td>
+<td>회차 시작 시각과 소유 터미널 한 줄</td>
+<td>회차 시작에 만들고 끝에 지운다</td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td>에이전트 또는 사람</td>
+<td>멈춘 이유 한 줄</td>
+<td>있으면 모든 회차가 즉시 끝난다</td>
+</tr>
+</tbody>
+</table></div>
+<p>결정 대기 목록이나 막힘 목록을 별도 파일로 빼지 않는다. <code>진행상황.md</code>의 절로 충분하다.</p>
+<h3 id="herdr-hourly--taskmd-사람이-쓴다"><code>task.md</code> (사람이 쓴다)</h3>
+<pre><code class="language-markdown"># 작업
+
+## 목표
+&lt;한 문장&gt;
+
+## 범위
+- 건드릴 곳: &lt;경로들&gt;
+- 건드리지 말 것: &lt;경로들&gt;
+
+## 검증
+- 단위 검증: &lt;이 저장소의 실제 명령&gt;
+- 통합 검증: &lt;전체를 한 번에 확인하는 명령&gt;
+- 검증 명령이 없을 때의 대체 확인: &lt;예: 문서 X를 다시 읽고 완료 기준과 대조&gt;
+- 검토자를 띄울 수 없을 때 자체 재검증 허용: &lt;예 | 아니오&gt;
+
+## 완료 기준
+- &lt;관찰할 수 있는 조건. 예: 통합 검증 통과, 문서 X에 절 Y가 있음&gt;
+
+## 단위 (선택)
+&lt;사람이 미리 나눠 둘 때만 적는다. 비워 두면 첫 회차가 나눈다&gt;
+| ID | 단위 | 의존 | 파일 |
+</code></pre>
+<p><code>&lt;&gt;</code>가 남은 채로 두면 에이전트가 빈칸을 지어낸다. 그래서 프롬프트는 필수 항목에 <code>&lt;&gt;</code>가 남아 있으면 일을 시작하지 않고 멈추게 했다. 결정 모드(보수, 균형, 자율)는 넣지 않았다. 이 프롬프트는 <a href="#decisions.example">결정 정책</a>의 균형 모드로 고정이다. 승인이 필요한 단위만 막힘으로 두고 나머지를 계속한다.</p>
+<h3 id="herdr-hourly--진행상황md-현재-상태"><code>진행상황.md</code> (현재 상태)</h3>
+<pre><code class="language-markdown"># 진행상황
+
+상태: 진행 중
+최근 갱신: 2026-12-02 21:42 (회차 3)
+
+## 단위
+
+| ID | 단위 | 상태 | 의존 | 파일 | 시도 | 커밋 | 비고 |
+|---|---|---|---|---|---|---|---|
+| U1 | 파서 입력 검증 추가 | 완료 | - | src/parser.py, tests/test_parser.py | 1 | a1b2c3d | |
+| U2 | 파서 오류 메시지 정리 | 완료 | U1 | src/errors.py | 1 | e4f5a6b | |
+| U3 | CLI 옵션 연결 | 진행 중 | U2 | src/cli.py, tests/test_cli.py | 1 | | |
+| U4 | 설정 파일 형식 변경 | 막힘 | - | src/config.py | 1 | | 기존 사용자 설정을 깨는지 결정 필요 |
+| U5 | 설정 문서 갱신 | 보류 | U4 | docs/config.md | 0 | | U4 막힘으로 보류 |
+
+## 지금 하던 것
+U3 | 시작 2026-12-02 21:05 | 기준 HEAD e4f5a6b | 단계 구현
+
+## 사람이 결정할 것
+- U4: 기존 설정 파일과 호환을 유지할지, 변환 스크립트를 둘지
+
+## 다음 회차가 알아야 할 것
+- tests/test_cli.py 는 Windows 경로 구분자 때문에 pytest -k &quot;not posix&quot; 로 돌려야 한다
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>필드</th>
+<th>값</th>
+<th>누가 읽나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>맨 위 <code>상태</code></td>
+<td><code>진행 중</code>, <code>완료</code>, <code>전부 막힘</code></td>
+<td>다음 회차의 [1]. <code>완료</code>나 <code>전부 막힘</code>인데 <code>STOP</code>이 없으면 마무리만 한다</td>
+</tr>
+<tr>
+<td>단위 <code>상태</code></td>
+<td><code>대기</code>, <code>진행 중</code>, <code>완료</code>, <code>막힘</code>, <code>보류</code></td>
+<td>[3]의 단위 선택. <code>보류</code>는 선행 단위가 막혀서 시작하지 않은 것</td>
+</tr>
+<tr>
+<td><code>파일</code></td>
+<td>그 단위가 고쳐도 되는 파일</td>
+<td>[2]의 복구와 [4]의 커밋. 이 밖의 변경은 남의 것으로 본다</td>
+</tr>
+<tr>
+<td><code>시도</code></td>
+<td>시작한 횟수</td>
+<td>[4]. 2번 시작하고도 못 끝낸 단위는 다시 시작하지 않는다</td>
+</tr>
+<tr>
+<td><code>지금 하던 것</code></td>
+<td>정확히 <code>없음</code>, 또는 단위·시작 시각·기준 HEAD·단계</td>
+<td>[2]. <code>없음</code>이 아니면 이전 회차가 중간에 죽은 것</td>
+</tr>
+</tbody>
+</table></div>
+<p>"다음 회차가 알아야 할 것"에는 다시 알아내려면 시간이 드는 사실만 적는다. 한 일의 나열은 <code>log.md</code>에 적는다. 두 파일의 내용이 다르면 <code>진행상황.md</code>와 git이 기준이고 <code>log.md</code>는 그때의 기록이다.</p>
+<h3 id="herdr-hourly--logmd-회차-기록"><code>log.md</code> (회차 기록)</h3>
+<p>잠금을 얻은 회차는 끝날 때 아래 블록 하나를 파일 끝에 덧붙인다. 아침에 이 파일만 훑으면 밤새 무슨 일이 있었는지 보인다.</p>
+<pre><code class="language-markdown">## 회차 3 | 2026-12-02 21:01 ~ 2026-12-02 21:42
+- 결과: 진행
+- 복구: 없음
+- 한 일: U2 완료(오류 메시지 6개 정리), U3 시작
+- 검증: `pytest tests/test_parser.py` → 14 passed
+- 검토: reviewer 통과 (지적 1건 수정 후 재검토)
+- 커밋: e4f5a6b
+- 막힌 것: 없음
+- 다음: U3 이어서
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>결과</code> 값</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>진행</code></td>
+<td>단위를 하나 이상 진행했고 남은 단위가 있다</td>
+</tr>
+<tr>
+<td><code>막힘</code></td>
+<td>할 수 있는 단위가 없다. <code>STOP</code>을 만들었다</td>
+</tr>
+<tr>
+<td><code>완료</code></td>
+<td>통합 검증까지 통과했다. <code>STOP</code>을 만들었다</td>
+</tr>
+<tr>
+<td><code>수동 정지</code></td>
+<td>일하는 중에 사람이 만든 <code>STOP</code>을 발견해서 멈췄다</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>복구</code> 줄에는 이전 회차가 죽은 것을 정리했을 때 무엇을 했는지 적는다. 결과와 따로 둔 이유는, 한 회차가 복구도 하고 진행도 할 수 있어서다.</p>
+<p><strong><code>log.md</code>에 남지 않는 회차가 있다.</strong> 시작하자마자 끝난 회차(<code>STOP</code> 있음, 잠금으로 건너뜀, <code>task.md</code> 없음)는 한 줄 답만 하고 파일을 건드리지 않는다. 잠금을 갖지 않은 회차가 <code>log.md</code>에 쓰면 일하고 있는 회차와 같은 파일을 동시에 고치게 되기 때문이다. 이 회차들은 herdr 자동화의 실행 기록에서 본다.</p>
+<h2 id="herdr-hourly--스케줄러에-걸-프롬프트">스케줄러에 걸 프롬프트</h2>
+<p>herdr 자동화에 아래 블록을 그대로 넣는다. 바꿀 곳은 첫 줄의 워크트리 경로뿐이다.</p>
+<pre><code class="language-text">작업 폴더: &lt;워크트리 절대경로&gt;
+
+너는 스케줄러가 매시간 같은 프롬프트로 깨우는 에이전트다. 이전 회차의 대화는
+기억하지 못한다. 진행 상태는 .orch/ 의 파일과 git 에만 있다. 추측하지 말고 읽어라.
+나는 자리에 없다. 질문하지 마라. 물어야 할 일은 파일에 적고 넘어가라.
+이 워크트리는 이 작업 전용이다.
+
+[0] 시작 확인. 다른 어떤 일보다 먼저, 이 순서대로 한다.
+1. 작업 폴더로 이동해라. git rev-parse --show-toplevel 의 결과가 위 경로와 다르면
+   &quot;작업 폴더 불일치&quot; 한 줄만 답하고 끝내라.
+2. .orch/STOP 이 있으면 그 파일의 첫 줄만 읽고 &quot;정지 상태: &lt;첫 줄&gt;&quot; 한 줄만 답하고
+   끝내라. 첫 줄이 비어 있으면 &quot;정지 상태: 수동 정지&quot; 라고 답해라.
+   다른 파일은 읽지도 고치지도 마라.
+3. .orch/task.md 가 없으면 &quot;task.md 없음&quot; 한 줄만 답하고 끝내라.
+4. date +%s 로 현재 시각(초)을 확인해라. 이것이 회차 시작 시각이다.
+5. .orch/run.lock 이 있으면 안에 적힌 시작 시각과 소유 터미널을 읽어라.
+   - 시작한 지 110분이 안 됐으면 다른 회차가 일하는 중이다.
+     &quot;건너뜀: 다른 회차 실행 중&quot; 한 줄만 답하고 끝내라. 어떤 파일도 고치지 마라.
+   - 110분이 넘었으면 소유 터미널을 hc get &lt;소유 터미널&gt; 로 확인해라.
+     아직 살아 있으면 위와 똑같이 건너뛰어라. 끝났거나, 없는 터미널이거나,
+     hc 를 쓸 수 없으면 죽은 회차의 잠금이다. 지우고 계속해라.
+6. .orch/run.lock 을 만들고 한 줄을 써라: &lt;시작 시각(초)&gt; &lt;YYYY-MM-DD HH:MM&gt; &lt;소유 터미널&gt;
+   소유 터미널은 echo $HC_TERMINAL_ID 의 값이다. 비어 있으면 none 이라고 써라.
+   쓴 뒤 파일을 다시 읽어라. 네가 쓴 줄이 아니면 다른 회차가 먼저 잡은 것이다.
+   5번처럼 건너뛰어라.
+여기부터는 어떤 이유로 끝나든 반드시 [6]을 거쳐서 끝낸다.
+
+[1] 상태 읽기.
+- .orch/task.md 전문. 이 파일은 고치지 마라. 목표, 범위, 검증, 완료 기준에 &lt;&gt; 빈칸이
+  남아 있으면 일을 시작하지 마라. 상태를 &quot;전부 막힘&quot;, 이유를 &quot;task.md 미기입&quot;으로
+  정하고 [6]으로 가라.
+- .orch/진행상황.md 전문. 없으면 이번이 첫 회차다. 있는데 표가 깨져서 읽을 수 없으면
+  첫 회차로 취급하지 마라. 상태를 &quot;전부 막힘&quot;, 이유를 &quot;진행상황.md 손상&quot;으로 정하고
+  [6]으로 가라. 파일은 그대로 둬라.
+- 진행상황.md 의 상태가 이미 &quot;완료&quot;나 &quot;전부 막힘&quot;이면 이전 회차가 마무리 중에 죽은
+  것이다. 새 일을 하지 말고 [6]으로 가라.
+- .orch/log.md 의 마지막 5개 회차 블록. 없으면 건너뛴다. 전체를 읽지 마라.
+- git log --oneline -20, git status --porcelain
+- hc --skill 을 실행해 hc 사용법을 읽어라. 실패하면 hc 없이 진행한다.
+회차 번호는 log.md 의 마지막 회차 번호 + 1 이다. log.md 가 없으면 1 이다.
+
+[2] 이전 회차가 중간에 죽었는지 확인.
+&quot;지금 하던 것&quot;이 정확히 &quot;없음&quot;이고 git status --porcelain 이 비어 있으면 [3]으로 가라.
+아니면 이전 회차가 중간에 죽은 것이다. 아래 순서로 판단해라.
+- &quot;지금 하던 것&quot;의 기준 HEAD 이후 커밋 중에 메시지가 [그 단위 ID] 로 시작하는 것이
+  있고 작업 트리가 깨끗하면, 그 단위는 끝난 것이다. 표에 커밋 sha 를 채우고
+  &quot;완료&quot;로 바꿔라. 다시 구현하지 마라.
+- 남은 변경이 그 단위의 &quot;파일&quot; 칸에 적힌 파일뿐이면 git diff 를 읽어라.
+  이어서 끝낼 수 있으면 그 단위를 이번 회차의 첫 단위로 해라.
+  이어 갈 수 없으면 그 파일들만 git restore 로 기준 HEAD 상태로 되돌려라.
+- 그 단위의 파일이 아닌 것이 바뀌어 있거나 스테이징돼 있으면 네 것이 아니다.
+  건드리지 말고 그 파일과 겹치는 단위를 &quot;막힘&quot;으로 적어라. 이유는 &quot;출처 불명 변경&quot;이다.
+- 어느 쪽인지 판단할 수 없으면 아무것도 되돌리지 말고 그 단위를 &quot;막힘&quot;으로 적어라.
+복구로 한 일은 기억했다가 [6]의 로그 &quot;복구&quot; 줄에 적어라.
+
+[3] 단위 정하기.
+- 진행상황.md 가 없으면 만든다. task.md 에 단위 표가 있으면 그 ID, 의존, 파일을
+  그대로 써라. 없으면 목표를 단위로 나눠라. 단위 하나는 30분 안에 끝나고 혼자
+  검증할 수 있는 크기다. 단위끼리 파일이 겹치지 않게 하고, 단위마다 고칠 파일과
+  의존을 적어라. 파일이 겹치지 않아도 API, 설정, 공유 테스트로 엮이면 의존이다.
+- 표를 정리해라. 의존 단위가 &quot;막힘&quot;이나 &quot;보류&quot;인 단위는 &quot;보류&quot;로 바꿔라.
+  의존 단위가 더는 막혀 있지 않은 &quot;보류&quot; 단위는 &quot;대기&quot;로 되돌려라.
+- 고를 수 있는 단위는 상태가 &quot;대기&quot;이고, 의존 단위가 모두 &quot;완료&quot;이고, 시도가 2 미만인
+  것이다. 그중 표에서 가장 위의 것을 골라라.
+- 고를 수 있는 단위가 없으면 [5]로 가라.
+
+[4] 단위 실행. 고른 단위 하나에 대해 아래를 순서대로 한다.
+a. .orch/STOP 이 생겼는지 확인해라. 있으면 새 일을 시작하지 말고 결과를
+   &quot;수동 정지&quot;로 정하고 [6]으로 가라. STOP 은 고치지 마라.
+b. date +%s 로 시각을 확인해라. 회차 시작에서 30분(1800초)이 지났으면 새 단위를
+   시작하지 말고 [5]로 가라.
+c. 진행상황.md 에서 그 단위를 &quot;진행 중&quot;으로 바꾸고 시도를 1 올려라. &quot;지금 하던 것&quot;에
+   단위 ID, 시작 시각, 기준 HEAD(git rev-parse --short HEAD), 단계를 적어라.
+   구현보다 먼저 적어라.
+d. 구현해라. 그 단위의 &quot;파일&quot; 칸에 있는 파일만 고쳐라.
+e. task.md 의 단위 검증 명령을 돌려라. 실패, 시간 초과, 실행 불가는 통과가 아니다.
+   검증 명령이 없으면 task.md 의 대체 확인을 하고 무엇을 확인했는지 기록해라.
+f. 검토를 받아라. hc templates 에 reviewer 가 있으면 아래처럼 띄운다.
+     hc run --bg --name review-&lt;단위 ID 소문자&gt; --cwd &quot;&lt;작업 폴더&gt;&quot; reviewer &quot;&lt;단위 설명&gt;.
+     git diff 를 직접 읽고 검증 명령 &lt;명령&gt; 을 직접 다시 돌려라. 파일을 고치지 마라.
+     에이전트를 더 띄우지 마라. 끝나면 hc send &lt;네 터미널 ID&gt; 로 보고해라.
+     보고의 마지막 줄은 '판정: 통과' 또는 '판정: 반려' 로 끝내라.&quot;
+   &lt;네 터미널 ID&gt; 자리에는 echo $HC_TERMINAL_ID 로 얻은 실제 값을 글자 그대로 넣어라.
+   변수 이름을 넣으면 검토자가 자기 자신에게 보낸다.
+   실행 결과의 first_message.sent 가 false 면 작업이 전달되지 않은 것이다. 다시
+   보내기 전에 hc read 로 화면을 먼저 확인해라.
+   hc wait review-&lt;단위 ID 소문자&gt; 로 기다려라. 메시지나 시간 초과로 일찍 돌아올 수
+   있다. 그러면 다시 기다려라. 20분이 지나도 판정이 없으면 검토 실패다.
+   '판정: 통과' 가 적힌 보고가 있어야 통과다. 판정 없는 종료, blocked, error 는
+   통과가 아니다. 끝나면 hc kill 과 hc rm 으로 그 검토자를 정리해라. 검토자는 한 번에
+   하나만 띄운다.
+   reviewer 가 없거나, hc 를 쓸 수 없거나, 검토가 실패했으면: task.md 가 자체 재검증을
+   허용할 때만 git diff 를 처음부터 다시 읽고 검증 명령을 한 번 더 돌리는 것으로
+   대신해라. 로그의 검토 줄에 &quot;자체 재검증&quot;이라고 적어라. 허용하지 않으면 그 단위를
+   &quot;막힘&quot;으로 적어라.
+g. 지적이 나오면 고치고 e 와 f 를 다시 해라. 수정은 단위당 최대 2회다. 그래도
+   통과하지 못하면 그 단위의 파일만 기준 HEAD 상태로 되돌리고 &quot;막힘&quot;으로 적어라.
+h. 검증과 검토가 둘 다 통과한 뒤에만 커밋해라. .orch/STOP 이 생겼으면 커밋하지 말고
+   변경을 그대로 둔 채 결과를 &quot;수동 정지&quot;로 정하고 [6]으로 가라.
+   그 단위의 파일만 git add 해라. git add -A 를 쓰지 마라.
+   git diff --cached --name-only 가 그 단위의 파일과 같은지 확인한 뒤 커밋해라.
+   커밋 메시지는 &quot;[단위 ID] 요약&quot; 형식이다. 예: [U3] CLI 옵션 연결. push 하지 마라.
+i. 진행상황.md 를 갱신해라. 단위 상태 &quot;완료&quot;, 커밋 sha, &quot;지금 하던 것&quot;은 &quot;없음&quot;.
+j. [3]으로 돌아가라.
+
+[5] 판정. 여기서는 정하기만 한다. STOP 은 [6]에서 만든다.
+- 모든 단위가 &quot;완료&quot;이면 task.md 의 통합 검증을 돌리고 완료 기준을 하나씩 확인해라.
+  전부 통과하면 결과는 &quot;완료&quot;다.
+  통과하지 못했고 원인이 작업 범위 안에 있으면 그 원인을 새 단위 하나로 표에 추가하고
+  결과는 &quot;진행&quot;이다. 같은 원인의 단위가 이미 표에 있거나, 원인이 환경, 권한, 범위 밖에
+  있거나, 원인을 모르겠으면 결과는 &quot;막힘&quot;이다.
+- 완료되지 않은 단위가 남았는데 [3]의 조건으로 고를 수 있는 단위가 하나도 없으면
+  결과는 &quot;막힘&quot;이다.
+- 그 밖에는 결과가 &quot;진행&quot;이다.
+
+[6] 기록하고 끝내기. 이 순서를 지켜라.
+1. 진행상황.md 를 갱신해라. 상태(&quot;진행&quot;이면 &quot;진행 중&quot;, &quot;완료&quot;면 &quot;완료&quot;, &quot;막힘&quot;이면
+   &quot;전부 막힘&quot;, &quot;수동 정지&quot;면 그대로 둔다), 최근 갱신, 사람이 결정할 것, 다음 회차가
+   알아야 할 것. [1]에서 &quot;진행상황.md 손상&quot;으로 온 경우에는 이 파일을 건드리지 마라.
+2. .orch/log.md 끝에 이번 회차 블록을 덧붙여라. 이전 블록은 고치지 마라.
+   같은 회차 번호의 블록이 이미 있으면 덧붙이지 마라.
+3. 결과가 &quot;완료&quot;나 &quot;막힘&quot;이면 .orch/STOP 을 만들어라. 내용은 한 줄이다.
+   &quot;완료 &lt;YYYY-MM-DD HH:MM&gt;&quot; 또는 &quot;막힘 &lt;YYYY-MM-DD HH:MM&gt;: &lt;이유&gt;&quot;.
+   이미 STOP 이 있으면 고치지 마라.
+4. .orch/run.lock 을 다시 읽어라. 네가 쓴 줄일 때만 지워라.
+5. 마지막 답은 log.md 에 쓴 블록 그대로다. 그 뒤에 아무것도 덧붙이지 마라.
+
+진행상황.md 형식:
+  # 진행상황
+  상태: &lt;진행 중 | 완료 | 전부 막힘&gt;
+  최근 갱신: &lt;YYYY-MM-DD HH:MM&gt; (회차 N)
+  ## 단위
+  | ID | 단위 | 상태 | 의존 | 파일 | 시도 | 커밋 | 비고 |
+  (상태: 대기 | 진행 중 | 완료 | 막힘 | 보류)
+  ## 지금 하던 것
+  &lt;없음 | 단위 ID | 시작 YYYY-MM-DD HH:MM | 기준 HEAD sha | 단계 구현·검증·검토·커밋&gt;
+  ## 사람이 결정할 것
+  ## 다음 회차가 알아야 할 것
+
+log.md 회차 블록 형식:
+  ## 회차 N | &lt;시작 YYYY-MM-DD HH:MM&gt; ~ &lt;끝 YYYY-MM-DD HH:MM&gt;
+  - 결과: &lt;진행 | 막힘 | 완료 | 수동 정지&gt;
+  - 복구: &lt;이전 회차가 죽은 것을 정리했으면 무엇을 했는지. 없으면 없음&gt;
+  - 한 일: &lt;단위 ID 와 한 줄 요약&gt;
+  - 검증: &lt;실제로 돌린 명령&gt; → &lt;실제 결과&gt;
+  - 검토: &lt;reviewer 통과 | 자체 재검증 | 없음&gt;
+  - 커밋: &lt;sha 들. 없으면 없음&gt;
+  - 막힌 것: &lt;단위 ID 와 이유. 없으면 없음&gt;
+  - 다음: &lt;다음 회차가 할 단위&gt;
+
+금지:
+- git push, git reset --hard, git clean, git checkout ., 브랜치 전환
+- task.md 의 범위 밖 파일 수정, 의존성 추가, 외부 네트워크 전송
+- 시크릿, 인증서, 키 읽기나 출력
+- .orch/task.md 수정, log.md 의 이전 블록 수정, 사람이 만든 STOP 수정
+- 돌리지 않은 검증을 통과했다고 적는 것. 못 돌렸으면 &quot;못 돌림: &lt;이유&gt;&quot;라고 적어라.
+
+승인이 필요한 결정이나 금지에 걸리는 일이 나오면 그 단위만 &quot;막힘&quot;으로 두고
+진행상황.md 의 &quot;사람이 결정할 것&quot;에 적은 뒤 다른 단위를 계속해라.
+절반만 하고 멈추는 것이 틀린 방향으로 끝까지 가는 것보다 낫다.
+</code></pre>
+<h3 id="herdr-hourly--단계별로-무엇을-막는가">단계별로 무엇을 막는가</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+<th>이 단계가 없으면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[0]</td>
+<td>폴더 확인, 정지 확인, 잠금</td>
+<td>끝난 작업을 밤새 다시 건드리거나, 두 회차가 같은 파일을 고친다</td>
+</tr>
+<tr>
+<td>[1]</td>
+<td>파일과 git에서 상태 읽기</td>
+<td>매번 처음부터 다시 계획하고 끝난 단위를 또 한다</td>
+</tr>
+<tr>
+<td>[2]</td>
+<td>죽은 회차 정리</td>
+<td>반쯤 고친 파일 위에 새 일을 얹는다. 커밋은 됐는데 표에 없는 단위를 다시 구현한다</td>
+</tr>
+<tr>
+<td>[3]</td>
+<td>단위 선택과 의존 정리</td>
+<td>막힌 단위에 기대는 단위를 시작해서 못 쓰는 코드가 쌓인다</td>
+</tr>
+<tr>
+<td>[4]</td>
+<td>구현, 검증, 검토, 커밋</td>
+<td>검증 없이 "완료"가 표에 찍힌다</td>
+</tr>
+<tr>
+<td>[5]</td>
+<td>완료와 막힘 판정</td>
+<td>할 일이 없는데 매시간 깨어나 같은 실패를 반복한다</td>
+</tr>
+<tr>
+<td>[6]</td>
+<td>기록, 정지 표시, 잠금 해제</td>
+<td>아침에 무슨 일이 있었는지 알 수 없다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herdr-hourly--시각-명령">시각 명령</h3>
+<p>프롬프트는 <code>date +%s</code>를 쓴다. pi의 셸이 Git Bash면 그대로 된다. PowerShell이면 아래로 바꾼다.</p>
+<pre><code class="language-powershell">[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+</code></pre>
+<h2 id="herdr-hourly--스킬로-만든다">스킬로 만든다</h2>
+<p>위 프롬프트는 길다. 절차를 스킬로 옮기면 자동화에는 서너 줄만 남고, 절차를 고칠 때 한 곳만 고치면 된다.</p>
+<h3 id="herdr-hourly--무엇을-어디에-두나">무엇을 어디에 두나</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>곳</th>
+<th>담는 것</th>
+<th>바뀌는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자동화 프롬프트</td>
+<td>작업 폴더, 정지 확인, 스킬을 부르는 한 줄</td>
+<td>워크트리가 바뀔 때만</td>
+</tr>
+<tr>
+<td>스킬 (<code>SKILL.md</code>)</td>
+<td>[0]~[6] 절차, 파일 형식, 금지</td>
+<td>절차를 개선할 때</td>
+</tr>
+<tr>
+<td><code>.orch/task.md</code></td>
+<td>이번 작업의 목표, 범위, 검증</td>
+<td>작업마다</td>
+</tr>
+</tbody>
+</table></div>
+<p>정지 확인은 스킬 안에도 있지만 자동화 프롬프트에도 남긴다. 스킬을 읽기 전에 멈춰야 <code>STOP</code> 이후의 회차가 싸게 끝난다.</p>
+<h3 id="herdr-hourly--만드는-순서">만드는 순서</h3>
+<ol>
+<li>스킬 폴더를 만든다. 사용자 전체에 쓰려면 <code>~/.pi/agent/skills/hourly-resume/</code>, 그 저장소에서만 쓰려면 저장소의 <code>.pi/skills/hourly-resume/</code>이다.</li>
+<li>그 안에 <code>SKILL.md</code>를 만든다. 머리말에는 <code>name</code>과 <code>description</code>을 쓰고, 본문에는 위 프롬프트 블록에서 첫 줄(<code>작업 폴더:</code>)을 뺀 나머지를 그대로 넣는다.</li>
+</ol>
+<p>```markdown</p>
+<hr />
+<p>name: hourly-resume
+   description: Resume a long-running task once per scheduler tick using state files in .orch/ (task.md, 진행상황.md, log.md, run.lock, STOP). Use when a scheduled or hourly prompt asks to continue the unattended task, or names hourly-resume.</p>
+<hr />
+<p># 매시간 이어서 하기</p>
+<p>작업 폴더는 이 스킬을 부른 프롬프트에 적혀 있다. 없으면 현재 폴더다.</p>
+<p>(여기에 "너는 스케줄러가 매시간..." 부터 프롬프트 블록 끝까지 붙여 넣는다)
+   ```</p>
+<ol>
+<li><code>description</code>은 모델이 "지금 이 스킬을 읽어야 하나"를 판단하는 유일한 근거다. 무엇을 하는 스킬인지와 언제 쓰는지를 둘 다 쓴다. 이 폴더의 다른 설정과 같은 이유로 영어로 쓴다.</li>
+<li>pi를 새로 띄워 스킬이 보이는지 확인한다. 자동 탐색에 의존하지 않으려면 <code>pi --skill &lt;SKILL.md가 있는 폴더&gt;</code>로 경로를 직접 준다.</li>
+<li>자동화 프롬프트를 아래로 바꾼다.</li>
+</ol>
+<p><code>text
+   작업 폴더: &lt;워크트리 절대경로&gt;
+   .orch/STOP 이 있으면 그 파일의 첫 줄만 읽고 "정지 상태: &lt;첫 줄&gt;" 한 줄만 답하고 끝내라.
+   없으면 hourly-resume 스킬을 읽고 그 절차를 [0]부터 [6]까지 그대로 따라라.
+   질문하지 마라.</code></p>
+<ol>
+<li><a href="#herdr-hourly--퇴근-전-확인">퇴근 전 확인</a>을 스킬 버전으로 다시 한다. 스킬이 실제로 로드됐는지는 첫 회차의 답이 <code>log.md</code> 블록 형식인지로 판단한다.</li>
+</ol>
+<h3 id="herdr-hourly--스킬로-옮길-때-주의할-것">스킬로 옮길 때 주의할 것</h3>
+<ul>
+<li><strong>스킬은 부모 세션만 읽는다.</strong> 이 폴더의 설정에서 자식은 스킬을 물려받지 않는다(<code>inheritSkills: false</code>). 검토자에게 줄 지시는 스킬 이름이 아니라 [4]f처럼 작업 문장 안에 전부 적는다.</li>
+<li><strong>스킬은 복사본이다.</strong> 원본은 이 문서의 프롬프트 블록이다. 스킬만 고치면 다음에 문서에서 다시 복사할 때 사라진다. 고칠 때는 문서를 먼저 고친다.</li>
+<li><strong>작업별 내용을 스킬에 넣지 않는다.</strong> 목표나 검증 명령이 스킬에 들어가면 작업마다 스킬을 고쳐야 하고, 프롬프트를 고정한다는 이점이 없어진다.</li>
+<li><strong>확인하지 못한 것</strong>: 스킬 폴더 위치와 머리말 형식은 pi의 <code>--skill</code> 옵션과 일반적인 Agent Skills 규격을 따라 적었다. 사내 pi 버전의 문서에서 탐색 경로와 <code>/skill:&lt;이름&gt;</code> 명령이 있는지 확인한다.</li>
+</ul>
+<h3 id="herdr-hourly--스킬-대신-hc-템플릿으로">스킬 대신 <code>hc</code> 템플릿으로</h3>
+<p>herdr 자동화가 프롬프트 대신 명령을 실행할 수 있으면 <code>hc</code> 템플릿도 같은 역할을 한다. <code>hc --skill</code>의 설명에 따르면 템플릿은 <code>~/.config/herdr-core/templates/&lt;이름&gt;.md</code> 파일이고, 머리말에 <code>name</code>, <code>description</code>, <code>command</code>(모델 포함)를 쓰고 본문에 지시를 쓴다. 실행하면 본문의 지시와 넘긴 작업 문장이 합쳐져 첫 메시지로 들어간다.</p>
+<pre><code class="language-sh">hc run --bg --name hourly --cwd &quot;&lt;워크트리 절대경로&gt;&quot; hourly &quot;이번 회차를 시작해라.&quot;
+</code></pre>
+<p>스킬과의 차이는 두 가지다. 템플릿은 어떤 프로그램과 모델로 띄울지까지 정한다. 그리고 <code>--name hourly</code>가 살아 있는 터미널 사이에서 유일해야 하므로, 이전 회차가 아직 돌고 있으면 실행 자체가 실패한다. 이것이 실행기 수준의 겹침 방지가 된다. 사내 herdr 자동화가 명령 실행을 지원하는지는 확인하지 못했다.</p>
+<h2 id="herdr-hourly--퇴근-전-확인">퇴근 전 확인</h2>
+<ol>
+<li><a href="#night-setup--night-1-워크트리와-orch를-준비한다">NIGHT-1</a>로 전용 워크트리와 <code>.orch/</code>를 만든다.</li>
+<li><code>.orch/task.md</code>를 쓴다. <code>&lt;&gt;</code>를 전부 채운다. 검증 명령은 직접 한 번 돌려서 지금 통과하는지 본다.</li>
+<li><code>hc templates</code>로 <code>reviewer</code>가 있는지, 그 템플릿의 명령과 모델이 사내에서 승인된 것인지 본다.</li>
+<li>자동화 간격을 짧게(예: 10분) 잡고 시험용 작업으로 두 번 이상 돌린다. 손으로 보내는 것이 아니라 자동화로 돌려야 실제 경로가 확인된다.</li>
+<li>1회차 뒤: <code>진행상황.md</code>와 <code>log.md</code>가 생겼는지, 커밋 메시지가 <code>[U1]</code> 형식인지, <code>run.lock</code>이 지워졌는지 본다.</li>
+<li>2회차 뒤: 1회차가 끝낸 단위를 다시 하지 않고 다음 단위로 갔는지 본다. 이것이 이 문서의 핵심 동작이다.</li>
+<li>회차마다 새 세션인지, 작업 폴더가 맞는지 본다.</li>
+<li>장애를 일부러 만든다.</li>
+<li>회차가 도는 중에 한 번 더 트리거한다. 두 번째가 "건너뜀"으로 끝나는지 본다.</li>
+<li>구현 중에 세션을 강제로 닫는다. 다음 회차가 [2]에서 복구하는지 본다.</li>
+<li>회차가 도는 중에 <code>.orch/STOP</code>을 만든다. 다음 단위를 시작하지 않고 "수동 정지"로 끝나는지 본다.</li>
+<li>회차 하나가 실제로 몇 분 걸렸는지 <code>log.md</code>에서 본다. 한 시간을 넘으면 단위를 더 잘게 나눈다.</li>
+<li>PC 절전을 끈다(<code>powercfg /change standby-timeout-ac 0</code>). 무인 실행용 동시성과 재시도 값은 <a href="#night-setup--무인-실행용-설정-값">야간 세팅의 설정 값</a>을 쓴다.</li>
+<li>시험용 <code>.orch/</code>를 지우고 실제 <code>task.md</code>로 바꾼 뒤 자동화를 매시간으로 건다.</li>
+</ol>
+<h2 id="herdr-hourly--아침에-확인">아침에 확인</h2>
+<ol>
+<li><code>.orch/STOP</code>이 있는지와 그 내용(<code>완료</code> 또는 <code>막힘</code>)을 본다.</li>
+<li><code>.orch/log.md</code>를 위에서부터 훑는다. 같은 단위가 여러 회차에 걸쳐 나오면 그 단위가 문제다.</li>
+<li><code>.orch/진행상황.md</code>의 "사람이 결정할 것"을 처리한다.</li>
+<li><code>git log --oneline</code>, <code>git status --porcelain</code>으로 커밋과 남은 변경을 본다.</li>
+<li>herdr 자동화의 실행 기록에서 건너뛴 회차와 시작하지 못한 회차를 본다.</li>
+<li>herdr 자동화를 끈다.</li>
+</ol>
+<p>밤사이 멈추고 싶으면 <code>.orch/STOP</code> 파일을 만든다. 일하고 있는 회차는 다음 단위를 시작하기 전과 커밋 직전에 이 파일을 본다. 돌고 있는 명령을 즉시 끊지는 못한다.</p>
+<p>막힌 것을 풀고 다시 돌리려면 이 순서로 한다. <code>진행상황.md</code>에서 그 단위를 <code>대기</code>로, 시도를 <code>0</code>으로, 맨 위 상태를 <code>진행 중</code>으로 바꾼다. 남은 <code>run.lock</code>이 있으면 그 회차가 끝났는지 확인하고 지운다. 마지막에 <code>STOP</code>을 지운다.</p>
+<h2 id="herdr-hourly--알려진-한계">알려진 한계</h2>
+<ul>
+<li><strong>herdr automations 동작은 확인하지 못했다.</strong> 매번 새 세션을 여는지, 살아 있는 세션에 보내는지에 따라 다르다. 같은 세션에 보내는 방식이면 이전 회차가 일하는 동안 프롬프트가 대기열에 쌓이고 잠금 확인이 의미가 없어진다. 새 세션을 여는 설정을 고른다. 자동화에 "이전 실행이 끝나지 않았으면 건너뛰기" 설정이 있으면 켠다.</li>
+<li><strong>잠금은 에이전트가 지키는 약속이고 원자적이지 않다.</strong> 확인과 생성 사이에 틈이 있어서, 두 회차가 거의 동시에 시작하면 둘 다 들어올 수 있다. 쓴 뒤 다시 읽는 것은 이 틈을 줄일 뿐이다. 매시간 간격에서는 드물지만, 확실히 막으려면 실행기에서 단일 실행을 강제한다.</li>
+<li><strong>시간 상한은 강제가 아니다.</strong> 30분 뒤에는 새 단위를 시작하지 않을 뿐이다. 검증 명령이 멈춰 있으면 회차는 끝나지 않는다. 검증 명령 자체에 타임아웃을 넣는다.</li>
+<li><strong>파일 쓰기는 원자적이지 않다.</strong> <code>진행상황.md</code>를 쓰는 중에 죽으면 파일이 깨질 수 있다. 프롬프트는 깨진 파일을 첫 회차로 취급하지 않고 멈추게 했다. 임시 파일에 쓰고 교체하는 방식은 약한 모델이 따르기 어려워서 넣지 않았다.</li>
+<li><strong>변경의 출처는 파일 단위로만 구분한다.</strong> 단위의 "파일" 칸과 기준 HEAD로 판단한다. 사람이 같은 워크트리의 같은 파일을 고치면 구분하지 못한다. 전용 워크트리를 쓰는 이유다.</li>
+<li><strong><code>hc</code>의 <code>reviewer</code> 템플릿이 사내 PC에 있는지 확인하지 못했다.</strong> 없으면 <code>task.md</code>의 허용 여부에 따라 자체 재검증으로 대신하거나 막힘으로 둔다. 자체 재검증은 쓴 쪽이 검토하는 것이라 독립 검토가 아니다.</li>
+<li><strong>컨텍스트 값이 문서마다 다르다.</strong> 이 문서는 500K를 전제로 받았다. <a href="#readme">개요</a>의 모델 표에는 GLM-5.3이 1,048,574로 적혀 있고, <a href="#rate-limits">속도 제한 문서</a>의 500K는 분당 토큰 한도다. 사내 pi의 실제 <code>contextWindow</code>를 확인한다.</li>
+</ul>
+<h2 id="herdr-hourly--관련-문서">관련 문서</h2>
+<ul>
+<li><a href="#readme">오케스트레이션 개요</a> · <a href="#night-setup">야간 세팅 (작업 스케줄러)</a> · <a href="#oneshot">퇴근 원샷</a></li>
+<li><a href="#decisions.example">결정 정책 템플릿</a> · <a href="#rate-limits">속도 제한</a></li>
+</ul><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="taxonomy-index"><p class="file"><span class="num">10</span>taxonomy-index.md</p><h1>에이전트 오케스트레이션 대·중·소분류 목차</h1>
 <p><strong>대분류: 에이전트 오케스트레이션</strong>. 아래 중분류·소분류에서 문서를 선택한다. <a href="#readme">기존 읽기 순서</a>도 함께 사용할 수 있다.</p>
 <blockquote class="callout callout-tip"><p class="callout-label">TIP</p><p>분류를 읽는 방법
 대분류는 넓은 분야, 중분류는 기술·업무 영역, 소분류는 구체적인 학습·작업 주제다.
@@ -2930,6 +3522,10 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <td><a href="#night-setup">야간 무인 실행 세팅 프롬프트</a></td>
 <td>템플릿</td>
 </tr>
+<tr>
+<td><a href="#herdr-hourly">herdr 자동화로 매시간 이어서 하기</a></td>
+<td>템플릿</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="taxonomy-index--원샷-작업">원샷 작업</h3>
@@ -2988,7 +3584,7 @@ path:&quot;orchestration/&quot; [note_kind:&quot;학습&quot;]
 <p>목차·검토·관리 기록은 학습 문서와 유형을 구분했다. 불변 원문과 작업 지침은 속성을 추가하지 않고 이 목차에서 분류한다. 따라서 속성 검색만으로 원본 보존 문서 전체를 찾을 수는 없다.</p>
 <p>분류 대상은 Markdown 10개다(2026-10-05의 8개 + 2026-10-24 추가 2개). 원본 보존 0개다. 이 목차 자체는 대상 수에 포함하지 않는다.</p>
 <p>분류일: 2026-10-05. 링크·문법과 실제 읽기 화면의 확인 범위는 <a href="#classification-review">분류 검증 기록</a>에 남긴다.</p><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="organization-log"><p class="file"><span class="num">10</span>organization-log.md</p><h1>orchestration 정리 기록</h1>
+<section class="doc" id="organization-log"><p class="file"><span class="num">11</span>organization-log.md</p><h1>orchestration 정리 기록</h1>
 <h2 id="organization-log--2026-10-04-정리">2026-10-04 정리</h2>
 <h3 id="organization-log--범위와-결정">범위와 결정</h3>
 <p>다음을 검토했다.</p>
@@ -3149,7 +3745,7 @@ path:&quot;orchestration/&quot; [note_kind:&quot;학습&quot;]
 <p>검증: <code>bash -n smoke.sh</code>, 임시 fixture로 <code>smoke.sh -l 0</code>의 새 검사 정상·변형 검출 확인, <code>rate-usage.py --selftest</code>,
 로컬 세션 로그 집계 실행, JSON 파싱과 <code>office-setup.md</code> PROMPT-2 JSON의 스니펫 일치. 사내 PC에서 0.81로
 <code>PROMPT-4</code>~<code>7</code>을 다시 돌리는 것과 게이트웨이 운영팀 확인은 남아 있다.</p><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="classification-review"><p class="file"><span class="num">11</span>classification-review.md</p><h1>에이전트 오케스트레이션 분류와 Obsidian 검증 기록</h1>
+<section class="doc" id="classification-review"><p class="file"><span class="num">12</span>classification-review.md</p><h1>에이전트 오케스트레이션 분류와 Obsidian 검증 기록</h1>
 <h2 id="classification-review--적용한-구조">적용한 구조</h2>
 <p>2026-10-05 사용자 요청에 따라 최상위 폴더와 기존 경로를 유지하고 주제별 대·중·소분류를 적용했다. <a href="#taxonomy-index">분류 목차</a>는 주제별 탐색, <a href="#readme">기존 목차</a>는 읽기 순서를 제공한다.</p>
 <ul>
