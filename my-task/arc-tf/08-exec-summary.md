@@ -5,7 +5,7 @@ category_middle: "ARC TF (Auto Recipe Creation)"
 category_minor: "최고 임원 요약"
 note_kind: "요약 보고"
 classified_on: "2026-11-08"
-last_updated: 2026-11-23
+last_updated: 2026-12-01
 status: 초안, 2026-12 최종 승인 보고용
 ---
 
@@ -62,7 +62,7 @@ Computer Use 기반 RAG Workflow 순환 플랫폼입니다.
 |---|---|---|
 | 2027 상반기 | 1차 장비군(CD-SEM, Thickness, Inspection) 평가와 Pilot 운영, 엔지니어 Recipe 작업 녹화 DB 구축 | 1차 장비군 목표 달성, 플랫폼 베타 배포 |
 | 2027 하반기 | 2차 장비군(다른 MI 장비군) Weekly 미팅 합류, workflow 구현 및 자동화 테스트 | 단위 작업 Agent 수행 성공 비율 ⟨X⟩% |
-| 2028 | 보조: 엔지니어 앞에서 반복 입력 대행 | Agent 개입 범위 기준선 대비 ⟨N⟩배, 셋업 시간 ⟨확인⟩% 단축 |
+| 2028 | 보조: 엔지니어 앞에서 반복 입력 대행 | 자동화 비율(Agent 개입 범위) 확대, 엔지니어의 다른 업무 병행 (목표값 2027-07 확정) |
 | 2029 | 자율: Agent가 셋업 진행 (특이 사항과 위험 때만 엔지니어 개입) | 1차 장비군 의뢰 Recipe ARC 적용 비율 90% 이상 |
 
 - 확장성: 화면만으로 조작(API 불필요)하고 장비별 코드 없이 장비군을 추가하는 구조로 설계. 2차 장비군 합류 결과(2027-12 확인)로 검증한 뒤 공정 장비, SmartFactory 운영 확장 검토

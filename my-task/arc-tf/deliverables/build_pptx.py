@@ -683,7 +683,7 @@ def s_exec_roadmap(second_line=False):  # second_line=True(rev2 본 장표): 연
     rows = [("시기", "주요 내용", "목표"),
             ("2027 상반기", "1차 장비군 평가와 Pilot 운영, 엔지니어 Recipe 작업 녹화 DB 구축", "1차 장비군 목표 달성, 플랫폼 베타 배포"),
             ("2027 하반기", "2차 장비군 Weekly 미팅 합류, workflow 구현 및 자동화 테스트", "단위 작업 Agent 수행 성공 비율" if REV2 else "단위 작업 Agent 수행 성공 비율 <X>%"),
-            ("2028", "보조: 엔지니어 앞에서 반복 입력 대행", "Agent 개입 범위 확대, 셋업 시간 단축 (목표값 2027-07 확정)" if REV2 else "Agent 개입 범위 <N>배, 셋업 시간 <확인>% 단축"),
+            ("2028", "보조: 엔지니어 앞에서 반복 입력 대행", "Agent 개입 범위 확대, 셋업 시간 단축 (목표값 2027-07 확정)" if REV2 else "자동화 비율(Agent 개입 범위) 확대, 엔지니어의 다른 업무 병행 (목표값 2027-07 확정)"),
             ("2029", "자율: Agent가 셋업 진행", "1차 장비군 ARC 적용 비율 90% 이상")]
     table(s, rows, M, COL_Y + fh + Inches(0.14), [Inches(1.9), Inches(6.0), Emu(W - 2 * M - Inches(7.9))], size=14, row_h=Inches(0.45),
           bold_col0=True, border=True, col0_color=INK)
