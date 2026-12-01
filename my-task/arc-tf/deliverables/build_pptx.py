@@ -5,7 +5,7 @@
     python my-task/arc-tf/deliverables/build_pptx.py boss     # team | boss | exec | map 중 하나
 
   boss  담당 임원 보고 (arc-tf-proposal-rev2.pptx, 이전 보고본 arc-tf-proposal.pptx 는 보존): 01 기획안 요약 (왜 해야 하는가부터) + 핵심 개발 방향 1장 (exec와 같은 합본)
-        본 장표 15장(피드백 8건의 답변을 모두 본 장표에서 답함) + 별첨 3장(각자 추진의 한계, 정량 효과 산출 근거, 확정 예정 사항).
+        본 장표 14장(피드백 8건의 답변을 모두 본 장표에서 답함) + 별첨 3장(각자 추진의 한계, 정량 효과 산출 근거, 확정 예정 사항).
         rev2 에서만 바뀌는 제목, 문구, 메모 줄은 REV2 플래그로 가른다 (2026-12-01 카운슬)
   team  팀원용 (arc-tf-team-full.pptx): boss deck + 업무 전략 1, 2, 공통 플랫폼 구조, 기술 설계(07) 상세 5장
         + BP사 협업 검토, 현업 엔지니어의 참여 방법, 확장성 근거
@@ -572,15 +572,14 @@ def s_platform(merged=False):  # 공통 플랫폼 구조. merged=True(exec)는 �
     cw = (W - 2 * M - gap) / 2
     cy, chh = Inches(4.25), Inches(2.0)
     column(s, M, cy, cw, chh, "공통 플랫폼 팀 역할", [
-               "녹화 내용 추출과 라벨링 (**지식 자산화**), AI 활용 DB로 저장 (**RAG**)",
+               "녹화 내용을 추출해 **Workflow로 변환** (**지식 자산화**), AI 활용 DB로 저장 (**RAG**)",
                "**Computer Use** 실행 엔진 개발"]
-           + (["**최적화 소형 모델** 발굴 및 운영"] if merged else [])
-           + ["UI/UX 개발"], BLUE, size=13)
+           + (["**최적화 소형 모델** 발굴 및 운영"] if merged else []), BLUE, size=13)  # UI/UX 개발은 실행 엔진에 포함되어 뺌 (2026-12-02)
     column(s, M + cw + gap, cy, cw, chh, "현업 엔지니어 역할", [
                "추출 내용 **라벨링**, Workflow 검토와 승인",
                "Agent 실행 중 __개입, 수정__",
                "실전 사용 후 **개발자에게 피드백** → 플랫폼에 반영"]
-           + (["장비군별 도구로 **외부 Recipe 파일 편집** (공통 플랫폼 범위 밖)"] if merged else []), BLUE, size=13)
+           + (["외부에서 **Recipe를 편집**할 수 있는 도구 제작"] if merged else []), BLUE, size=13)
     note_line(s, Inches(6.5), "플랫폼의 역할", "2027 지식 자산화 (작업 녹화, Workflow 구축)  →  2028 보조 (반복 입력 대행)  →  2029 자율 (Agent가 셋업 진행)", size=13)
 
 
@@ -726,7 +725,7 @@ def s_why_tf():  # 추진 방식 비교 (01 5장: 추진 방식 비교, BP사 �
             ("장비군별 각자 추진 (현재)", "승인 절차 불필요", "화면 조작, AI 모델 평가 및 운영, Workflow 작성을 장비군마다 반복 개발. 노하우 공유 안 됨. 개발 가능한 담당자가 있는 장비군만 진행"),
             ("AX 파트 과제 + 현업 협조 요청", "조직 변경 없음", "현업이 투자한 시간을 인정받지 못함. 본인 과제에 없어 참여 동력 없음"),
             ("BP사 위탁", "내부 인력 부담 감소", "BP사의 API 개발과 DB 접근 허용 필요. BP사가 움직일 인센티브가 없어 Computer-use* 기반으로 ARC 진행"),
-            ("ARC TF (제안)", "추진 동력, 현업 과제 인정, 두 조직 보고 라인", "2027-12에 2028 운영 형태 판단")]
+            ("ARC TF (제안)", "추진 동력, 현업 과제 인정, 두 조직 보고 라인", "공통 플랫폼의 효용성 미입증 시 지속 추진 어려움. 2027-12에 2028 운영 형태 판단")]
     table(s, rows, M, COL_Y, [Inches(3.1), Inches(3.3), Emu(W - 2 * M - Inches(6.4))], size=13, row_h=Inches(0.62 if REV2 else 0.52),
           bold_col0=True, shade=lambda r: r[0].startswith("ARC TF"), border=True)
     # 부연 설명은 표 아래 오른쪽 구석에 작은 글자로 (2026-12-01 사용자 지시)
@@ -741,14 +740,17 @@ def s_why_tf():  # 추진 방식 비교 (01 5장: 추진 방식 비교, BP사 �
 
 def s_bp():  # BP사 협업 검토 상세 (team)
     s = slide("BP사 협업 검토",
-              "**안정성, 경제성, IP 보호** 문제로 BP사의 API, DB 제공 어려움, **RCS 업체**와 녹화 DB 협업 검토")
+              "**안정성, 경제성, IP 보호** 문제로 BP사의 API, DB 제공 어려움, **RCS 비디오 추출**은 구현 완료")
     rows = [("방법", "BP사가 해야 하는 일", "판단"),
-            ("장비 API 제어", "장비를 외부에서 조작할 수 있는 API 개발과 제공", "장비 동작 안정성 문제로 개발 요청 거부 가능성 큼. Computer-use 방식으로 대체"),
+            ("장비 API* 제어", "장비를 외부에서 조작할 수 있는 API 개발과 제공", "장비 동작 안정성 문제로 개발 요청 거부 가능성 큼. Computer-use 방식으로 대체"),
             ("Recipe 정보 API", "중요 Recipe 정보를 외부로 내보내는 API 제공", "경제적 이득이 없는 API 개발은 진행 어려움"),
             ("DB 접근 권한", "장비 DB를 외부에서 읽을 수 있는 권한 제공", "IP 보호 문제로 접근 권한을 열 이유 없음"),
-            ("RCS 업체 협업", "녹화 DB 접근 경로 제공", "검토 대상: 녹화 DB 접근 확인(R&D MI H/W 담당자)과 같은 건")]
+            ("RCS 업체 협업", "녹화 DB 접근 경로 제공", "비디오 추출 기능 구현 완료")]
     table(s, rows, M, COL_Y, [Inches(2.4), Inches(4.9), Emu(W - 2 * M - Inches(7.3))], size=13, row_h=Inches(0.48),
           bold_col0=True, shade=lambda r: r[0].startswith("RCS"), border=True)
+    # API 부연 설명은 표 아래 오른쪽 구석에 작은 글자로 (2026-12-02 사용자 지시)
+    text(s, M, COL_Y + Inches(0.48 * 5 + 0.02), W - 2 * M, Inches(0.2),
+         "* API (Application Programming Interface): 장비의 기능과 데이터를 외부 프로그램이 호출할 수 있게 열어 둔 연결 통로", size=10, color=SUB, align=PP_ALIGN.RIGHT)
     ly = Inches(4.7)
     box(s, M, ly, W - 2 * M, Inches(1.5), fill=MIST)
     text(s, M + Inches(0.3), ly + Inches(0.12), W - 2 * M - Inches(0.6), Inches(1.6), [
@@ -758,7 +760,7 @@ def s_bp():  # BP사 협업 검토 상세 (team)
         runs_of("3. 장비 화면과 녹화 영상에 외부 인력이 접근하려면 **보안 절차** 필요")],
         size=14, gap=0.3)
     if REV2:
-        note_line(s, Inches(6.35), "협업 범위", "RCS 업체와의 협업 범위는 __녹화 DB 접근 경로 확인__ 결과로 확정 (별첨: 확정 예정 사항)", size=13)
+        note_line(s, Inches(6.35), "협업 현황", "RCS 작업 화면의 __비디오 추출 기능 구현 완료__, 추출 영상은 Workflow 변환(지식 자산화)에 사용", size=13)
 
 
 def s_engineer_role():  # 현업 엔지니어의 참여 방법 (team, 01 6장)
@@ -872,7 +874,7 @@ def s_feedback():
     s = slide("피드백 내용",
               "피드백 **8건**을 질문별로 검토해 **답변**과 **더 논의할 사항**을 정리")
     rows = [("#", "피드백", "답변 요지"),
-            ("1", "BP사가 하면 안 되는가, 함께 할 수 없는가", "안정성, 경제성, IP 보호 문제로 BP사의 API, DB 제공 어려움. RCS 업체와 녹화 DB 협업 검토"),
+            ("1", "BP사가 하면 안 되는가, 함께 할 수 없는가", "안정성, 경제성, IP 보호 문제로 BP사의 API, DB 제공 어려움. RCS 비디오 추출 기능은 구현 완료"),
             ("2", "왜 TF인가, 다른 구성 방법은 없는가", "추진 동력, 현업 과제 인정, 두 조직을 잇는 보고 라인을 위해 TF 필요 (다른 방식 3가지와 비교)"),
             ("3", "전문 지식이 없는 구성원도 참여할 수 있는가", "개발, AI 지식 없이 평소 작업과 판단으로 참여. 초안은 AI가 쓰고 엔지니어는 확인과 수정"),
             ("4", "무엇이 문제이고 성공하면 무엇을 얻는가, 과정별 목표", "과정마다 푸는 문제, 산출물, 성공 기준을 정하고 2027-06, 2027-12에 점검"),
@@ -1023,10 +1025,10 @@ MAP = [lambda: s_cover("ARC TF 기획안 피드백 검토", "피드백 8건의 �
        answer(8, "안 할 수 없는 Sales Point는 무엇인가", s_why,
               "정량 근거는 \"하루 3~6시간 대응\" 하나임. **기준선 측정(2027-02) 전에 쓸 근거**를 더 확보할지 논의"),
        s_discuss]
-# rev2 (2026-12-01 카운슬): 본 장표 15장 + 별첨 3장. 피드백 8건의 답변을 모두 본 장표의 제목과 요약문에서 답한다.
+# rev2 (2026-12-01 카운슬, 2026-12-02 참여 방법 장 삭제): 본 장표 14장 + 별첨 3장. 피드백 8건의 답변을 모두 본 장표의 제목과 요약문에서 답한다.
 # 순서는 필요성, 방식 비교를 조직도 앞에 둠. 장표에는 "피드백 N", "팀장" 표현을 쓰지 않는다 (대응표는 feedback-response-map.md)
 # 2026-11-23 카운슬의 본 10장 + 별첨 2장 안은 대면 보고가 전제였고 확인되지 않아 뒤집음
-BOSS = [s_cover, s_why, s_status, s_why_tf, s_bp, s_team, lambda: s_platform(merged=True), s_engineer_role,
+BOSS = [s_cover, s_why, s_status, s_why_tf, s_bp, s_team, lambda: s_platform(merged=True),  # 참여 방법 장은 뺌: 7장에서 역할을 설명 (2026-12-02)
         s_exec_roadmap, s_stage, s_kanban, s_equip, s_extend, s_safety, s_decision,
         s_tf_limits, s_quant, s_pending]  # 업무 전략 1, 2(s_assets, s_where)는 team deck에만 둠
 TEAM = [s_cover, s_why, s_status, s_team, s_why_tf, s_bp, s_engineer_role, s_assets, s_where,
