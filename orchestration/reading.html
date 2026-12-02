@@ -2792,7 +2792,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <p>회차 겹침은 herdr 자동화가 막고, 정지 확인은 프롬프트가 직접 한다. 상태 폴더 경로를 프롬프트의 한 줄로 받으므로 어느 폴더에서든 쓰고, 작업마다 폴더를 따로 둔다.</p>
 <p><strong>검증 상태</strong>: 이 프롬프트를 사내 PC에서 돌려 본 적은 없다. herdr automations 자체는 사내 PC에서 다른 작업 몇 개가 돌고 있다. 자동화의 세부 동작은 herdr-automations 저장소의 README와 소스(2026-12-02 기준)를 읽고 적었다. 사내 환경은 2026-12-02에 확인한 대로 적었다. pi의 셸은 Git for Windows의 Bash(MSYS2 MinGW64)이고, <code>hc templates</code>에 <code>reviewer</code>는 없고, <code>grill-me</code>를 포함한 mattpocock 스킬은 쓸 수 있다. Codex가 두 번 검토했다. 초안에서 19건(P1 4, P2 14, P3 1), git 없는 폴더와 <code>.tasks/&lt;작업명&gt;/</code> 구조로 바꾼 뒤에 30건(P1 14, P2 15, P3 1)이 나왔다. 두 번째 검토에서 실제로 틀리게 동작하는 것(온전한 백업을 지우는 경로, 이어받는 단위의 소유가 사라지는 경로, 빈 <code>task.md</code>가 <code>STOP</code>을 만드는 경로, 검토 반려를 자체 재검증으로 덮는 경로 등)은 프롬프트를 다시 써서 고쳤다. 고친 프롬프트와 패널 입력 기준으로 바꾼 문서를 세 번째로 검토받아 14건(P1 2, P2 9, P3 3)이 나왔고 13건을 반영했다. 그 뒤 프롬프트의 자체 잠금을 걷어내고 네 번째로 검토받아 10건(P1 4, P2 3, P3 3)이 나왔다. 잠금 없이 겹칠 수 있는 경로 세 가지는 <a href="#herdr_automations-readme--알려진-한계">알려진 한계</a>에 적었고 나머지는 반영했다. 그 뒤로는 검토받지 않았다. 무겁다고 보고 받아들이지 않은 제안은 <a href="#herdr_automations-readme--알려진-한계">알려진 한계</a>에 적었다. <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>을 먼저 한다.</p>
 <h2 id="herdr_automations-readme--처음-시작하는-순서">처음 시작하는 순서</h2>
-<p>패널에 등록하기 전까지 할 일을 번호 순서대로 한다. 1~3단계는 패널 없이 할 수 있다.</p>
+<p>이 폴더를 스케줄이 돌 저장소 안에 <code>herdr_automations/</code>로 복사하고, pi에게 <code>herdr_automations/START.md 를 읽고 스케줄러를 만들어 줘.</code>라고 한다. pi가 지금 상태를 보고 아래 1~3단계에서 빠진 것을 채운 뒤 패널에 넣을 프롬프트를 만든다. 1~3단계는 패널 없이 할 수 있고, 하나씩 직접 해도 된다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2814,8 +2814,8 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 </tr>
 <tr>
 <td>3</td>
-<td><a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/03-job.md">작업 만들기</a></td>
-<td>문제 하나의 상태 폴더, 지시 파일, 패널에 넣을 값</td>
+<td><a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/START.md">스케줄러 만들기</a></td>
+<td>문제 하나의 상태 폴더(<code>jobs/&lt;날짜&gt;-&lt;이름&gt;/</code>), 지시 파일, 패널에 넣을 프롬프트(<code>panel-prompt.txt</code>)와 값(<code>panel.md</code>)</td>
 </tr>
 <tr>
 <td>4</td>
@@ -3044,7 +3044,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <li><strong>창이 크다고 다 채우지 않는다.</strong> 창이 찰수록 앞의 지시를 잊는다. 긴 테스트 출력과 diff는 필요한 부분만 읽는다. 매 요청에 지금까지의 대화가 다시 실리므로 분당 토큰 한도에도 이쪽이 유리하다.</li>
 <li><strong>검토용 자식은 한 번에 하나만 띄운다.</strong> 부모와 자식이 같은 게이트웨이 한도를 나눠 쓴다.</li>
 </ul>
-<p>사내 LLM에게 설정을 맡길 때는 이 폴더에서 pi를 열고 "새 작업 설정을 도와 줘"라고 한다. 따라야 할 순서는 <a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/AGENTS.md">AGENTS.md</a>에 있다.</p>
+<p>사내 LLM에게 설정을 맡길 때는 <a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/START.md">START.md</a>를 가리킨다. 그 경우 이 폴더는 저장소 안에 있고 상태 폴더는 <code>herdr_automations/jobs/</code> 아래에 생긴다. 패널의 프롬프트는 절차 전문 대신 <code>prompt.md</code>의 경로를 가리키는 짧은 글이 된다.</p>
 <h2 id="herdr_automations-readme--폴더-구조">폴더 구조</h2>
 <p>폴더는 두 종류다. 고칠 파일이 있는 작업 폴더와 기록이 쌓이는 상태 폴더다. 프롬프트 맨 위의 폴더 줄로 알려 준다. 둘은 서로 다른 곳에 있어도 되고, 작업 폴더는 둘까지 적을 수 있다.</p>
 <div class="tbl"><table>
@@ -4062,8 +4062,8 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 </tr>
 <tr>
 <td>PROMPT</td>
-<td>아래</td>
-<td>맨 위의 폴더 줄이 경로다</td>
+<td><a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/START.md">START.md</a>가 만든 <code>panel-prompt.txt</code>의 내용</td>
+<td>폴더 경로와 절차 파일(<code>prompt.md</code>)의 경로가 들어 있는 짧은 글이다. 절차 전문을 직접 넣어도 된다</td>
 </tr>
 <tr>
 <td>TIMEOUT (MINUTES)</td>
@@ -4077,7 +4077,7 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 </tr>
 </tbody>
 </table></div>
-<p>PROMPT 칸에는 <a href="#herdr_automations-prompt">매시간 프롬프트</a>의 블록을 통째로 붙여 넣고 맨 위의 폴더 줄만 고친다. 고칠 폴더가 하나면 <code>작업 폴더 2:</code> 줄을 지운다. 경로는 슬래시로 적는다. pi가 Bash에서 쓰기 때문이다.</p>
+<p>PROMPT 칸에 넣는 글은 두 가지 중 하나다. <a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/START.md">START.md</a>로 만든 <code>panel-prompt.txt</code>는 <code>prompt.md</code>의 경로를 가리키는 짧은 글이라, 절차를 고쳐도 패널을 다시 고칠 필요가 없다. 대신 에이전트가 회차마다 그 파일을 읽으므로 <code>herdr_automations/</code> 폴더를 옮기거나 지우면 안 된다. 직접 넣을 때는 <a href="#herdr_automations-prompt">매시간 프롬프트</a>의 블록을 통째로 붙여 넣고 맨 위의 폴더 줄만 고친다. 고칠 폴더가 하나면 <code>작업 폴더 2:</code> 줄을 지운다. 경로는 슬래시로 적는다. pi가 Bash에서 쓰기 때문이다.</p>
 <pre><code class="language-text">작업 폴더: C:/work/parser
 상태 폴더: C:/work/parser/.tasks/2026-12-02-input-check
 (이어서 프롬프트의 나머지)
