@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cdc4db46-dac7-404e-95bd-9c95807f0cde",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/candidate.json",
+  "output": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/herdr-scheduler.html",
+  "specification": {
+    "sha256": "5449770851fca99b8e60fe9abe726870bcf220b1ce6cdfb4433dfdb30189c04b",
+    "bytes": 3981
+  },
+  "artifact": {
+    "sha256": "cb810f6b4ac2feba9c2f0c4dc01fef7d31b6d27fc5b0d345eb113d6e4b11d472",
+    "bytes": 949537
+  }
+}

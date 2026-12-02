@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/candidate.json",
+    "sha256": "5449770851fca99b8e60fe9abe726870bcf220b1ce6cdfb4433dfdb30189c04b",
+    "bytes": 3981
+  },
+  "artifact": {
+    "path": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/herdr-scheduler.html",
+    "sha256": "cb810f6b4ac2feba9c2f0c4dc01fef7d31b6d27fc5b0d345eb113d6e4b11d472",
+    "bytes": 949537
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/herdr-scheduler.finalize.json",
+    "summaryReceipt": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/herdr-scheduler.finalize-summary.json",
+    "browserCheckReceipt": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-153300/herdr-scheduler.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-02T06:33:22.291Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.2 → 3.3.4. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2194,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
