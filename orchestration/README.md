@@ -28,8 +28,9 @@ classified_on: "2026-10-05"
 | 6 | [작업 저장소 AGENTS.md 규칙](./agents-md.snippet.md) | 템플릿 | 에이전트가 일할 저장소마다 |
 | 7 | [결정 정책](./decisions.example.md) | 템플릿 | 무인 실행 전에 |
 | 8 | [퇴근 원샷](./oneshot.md) | 템플릿 | 한 번의 무인 실행 |
-| 9 | [야간 세팅](./night-setup.md) | 템플릿 | 매시간 반복하는 무인 실행. 아직 운영 검증 전 |
+| 9 | [야간 세팅](./night-setup.md) | 템플릿 | 9월 판의 반복 무인 실행(pi 전용, git 워크트리, PowerShell 래퍼). 래퍼의 결함 때문에 보류했다. 새로 시작할 때는 11번을 쓴다 |
 | 10 | [herdr 자동화로 매시간 이어서 하기](./herdr_automations/README.md) | 템플릿 | herdr 데스크톱 앱의 Automations 패널로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더, Repo root가 기본. 시작은 [START.md](./herdr_automations/START.md) 하나를 pi에 가리키는 것이다. 만든 뒤에 고칠 때는 [FIX.md](./herdr_automations/FIX.md)를 가리킨다. 하위 문서: [저장소 정보](./herdr_automations/01-repos.md), [문제 목록](./herdr_automations/02-problems.md), [패널 등록](./herdr_automations/04-panel.md), [방안만 내는 프롬프트](./herdr_automations/prompt-plan.md), [task.md 만들기](./herdr_automations/task-md.md), [매시간 프롬프트](./herdr_automations/prompt.md), [자동화 등록과 스킬](./herdr_automations/automations.md), [시험과 아침 확인](./herdr_automations/test.md). 아직 운영 검증 전 |
+| 11 | [작업 스케줄러로 밤새 이어서 하기](./night_run/README.md) | 템플릿 | herdr 없이 Windows 작업 스케줄러로 매시간 돌릴 때. 에이전트 CLI와 모델, 폴더를 가리지 않는다. 시작은 [START.md](./night_run/START.md) 하나를 에이전트에 가리키는 것이다. 하위 문서: [매시간 절차](./night_run/prompt.md), [task.md 만들기](./night_run/task-md.md), [작업 스케줄러 등록](./night_run/register.md), [시험과 아침 확인](./night_run/test.md). 아직 운영 검증 전 |
 | - | [분류 목차](./taxonomy-index.md) · [정리 기록](./organization-log.md) · [분류 검증 기록](./classification-review.md) | 관리 기록 | 문서를 정리하거나 Obsidian에서 찾을 때 |
 
 설정값의 원본은 JSON 스니펫 두 개(`settings.snippet.json`, `subagent-config.snippet.json`)다. `office-setup.md`의 JSON은 같은 값을 붙여넣기 좋게 옮긴 것이다. 원샷과 야간 세팅은 한 번 실행과 반복 실행으로 용도가 달라서 둘 다 둔다.
@@ -374,7 +375,7 @@ reviewer 를 fresh context 로 띄워서 방금 diff 를 검증해줘.
 
 프롬프트 템플릿은 [퇴근 원샷](./oneshot.md)에, 정책 템플릿은 [결정 정책](./decisions.example.md)에 있다.
 
-작업 스케줄러로 매시간 돌릴 때는 한 번에 전부 끝내는 프롬프트를 쓰지 않는다. 회차가 겹치면 같은 워크트리를 두 에이전트가 고친다. 대신 [야간 세팅](./night-setup.md)의 `NIGHT-1`~`NIGHT-5`를 쓴다. 회차당 한 단위만 하고, 이전 회차가 살아 있으면 건너뛰고, `.orch\STOP` 파일로 끝낸다.
+작업 스케줄러로 매시간 돌릴 때는 한 번에 전부 끝내는 프롬프트를 쓰지 않는다. 회차가 겹치면 같은 워크트리를 두 에이전트가 고친다. 대신 [작업 스케줄러로 밤새 이어서 하기](./night_run/README.md)를 쓴다. 회차마다 상태 폴더의 파일에서 이어 가고, 이전 회차가 끝났다고 확인되지 않으면 건너뛰고, `STOP` 파일로 끝낸다. 9월 판인 [야간 세팅](./night-setup.md)의 `NIGHT-1`~`NIGHT-5`는 래퍼의 결함 때문에 보류했다.
 
 무인이든 아니든 `subagents.watchdog`은 켜 둔다. 턴이 끝날 때마다 다른 모델이 방금 한 일을 되짚어서 범위 이탈, 반복 위험, 위험한 변경을 찾는다. 단 watchdog은 사후 검토이지 실행 전 차단이 아니다. 전송이나 삭제가 일어난 뒤에 지적하므로 하드 가드를 대신하지 못한다. `watchdog.main.model`을 생략하면 세션 모델을 물려받으니, 부모와 다른 모델을 명시한다. 스니펫에 넣어 두었다. 중간 점검이 필요하면 `cadence.everyNTools`를 함께 켠다. 이 옵션은 호출 수를 크게 늘리므로 [속도 제한 문서](./rate-limits.md)를 먼저 본다.
 
@@ -454,7 +455,7 @@ watchdog은 눈에 잘 띄지 않는 소비자다. 턴이 끝날 때마다 별�
 - thinking 레벨이 조정되는 방식은 pi 소스(`models.js`의 `getSupportedThinkingLevels`, `clampThinkingLevel`)로 확인했다.
 - `smoke.sh`는 `PI_CODING_AGENT_DIR`로 provider 2개와 모델 5개 구성을 흉내 내서, 통과(ok 43)와 잘못된 값을 넣었을 때의 검출을 둘 다 확인했다.
 - 사내 환경에서 `office-setup.md`의 `PROMPT-1`~`PROMPT-7`이 전부 통과했다(2026-09-22). 설정 검증 15항목, 역할 배선, 서브에이전트 왕복, 실제 저장소에서의 작업 한 바퀴까지 확인했다. 대화형 경로는 검증된 상태다.
-- 야간 스케줄러 경로(`night-setup.md`, `night-run.ps1`)는 아직 실행 검증 전이다. 작성 환경에 pwsh가 없어서 `night-run.ps1`은 문법 검사도 하지 못했다. `NIGHT-4`의 수동 실행으로 꼭 확인한다.
+- 야간 스케줄러 경로(`night-setup.md`, `night-run.ps1`)는 아직 실행 검증 전이다. 작성 환경에 pwsh가 없어서 `night-run.ps1`은 문법 검사도 하지 못했다. `NIGHT-4`의 수동 실행으로 꼭 확인한다. 2026-12-02에 래퍼를 쓰지 않는 [night_run](./night_run/README.md)을 따로 만들었다. 이것도 Windows에서 돌려 보지 않았고, [낮 점검](./night_run/test.md#낮-점검)이 첫 확인이다.
 - 설계는 Codex(gpt-6-astra)와 4라운드 검토했고, 지적받은 P1 20건을 반영했다.
 - 2026-10-24 갱신은 Codex와 웹 조사, 계획 검토를 나눠 진행했다. 계획 검토의 P1 4건(reviewer 프롬프트, `delegate`, 외부 CLI 역할, 내장 스케줄에 대한 과장)을 반영했다.
 
@@ -472,5 +473,5 @@ watchdog은 눈에 잘 띄지 않는 소비자다. 턴이 끝날 때마다 별�
 - [세팅 점검 스크립트](./smoke.sh) · [설정 병합 스크립트](./merge-settings.py)
 - [역할별 티어 배선](./settings.snippet.json) · [런타임 상한](./subagent-config.snippet.json)
 - [퇴근 원샷 프롬프트](./oneshot.md) · [결정 정책 템플릿](./decisions.example.md)
-- [야간 무인 세팅 프롬프트 (NIGHT-1~5)](./night-setup.md) · [스케줄러 래퍼](./night-run.ps1) · [herdr 매시간 프롬프트](./herdr_automations/prompt.md)
+- [야간 무인 세팅 프롬프트 (NIGHT-1~5)](./night-setup.md) · [스케줄러 래퍼](./night-run.ps1) · [herdr 매시간 프롬프트](./herdr_automations/prompt.md) · [작업 스케줄러 야간 실행](./night_run/README.md)
 - [작업 저장소 AGENTS.md 규칙](./agents-md.snippet.md)

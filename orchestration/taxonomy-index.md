@@ -82,6 +82,11 @@ classified_on: "2026-10-05"
 | [매시간 프롬프트](./herdr_automations/prompt.md) | 템플릿 |
 | [자동화 등록과 스킬](./herdr_automations/automations.md) | 템플릿 |
 | [시험과 아침 확인](./herdr_automations/test.md) | 템플릿 |
+| [작업 스케줄러로 밤새 이어서 하기](./night_run/README.md) | 템플릿 |
+| [매시간 절차 (원샷 프롬프트)](./night_run/prompt.md) | 템플릿 |
+| [task.md 만들기](./night_run/task-md.md) | 템플릿 |
+| [작업 스케줄러 등록](./night_run/register.md) | 템플릿 |
+| [시험과 아침 확인](./night_run/test.md) | 템플릿 |
 
 ### 원샷 작업
 
