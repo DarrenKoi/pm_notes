@@ -107,9 +107,11 @@ $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date $T) `
                -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Hours 11)
 $settings  = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
                -ExecutionTimeLimit (New-TimeSpan -Hours 3) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-$principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+$cred      = Get-Credential -UserName "$env:USERDOMAIN\$env:USERNAME" -Message 'night_run: Windows 로그인 비밀번호'
 
-Register-ScheduledTask -TaskName $N -Action $action -Trigger $trigger -Settings $settings -Principal $principal
+Register-ScheduledTask -TaskName $N -Action $action -Trigger $trigger -Settings $settings `
+  -User $cred.UserName -Password $cred.GetNetworkCredential().Password -RunLevel Limited
+Remove-Variable cred
 Get-ScheduledTaskInfo -TaskName $N | Format-List NextRunTime, LastRunTime, LastTaskResult
 ```
 
@@ -118,7 +120,7 @@ Get-ScheduledTaskInfo -TaskName $N | Format-List NextRunTime, LastRunTime, LastT
 | `$T`, 1시간, 11시간 | `$T`에 시작해 1시간마다 11시간 동안. 19시면 06시까지 12번이다. 하룻밤만 돈다 | `$T`는 날짜까지 적고 지금보다 뒤여야 한다. 등록한 뒤 `NextRunTime`이 그 값인지 본다. 다음 날 밤에 또 돌리거나 멈춘 것을 다시 켤 때는 `$T`를 새로 적어 다시 등록한다. 같은 이름의 예약이 있으면 먼저 지운다 |
 | `IgnoreNew` | 이전 회차가 도는 동안 새 회차를 시작하지 않는다 | 바꾸지 않는다 |
 | 실행 시간 제한 3시간 | 회차 하나가 3시간을 넘기면 스케줄러가 끊는다 | 회차는 보통 45분 안에 스스로 끝난다. 이 값은 멈춰 버린 회차를 끊는 용도다. 끊기면 `RUNNING`이 남아 그 밤은 거기서 끝난다. 마지막 회차도 시작한 뒤 최대 3시간을 돌 수 있으니, 아침에는 예약을 멈추고 끝난 것을 확인한 뒤에 작업 폴더를 쓴다 |
-| `Interactive`, `Limited` | 로그온해 있을 때만, 보통 권한으로 돈다 | 비밀번호를 저장하지 않는다. 로그오프하면 돌지 않는다. 화면 잠금은 괜찮은지 낮 점검에서 본다 |
+| `Get-Credential`, `-User`, `-Password`, `Limited` | 계정과 비밀번호를 스케줄러에 저장해, 로그온해 있지 않아도 보통 권한으로 돈다 | 비밀번호는 뜨는 창에만 넣는다. 명령 줄이나 파일에 적지 않고 에이전트에게 알려 주지도 않는다. 저장이 막혀 있으면 아래의 [비밀번호를 저장할 수 없을 때](#비밀번호를-저장할-수-없을-때)로 간다 |
 
 하룻밤만 도는 것이 기본이다. 매일 밤 돌리려면 `-Once` 대신 매일 트리거에 같은 반복을 붙인다. 이 모양은 확인하지 않았다.
 
@@ -128,13 +130,29 @@ $daily.Repetition = $trigger.Repetition      # 위에서 만든 $trigger 의 반
 Set-ScheduledTask -TaskName $N -Trigger $daily
 ```
 
+### 비밀번호를 저장하면 달라지는 것
+
+- **로그오프해도, 재시작한 뒤에도 돈다.** 다만 재시작으로 끊긴 회차의 `RUNNING`은 남는다.
+- **비밀번호를 바꾸면 그날부터 돌지 않는다.** 회사의 주기적 변경 뒤에는 예약을 지우고 다시 등록한다. `runs.log`에 줄이 없고 `LastTaskResult`가 로그온 실패로 나온다.
+- **계정에 "일괄 작업으로 로그온" 권한이 있어야 한다.** 없으면 등록할 때 경고가 나오거나 회차가 시작하지 못한다. 회사 정책으로 막혀 있는지는 낮 점검으로만 알 수 있다.
+- **화면이 없는 세션에서 돈다.** 콘솔 창이 뜨지 않는다. 연결해 둔 네트워크 드라이브(`Z:` 같은 것)는 보이지 않으니 작업 폴더와 상태 폴더는 로컬 디스크에 둔다. 에이전트 CLI의 로그인 정보가 이 세션에서도 읽히는지는 낮 점검에서 확인한다.
+
+### 비밀번호를 저장할 수 없을 때
+
+정책으로 저장이 막혀 있으면 로그온해 있을 때만 도는 방식으로 등록한다. `$cred` 줄을 빼고 등록 줄을 아래로 바꾼다. 퇴근할 때 로그오프하지 않고 화면만 잠가야 하고, 회차마다 콘솔 창이 하나 떴다가 닫힌다.
+
+```powershell
+$principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask -TaskName $N -Action $action -Trigger $trigger -Settings $settings -Principal $principal
+```
+
 ### 화면에서 넣을 때
 
 PowerShell 명령이 막혀 있으면 작업 스케줄러(`taskschd.msc`)의 "작업 만들기"에서 같은 값을 넣는다. 등록한 뒤 확인할 때도 이 표를 쓴다.
 
 | 탭 | 칸 | 값 |
 |---|---|---|
-| 일반 | 보안 옵션 | "사용자가 로그온할 때만 실행". "가장 높은 수준의 권한으로 실행"은 끈다 |
+| 일반 | 보안 옵션 | "사용자의 로그온 여부에 관계없이 실행". "암호를 저장 안 함"은 끈다. "가장 높은 수준의 권한으로 실행"도 끈다. 확인을 누르면 뜨는 창에 계정과 비밀번호를 넣는다 |
 | 트리거 | 새로 만들기 | 한 번, 시작은 정한 시작 일시(`$T`). "작업 반복 간격" 1시간, "기간"은 정한 반복 기간(예: 11시간) |
 | 동작 | 프로그램/스크립트 | `run.cmd`의 전체 경로 |
 | 동작 | 시작 위치 | 작업 폴더. 따옴표 없이 적는다 |
@@ -147,12 +165,10 @@ PowerShell 명령이 막혀 있으면 작업 스케줄러(`taskschd.msc`)의 "�
 회차 겹침보다 이것들이 먼저다.
 
 - **절전.** PC가 절전에 들어가면 아무것도 돌지 않는다. 전원 설정에서 끄거나 PowerShell에서 `powercfg /change standby-timeout-ac 0`을 실행한다. 화면만 꺼지는 것은 괜찮다.
-- **로그오프.** 로그온 상태에서만 돈다. 퇴근할 때 로그오프하지 않고 화면만 잠근다.
+- **비밀번호 변경.** 저장해 둔 비밀번호가 맞지 않으면 회차가 시작하지 못한다. 바꾼 뒤에는 다시 등록한다.
 - **야간 재시작.** 보안 패치로 PC가 재시작되면 그 밤의 나머지를 잃고 `RUNNING`이 남는다.
 - **승인 대기.** 에이전트 명령 줄에 승인 옵션이 빠지면 첫 회차가 멈춘 채 3시간을 쓴다.
 - **스케줄러 환경.** 스케줄러가 띄운 프로세스는 PATH, 프록시, 인증 변수가 내 터미널과 다를 수 있다. 낮 점검을 손으로가 아니라 예약 작업으로 하는 이유다.
-
-로그온해서 도는 작업이라 회차마다 콘솔 창이 하나 떴다가 닫힌다.
 
 ## 확인하고 멈추고 지운다
 

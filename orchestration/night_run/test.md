@@ -36,7 +36,7 @@ classified_on: "2026-12-02"
 
 | 번호 | 하는 것 | 통과 기준 | 결과 |
 |---|---|---|---|
-| 1 | 보통 PowerShell 창에서 등록한다 | 오류 없이 등록된다. `Get-ScheduledTask -TaskName $N \| Select-Object -ExpandProperty Principal`의 LogonType이 `Interactive`, RunLevel이 `Limited`다. `NextRunTime`이 3분 뒤다 | |
+| 1 | 보통 PowerShell 창에서 등록한다 | 오류 없이 등록된다. `Get-ScheduledTask -TaskName $N \| Select-Object -ExpandProperty Principal`의 LogonType이 `Password`, RunLevel이 `Limited`다. `NextRunTime`이 3분 뒤다 | |
 | 2 | 첫 예약 회차를 기다린다 | `runs.log`에 `start`와 `exit 0`이 있다. `snapshot` 폴더와 `snapshot.ready`가 생겼다. `RUNNING` 폴더가 없다. `status.md`가 생겼고 U1만 `완료`다. `log.md`에 "회차 1" 블록이 있고 한글이 깨지지 않았다. `backup/U1/_files.txt`가 있다. `agent-out.log`에 승인을 기다린 흔적이 없다 | |
 | 3 | 둘째 예약 회차를 기다린다 | U1을 다시 하지 않고 U2로 간다. 이것이 핵심 동작이다 | |
 | 4 | 회차가 도는 중에 `tasklist`로 에이전트와 그 자식(pi, node, 검증 명령)의 PID를 적어 두고, 끝난 직후 다시 본다 | 적어 둔 PID가 하나도 남아 있지 않다 | |
@@ -45,7 +45,7 @@ classified_on: "2026-12-02"
 | 7 | 상태 폴더를 새로 만들고, `run.cmd`의 괄호 안만 `call ping -n 900 127.0.0.1`로 바꿔 등록한다 (15분 걸리는 가짜 회차). 시작하면 `tasklist \| findstr /i ping`으로 그 `ping`의 PID를 적어 둔다 | 10분 뒤의 예약 때 `runs.log`에 둘째 `start`가 생기지 않는다. `skip RUNNING`도 없으면 `IgnoreNew`가 막은 것이다. `skip RUNNING`이 있으면 `IgnoreNew`는 듣지 않았고 `RUNNING`이 막은 것이다. 어느 쪽인지 적는다 | |
 | 8 | 7번이 도는 중에 `Stop-ScheduledTask`를 실행하고 `tasklist \| findstr /i ping`을 본다 | 적어 둔 PID의 `ping`이 남아 있지 않다. `RUNNING` 폴더는 남아 있다. 다음 예약은 `skip RUNNING` 한 줄만 남긴다 | |
 | 9 | 2번의 작업을 새 상태 폴더로 다시 만들고, 에이전트가 파일을 고치는 중에 `Stop-ScheduledTask`를 한다. [RUNNING이 남아 있을 때](#running이-남아-있을-때)대로 푼 뒤 다음 회차를 본다 | 다음 회차가 그 단위를 이어받거나 되돌린다. 되돌렸다면 파일이 `backup`의 원본과 같고 새로 만든 파일이 지워져 있다. `log.md`의 "복구" 줄에 한 일이 적혀 있다 | |
-| 10 | 예약 시각 직전에 화면을 잠근다 (`Win+L`) | 잠근 채로도 회차가 돈다 | |
+| 10 | 예약 시각 직전에 로그오프한다 | 로그오프한 채로도 회차가 돈다. `runs.log`에 `start`와 `exit 0`이 있다. 에이전트가 로그인 정보나 프록시 오류 없이 모델을 불렀다(`agent-out.log`) | |
 
 ### 결과에 따라
 
@@ -71,7 +71,7 @@ git 저장소에서도 쓸 것이면 git 저장소인 연습 폴더로 2, 3번�
    | `start`만 있고 `exit`가 없음 | 실행 파일이 강제로 끝났다. 시간 제한, 재부팅, `Stop-ScheduledTask` 중 하나다. `RUNNING`이 남아 있다 |
    | `skip RUNNING`이 이어짐 | 그 앞의 회차가 끝나지 못해서 나머지 밤이 돌지 않았다 |
    | `skip STOP` | 작업이 끝났거나 막혀서 멈춘 뒤의 회차다 |
-   | 예약 시각인데 아무 줄도 없음 | PC가 절전이었거나, 로그오프됐거나, 이전 회차가 도는 중이라 `IgnoreNew`가 건너뛴 것이다 |
+   | 예약 시각인데 아무 줄도 없음 | PC가 절전이었거나, 저장한 비밀번호가 맞지 않거나 "일괄 작업으로 로그온" 권한이 없거나, 이전 회차가 도는 중이라 `IgnoreNew`가 건너뛴 것이다 |
    | `error ...` | 실행 파일이 멈췄다. `snapshot`이면 디스크 공간과 권한을 본다. `RUNNING not removed`면 그 폴더를 잡고 있는 것이 있다 |
 
 3. **`STOP`**이 있는지와 그 내용(`완료` 또는 `막힘`)을 본다.
