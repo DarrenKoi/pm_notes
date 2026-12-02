@@ -29,7 +29,7 @@ classified_on: "2026-10-05"
 | 7 | [결정 정책](./decisions.example.md) | 템플릿 | 무인 실행 전에 |
 | 8 | [퇴근 원샷](./oneshot.md) | 템플릿 | 한 번의 무인 실행 |
 | 9 | [야간 세팅](./night-setup.md) | 템플릿 | 매시간 반복하는 무인 실행. 아직 운영 검증 전 |
-| 10 | [herdr 자동화로 매시간 이어서 하기](./herdr-hourly.md) | 템플릿 | herdr automations로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더가 기본. 상태 파일, 백업, 로그 구조. 아직 운영 검증 전 |
+| 10 | [herdr 자동화로 매시간 이어서 하기](./herdr-hourly.md) | 템플릿 | herdr automations로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더가 기본. 작업별 상태 폴더(`.tasks/<작업명>/`), `task.md` 만드는 법, 백업, 로그 구조. 아직 운영 검증 전 |
 | - | [분류 목차](./taxonomy-index.md) · [정리 기록](./organization-log.md) · [분류 검증 기록](./classification-review.md) | 관리 기록 | 문서를 정리하거나 Obsidian에서 찾을 때 |
 
 설정값의 원본은 JSON 스니펫 두 개(`settings.snippet.json`, `subagent-config.snippet.json`)다. `office-setup.md`의 JSON은 같은 값을 붙여넣기 좋게 옮긴 것이다. 원샷과 야간 세팅은 한 번 실행과 반복 실행으로 용도가 달라서 둘 다 둔다.
