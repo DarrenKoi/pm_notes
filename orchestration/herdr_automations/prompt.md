@@ -341,4 +341,4 @@ test -f "$S/backup/U3/src/cli.py" && printf '있음 src/cli.py\n없음 tests/tes
 
 ## 관련 문서
 
-- [개요와 설계](./README.md) · [task.md 만들기](./task-md.md) · [매시간 프롬프트](./prompt.md) · [자동화 등록과 스킬](./automations.md) · [시험과 아침 확인](./test.md)
+- [개요와 설계](./README.md) · [task.md 만들기](./task-md.md) · [매시간 프롬프트](./prompt.md) · [방안만 내는 프롬프트](./prompt-plan.md) · [자동화 등록과 스킬](./automations.md) · [시험과 아침 확인](./test.md)
