@@ -3147,6 +3147,11 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 <td>실행하는 에이전트가 자기 계획과 진행을 <code>task_plan.md</code>, <code>findings.md</code>, <code>progress.md</code>에 적게 하는 스킬이다. <code>status.md</code>, <code>log.md</code>와 역할이 겹쳐서 상태가 두 곳에 생긴다. Claude Code 훅으로 동작하므로 pi에서는 같은 식으로 돌지 않는다</td>
 </tr>
 <tr>
+<td><code>goal</code> 류 (완료 조건을 걸고 세션을 계속 돌리는 기능)</td>
+<td>쓰지 않는다</td>
+<td>한 세션을 조건이 찰 때까지 붙잡아 두는 기능이다. 여기서는 그 일을 스케줄러와 <code>task.md</code>의 완료 기준, [5]의 판정, <code>STOP</code>이 나눠서 한다. 같이 쓰면 30분 뒤 새 단위를 시작하지 않는 규칙과 부딪혀 회차가 한 시간을 넘고 다음 회차와 겹친다. 세션 하나로 끝까지 가는 <a href="#oneshot">퇴근 원샷</a> 쪽에 맞는 기능이다</td>
+</tr>
+<tr>
 <td><code>to-spec</code>, <code>prd-development</code></td>
 <td>쓰지 않는다</td>
 <td>사람이 읽는 긴 문서를 만든다. <code>task.md</code>는 회차마다 통째로 읽히므로 한 화면 분량이어야 한다</td>
