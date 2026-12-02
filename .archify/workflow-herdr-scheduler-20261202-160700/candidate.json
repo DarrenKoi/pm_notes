@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "START.md 하나로 스케줄러를 만들고 밤에 돌리는 흐름",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-herdr-scheduler-20261202-160700/herdr-scheduler.html",
+    "legend": {"entries": {
+      "external": {"label": "개발자가 하는 일"},
+      "backend": {"label": "사내 LLM(pi)이 낮에 하는 일"},
+      "messagebus": {"label": "herdr 자동화"},
+      "cloud": {"label": "밤 에이전트"},
+      "database": {"label": "상태 폴더의 파일"}
+    }}
+  },
+  "lanes": [
+    {"id": "dev", "label": "개발자"},
+    {"id": "pi", "label": "사내 LLM (낮, pi)"},
+    {"id": "herdr", "label": "herdr 자동화 패널"},
+    {"id": "night", "label": "밤 에이전트"}
+  ],
+  "phases": [
+    {"id": "prep", "label": "준비 (패널 없이 가능)", "fromCol": 0, "toCol": 3},
+    {"id": "runp", "label": "등록하고 돌리기", "fromCol": 4, "toCol": 5, "variant": "emphasis"}
+  ],
+  "mainPath": ["start", "assess", "repos", "job", "pp", "panel", "sched", "run", "state", "review"],
+  "nodes": [
+    {"id": "start", "lane": "dev", "col": 0, "type": "external", "label": "START.md 가리키기", "sublabel": "문제 ID 를 같이 말해도 됨"},
+    {"id": "panel", "lane": "dev", "col": 4, "type": "external", "label": "패널에 값 넣기", "sublabel": "PROMPT 와 REPO 를 같이"},
+    {"id": "review", "lane": "dev", "col": 5, "type": "external", "label": "아침 확인", "sublabel": "plan.md 승인 또는 결과 확인"},
+    {"id": "assess", "lane": "pi", "col": 0, "type": "backend", "label": "지금 상태 파악", "sublabel": "문제 표의 상태 폴더 칸을 봄"},
+    {"id": "repos", "lane": "pi", "col": 1, "type": "backend", "label": "저장소·문제 정리", "sublabel": "01-repos.md, 02-problems.md"},
+    {"id": "job", "lane": "pi", "col": 2, "type": "backend", "label": "지시 파일 작성", "sublabel": "problem.md 또는 task.md", "tag": "금지 사항을 옮겨 적음"},
+    {"id": "pp", "lane": "pi", "col": 3, "type": "backend", "label": "패널 프롬프트 생성", "sublabel": "panel-prompt.txt, panel.md"},
+    {"id": "sched", "lane": "herdr", "col": 4, "type": "messagebus", "label": "예약 시각마다 실행", "sublabel": "새 에이전트, 겹침 방지"},
+    {"id": "run", "lane": "night", "col": 4, "type": "cloud", "label": "한 회차 실행", "sublabel": "절차 파일을 읽고 그대로 따름"},
+    {"id": "state", "lane": "night", "col": 5, "type": "database", "label": "상태 폴더", "sublabel": "status, log, plan, STOP"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "start", "to": "assess"},
+    {"id": "e2", "from": "assess", "to": "repos", "label": "빠진 것부터"},
+    {"id": "e3", "from": "repos", "to": "job"},
+    {"id": "e4", "from": "job", "to": "pp"},
+    {"id": "e5", "from": "pp", "to": "panel", "label": "값 복사", "variant": "emphasis"},
+    {"id": "e6", "from": "panel", "to": "sched"},
+    {"id": "e7", "from": "sched", "to": "run", "label": "프롬프트 전달"},
+    {"id": "e8", "from": "run", "to": "state", "label": "기록"},
+    {"id": "e9", "from": "state", "to": "review", "label": "STOP 이면 확인", "variant": "dashed"},
+    {"id": "e10", "from": "review", "to": "start", "label": "방안 승인 뒤 다시 START", "variant": "dashed", "role": "return"}
+  ],
+  "cards": [
+    {"dot": "cyan", "title": "패널 프롬프트에 들어가는 것", "items": ["작업 폴더(둘까지), 상태 폴더, 절차 파일의 절대경로", "STOP 이 있으면 한 줄만 답하고 끝", "없으면 prompt.md 또는 prompt-plan.md 를 읽고 [0]부터 따름", "01-repos.md 의 금지 사항은 지시 파일에 없어도 지킴"]},
+    {"dot": "violet", "title": "START.md 를 다시 가리키면", "items": ["방안 완료: 승인을 묻고 구현용 task.md 와 새 패널 프롬프트를 만듦", "완료: 결과를 보여 주고 문제를 끝으로 표시", "막힘이나 도는 중: 아무것도 고치지 않고 기록만 보여 줌", "문서 폴더를 옮겼으면 패널 파일만 다시 만듦"]},
+    {"dot": "amber", "title": "방안만 내는 작업", "items": ["밤에는 저장소를 읽기만 하고 plan.md 를 씀", "개발자가 승인해야 구현이 시작됨", "구현은 새 상태 폴더에서 함"]},
+    {"dot": "emerald", "title": "폴더와 기록", "items": ["문서 폴더는 어디에 있어도 됨", "작업마다 기록 폴더 하나 (예: A/task1)", "기록 위치와 상태 폴더는 02-problems.md 에 적어 둠", "커밋해도 됨. backup 만 제외"]}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-160700/candidate.json",
+    "sha256": "a5a153bb0c391b2a3bc56e40b978bcc23c0359e8cef20578a3f191ddacb50845",
+    "bytes": 4633
+  },
+  "artifact": {
+    "path": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-160700/herdr-scheduler.html",
+    "sha256": "a84db141046746cfcf3f9a7dcad3744a8eb93a7881cb790437cb119cba6558a2",
+    "bytes": 952042
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-160700/herdr-scheduler.finalize.json",
+    "summaryReceipt": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-160700/herdr-scheduler.finalize-summary.json",
+    "browserCheckReceipt": "/Users/daeyoung/Codes/pm_notes/.archify/workflow-herdr-scheduler-20261202-160700/herdr-scheduler.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-02T07:06:35.773Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1802,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
