@@ -65,7 +65,7 @@ classified_on: "2026-10-05"
 
 **2. 검증은 다른 세션의 다른 모델이 한다.** 리뷰어는 워커와 다른 모델로, 새 컨텍스트(fresh context)에서 띄운다. 한 에이전트의 환각이 다음 단계에서 사실로 굳는 일을 여기서 끊는다.
 
-모델 ID가 다르다고 오류가 독립적이지는 않다. Big과 Medium은 둘 다 GLM 계열이라 같은 착각을 할 수 있다. 별칭(`HCP-*-Latest`)만 보면 계열이 보이지 않으니 실제 모델을 확인한다. 리뷰의 독립성은 모델 이름이 아니라 다음 세 가지에서 나온다.
+모델 ID가 다르다고 오류가 독립적이지는 않다. Big과 Medium이 같은 계열의 모델로 연결되면 같은 착각을 할 수 있다. 별칭(`HCP-*-Latest`)만 보면 계열이 보이지 않고 연결된 모델은 주기적으로 바뀌니, 그때의 실제 모델을 확인한다. 리뷰의 독립성은 모델 이름이 아니라 다음 세 가지에서 나온다.
 
 - 새 컨텍스트에서 시작한다.
 - 워커의 보고가 아니라 코드를 직접 읽는다.
@@ -95,12 +95,12 @@ classified_on: "2026-10-05"
 | `claude-code`·`codex-exec`·`cursor-agent` 계열 6개 | - | - | - | **끈다** (외부 CLI) |
 | `delegate` | - | - | - | **끈다** (모델 제한 없는 쓰기 역할) |
 
-별칭은 다섯 개지만 실제 모델은 네 개다. 계열은 별칭 뒤의 실제 모델이 정하므로 함께 적어 둔다.
+모델은 별칭으로 부른다. 설정과 문서에는 별칭만 적는다. Big과 Medium 뒤의 실제 모델은 주기적으로 바뀐다. 아래 "실제 모델" 칸은 2026-12-02 기준이고 참고용이다. Big과 Medium의 context 값은 이전 모델 때 적은 것이라 다시 확인해야 한다.
 
 | 모델 | 실제 모델 | context / maxTokens | 이 구성에서의 자리 |
 |------|----------|--------------------|------------------|
-| `my-local-provider/HCP-Big-Latest` | GLM-5.3 | 1,048,574 / 1,048,574 | 판단(oracle), 검증(reviewer) |
-| `my-local-provider/HCP-Medium-Latest` | GLM-5.3-flash | 1,048,574 / 1,048,574 | 구현(worker), watchdog |
+| `my-local-provider/HCP-Big-Latest` | Kimi-K3.1-Pro | 1,048,574 / 1,048,574 | 판단(oracle), 검증(reviewer) |
+| `my-local-provider/HCP-Medium-Latest` | DeepSeek-V4.1-Flash-1016-latency | 1,048,574 / 1,048,574 | 구현(worker), watchdog |
 | `my-local-provider/HCP-Small-Latest` | Qwen3.6-35B-A3B | 262,144 / 262,144 | 배정 없음. scout의 빠른 대안 |
 | `my-local-provider/HCP-Vision-Latest` | Qwen3.6-35B-A3B (이미지 입력) | 262,144 / 262,144 | 배정 없음. Small과 같은 모델에 이미지 입력을 더한 것 |
 | `itc-vlm/qwen3.8-27b` | Qwen3.8 27B | 262,144 / 32,768 | 정찰(scout), reviewer 교차 검증 |
@@ -119,7 +119,7 @@ scout의 실패는 속도가 아니라 호출부 누락에서 온다. scout이 �
 
 #### `qwen3.8-27b`를 reviewer 교차 검증에도 쓰는 이유
 
-Big과 Medium은 둘 다 GLM 계열이라 같은 착각을 할 수 있다. Qwen은 계열이 다르므로, 영향이 큰 변경에서 2차 의견으로 가치가 있다.
+Big과 Medium 뒤의 모델은 바뀌므로 둘이 서로 다른 계열이라고 믿을 수 없다. `qwen3.8-27b`는 별칭이 아니라 고정된 모델이라 계열이 바뀌지 않는다. 영향이 큰 변경에서 2차 의견으로 가치가 있다.
 
 ```text
 /run reviewer[model=itc-vlm/qwen3.8-27b] "이 diff 를 다시 검증해라. 앞선 리뷰 결과는 보지 마라."

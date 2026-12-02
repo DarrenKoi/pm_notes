@@ -183,7 +183,7 @@ timeout 8h pi
 
 - `.orch/`를 저장소의 `.gitignore`에 넣어 둔다.
 - 사내 게이트웨이가 느리면 `httpIdleTimeoutMs`를 올린다. 기본값은 5분이다.
-- GLM 계열은 thinking `medium`을 지원하지 않는다. `medium`을 주면 오류 없이 `high`로 올라가서 비용이 는다.
+- thinking 단계 지원은 별칭 뒤의 모델마다 다르다. 이전 모델(GLM 계열)은 `medium`을 주면 오류 없이 `high`로 올라가서 비용이 늘었다. Big과 Medium의 모델이 바뀐 뒤에는 확인하지 않았다.
 
 ## 관련 문서
 
