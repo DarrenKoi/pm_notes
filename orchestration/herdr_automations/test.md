@@ -80,7 +80,7 @@ git 저장소에서도 쓸 것이면 그 저장소 폴더에서 3~5번을 반복
 3. 패널에서 REPO와 PROMPT의 폴더 줄을 그쪽으로 바꾼다.
 4. SCHEDULE을 실제로 쓸 값(Hourly 또는 [야간 Custom 식](./automations.md#도는-시간대를-정한다))으로 바꾸고 "Next:" 줄에서 시각을 확인한다. TIMEOUT은 120으로 둔다. PROMPT는 [매시간 프롬프트](./prompt.md)를 다시 붙여 넣고 폴더 두 줄을 채운다. 회차마다 한 단위만 하게 두고 싶으면 [4]h의 마지막 `→ [3]`만 `→ [5]`로 바꾼다. 아침에 `log.md`를 읽기 쉽다.
 5. 시험 회차 하나가 실제로 몇 분 걸렸는지 `log.md`에서 본다. 45분에 걸려 멈춘 회차가 있었으면 단위를 더 잘게 나눈다.
-6. PC 절전을 끈다. Windows 전원 설정에서 끄거나 PowerShell에서 `powercfg /change standby-timeout-ac 0`을 실행한다. Git Bash에서는 `/change`가 경로로 바뀔 수 있으니 거기서 실행하지 않는다. 무인 실행용 동시성과 재시도 값은 [야간 세팅의 설정 값](../night-setup.md#무인-실행용-설정-값)을 쓴다.
+6. PC 절전을 끈다. Windows 전원 설정에서 끄거나 PowerShell에서 `powercfg /change standby-timeout-ac 0`을 실행한다. Git Bash에서는 `/change`가 경로로 바뀔 수 있으니 거기서 실행하지 않는다. 밤에는 pi 설정을 무인 실행용으로 둔다. `config.json`의 `globalConcurrencyLimit`과 `parallel.concurrency`를 `1`로, `settings.json`의 `retry.maxRetries`를 `8`, `retry.baseDelayMs`를 `15000`으로 한다. 사람이 없으면 429를 아무도 보지 못하므로 느리게 돌더라도 작업을 잃지 않는 쪽을 고른 값이다.
 
 ## 아침에 확인
 

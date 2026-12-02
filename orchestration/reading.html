@@ -2789,7 +2789,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <blockquote>
 <p>herdr 데스크톱 앱의 automations(<a href="https://github.com/DnzzL/herdr-automations">herdr-automations</a>)가 매시간 같은 프롬프트로 에이전트를 새로 띄운다. 회차마다 새 세션이므로 진행 상태는 전부 상태 폴더(<code>.tasks/&lt;작업명&gt;/</code>)의 파일에 둔다. 작업 폴더가 git 저장소가 아닌 것을 기본으로 썼다. git 저장소면 단위마다 커밋을 하나 더 남길 뿐이고 절차는 같다. 이 폴더에 프롬프트, <code>task.md</code> 템플릿, 자동화 등록 방법, 시험 순서가 문서별로 나뉘어 있다.</p>
 </blockquote>
-<p><a href="#night-setup">야간 세팅</a>과 목적이 같다. 차이는 실행기다. 그쪽은 Windows 작업 스케줄러와 <code>night-run.ps1</code> 래퍼가 잠금과 정지를 맡는다. 여기서는 회차 겹침을 herdr 자동화가 막고, 정지 확인만 프롬프트가 직접 한다. 그쪽은 래퍼가 <code>.orch/</code>를 고정으로 쓴다. 여기서는 상태 폴더 경로를 프롬프트의 한 줄로 받으므로 어느 폴더에서든 쓰고, 작업마다 폴더를 따로 둔다.</p>
+<p>회차 겹침은 herdr 자동화가 막고, 정지 확인은 프롬프트가 직접 한다. 상태 폴더 경로를 프롬프트의 한 줄로 받으므로 어느 폴더에서든 쓰고, 작업마다 폴더를 따로 둔다.</p>
 <p><strong>검증 상태</strong>: 이 프롬프트를 사내 PC에서 돌려 본 적은 없다. herdr automations 자체는 사내 PC에서 다른 작업 몇 개가 돌고 있다. 자동화의 세부 동작은 herdr-automations 저장소의 README와 소스(2026-12-02 기준)를 읽고 적었다. 사내 환경은 2026-12-02에 확인한 대로 적었다. pi의 셸은 Git for Windows의 Bash(MSYS2 MinGW64)이고, <code>hc templates</code>에 <code>reviewer</code>는 없고, <code>grill-me</code>를 포함한 mattpocock 스킬은 쓸 수 있다. Codex가 두 번 검토했다. 초안에서 19건(P1 4, P2 14, P3 1), git 없는 폴더와 <code>.tasks/&lt;작업명&gt;/</code> 구조로 바꾼 뒤에 30건(P1 14, P2 15, P3 1)이 나왔다. 두 번째 검토에서 실제로 틀리게 동작하는 것(온전한 백업을 지우는 경로, 이어받는 단위의 소유가 사라지는 경로, 빈 <code>task.md</code>가 <code>STOP</code>을 만드는 경로, 검토 반려를 자체 재검증으로 덮는 경로 등)은 프롬프트를 다시 써서 고쳤다. 고친 프롬프트와 패널 입력 기준으로 바꾼 문서를 세 번째로 검토받아 14건(P1 2, P2 9, P3 3)이 나왔고 13건을 반영했다. 그 뒤 프롬프트의 자체 잠금을 걷어내고 네 번째로 검토받아 10건(P1 4, P2 3, P3 3)이 나왔다. 잠금 없이 겹칠 수 있는 경로 세 가지는 <a href="#herdr_automations-readme--알려진-한계">알려진 한계</a>에 적었고 나머지는 반영했다. 그 뒤로는 검토받지 않았다. 무겁다고 보고 받아들이지 않은 제안은 <a href="#herdr_automations-readme--알려진-한계">알려진 한계</a>에 적었다. <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>을 먼저 한다.</p>
 <h2 id="herdr_automations-readme--이-폴더의-문서">이 폴더의 문서</h2>
 <div class="tbl"><table>
@@ -3004,7 +3004,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <li><strong>상태 파일은 통째로 읽는다.</strong> <code>task.md</code>, <code>status.md</code> 전문과 <code>log.md</code>의 최근 5회차를 읽는다. 요약본을 따로 만들지 않는다. 대신 이 파일들을 짧게 유지한다.</li>
 <li><strong><code>log.md</code> 전체는 읽지 않는다.</strong> 밤새 쌓이는 파일이고, 현재 상태는 <code>status.md</code>에 있다.</li>
 <li><strong>창이 크다고 다 채우지 않는다.</strong> 창이 찰수록 앞의 지시를 잊는다. 긴 테스트 출력과 diff는 필요한 부분만 읽는다. 매 요청에 지금까지의 대화가 다시 실리므로 분당 토큰 한도에도 이쪽이 유리하다.</li>
-<li><strong>검토용 자식은 한 번에 하나만 띄운다.</strong> 부모와 자식이 같은 게이트웨이 한도를 나눠 쓴다. 계산은 <a href="#rate-limits">속도 제한 문서</a>에 있다.</li>
+<li><strong>검토용 자식은 한 번에 하나만 띄운다.</strong> 부모와 자식이 같은 게이트웨이 한도를 나눠 쓴다.</li>
 </ul>
 <p>사내 LLM에게 설정을 맡길 때는 이 폴더에서 pi를 열고 "새 작업 설정을 도와 줘"라고 한다. 따라야 할 순서는 <a href="https://github.com/DarrenKoi/pm_notes/blob/main/orchestration/herdr_automations/AGENTS.md">AGENTS.md</a>에 있다.</p>
 <h2 id="herdr_automations-readme--폴더-구조">폴더 구조</h2>
@@ -3060,7 +3060,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <li><strong>폴더 구조는 <code>task.md</code>를 쓰기 전에 만들어도 된다.</strong> 빈칸(<code>&lt;&gt;</code>)이 남은 <code>task.md</code>가 있으면 매시간 프롬프트는 "설정 대기" 한 줄만 답하고 끝난다. 아무 파일도 만들지 않고 <code>STOP</code>도 만들지 않는다. 그래서 틀만 먼저 만들어 두고 나중에 채우면 다음 회차부터 일을 시작한다. <a href="#herdr_automations-task-md">task.md 만들기</a>의 두 템플릿이 이 순서를 따른다.</li>
 </ul>
 <h3 id="herdr_automations-readme--기록-폴더를-따로-두고-작업-폴더가-둘일-때">기록 폴더를 따로 두고 작업 폴더가 둘일 때</h3>
-<p>고칠 저장소와 기록이 쌓이는 곳이 다를 수 있다. 자동화 작업을 저장소 하나(<code>herdr_automations</code>)에 모아 관리하고, 실제로 고칠 코드는 다른 저장소 두 곳에 있는 경우다.</p>
+<p>고칠 저장소와 기록이 쌓이는 곳이 다를 수 있다. 자동화 작업을 저장소 하나(<code>herdr_automations</code>)에 모아 관리하고, 실제로 고칠 코드는 다른 저장소 두 곳에 있는 경우다. 예를 들어 한 저장소가 DB를, 다른 저장소가 UI를 맡고 있어서 문제 하나를 풀려면 양쪽을 같이 보고 고쳐야 할 때다. 이때는 DB 쪽 단위를 먼저 두고 UI 쪽 단위가 거기에 의존하게 적는다. 양쪽을 합쳐서 확인하는 것은 통합 검증에 넣는다.</p>
 <pre><code class="language-text">C:/work/herdr_automations/            기록 저장소. 자동화 작업마다 하위 폴더 하나
   └─ job-a/
        ├─ 2026-12-02-first/           상태 폴더. task.md, status.md, log.md, backup/, 검토 보고
@@ -3311,7 +3311,7 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 <li><strong>시간 상한은 어느 것도 강제가 아니다.</strong> 프롬프트의 30분과 45분은 에이전트가 시각을 확인하는 지점에서만 듣는다. 검증 명령이 멈춰 있으면 회차는 끝나지 않는다. 자동화의 TIMEOUT은 <code>failed</code>로 기록할 뿐 에이전트를 끝내지 않는다. 그래서 검증 명령 자체에 타임아웃을 넣는다. 멈춘 에이전트가 살아 있으면 TIMEOUT까지는 자동화가 다음 회차들을 건너뛴다. 아침에 실행 기록에 <code>skipped</code>가 이어져 있으면 이 경우다.</li>
 <li><strong>파일 쓰기는 원자적이지 않다.</strong> <code>status.md</code>를 쓰는 중에 죽으면 파일이 깨질 수 있다. 프롬프트는 깨진 파일이나 사라진 파일을 첫 회차로 취급하지 않고 멈추게 했다. 앞부분만 남아서 멀쩡해 보이는 파일은 걸러내지 못한다. Codex는 임시 파일에 쓰고 교체하는 방식과, 마무리 내용을 <code>finish.json</code>에 먼저 적고 재생하는 방식을 제안했다. 약한 모델이 매번 따르기 어렵다고 보고 넣지 않았다.</li>
 <li><strong>백업이 원본과 같은지는 확인하지 않는다.</strong> 복사한 파일이 있는지만 본다. Codex는 파일마다 해시를 남기고, 시도마다 고유 ID를 붙이고, 링크를 거치는 경로를 거절하라고 제안했다. 같은 이유로 넣지 않았다.</li>
-<li><strong>이 절차가 프롬프트만으로는 버겁다고 드러나면 스크립트로 옮긴다.</strong> 백업 만들기와 되돌리기는 정해진 일이라 Bash 스크립트 두 개로 만들 수 있다. 그러면 에이전트는 경로와 단위 ID만 넘기고 종료 코드만 읽는다. <a href="#night-setup">야간 세팅</a>이 래퍼로 잠금을 맡긴 것과 같은 방향이다. 시험 회차에서 에이전트가 [0]이나 [4]c를 자주 틀리면 이쪽으로 간다.</li>
+<li><strong>이 절차가 프롬프트만으로는 버겁다고 드러나면 스크립트로 옮긴다.</strong> 백업 만들기와 되돌리기는 정해진 일이라 Bash 스크립트 두 개로 만들 수 있다. 그러면 에이전트는 경로와 단위 ID만 넘기고 종료 코드만 읽는다. 시험 회차에서 에이전트가 [0]이나 [4]c를 자주 틀리면 이쪽으로 간다.</li>
 <li><strong>git 없는 폴더에서는 남의 변경을 알아내지 못한다.</strong> 단위의 "파일" 칸 밖에서 무엇이 바뀌었는지 볼 방법이 없다. git 저장소에서도 사람이 같은 파일을 고치면 구분하지 못한다. 전용 작업 폴더를 쓰는 이유다.</li>
 <li><strong>git 없는 폴더에서는 완료 기록이 <code>status.md</code>의 표 하나뿐이다.</strong> 표가 틀려도 대조할 것이 없다. git 저장소에서는 <code>[작업 이름 U3]</code> 커밋으로 대조한다.</li>
 <li><strong>별칭 뒤의 모델이 바뀌면 동작도 바뀐다.</strong> <code>HCP-Big-Latest</code>가 가리키는 모델은 주기적으로 바뀐다. 어제 잘 따르던 절차를 오늘 다르게 따를 수 있다. 바뀐 뒤 첫 밤은 <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>의 손으로 돌리는 회차를 한 번 다시 해 본다.</li>
@@ -3319,12 +3319,7 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 <li><strong>통과 직후에 죽으면 검증과 검토를 한 번 더 한다.</strong> git 없는 폴더에서는 통과와 표 갱신 사이에 죽었는지 알 방법이 없어서, 다음 회차가 그 단위를 이어받아 다시 확인한다. 같은 일을 두 번 구현하지는 않는다.</li>
 <li><strong>사내 PC에는 <code>hc</code>의 <code>reviewer</code> 템플릿이 없다.</strong> 그래서 프롬프트는 검토자를 <code>pi</code>로 직접 띄우고, 검토 지시를 작업 문장에 전부 적는다. 패널의 MODEL은 부모에게만 적용된다. 검토자는 따로 뜬 pi라서 pi의 기본 모델을 쓴다. 그것이 <code>HCP-Big-Latest</code>인지 <code>HCP-Medium-Latest</code>인지는 첫 시험에서 확인한다. 모델을 정해서 검토하게 하려면 <code>~/.config/herdr-core/templates/reviewer.md</code>를 만든다. 템플릿이 있으면 프롬프트가 그쪽을 쓴다. 검토자를 띄우지 못하면 <code>task.md</code>의 허용 여부에 따라 자체 재검증으로 대신하거나 막힘으로 둔다. 자체 재검증은 쓴 쪽이 검토하는 것이라 독립 검토가 아니다. 검토자가 <code>반려</code>한 것은 자체 재검증으로 덮지 못한다.</li>
 <li><strong>작업 폴더가 더 큰 git 저장소의 하위 폴더면 git 없는 폴더로 취급한다.</strong> 작업 폴더 바로 아래에 <code>.git</code>이 있을 때만 git을 쓴다. 상위 저장소에 엉뚱한 커밋을 만들지 않으려는 것이다. 이 경우 상위 저장소의 <code>git status</code>에는 변경이 그대로 보인다.</li>
-<li><strong>컨텍스트 값이 문서마다 다르다.</strong> 이 문서는 500K를 전제로 받았다. <a href="#readme">개요</a>의 모델 표에는 <code>HCP-Big-Latest</code>가 1,048,574로 적혀 있고, <a href="#rate-limits">속도 제한 문서</a>의 500K는 분당 토큰 한도다. 사내 pi의 실제 <code>contextWindow</code>를 확인한다.</li>
-</ul>
-<h2 id="herdr_automations-readme--관련-문서">관련 문서</h2>
-<ul>
-<li><a href="#readme">오케스트레이션 개요</a> · <a href="#night-setup">야간 세팅 (작업 스케줄러)</a> · <a href="#oneshot">퇴근 원샷</a></li>
-<li><a href="#decisions.example">결정 정책 템플릿</a> · <a href="#rate-limits">속도 제한</a></li>
+<li><strong>컨텍스트 크기는 확인하지 않은 값이다.</strong> 이 문서는 500K를 전제로 썼다. <code>HCP-Big-Latest</code>가 가리키는 모델이 바뀌면 값도 바뀐다. 사내 pi의 실제 <code>contextWindow</code>를 확인한다.</li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="herdr_automations-task-md"><p class="file"><span class="num">10</span>herdr_automations/task-md.md</p><h1>task.md 만들기</h1>
 <blockquote>
@@ -3359,7 +3354,7 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 &lt;사람이 미리 나눠 둘 때만 적는다. 비워 두면 첫 회차가 나눈다&gt;
 | ID | 단위 | 의존 | 파일 |
 </code></pre>
-<p><code>&lt;&gt;</code>가 남은 채로 두면 에이전트가 빈칸을 지어낸다. 그래서 프롬프트는 <code>&lt;...&gt;</code> 모양의 빈칸이 하나라도 남아 있으면 "설정 대기" 한 줄만 답하고 끝낸다. <code>STOP</code>은 만들지 않으므로 채우기만 하면 다음 회차가 시작한다. 같은 이유로 <code>task.md</code> 본문에는 <code>&lt;</code>와 <code>&gt;</code>로 감싼 글을 쓰지 않는다. 결정 모드(보수, 균형, 자율)는 넣지 않았다. 이 프롬프트는 <a href="#decisions.example">결정 정책</a>의 균형 모드로 고정이다. 승인이 필요한 단위만 막힘으로 두고 나머지를 계속한다.</p>
+<p><code>&lt;&gt;</code>가 남은 채로 두면 에이전트가 빈칸을 지어낸다. 그래서 프롬프트는 <code>&lt;...&gt;</code> 모양의 빈칸이 하나라도 남아 있으면 "설정 대기" 한 줄만 답하고 끝낸다. <code>STOP</code>은 만들지 않으므로 채우기만 하면 다음 회차가 시작한다. 같은 이유로 <code>task.md</code> 본문에는 <code>&lt;</code>와 <code>&gt;</code>로 감싼 글을 쓰지 않는다. 결정 모드(보수, 균형, 자율)는 넣지 않았다. 이 프롬프트의 결정 방식은 하나로 고정이다. 승인이 필요한 단위만 막힘으로 두고 나머지를 계속한다.</p>
 <p>칸을 어떻게 채우는지는 <a href="#herdr_automations-task-md--칸별-기준">칸별 기준</a>에 있다.</p>
 <p>무인 회차는 질문을 하지 못한다. 그래서 <code>task.md</code>가 좋은지는 한 가지로 판단한다. 낮이었다면 에이전트가 물었을 질문에 미리 다 답해 두었는가. 답이 없는 곳에서 에이전트는 추측하거나 막힌다.</p>
 <h2 id="herdr_automations-task-md--어떤-스킬을-쓰나">어떤 스킬을 쓰나</h2>
@@ -3395,7 +3390,7 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 <tr>
 <td><code>goal</code> 류 (완료 조건을 걸고 세션을 계속 돌리는 기능)</td>
 <td>쓰지 않는다</td>
-<td>한 세션을 조건이 찰 때까지 붙잡아 두는 기능이다. 여기서는 그 일을 스케줄러와 <code>task.md</code>의 완료 기준, [5]의 판정, <code>STOP</code>이 나눠서 한다. 같이 쓰면 45분에 멈추는 규칙과 부딪혀 회차가 길어지고, 그동안 자동화가 다음 예약들을 건너뛴다. 세션 하나로 끝까지 가는 <a href="#oneshot">퇴근 원샷</a> 쪽에 맞는 기능이다</td>
+<td>한 세션을 조건이 찰 때까지 붙잡아 두는 기능이다. 여기서는 그 일을 스케줄러와 <code>task.md</code>의 완료 기준, [5]의 판정, <code>STOP</code>이 나눠서 한다. 같이 쓰면 45분에 멈추는 규칙과 부딪혀 회차가 길어지고, 그동안 자동화가 다음 예약들을 건너뛴다. 세션 하나로 끝까지 가는 작업에 맞는 기능이다</td>
 </tr>
 <tr>
 <td><code>to-spec</code>, <code>prd-development</code></td>
@@ -4374,7 +4369,7 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 <li>패널에서 REPO와 PROMPT의 폴더 줄을 그쪽으로 바꾼다.</li>
 <li>SCHEDULE을 실제로 쓸 값(Hourly 또는 <a href="#herdr_automations-automations--도는-시간대를-정한다">야간 Custom 식</a>)으로 바꾸고 "Next:" 줄에서 시각을 확인한다. TIMEOUT은 120으로 둔다. PROMPT는 <a href="#herdr_automations-prompt">매시간 프롬프트</a>를 다시 붙여 넣고 폴더 두 줄을 채운다. 회차마다 한 단위만 하게 두고 싶으면 [4]h의 마지막 <code>→ [3]</code>만 <code>→ [5]</code>로 바꾼다. 아침에 <code>log.md</code>를 읽기 쉽다.</li>
 <li>시험 회차 하나가 실제로 몇 분 걸렸는지 <code>log.md</code>에서 본다. 45분에 걸려 멈춘 회차가 있었으면 단위를 더 잘게 나눈다.</li>
-<li>PC 절전을 끈다. Windows 전원 설정에서 끄거나 PowerShell에서 <code>powercfg /change standby-timeout-ac 0</code>을 실행한다. Git Bash에서는 <code>/change</code>가 경로로 바뀔 수 있으니 거기서 실행하지 않는다. 무인 실행용 동시성과 재시도 값은 <a href="#night-setup--무인-실행용-설정-값">야간 세팅의 설정 값</a>을 쓴다.</li>
+<li>PC 절전을 끈다. Windows 전원 설정에서 끄거나 PowerShell에서 <code>powercfg /change standby-timeout-ac 0</code>을 실행한다. Git Bash에서는 <code>/change</code>가 경로로 바뀔 수 있으니 거기서 실행하지 않는다. 밤에는 pi 설정을 무인 실행용으로 둔다. <code>config.json</code>의 <code>globalConcurrencyLimit</code>과 <code>parallel.concurrency</code>를 <code>1</code>로, <code>settings.json</code>의 <code>retry.maxRetries</code>를 <code>8</code>, <code>retry.baseDelayMs</code>를 <code>15000</code>으로 한다. 사람이 없으면 429를 아무도 보지 못하므로 느리게 돌더라도 작업을 잃지 않는 쪽을 고른 값이다.</li>
 </ol>
 <h2 id="herdr_automations-test--아침에-확인">아침에 확인</h2>
 <ol>
