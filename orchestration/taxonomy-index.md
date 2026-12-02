@@ -77,7 +77,11 @@ classified_on: "2026-10-05"
 | 문서 | 유형 |
 |---|---|
 | [야간 무인 실행 세팅 프롬프트](./night-setup.md) | 템플릿 |
-| [herdr 자동화로 매시간 이어서 하기](./herdr-hourly.md) | 템플릿 |
+| [herdr 자동화로 매시간 이어서 하기](./herdr_automations/README.md) | 템플릿 |
+| [task.md 만들기](./herdr_automations/task-md.md) | 템플릿 |
+| [매시간 프롬프트](./herdr_automations/prompt.md) | 템플릿 |
+| [자동화 등록과 스킬](./herdr_automations/automations.md) | 템플릿 |
+| [시험과 아침 확인](./herdr_automations/test.md) | 템플릿 |
 
 ### 원샷 작업
 
