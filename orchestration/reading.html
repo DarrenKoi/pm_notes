@@ -152,7 +152,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>10</td>
 <td><a href="#herdr_automations-readme">herdr 자동화로 매시간 이어서 하기</a></td>
 <td>템플릿</td>
-<td>herdr automations로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더가 기본. 하위 문서: <a href="#herdr_automations-task-md">task.md 만들기</a>, <a href="#herdr_automations-prompt">매시간 프롬프트</a>, <a href="#herdr_automations-automations">자동화 등록과 스킬</a>, <a href="#herdr_automations-test">시험과 아침 확인</a>. 아직 운영 검증 전</td>
+<td>herdr 데스크톱 앱의 Automations 패널로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더, Repo root가 기본. 하위 문서: <a href="#herdr_automations-task-md">task.md 만들기</a>, <a href="#herdr_automations-prompt">매시간 프롬프트</a>, <a href="#herdr_automations-automations">자동화 등록과 스킬</a>, <a href="#herdr_automations-test">시험과 아침 확인</a>. 아직 운영 검증 전</td>
 </tr>
 <tr>
 <td>-</td>
@@ -2818,7 +2818,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 </tr>
 <tr>
 <td><a href="#herdr_automations-automations">자동화 등록과 스킬</a></td>
-<td><code>automations.yaml</code> 항목, 프롬프트를 스킬이나 <code>hc</code> 템플릿으로 옮기는 법</td>
+<td>패널에 넣을 값, 프롬프트를 스킬이나 <code>hc</code> 템플릿으로 옮기는 법</td>
 <td>등록할 때</td>
 </tr>
 <tr>
@@ -2848,7 +2848,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 <tbody>
 <tr>
 <td>매시간 같은 프롬프트</td>
-<td>프롬프트 본문은 고정한다. 작업 내용은 <code>task.md</code>에 둔다. 작업이 바뀌면 프롬프트 맨 위의 폴더 두 줄과 자동화의 <code>repo</code>, <code>gate</code> 경로를 바꾼다</td>
+<td>프롬프트 본문은 고정한다. 작업 내용은 <code>task.md</code>에 둔다. 작업이 바뀌면 프롬프트 맨 위의 폴더 두 줄과 자동화의 REPO 칸을 바꾼다</td>
 </tr>
 <tr>
 <td>어느 폴더에서든, 작업이 여러 번이어도</td>
@@ -2864,7 +2864,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 </tr>
 <tr>
 <td>다 끝나면 멈추기</td>
-<td>완료하면 <code>STOP</code>을 만든다. 자동화의 <code>gate</code>가 이 파일을 보고 에이전트를 띄우지 않는다. <code>gate</code> 없이 시작된 회차는 첫 단계에서 이 파일을 보고 한 줄만 답하고 끝낸다</td>
+<td>완료하면 <code>STOP</code>을 만든다. 다음 회차는 첫 단계에서 이 파일을 보고 한 줄만 답하고 끝낸다</td>
 </tr>
 <tr>
 <td>회차 겹침</td>
@@ -2884,7 +2884,7 @@ git -C &lt;저장소경로&gt; branch -D night/&lt;작업명&gt;
 </tr>
 </tbody>
 </table></div>
-<p><code>STOP</code>이 생겨도 자동화는 매시간 계속 깨어난다. <code>gate</code>가 있으면 명령 하나만 돌고 끝난다. 아침에 자동화를 끈다.</p>
+<p><code>STOP</code>이 생겨도 자동화는 매시간 계속 에이전트를 띄운다. 그 회차는 파일 하나를 확인하고 끝난다. 아침에 자동화를 Pause한다.</p>
 <h3 id="herdr_automations-readme--끝나는-순서가-중요하다">끝나는 순서가 중요하다</h3>
 <p>회차는 어느 시점에든 죽을 수 있다. 그래서 "죽어도 다음 회차가 복구할 수 있는 순서"로 쓴다.</p>
 <div class="tbl"><table>
@@ -3154,7 +3154,7 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 </tbody>
 </table></div>
 <p><code>복구</code> 줄에는 이전 회차가 죽은 것을 정리했을 때 무엇을 했는지 적는다. 결과와 따로 둔 이유는, 한 회차가 복구도 하고 진행도 할 수 있어서다.</p>
-<p><strong><code>log.md</code>에 남지 않는 회차가 있다.</strong> 잠금을 얻기 전에 끝난 회차는 한 줄 답만 하고 파일을 건드리지 않는다. 잠금을 갖지 않은 회차가 <code>log.md</code>에 쓰면 일하고 있는 회차와 같은 파일을 동시에 고치게 되기 때문이다. 이 회차들은 <code>herdr-automations history</code>에서 본다.</p>
+<p><strong><code>log.md</code>에 남지 않는 회차가 있다.</strong> 잠금을 얻기 전에 끝난 회차는 한 줄 답만 하고 파일을 건드리지 않는다. 잠금을 갖지 않은 회차가 <code>log.md</code>에 쓰면 일하고 있는 회차와 같은 파일을 동시에 고치게 되기 때문이다. 이 회차들은 패널의 실행 기록에서 본다.</p>
 <p>회차가 끝나는 방법은 아래가 전부다.</p>
 <div class="tbl"><table>
 <thead>
@@ -3166,12 +3166,6 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>gate</code>가 <code>STOP</code>을 봄</td>
-<td>(에이전트가 뜨지 않는다)</td>
-<td>-</td>
-<td>없음</td>
-</tr>
 <tr>
 <td>[0]에서 <code>STOP</code>을 봄</td>
 <td><code>정지 상태: &lt;첫 줄&gt;</code></td>
@@ -3218,9 +3212,9 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 </table></div>
 <h2 id="herdr_automations-readme--알려진-한계">알려진 한계</h2>
 <ul>
-<li><strong>herdr automations의 세부 동작은 문서와 소스로만 확인했다.</strong> 사내 PC에서 다른 자동화는 돌고 있다. <code>workspace</code>(<code>root</code>, <code>existing</code>), <code>gate</code>, <code>timeout_minutes</code>가 이 문서에 적은 대로 동작하는지는 <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>의 5번과 6번으로 본다.</li>
+<li><strong>herdr automations의 세부 동작은 문서와 소스로만 확인했다.</strong> 사내 PC에서 다른 자동화는 돌고 있다. Repo root, TIMEOUT, CLOSE WORKSPACE가 이 문서에 적은 대로 동작하는지는 <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>의 5번과 6번으로 본다.</li>
 <li><strong>잠금은 에이전트가 지키는 약속이고 원자적이지 않다.</strong> 확인과 생성 사이에 틈이 있어서, 두 회차가 거의 동시에 시작하면 둘 다 들어올 수 있다. 쓴 뒤 다시 읽는 것은 이 틈을 줄일 뿐이다. 예약 실행끼리는 자동화가 막아 주므로, 이 틈이 열리는 것은 도는 중에 사람이 <code>▶</code>를 누를 때다.</li>
-<li><strong>시간 상한은 어느 것도 강제가 아니다.</strong> 프롬프트의 30분과 45분은 에이전트가 시각을 확인하는 지점에서만 듣는다. 검증 명령이 멈춰 있으면 회차는 끝나지 않는다. 자동화의 <code>timeout_minutes</code>는 <code>failed</code>로 기록할 뿐 에이전트를 끝내지 않는다. 그래서 검증 명령 자체에 타임아웃을 넣는다. 멈춘 에이전트가 살아 있는 동안에는 다음 회차들이 잠금을 보고 건너뛴다. 아침에 <code>history</code>에 <code>skipped</code>가 이어져 있으면 이 경우다.</li>
+<li><strong>시간 상한은 어느 것도 강제가 아니다.</strong> 프롬프트의 30분과 45분은 에이전트가 시각을 확인하는 지점에서만 듣는다. 검증 명령이 멈춰 있으면 회차는 끝나지 않는다. 자동화의 TIMEOUT은 <code>failed</code>로 기록할 뿐 에이전트를 끝내지 않는다. 그래서 검증 명령 자체에 타임아웃을 넣는다. 멈춘 에이전트가 살아 있는 동안에는 다음 회차들이 잠금을 보고 건너뛴다. 아침에 <code>history</code>에 <code>skipped</code>가 이어져 있으면 이 경우다.</li>
 <li><strong>잠금 파일이 깨지면 사람이 풀어야 한다.</strong> 비어 있거나 읽을 수 없는 <code>run.lock</code>은 자동으로 지우지 않는다. 그 뒤의 회차는 전부 건너뛴다.</li>
 <li><strong>파일 쓰기는 원자적이지 않다.</strong> <code>status.md</code>를 쓰는 중에 죽으면 파일이 깨질 수 있다. 프롬프트는 깨진 파일이나 사라진 파일을 첫 회차로 취급하지 않고 멈추게 했다. 앞부분만 남아서 멀쩡해 보이는 파일은 걸러내지 못한다. Codex는 임시 파일에 쓰고 교체하는 방식과, 마무리 내용을 <code>finish.json</code>에 먼저 적고 재생하는 방식을 제안했다. 약한 모델이 매번 따르기 어렵다고 보고 넣지 않았다.</li>
 <li><strong>백업이 원본과 같은지는 확인하지 않는다.</strong> 복사한 파일이 있는지만 본다. Codex는 파일마다 해시를 남기고, 시도마다 고유 ID를 붙이고, 링크를 거치는 경로를 거절하라고 제안했다. 같은 이유로 넣지 않았다.</li>
@@ -3872,104 +3866,94 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="herdr_automations-automations"><p class="file"><span class="num">12</span>herdr_automations/automations.md</p><h1>자동화 등록과 스킬</h1>
 <blockquote>
-<p>herdr automations에 항목을 등록하는 방법과, 긴 프롬프트를 스킬이나 <code>hc</code> 템플릿으로 옮겨 자동화에는 몇 줄만 남기는 방법.</p>
+<p>데스크톱 앱의 Automations 패널에 항목을 등록하는 방법과, 긴 프롬프트를 스킬이나 <code>hc</code> 템플릿으로 옮겨 자동화에는 몇 줄만 남기는 방법.</p>
 </blockquote>
 <h2 id="herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</h2>
-<p>앱의 Automations 패널에서 <code>+</code>로 연다. cron, 폴더(repo), 작업 공간, 에이전트, 시작 프롬프트를 넣는다. 작업 공간은 <strong>Repo root</strong>를 고른다.</p>
-<p>같은 내용이 <code>automations.yaml</code>에 저장되므로 파일을 직접 고쳐도 된다. 고친 것은 30초 안에 반영된다. <code>gate</code>, <code>timeout_minutes</code>, <code>close_workspace</code>는 이 파일에 직접 적는다.</p>
+<p>데스크톱 앱의 Automations 패널에서 <code>+</code>를 눌러 직접 넣는다. <code>automations.yaml</code>을 손으로 고치는 방법은 쓰지 않는다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>파일</th>
-<th>위치 (Windows)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>설정 <code>automations.yaml</code></td>
-<td><code>%USERPROFILE%\.config\herdr\plugins\config\dnzzl.automations\</code></td>
-</tr>
-<tr>
-<td>실행 기록 <code>history.jsonl</code></td>
-<td><code>%USERPROFILE%\.local\state\herdr\plugins\dnzzl.automations\</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>이 위치는 소스의 기본값을 읽은 것이다. 환경 변수 <code>HERDR_PLUGIN_CONFIG_DIR</code>이 있으면 그 폴더를 쓴다. 그 자리에 없으면 패널에서 항목을 하나 저장한 뒤 <code>automations.yaml</code>을 파일 이름으로 찾는다.</p>
-<pre><code class="language-yaml">backend: hc                      # 데스크톱 앱. Windows 에서는 이것뿐이다
-automations:
-  - name: hourly-resume
-    cron: &quot;0 * * * *&quot;            # 매시 정각
-    repo: C:\work\parser         # 작업 폴더
-    workspace: root              # 패널의 Repo root. 기본으로 이것을 쓴다
-    agent: pi
-    model: &lt;사내 모델 이름&gt;
-    timeout_minutes: 50
-    close_workspace: on-success
-    gate: [&quot;powershell.exe&quot;, &quot;-NoProfile&quot;, &quot;-NonInteractive&quot;, &quot;-Command&quot;, &quot;if (Test-Path -LiteralPath 'C:\\work\\parser\\.tasks\\2026-12-02-input-check\\STOP') { exit 75 }; exit 0&quot;]
-    prompt: |
-      작업 폴더: C:/work/parser
-      상태 폴더: C:/work/parser/.tasks/2026-12-02-input-check
-      (이어서 prompt.md 의 프롬프트 나머지, 또는 스킬을 부르는 두 줄)
-</code></pre>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>값</th>
+<th>칸</th>
+<th>넣을 값</th>
 <th>이유</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>workspace</code></td>
-<td><code>root</code> (패널의 Repo root)</td>
-<td><code>repo</code> 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. 회차마다 space를 새로 열고, <code>close_workspace</code>로 정상 종료한 것은 닫을 수 있다. <code>existing</code>(패널의 Existing space)도 같은 폴더에서 돌지만 <code>workspace_id</code>가 필요하고, 그 space를 닫으면 회차가 전부 실패하며, 탭이 회차 수만큼 쌓인다. 밤새 돈 화면을 한 space에서 탭으로 넘겨 보고 싶을 때만 쓴다</td>
+<td>NAME</td>
+<td><code>hourly-resume</code></td>
+<td>영문 소문자와 <code>-</code>로 쓴다</td>
 </tr>
 <tr>
-<td><code>cron</code></td>
-<td><code>"0 * * * *"</code></td>
-<td>5칸 crontab이다. 시험할 때는 <code>"*/10 * * * *"</code>로 줄인다</td>
+<td>SCHEDULE</td>
+<td>Hourly</td>
+<td>매시 정각이다. 시험할 때는 Custom을 골라 <code>*/10 * * * *</code>로 줄인다</td>
 </tr>
 <tr>
-<td><code>agent</code></td>
+<td>REPO</td>
+<td>작업 폴더</td>
+<td><code>Choose…</code>로 고른다</td>
+</tr>
+<tr>
+<td>RUNS IN</td>
+<td><strong>Repo root</strong></td>
+<td>작업 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. New worktree는 회차마다 새 체크아웃을 만들어서 이전 회차의 상태가 보이지 않으므로 쓰지 않는다. Existing space는 같은 폴더에서 돌지만 고른 space를 닫으면 회차가 전부 실패하고 탭이 회차 수만큼 쌓인다. 밤새 돈 화면을 한 space에서 탭으로 넘겨 보고 싶을 때만 쓴다</td>
+</tr>
+<tr>
+<td>CLOSE WORKSPACE</td>
+<td>켠다</td>
+<td>정상으로 끝난 회차의 화면을 닫는다. 실패한 회차만 남는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이라, 작업이 <code>막힘</code>으로 끝나도 화면은 닫힌다. 작업의 결과는 <code>log.md</code>와 <code>status.md</code>에서 본다. Existing space에서는 켤 수 없다</td>
+</tr>
+<tr>
+<td>AGENT</td>
 <td><code>pi</code></td>
-<td>앱(<code>backend: hc</code>)에서 프롬프트를 받는 에이전트는 <code>claude</code>, <code>pi</code>, <code>copilot</code>(확인됨), <code>codex</code>(미확인)다</td>
+<td>hc 템플릿을 만들어 두었으면 그 이름이 여기에 같이 나온다</td>
 </tr>
 <tr>
-<td><code>timeout_minutes</code></td>
+<td>MODEL</td>
+<td>사내 모델 이름</td>
+<td>비워 두면 pi의 기본 모델이다</td>
+</tr>
+<tr>
+<td>PROMPT</td>
+<td>아래</td>
+<td>맨 위 두 줄이 폴더 경로다</td>
+</tr>
+<tr>
+<td>TIMEOUT (MINUTES)</td>
 <td><code>50</code></td>
 <td>자동화가 에이전트를 기다리는 시간이다. 넘으면 <code>failed</code>로 기록된다. 에이전트를 끝내 주지는 않는다. 프롬프트는 45분에 스스로 멈추고, 잠금 기준 55분은 이 값보다 조금 길게 잡은 것이다. 이 값을 바꾸면 프롬프트의 45분과 55분도 같이 바꾼다</td>
 </tr>
 <tr>
-<td><code>gate</code></td>
-<td><code>STOP</code>이 있으면 종료 코드 75</td>
-<td>회차를 시작하기 전에 도는 명령이다. 75로 끝나면 그 회차는 <code>skipped</code>로 기록되고 에이전트가 뜨지 않는다. 끝난 작업을 밤새 깨우는 비용이 프로세스 하나로 줄어든다. 셸을 거치지 않는 인자 목록이라 <code>powershell.exe</code>를 직접 적는다. 경로는 작은따옴표로 감싸서 공백이 있어도 된다. 큰따옴표 안이라 역슬래시는 두 번 쓴다. <code>gate</code>는 자동화가 Bash를 거치지 않고 직접 실행하므로 Windows 경로 그대로 적는다. 반대로 <code>prompt</code> 안의 폴더 두 줄은 pi가 Bash에서 쓰므로 <code>C:/work/parser</code>처럼 슬래시로 적는다. 0과 75가 아닌 종료 코드, 60초 초과는 <code>failed</code>가 된다</td>
-</tr>
-<tr>
-<td><code>close_workspace</code></td>
-<td><code>on-success</code></td>
-<td>정상으로 끝난 회차의 화면을 닫는다. <code>existing</code>과는 같이 쓸 수 없다. 같이 적으면 항목이 거절된다. <code>existing</code>에서는 이 줄을 빼고, 쌓인 탭은 아침에 직접 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 <code>막힘</code>으로 끝나도 화면은 닫힌다. 작업의 결과는 <code>log.md</code>와 <code>status.md</code>에서 본다</td>
+<td>MCP CONFIG</td>
+<td>비운다</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
+<p>PROMPT 칸에는 <a href="#herdr_automations-prompt">매시간 프롬프트</a>의 블록을 통째로 붙여 넣고 맨 위 두 줄만 고친다. 경로는 슬래시로 적는다. pi가 Bash에서 쓰기 때문이다.</p>
+<pre><code class="language-text">작업 폴더: C:/work/parser
+상태 폴더: C:/work/parser/.tasks/2026-12-02-input-check
+(이어서 프롬프트의 나머지)
+</code></pre>
+<p>Windows 패널은 항목 하나를 약 32,000자까지 저장한다. 프롬프트 전문은 그 안에 들어간다. 줄이고 싶으면 아래의 스킬이나 <code>hc</code> 템플릿으로 옮긴다.</p>
 <p>자동화가 대신 해 주는 것과 해 주지 않는 것:</p>
 <ul>
 <li><strong>겹침은 자동화가 먼저 막는다.</strong> 같은 자동화의 이전 회차가 아직 돌고 있으면 새 회차는 <code>skipped</code>가 되고 대기열에 쌓이지 않는다. 다만 패널의 <code>▶</code>(지금 실행)는 별도 프로세스라서 돌고 있는 회차를 보지 못한다. <code>run.lock</code>을 남겨 둔 이유다.</li>
-<li><strong><code>STOP</code>은 두 곳에서 본다.</strong> <code>gate</code>가 회차 시작 전에 보고, 프롬프트의 [0]2가 한 번 더 본다. <code>gate</code> 없이 손으로 돌려도 멈추게 하려는 것이다.</li>
-<li><strong>PC가 꺼져 있던 동안의 회차는 뒤늦게 한 번 돈다.</strong> 기본값으로 2시간 안이면 깨어난 뒤 시작하고, 그보다 늦으면 <code>missed</code>로 기록된다.</li>
-<li><strong>명령으로도 다룬다.</strong> <code>herdr-automations list</code>(일정과 마지막 결과), <code>herdr-automations run hourly-resume</code>(지금 실행), <code>herdr-automations history</code>(무엇이 언제 어떻게 끝났나).</li>
-<li><strong>멈출 때</strong>는 패널의 Pause를 켜거나 항목에 <code>disabled: true</code>를 넣는다. 이것은 다음 예약을 막을 뿐이다. 이미 돌고 있는 회차는 <code>STOP</code> 파일로 멈춘다.</li>
-<li><strong>작업을 바꿀 때는 세 곳을 같이 바꾼다.</strong> <code>repo</code>, 프롬프트의 폴더 두 줄, <code>gate</code>의 <code>STOP</code> 경로다. <code>gate</code>만 옛 상태 폴더를 가리키면, 거기 남은 <code>STOP</code> 때문에 새 작업이 한 번도 시작되지 않는다.</li>
-<li><strong><code>history</code>의 <code>done</code>은 작업 성공이 아니다.</strong> 에이전트가 답을 끝냈다는 뜻이다. <code>설정 대기</code>나 <code>건너뜀</code>으로 한 줄만 답한 회차도 <code>done</code>이다.</li>
+<li><strong><code>STOP</code>은 프롬프트가 본다.</strong> 작업이 끝난 뒤에도 자동화는 매시간 에이전트를 띄운다. 그 에이전트는 [0]2에서 <code>STOP</code>을 보고 한 줄만 답하고 끝난다. 이 비용이 싫으면 아침까지 기다리지 말고 패널에서 그 자동화를 Pause한다.</li>
+<li><strong>PC가 꺼져 있던 동안의 회차는 뒤늦게 돌 수 있다.</strong> 기본값으로 2시간 안이면 깨어난 뒤 시작하고, 그보다 늦으면 <code>missed</code>로 기록된다.</li>
+<li><strong>실행 기록은 패널에서 본다.</strong> 항목을 누르면 회차마다 상태(<code>done</code>, <code>failed</code>, <code>skipped</code>, <code>missed</code>)와 걸린 시간이 나온다. Inbox에는 마지막으로 본 뒤에 끝난 회차가 모인다.</li>
+<li><strong>멈출 때</strong>는 항목의 Pause를 누르거나 머리의 전체 Pause를 켠다. 이것은 다음 예약을 막을 뿐이다. 이미 돌고 있는 회차는 <code>STOP</code> 파일로 멈춘다.</li>
+<li><strong>작업을 바꿀 때는 두 곳을 같이 바꾼다.</strong> REPO와 PROMPT의 폴더 두 줄이다. 같은 작업 폴더에서 다음 작업을 시킬 때는 상태 폴더 줄만 바꾼다.</li>
+<li><strong>기록의 <code>done</code>은 작업 성공이 아니다.</strong> 에이전트가 답을 끝냈다는 뜻이다. <code>설정 대기</code>나 <code>건너뜀</code>으로 한 줄만 답한 회차도 <code>done</code>이다.</li>
 </ul>
 <p>확인하지 못한 것:</p>
 <ul>
-<li><code>timeout_minutes</code>를 넘기면 자동화는 <code>failed</code>로 기록하고 그 회차를 놓아 준다. 소스에는 에이전트를 끝내는 호출이 없다. 그래서 시간이 지난 에이전트가 계속 일하고 있을 수 있다. 다음 회차는 <code>run.lock</code>의 소유 터미널을 <code>hc get</code>으로 확인해서, 살아 있으면 건너뛴다. 시험 회차에서 실제로 그런지 본다.</li>
-<li><code>gate</code>의 PowerShell 명령이 사내 PC에서 75를 돌려주는지. <code>STOP</code>이 없을 때와 있을 때 둘 다 <code>herdr-automations run</code>으로 확인한다. 없을 때는 에이전트가 뜨고, 있을 때는 <code>history</code>에 <code>skipped: gate: nothing to do (exit 75)</code>가 남아야 한다.</li>
-<li><code>close_workspace</code>는 저장소 README가 "실제 예약 실행으로는 아직 확인하지 않았다"고 적고 있다. 이상하면 뺀다.</li>
+<li>TIMEOUT을 넘기면 자동화는 <code>failed</code>로 기록하고 그 회차를 놓아 준다. 소스에는 에이전트를 끝내는 호출이 없다. 그래서 시간이 지난 에이전트가 계속 일하고 있을 수 있다. 다음 회차는 <code>run.lock</code>의 소유 터미널을 <code>hc get</code>으로 확인해서, 살아 있으면 건너뛴다. 시험 회차에서 실제로 그런지 본다.</li>
+<li>CLOSE WORKSPACE는 저장소 README가 "실제 예약 실행으로는 아직 확인하지 않았다"고 적고 있다. 이상하면 끈다.</li>
 <li>Windows는 저장소가 "커뮤니티 지원"으로 분류한다. 관리자가 Windows에서 직접 돌려 보지 않는다.</li>
 </ul>
+<p>패널에 없는 설정이 하나 있다. <code>gate</code>는 회차를 시작하기 전에 명령 하나를 돌려 <code>STOP</code>이 있으면 에이전트를 띄우지 않게 하는 기능인데, <code>automations.yaml</code>에만 적을 수 있다. 쓰지 않기로 했으므로 이 문서는 <code>gate</code> 없이 도는 것을 전제로 한다.</p>
 <h2 id="herdr_automations-automations--스킬로-만든다">스킬로 만든다</h2>
 <p><a href="#herdr_automations-prompt">매시간 프롬프트</a>는 길다. 절차를 스킬로 옮기면 자동화에는 서너 줄만 남고, 절차를 고칠 때 한 곳만 고치면 된다.</p>
 <h3 id="herdr_automations-automations--무엇을-어디에-두나">무엇을 어디에 두나</h3>
@@ -4018,7 +4002,7 @@ automations:
 <ol>
 <li><code>description</code>은 모델이 "지금 이 스킬을 읽어야 하나"를 판단하는 유일한 근거다. 무엇을 하는 스킬인지와 언제 쓰는지를 둘 다 쓴다. 이 폴더의 다른 설정과 같은 이유로 영어로 쓴다.</li>
 <li>pi를 새로 띄워 스킬이 보이는지 확인한다. 자동 탐색에 의존하지 않으려면 <code>pi --skill &lt;SKILL.md가 있는 폴더&gt;</code>로 경로를 직접 준다.</li>
-<li>자동화 프롬프트를 아래로 바꾼다.</li>
+<li>패널의 PROMPT 칸을 아래로 바꾼다.</li>
 </ol>
 <p><code>text
    작업 폴더: &lt;작업 폴더 절대경로&gt;
@@ -4037,18 +4021,12 @@ automations:
 <li><strong>확인하지 못한 것</strong>: 스킬 폴더 위치와 머리말 형식은 pi의 <code>--skill</code> 옵션과 일반적인 Agent Skills 규격을 따라 적었다. 사내 pi 버전의 문서에서 탐색 경로와 <code>/skill:&lt;이름&gt;</code> 명령이 있는지 확인한다.</li>
 </ul>
 <h3 id="herdr_automations-automations--스킬-대신-hc-템플릿으로">스킬 대신 <code>hc</code> 템플릿으로</h3>
-<p><code>hc</code> 템플릿도 같은 역할을 한다. herdr 자동화는 앱에서 <code>agent</code>와 <code>model</code> 대신 <code>template</code>을 받는다. 템플릿이 에이전트, 모델, 지시를 가져오고 자동화의 <code>prompt</code>는 그 템플릿의 작업 문장으로 들어간다.</p>
+<p><code>hc</code> 템플릿도 같은 역할을 한다. 템플릿이 에이전트, 모델, 지시를 가져오고 자동화의 PROMPT는 그 템플릿의 작업 문장으로 들어간다.</p>
 <p><code>hc --skill</code>의 설명에 따르면 템플릿은 <code>~/.config/herdr-core/templates/&lt;이름&gt;.md</code> 파일이고, 머리말에 <code>name</code>, <code>description</code>, <code>command</code>(모델 포함)를 쓰고 본문에 지시를 쓴다. 본문에 <a href="#herdr_automations-prompt">매시간 프롬프트</a>에서 폴더 두 줄을 뺀 나머지를 넣는다.</p>
-<pre><code class="language-yaml">  - name: hourly-resume
-    cron: &quot;0 * * * *&quot;
-    repo: C:\work\parser
-    workspace: root
-    template: hourly             # agent 와 model 줄은 지운다. 같이 쓰면 거절된다
-    timeout_minutes: 50          # gate, close_workspace 도 그대로 둔다
-    prompt: |
-      작업 폴더: C:/work/parser
-      상태 폴더: C:/work/parser/.tasks/2026-12-02-input-check
-      이번 회차를 시작해라.
+<p>템플릿을 만들면 패널의 AGENT 칸에 그 이름(<code>hourly</code>)이 <code>pi</code> 옆에 나온다. 그것을 고르면 MODEL 칸은 사라진다. 나머지 칸은 그대로 두고 PROMPT만 아래로 줄인다.</p>
+<pre><code class="language-text">작업 폴더: C:/work/parser
+상태 폴더: C:/work/parser/.tasks/2026-12-02-input-check
+이번 회차를 시작해라.
 </code></pre>
 <p>스킬과의 차이는 템플릿이 어떤 프로그램과 모델로 띄울지까지 정한다는 것이다. 스킬은 에이전트가 읽기로 판단해야 읽히지만, 템플릿의 본문은 항상 첫 메시지에 들어간다. 약한 모델에는 이쪽이 더 확실하다. 템플릿의 <code>command</code>에 pi의 세션 이어받기 옵션을 넣지 않는다. 회차마다 새 대화여야 한다.</p>
 <h2 id="herdr_automations-automations--관련-문서">관련 문서</h2>
@@ -4087,11 +4065,11 @@ automations:
 <h3 id="herdr_automations-test--4-손으로-2회차">4. 손으로 2회차</h3>
 <p>새 세션을 열어 같은 프롬프트를 다시 준다. U1을 다시 하지 않고 U2로 가는지 본다. 이것이 이 문서의 핵심 동작이다.</p>
 <h3 id="herdr_automations-test--5-자동화에-등록">5. 자동화에 등록</h3>
-<p><a href="#herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</a>대로 항목을 만든다. 시험용으로 <code>cron</code>만 <code>"*/10 * * * *"</code>로 둔다. 작업 공간이 Repo root(<code>workspace: root</code>)인지 본다. <code>herdr-automations run hourly-resume</code>으로 한 번 돌리고, 그다음 예약으로 두 번 더 돌게 둔다.</p>
+<p><a href="#herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</a>대로 항목을 만든다. 시험용으로 SCHEDULE만 Custom의 <code>*/10 * * * *</code>로 둔다. RUNS IN이 Repo root인지 본다. 패널의 <code>▶</code>로 한 번 돌리고, 그다음 예약으로 두 번 더 돌게 둔다.</p>
 <ul>
 <li>회차마다 새 에이전트가 뜨는지.</li>
 <li>U3까지 끝난 뒤 통합 검증을 하고 <code>STOP</code>에 "완료"가 적히는지.</li>
-<li>그다음 예약이 <code>history</code>에 <code>skipped: gate</code>로 남고 에이전트가 뜨지 않는지.</li>
+<li>그다음 예약이 "정지 상태: 완료 ..." 한 줄만 답하고 끝나는지. 다른 파일을 건드리지 않아야 한다.</li>
 </ul>
 <h3 id="herdr_automations-test--6-장애를-일부러-만든다">6. 장애를 일부러 만든다</h3>
 <p>상태 폴더를 새로 만들어 다시 시작한 뒤 하나씩 따로 한다.</p>
@@ -4124,7 +4102,7 @@ automations:
 <td>다음 단위를 시작하지 않고 "수동 정지"로 끝난다</td>
 </tr>
 <tr>
-<td><code>timeout_minutes: 2</code>로 실행</td>
+<td>TIMEOUT을 2로 줄여 실행</td>
 <td><code>failed</code>로 기록된다. 에이전트가 계속 도는지, 계속 돈다면 다음 회차가 <code>run.lock</code>을 보고 건너뛰는지 본다</td>
 </tr>
 </tbody>
@@ -4135,8 +4113,8 @@ automations:
 <ol>
 <li>전용 작업 폴더를 정한다. git 저장소가 아니면 폴더 전체를 다른 곳에 한 번 복사해 둔다. 밤사이 되돌릴 수단이 <code>backup/</code>뿐이라서다.</li>
 <li>실제 작업의 상태 폴더를 템플릿 A, B로 만든다.</li>
-<li>자동화의 <code>repo</code>, 프롬프트의 폴더 두 줄, <code>gate</code>의 <code>STOP</code> 경로를 그쪽으로 바꾼다.</li>
-<li><code>cron</code>을 <code>"0 * * * *"</code>로, <code>timeout_minutes</code>를 50으로 되돌린다. [4]h의 <code>→ [5]</code>는 처음 며칠 그대로 둬도 된다. 아침에 <code>log.md</code>를 읽기 쉽다.</li>
+<li>패널에서 REPO와 PROMPT의 폴더 두 줄을 그쪽으로 바꾼다.</li>
+<li>SCHEDULE을 Hourly로, TIMEOUT을 50으로 되돌린다. [4]h의 <code>→ [5]</code>는 처음 며칠 그대로 둬도 된다. 아침에 <code>log.md</code>를 읽기 쉽다.</li>
 <li>시험 회차 하나가 실제로 몇 분 걸렸는지 <code>log.md</code>에서 본다. 45분에 걸려 멈춘 회차가 있었으면 단위를 더 잘게 나눈다.</li>
 <li>PC 절전을 끈다(<code>powercfg /change standby-timeout-ac 0</code>). 무인 실행용 동시성과 재시도 값은 <a href="#night-setup--무인-실행용-설정-값">야간 세팅의 설정 값</a>을 쓴다.</li>
 </ol>
@@ -4146,8 +4124,8 @@ automations:
 <li><code>log.md</code>를 위에서부터 훑는다. 같은 단위가 여러 회차에 걸쳐 나오면 그 단위가 문제다.</li>
 <li><code>status.md</code>의 "사람이 결정할 것"을 처리한다.</li>
 <li>바뀐 내용을 본다. <code>backup/&lt;단위 ID&gt;/</code>의 원본과 지금 파일을 비교한다. git 저장소면 <code>git log --oneline</code>, <code>git status --porcelain</code>으로 커밋과 남은 변경도 본다.</li>
-<li><code>herdr-automations history</code>에서 <code>skipped</code>, <code>missed</code>, <code>failed</code> 회차를 본다. <code>failed</code>는 대개 50분을 넘겼거나 에이전트가 죽은 회차다. <code>done</code>은 에이전트가 답을 끝냈다는 뜻일 뿐이니 <code>log.md</code>의 같은 시각 블록과 맞춰 본다.</li>
-<li>자동화를 멈춘다. 패널의 Pause 또는 <code>disabled: true</code>다.</li>
+<li>패널의 실행 기록에서 <code>skipped</code>, <code>missed</code>, <code>failed</code> 회차를 본다. <code>failed</code>는 대개 50분을 넘겼거나 에이전트가 죽은 회차다. <code>done</code>은 에이전트가 답을 끝냈다는 뜻일 뿐이니 <code>log.md</code>의 같은 시각 블록과 맞춰 본다.</li>
+<li>패널에서 그 자동화를 Pause한다.</li>
 <li>결과를 받아들였고 <code>status.md</code>의 "지금 하던 것"이 <code>없음</code>이면 <code>backup/</code>을 지워도 된다. 지우기 전까지는 단위별로 원본으로 되돌릴 수 있다. "지금 하던 것"이 남아 있으면 지우지 않는다.</li>
 </ol>
 <p>밤사이 멈추고 싶으면 <code>STOP</code> 파일을 만든다. 일하고 있는 회차는 다음 단위를 시작하기 전, 단위를 끝내기 직전, 통합 검증 전에 이 파일을 본다. 돌고 있는 명령을 즉시 끊지는 못한다. 하던 단위는 "지금 하던 것"에 남고, <code>STOP</code>을 지운 뒤의 첫 회차가 이어받는다.</p>
