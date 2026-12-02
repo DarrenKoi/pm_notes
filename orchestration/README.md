@@ -29,7 +29,7 @@ classified_on: "2026-10-05"
 | 7 | [결정 정책](./decisions.example.md) | 템플릿 | 무인 실행 전에 |
 | 8 | [퇴근 원샷](./oneshot.md) | 템플릿 | 한 번의 무인 실행 |
 | 9 | [야간 세팅](./night-setup.md) | 템플릿 | 매시간 반복하는 무인 실행. 아직 운영 검증 전 |
-| 10 | [herdr 자동화로 매시간 이어서 하기](./herdr_automations/README.md) | 템플릿 | herdr 데스크톱 앱의 Automations 패널로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더, Repo root가 기본. 시작은 [START.md](./herdr_automations/START.md) 하나를 pi에 가리키는 것이다. 하위 문서: [저장소 정보](./herdr_automations/01-repos.md), [문제 목록](./herdr_automations/02-problems.md), [패널 등록](./herdr_automations/04-panel.md), [방안만 내는 프롬프트](./herdr_automations/prompt-plan.md), [task.md 만들기](./herdr_automations/task-md.md), [매시간 프롬프트](./herdr_automations/prompt.md), [자동화 등록과 스킬](./herdr_automations/automations.md), [시험과 아침 확인](./herdr_automations/test.md). 아직 운영 검증 전 |
+| 10 | [herdr 자동화로 매시간 이어서 하기](./herdr_automations/README.md) | 템플릿 | herdr 데스크톱 앱의 Automations 패널로 매시간 같은 프롬프트를 보낼 때. git 없는 폴더, Repo root가 기본. 시작은 [START.md](./herdr_automations/START.md) 하나를 pi에 가리키는 것이다. 만든 뒤에 고칠 때는 [FIX.md](./herdr_automations/FIX.md)를 가리킨다. 하위 문서: [저장소 정보](./herdr_automations/01-repos.md), [문제 목록](./herdr_automations/02-problems.md), [패널 등록](./herdr_automations/04-panel.md), [방안만 내는 프롬프트](./herdr_automations/prompt-plan.md), [task.md 만들기](./herdr_automations/task-md.md), [매시간 프롬프트](./herdr_automations/prompt.md), [자동화 등록과 스킬](./herdr_automations/automations.md), [시험과 아침 확인](./herdr_automations/test.md). 아직 운영 검증 전 |
 | - | [분류 목차](./taxonomy-index.md) · [정리 기록](./organization-log.md) · [분류 검증 기록](./classification-review.md) | 관리 기록 | 문서를 정리하거나 Obsidian에서 찾을 때 |
 
 설정값의 원본은 JSON 스니펫 두 개(`settings.snippet.json`, `subagent-config.snippet.json`)다. `office-setup.md`의 JSON은 같은 값을 붙여넣기 좋게 옮긴 것이다. 원샷과 야간 세팅은 한 번 실행과 반복 실행으로 용도가 달라서 둘 다 둔다.

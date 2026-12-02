@@ -31,6 +31,10 @@
 6. 방안이 나왔으면 pi에 START.md를 다시 가리킨다. pi가 승인 여부를 묻고, 승인하면 구현용 상태 폴더에 `task.md`, `panel-prompt.txt`, `panel.md`를 새로 만든다.
 7. 패널에서 그 항목을 Pause하고 이전 회차의 터미널이 끝났는지 확인한다. PROMPT와 REPO를 새 `panel.md`의 값으로 바꾸고 "Next:" 줄에서 다음 시각을 확인한 뒤 다시 켠다. PROMPT만 바꾸고 REPO를 그대로 두지 않는다.
 
+## 만든 작업을 고칠 때
+
+그 항목을 Pause하고 pi에 [FIX.md](./FIX.md)를 가리킨다. 새 시도로 다시 만들어졌으면 PROMPT와 REPO를 새 `panel.md`의 값으로 같이 바꾼다.
+
 ## 문서 폴더를 옮기거나 절차를 고칠 때
 
 패널의 PROMPT에는 `prompt.md`의 절대경로가 들어 있다. 등록된 작업은 회차마다 그 파일을 읽는다.
