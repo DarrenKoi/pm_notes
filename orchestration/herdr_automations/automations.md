@@ -17,7 +17,16 @@ classified_on: "2026-12-02"
 
 ## herdr 자동화에 등록한다
 
-앱의 Automations 패널에서 `+`로 연다. cron, 폴더(repo), 에이전트, 시작 프롬프트를 넣는다. 같은 내용이 `automations.yaml`에 저장되므로 파일을 직접 고쳐도 된다. 고친 것은 30초 안에 반영된다.
+앱의 Automations 패널에서 `+`로 연다. cron, 폴더(repo), 작업 공간, 에이전트, 시작 프롬프트를 넣는다. 작업 공간은 **Repo root**를 고른다.
+
+같은 내용이 `automations.yaml`에 저장되므로 파일을 직접 고쳐도 된다. 고친 것은 30초 안에 반영된다. `gate`, `timeout_minutes`, `close_workspace`는 이 파일에 직접 적는다.
+
+| 파일 | 위치 (Windows) |
+|---|---|
+| 설정 `automations.yaml` | `%USERPROFILE%\.config\herdr\plugins\config\dnzzl.automations\` |
+| 실행 기록 `history.jsonl` | `%USERPROFILE%\.local\state\herdr\plugins\dnzzl.automations\` |
+
+이 위치는 소스의 기본값을 읽은 것이다. 환경 변수 `HERDR_PLUGIN_CONFIG_DIR`이 있으면 그 폴더를 쓴다. 그 자리에 없으면 패널에서 항목을 하나 저장한 뒤 `automations.yaml`을 파일 이름으로 찾는다.
 
 ```yaml
 backend: hc                      # 데스크톱 앱. Windows 에서는 이것뿐이다
@@ -25,7 +34,7 @@ automations:
   - name: hourly-resume
     cron: "0 * * * *"            # 매시 정각
     repo: C:\work\parser         # 작업 폴더
-    workspace: root              # root 또는 existing. 아래 표를 본다
+    workspace: root              # 패널의 Repo root. 기본으로 이것을 쓴다
     agent: pi
     model: <사내 모델 이름>
     timeout_minutes: 50
@@ -39,12 +48,12 @@ automations:
 
 | 설정 | 값 | 이유 |
 |---|---|---|
-| `workspace` | `root` 또는 `existing` | 둘 다 `repo` 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. `root`는 회차마다 space를 새로 연다. `existing`은 `workspace_id`로 지정한 space에 회차마다 탭을 하나씩 연다. 패널에서는 Repo root, Existing space로 고른다. `worktree`는 쓰지 않는다. 회차마다 새 체크아웃을 만들어서 이전 회차의 상태가 보이지 않는다 |
+| `workspace` | `root` (패널의 Repo root) | `repo` 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. 회차마다 space를 새로 열고, `close_workspace`로 정상 종료한 것은 닫을 수 있다. `existing`(패널의 Existing space)도 같은 폴더에서 돌지만 `workspace_id`가 필요하고, 그 space를 닫으면 회차가 전부 실패하며, 탭이 회차 수만큼 쌓인다. 밤새 돈 화면을 한 space에서 탭으로 넘겨 보고 싶을 때만 쓴다 |
 | `cron` | `"0 * * * *"` | 5칸 crontab이다. 시험할 때는 `"*/10 * * * *"`로 줄인다 |
 | `agent` | `pi` | 앱(`backend: hc`)에서 프롬프트를 받는 에이전트는 `claude`, `pi`, `copilot`(확인됨), `codex`(미확인)다 |
 | `timeout_minutes` | `50` | 자동화가 에이전트를 기다리는 시간이다. 넘으면 `failed`로 기록된다. 에이전트를 끝내 주지는 않는다. 프롬프트는 45분에 스스로 멈추고, 잠금 기준 55분은 이 값보다 조금 길게 잡은 것이다. 이 값을 바꾸면 프롬프트의 45분과 55분도 같이 바꾼다 |
 | `gate` | `STOP`이 있으면 종료 코드 75 | 회차를 시작하기 전에 도는 명령이다. 75로 끝나면 그 회차는 `skipped`로 기록되고 에이전트가 뜨지 않는다. 끝난 작업을 밤새 깨우는 비용이 프로세스 하나로 줄어든다. 셸을 거치지 않는 인자 목록이라 `powershell.exe`를 직접 적는다. 경로는 작은따옴표로 감싸서 공백이 있어도 된다. 큰따옴표 안이라 역슬래시는 두 번 쓴다. `gate`는 자동화가 Bash를 거치지 않고 직접 실행하므로 Windows 경로 그대로 적는다. 반대로 `prompt` 안의 폴더 두 줄은 pi가 Bash에서 쓰므로 `C:/work/parser`처럼 슬래시로 적는다. 0과 75가 아닌 종료 코드, 60초 초과는 `failed`가 된다 |
-| `close_workspace` | `on-success` (`root`일 때만) | 정상으로 끝난 회차의 화면을 닫는다. `existing`과는 같이 쓸 수 없다. 같이 적으면 항목이 거절된다. `existing`에서는 이 줄을 빼고, 쌓인 탭은 아침에 직접 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 `막힘`으로 끝나도 화면은 닫힌다. 작업의 결과는 `log.md`와 `status.md`에서 본다 |
+| `close_workspace` | `on-success` | 정상으로 끝난 회차의 화면을 닫는다. `existing`과는 같이 쓸 수 없다. 같이 적으면 항목이 거절된다. `existing`에서는 이 줄을 빼고, 쌓인 탭은 아침에 직접 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 `막힘`으로 끝나도 화면은 닫힌다. 작업의 결과는 `log.md`와 `status.md`에서 본다 |
 
 자동화가 대신 해 주는 것과 해 주지 않는 것:
 

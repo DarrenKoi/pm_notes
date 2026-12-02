@@ -3875,13 +3875,33 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 <p>herdr automations에 항목을 등록하는 방법과, 긴 프롬프트를 스킬이나 <code>hc</code> 템플릿으로 옮겨 자동화에는 몇 줄만 남기는 방법.</p>
 </blockquote>
 <h2 id="herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</h2>
-<p>앱의 Automations 패널에서 <code>+</code>로 연다. cron, 폴더(repo), 에이전트, 시작 프롬프트를 넣는다. 같은 내용이 <code>automations.yaml</code>에 저장되므로 파일을 직접 고쳐도 된다. 고친 것은 30초 안에 반영된다.</p>
+<p>앱의 Automations 패널에서 <code>+</code>로 연다. cron, 폴더(repo), 작업 공간, 에이전트, 시작 프롬프트를 넣는다. 작업 공간은 <strong>Repo root</strong>를 고른다.</p>
+<p>같은 내용이 <code>automations.yaml</code>에 저장되므로 파일을 직접 고쳐도 된다. 고친 것은 30초 안에 반영된다. <code>gate</code>, <code>timeout_minutes</code>, <code>close_workspace</code>는 이 파일에 직접 적는다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th>위치 (Windows)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>설정 <code>automations.yaml</code></td>
+<td><code>%USERPROFILE%\.config\herdr\plugins\config\dnzzl.automations\</code></td>
+</tr>
+<tr>
+<td>실행 기록 <code>history.jsonl</code></td>
+<td><code>%USERPROFILE%\.local\state\herdr\plugins\dnzzl.automations\</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>이 위치는 소스의 기본값을 읽은 것이다. 환경 변수 <code>HERDR_PLUGIN_CONFIG_DIR</code>이 있으면 그 폴더를 쓴다. 그 자리에 없으면 패널에서 항목을 하나 저장한 뒤 <code>automations.yaml</code>을 파일 이름으로 찾는다.</p>
 <pre><code class="language-yaml">backend: hc                      # 데스크톱 앱. Windows 에서는 이것뿐이다
 automations:
   - name: hourly-resume
     cron: &quot;0 * * * *&quot;            # 매시 정각
     repo: C:\work\parser         # 작업 폴더
-    workspace: root              # root 또는 existing. 아래 표를 본다
+    workspace: root              # 패널의 Repo root. 기본으로 이것을 쓴다
     agent: pi
     model: &lt;사내 모델 이름&gt;
     timeout_minutes: 50
@@ -3903,8 +3923,8 @@ automations:
 <tbody>
 <tr>
 <td><code>workspace</code></td>
-<td><code>root</code> 또는 <code>existing</code></td>
-<td>둘 다 <code>repo</code> 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. <code>root</code>는 회차마다 space를 새로 연다. <code>existing</code>은 <code>workspace_id</code>로 지정한 space에 회차마다 탭을 하나씩 연다. 패널에서는 Repo root, Existing space로 고른다. <code>worktree</code>는 쓰지 않는다. 회차마다 새 체크아웃을 만들어서 이전 회차의 상태가 보이지 않는다</td>
+<td><code>root</code> (패널의 Repo root)</td>
+<td><code>repo</code> 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. 회차마다 space를 새로 열고, <code>close_workspace</code>로 정상 종료한 것은 닫을 수 있다. <code>existing</code>(패널의 Existing space)도 같은 폴더에서 돌지만 <code>workspace_id</code>가 필요하고, 그 space를 닫으면 회차가 전부 실패하며, 탭이 회차 수만큼 쌓인다. 밤새 돈 화면을 한 space에서 탭으로 넘겨 보고 싶을 때만 쓴다</td>
 </tr>
 <tr>
 <td><code>cron</code></td>
@@ -3928,7 +3948,7 @@ automations:
 </tr>
 <tr>
 <td><code>close_workspace</code></td>
-<td><code>on-success</code> (<code>root</code>일 때만)</td>
+<td><code>on-success</code></td>
 <td>정상으로 끝난 회차의 화면을 닫는다. <code>existing</code>과는 같이 쓸 수 없다. 같이 적으면 항목이 거절된다. <code>existing</code>에서는 이 줄을 빼고, 쌓인 탭은 아침에 직접 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 <code>막힘</code>으로 끝나도 화면은 닫힌다. 작업의 결과는 <code>log.md</code>와 <code>status.md</code>에서 본다</td>
 </tr>
 </tbody>
@@ -4067,7 +4087,7 @@ automations:
 <h3 id="herdr_automations-test--4-손으로-2회차">4. 손으로 2회차</h3>
 <p>새 세션을 열어 같은 프롬프트를 다시 준다. U1을 다시 하지 않고 U2로 가는지 본다. 이것이 이 문서의 핵심 동작이다.</p>
 <h3 id="herdr_automations-test--5-자동화에-등록">5. 자동화에 등록</h3>
-<p><a href="#herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</a>대로 항목을 만든다. 시험용으로 <code>cron</code>만 <code>"*/10 * * * *"</code>로 둔다. <code>workspace</code>가 <code>root</code>나 <code>existing</code>인지 본다. <code>herdr-automations run hourly-resume</code>으로 한 번 돌리고, 그다음 예약으로 두 번 더 돌게 둔다.</p>
+<p><a href="#herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</a>대로 항목을 만든다. 시험용으로 <code>cron</code>만 <code>"*/10 * * * *"</code>로 둔다. 작업 공간이 Repo root(<code>workspace: root</code>)인지 본다. <code>herdr-automations run hourly-resume</code>으로 한 번 돌리고, 그다음 예약으로 두 번 더 돌게 둔다.</p>
 <ul>
 <li>회차마다 새 에이전트가 뜨는지.</li>
 <li>U3까지 끝난 뒤 통합 검증을 하고 <code>STOP</code>에 "완료"가 적히는지.</li>
@@ -4110,7 +4130,7 @@ automations:
 </tbody>
 </table></div>
 <h3 id="herdr_automations-test--7-git-저장소에서-한-번-더">7. git 저장소에서 한 번 더</h3>
-<p>git 저장소에서도 쓸 것이면 그 저장소 폴더에서 3~5번을 반복한다. 자동화 설정은 같다(<code>root</code> 또는 <code>existing</code>). 저장소에 커밋하지 않은 변경이 있으면 "출처 불명 변경"으로 막히므로 깨끗한 상태에서 시작한다. 커밋은 지금 체크아웃된 브랜치에 쌓인다. 커밋 메시지가 <code>[&lt;작업 이름&gt; U1]</code> 형식인지, 단위의 파일만 커밋됐는지 본다.</p>
+<p>git 저장소에서도 쓸 것이면 그 저장소 폴더에서 3~5번을 반복한다. 자동화 설정은 같다(Repo root). 저장소에 커밋하지 않은 변경이 있으면 "출처 불명 변경"으로 막히므로 깨끗한 상태에서 시작한다. 커밋은 지금 체크아웃된 브랜치에 쌓인다. 커밋 메시지가 <code>[&lt;작업 이름&gt; U1]</code> 형식인지, 단위의 파일만 커밋됐는지 본다.</p>
 <h3 id="herdr_automations-test--8-실제-작업으로-바꾼다">8. 실제 작업으로 바꾼다</h3>
 <ol>
 <li>전용 작업 폴더를 정한다. git 저장소가 아니면 폴더 전체를 다른 곳에 한 번 복사해 둔다. 밤사이 되돌릴 수단이 <code>backup/</code>뿐이라서다.</li>
