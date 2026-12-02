@@ -3984,8 +3984,8 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 </tr>
 <tr>
 <td>TIMEOUT (MINUTES)</td>
-<td><code>180</code></td>
-<td>자동화가 에이전트의 답을 기다리는 시간이다. <strong>기다리는 동안에만 겹침을 막아 준다.</strong> 이 시간 안에는 같은 자동화의 다음 회차가 <code>skipped</code>가 되고, 넘으면 <code>failed</code>로 기록한 뒤 다음 회차를 새로 띄운다. 에이전트를 끝내 주지는 않으므로 짧게 잡으면 멈춘 에이전트 옆에서 새 에이전트가 같은 폴더를 고친다. 그래서 길게 잡는다. 정상 회차는 프롬프트의 45분 규칙으로 끝나고, 끝나는 즉시 자동화도 기다리기를 끝낸다. 180은 소스에서 나온 값이 아니라 넉넉하게 잡은 운영값이다. 길게 잡을수록 멈춘 회차 하나가 건너뛰게 하는 예약이 늘어난다. 비워 두면 60분이다</td>
+<td><code>120</code></td>
+<td>자동화가 에이전트의 답을 기다리는 시간이다. <strong>기다리는 동안에만 겹침을 막아 준다.</strong> 이 시간 안에는 같은 자동화의 다음 회차가 <code>skipped</code>가 되고, 넘으면 <code>failed</code>로 기록한 뒤 다음 회차를 새로 띄운다. 에이전트를 끝내 주지는 않으므로 짧게 잡으면 멈춘 에이전트 옆에서 새 에이전트가 같은 폴더를 고친다. 그래서 길게 잡는다. 정상 회차는 프롬프트의 45분 규칙으로 끝나고, 끝나는 즉시 자동화도 기다리기를 끝낸다. 120은 소스에서 나온 값이 아니라 넉넉하게 잡은 운영값이다. 길게 잡을수록 멈춘 회차 하나가 건너뛰게 하는 예약이 늘어난다. 비워 두면 60분이다</td>
 </tr>
 <tr>
 <td>MCP CONFIG</td>
@@ -4311,7 +4311,7 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 </tr>
 <tr>
 <td>TIMEOUT을 2로 줄이고, 2분 넘게 걸리는 회차를 실행</td>
-<td><code>failed</code>로 기록된다. 에이전트가 그 뒤에도 계속 도는지 본다. 계속 돈다면 TIMEOUT을 넘긴 회차는 다음 회차와 겹칠 수 있다는 뜻이다. 확인한 뒤 180으로 되돌린다</td>
+<td><code>failed</code>로 기록된다. 에이전트가 그 뒤에도 계속 도는지 본다. 계속 돈다면 TIMEOUT을 넘긴 회차는 다음 회차와 겹칠 수 있다는 뜻이다. 확인한 뒤 120으로 되돌린다</td>
 </tr>
 </tbody>
 </table></div>
@@ -4322,7 +4322,7 @@ test -f &quot;$S/backup/U3/src/cli.py&quot; &amp;&amp; printf '있음 src/cli.py
 <li>전용 작업 폴더를 정한다. git 저장소가 아니면 폴더 전체를 다른 곳에 한 번 복사해 둔다. 밤사이 되돌릴 수단이 <code>backup/</code>뿐이라서다.</li>
 <li>실제 작업의 상태 폴더를 템플릿 A, B로 만든다.</li>
 <li>패널에서 REPO와 PROMPT의 폴더 두 줄을 그쪽으로 바꾼다.</li>
-<li>SCHEDULE을 실제로 쓸 값(Hourly 또는 <a href="#herdr_automations-automations--도는-시간대를-정한다">야간 Custom 식</a>)으로 바꾸고 "Next:" 줄에서 시각을 확인한다. TIMEOUT은 180으로 둔다. PROMPT는 <a href="#herdr_automations-prompt">매시간 프롬프트</a>를 다시 붙여 넣고 폴더 두 줄을 채운다. 회차마다 한 단위만 하게 두고 싶으면 [4]h의 마지막 <code>→ [3]</code>만 <code>→ [5]</code>로 바꾼다. 아침에 <code>log.md</code>를 읽기 쉽다.</li>
+<li>SCHEDULE을 실제로 쓸 값(Hourly 또는 <a href="#herdr_automations-automations--도는-시간대를-정한다">야간 Custom 식</a>)으로 바꾸고 "Next:" 줄에서 시각을 확인한다. TIMEOUT은 120으로 둔다. PROMPT는 <a href="#herdr_automations-prompt">매시간 프롬프트</a>를 다시 붙여 넣고 폴더 두 줄을 채운다. 회차마다 한 단위만 하게 두고 싶으면 [4]h의 마지막 <code>→ [3]</code>만 <code>→ [5]</code>로 바꾼다. 아침에 <code>log.md</code>를 읽기 쉽다.</li>
 <li>시험 회차 하나가 실제로 몇 분 걸렸는지 <code>log.md</code>에서 본다. 45분에 걸려 멈춘 회차가 있었으면 단위를 더 잘게 나눈다.</li>
 <li>PC 절전을 끈다. Windows 전원 설정에서 끄거나 PowerShell에서 <code>powercfg /change standby-timeout-ac 0</code>을 실행한다. Git Bash에서는 <code>/change</code>가 경로로 바뀔 수 있으니 거기서 실행하지 않는다. 무인 실행용 동시성과 재시도 값은 <a href="#night-setup--무인-실행용-설정-값">야간 세팅의 설정 값</a>을 쓴다.</li>
 </ol>
