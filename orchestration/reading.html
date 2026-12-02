@@ -3218,7 +3218,7 @@ U3 | 시작 2026-12-02 21:05 | 단계 구현
 </table></div>
 <h2 id="herdr_automations-readme--알려진-한계">알려진 한계</h2>
 <ul>
-<li><strong>herdr automations의 세부 동작은 문서와 소스로만 확인했다.</strong> 사내 PC에서 다른 자동화는 돌고 있다. <code>workspace: root</code>, <code>gate</code>, <code>timeout_minutes</code>가 이 문서에 적은 대로 동작하는지는 <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>의 5번과 6번으로 본다.</li>
+<li><strong>herdr automations의 세부 동작은 문서와 소스로만 확인했다.</strong> 사내 PC에서 다른 자동화는 돌고 있다. <code>workspace</code>(<code>root</code>, <code>existing</code>), <code>gate</code>, <code>timeout_minutes</code>가 이 문서에 적은 대로 동작하는지는 <a href="#herdr_automations-test--퇴근-전-확인">퇴근 전 확인</a>의 5번과 6번으로 본다.</li>
 <li><strong>잠금은 에이전트가 지키는 약속이고 원자적이지 않다.</strong> 확인과 생성 사이에 틈이 있어서, 두 회차가 거의 동시에 시작하면 둘 다 들어올 수 있다. 쓴 뒤 다시 읽는 것은 이 틈을 줄일 뿐이다. 예약 실행끼리는 자동화가 막아 주므로, 이 틈이 열리는 것은 도는 중에 사람이 <code>▶</code>를 누를 때다.</li>
 <li><strong>시간 상한은 어느 것도 강제가 아니다.</strong> 프롬프트의 30분과 45분은 에이전트가 시각을 확인하는 지점에서만 듣는다. 검증 명령이 멈춰 있으면 회차는 끝나지 않는다. 자동화의 <code>timeout_minutes</code>는 <code>failed</code>로 기록할 뿐 에이전트를 끝내지 않는다. 그래서 검증 명령 자체에 타임아웃을 넣는다. 멈춘 에이전트가 살아 있는 동안에는 다음 회차들이 잠금을 보고 건너뛴다. 아침에 <code>history</code>에 <code>skipped</code>가 이어져 있으면 이 경우다.</li>
 <li><strong>잠금 파일이 깨지면 사람이 풀어야 한다.</strong> 비어 있거나 읽을 수 없는 <code>run.lock</code>은 자동으로 지우지 않는다. 그 뒤의 회차는 전부 건너뛴다.</li>
@@ -3881,7 +3881,7 @@ automations:
   - name: hourly-resume
     cron: &quot;0 * * * *&quot;            # 매시 정각
     repo: C:\work\parser         # 작업 폴더
-    workspace: root              # 반드시 root. 아래 표를 본다
+    workspace: root              # root 또는 existing. 아래 표를 본다
     agent: pi
     model: &lt;사내 모델 이름&gt;
     timeout_minutes: 50
@@ -3903,8 +3903,8 @@ automations:
 <tbody>
 <tr>
 <td><code>workspace</code></td>
-<td><code>root</code></td>
-<td>기본값 <code>worktree</code>는 회차마다 새 브랜치와 새 체크아웃을 만든다. 이전 회차의 상태 폴더와 커밋이 다음 회차에 보이지 않아서 이어서 하기가 성립하지 않는다. git 저장소가 아닌 폴더에서는 <code>is not a git repository</code>로 실패한다. <code>root</code>는 <code>repo</code> 폴더에서 바로 돌고 git을 요구하지 않는다</td>
+<td><code>root</code> 또는 <code>existing</code></td>
+<td>둘 다 <code>repo</code> 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. <code>root</code>는 회차마다 space를 새로 연다. <code>existing</code>은 <code>workspace_id</code>로 지정한 space에 회차마다 탭을 하나씩 연다. 패널에서는 Repo root, Existing space로 고른다. <code>worktree</code>는 쓰지 않는다. 회차마다 새 체크아웃을 만들어서 이전 회차의 상태가 보이지 않는다</td>
 </tr>
 <tr>
 <td><code>cron</code></td>
@@ -3928,8 +3928,8 @@ automations:
 </tr>
 <tr>
 <td><code>close_workspace</code></td>
-<td><code>on-success</code></td>
-<td>정상으로 끝난 회차의 화면을 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 <code>막힘</code>으로 끝나도 화면은 닫힌다. 작업의 결과는 <code>log.md</code>와 <code>status.md</code>에서 본다</td>
+<td><code>on-success</code> (<code>root</code>일 때만)</td>
+<td>정상으로 끝난 회차의 화면을 닫는다. <code>existing</code>과는 같이 쓸 수 없다. 같이 적으면 항목이 거절된다. <code>existing</code>에서는 이 줄을 빼고, 쌓인 탭은 아침에 직접 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 <code>막힘</code>으로 끝나도 화면은 닫힌다. 작업의 결과는 <code>log.md</code>와 <code>status.md</code>에서 본다</td>
 </tr>
 </tbody>
 </table></div>
@@ -4067,7 +4067,7 @@ automations:
 <h3 id="herdr_automations-test--4-손으로-2회차">4. 손으로 2회차</h3>
 <p>새 세션을 열어 같은 프롬프트를 다시 준다. U1을 다시 하지 않고 U2로 가는지 본다. 이것이 이 문서의 핵심 동작이다.</p>
 <h3 id="herdr_automations-test--5-자동화에-등록">5. 자동화에 등록</h3>
-<p><a href="#herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</a>대로 항목을 만든다. 시험용으로 <code>cron</code>만 <code>"*/10 * * * *"</code>로 둔다. <code>workspace: root</code>인지 다시 본다. <code>herdr-automations run hourly-resume</code>으로 한 번 돌리고, 그다음 예약으로 두 번 더 돌게 둔다.</p>
+<p><a href="#herdr_automations-automations--herdr-자동화에-등록한다">herdr 자동화에 등록한다</a>대로 항목을 만든다. 시험용으로 <code>cron</code>만 <code>"*/10 * * * *"</code>로 둔다. <code>workspace</code>가 <code>root</code>나 <code>existing</code>인지 본다. <code>herdr-automations run hourly-resume</code>으로 한 번 돌리고, 그다음 예약으로 두 번 더 돌게 둔다.</p>
 <ul>
 <li>회차마다 새 에이전트가 뜨는지.</li>
 <li>U3까지 끝난 뒤 통합 검증을 하고 <code>STOP</code>에 "완료"가 적히는지.</li>
@@ -4110,7 +4110,7 @@ automations:
 </tbody>
 </table></div>
 <h3 id="herdr_automations-test--7-git-저장소에서-한-번-더">7. git 저장소에서 한 번 더</h3>
-<p>git 저장소에서도 쓸 것이면 <code>git worktree add</code>로 직접 만든 고정 워크트리에서 3~5번을 반복한다. 자동화의 <code>workspace: worktree</code>를 쓰는 것이 아니다. 커밋 메시지가 <code>[&lt;작업 이름&gt; U1]</code> 형식인지, 단위의 파일만 커밋됐는지 본다.</p>
+<p>git 저장소에서도 쓸 것이면 그 저장소 폴더에서 3~5번을 반복한다. 자동화 설정은 같다(<code>root</code> 또는 <code>existing</code>). 저장소에 커밋하지 않은 변경이 있으면 "출처 불명 변경"으로 막히므로 깨끗한 상태에서 시작한다. 커밋은 지금 체크아웃된 브랜치에 쌓인다. 커밋 메시지가 <code>[&lt;작업 이름&gt; U1]</code> 형식인지, 단위의 파일만 커밋됐는지 본다.</p>
 <h3 id="herdr_automations-test--8-실제-작업으로-바꾼다">8. 실제 작업으로 바꾼다</h3>
 <ol>
 <li>전용 작업 폴더를 정한다. git 저장소가 아니면 폴더 전체를 다른 곳에 한 번 복사해 둔다. 밤사이 되돌릴 수단이 <code>backup/</code>뿐이라서다.</li>

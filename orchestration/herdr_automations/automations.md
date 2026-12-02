@@ -25,7 +25,7 @@ automations:
   - name: hourly-resume
     cron: "0 * * * *"            # 매시 정각
     repo: C:\work\parser         # 작업 폴더
-    workspace: root              # 반드시 root. 아래 표를 본다
+    workspace: root              # root 또는 existing. 아래 표를 본다
     agent: pi
     model: <사내 모델 이름>
     timeout_minutes: 50
@@ -39,12 +39,12 @@ automations:
 
 | 설정 | 값 | 이유 |
 |---|---|---|
-| `workspace` | `root` | 기본값 `worktree`는 회차마다 새 브랜치와 새 체크아웃을 만든다. 이전 회차의 상태 폴더와 커밋이 다음 회차에 보이지 않아서 이어서 하기가 성립하지 않는다. git 저장소가 아닌 폴더에서는 `is not a git repository`로 실패한다. `root`는 `repo` 폴더에서 바로 돌고 git을 요구하지 않는다 |
+| `workspace` | `root` 또는 `existing` | 둘 다 `repo` 폴더에서 바로 돌고 git을 요구하지 않는다. 회차마다 같은 폴더를 보므로 상태 폴더가 이어진다. `root`는 회차마다 space를 새로 연다. `existing`은 `workspace_id`로 지정한 space에 회차마다 탭을 하나씩 연다. 패널에서는 Repo root, Existing space로 고른다. `worktree`는 쓰지 않는다. 회차마다 새 체크아웃을 만들어서 이전 회차의 상태가 보이지 않는다 |
 | `cron` | `"0 * * * *"` | 5칸 crontab이다. 시험할 때는 `"*/10 * * * *"`로 줄인다 |
 | `agent` | `pi` | 앱(`backend: hc`)에서 프롬프트를 받는 에이전트는 `claude`, `pi`, `copilot`(확인됨), `codex`(미확인)다 |
 | `timeout_minutes` | `50` | 자동화가 에이전트를 기다리는 시간이다. 넘으면 `failed`로 기록된다. 에이전트를 끝내 주지는 않는다. 프롬프트는 45분에 스스로 멈추고, 잠금 기준 55분은 이 값보다 조금 길게 잡은 것이다. 이 값을 바꾸면 프롬프트의 45분과 55분도 같이 바꾼다 |
 | `gate` | `STOP`이 있으면 종료 코드 75 | 회차를 시작하기 전에 도는 명령이다. 75로 끝나면 그 회차는 `skipped`로 기록되고 에이전트가 뜨지 않는다. 끝난 작업을 밤새 깨우는 비용이 프로세스 하나로 줄어든다. 셸을 거치지 않는 인자 목록이라 `powershell.exe`를 직접 적는다. 경로는 작은따옴표로 감싸서 공백이 있어도 된다. 큰따옴표 안이라 역슬래시는 두 번 쓴다. `gate`는 자동화가 Bash를 거치지 않고 직접 실행하므로 Windows 경로 그대로 적는다. 반대로 `prompt` 안의 폴더 두 줄은 pi가 Bash에서 쓰므로 `C:/work/parser`처럼 슬래시로 적는다. 0과 75가 아닌 종료 코드, 60초 초과는 `failed`가 된다 |
-| `close_workspace` | `on-success` | 정상으로 끝난 회차의 화면을 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 `막힘`으로 끝나도 화면은 닫힌다. 작업의 결과는 `log.md`와 `status.md`에서 본다 |
+| `close_workspace` | `on-success` (`root`일 때만) | 정상으로 끝난 회차의 화면을 닫는다. `existing`과는 같이 쓸 수 없다. 같이 적으면 항목이 거절된다. `existing`에서는 이 줄을 빼고, 쌓인 탭은 아침에 직접 닫는다. 패널에서는 설정할 수 없고 YAML에 적는다. 여기서 "정상"은 에이전트가 답을 끝냈다는 뜻이다. 작업이 `막힘`으로 끝나도 화면은 닫힌다. 작업의 결과는 `log.md`와 `status.md`에서 본다 |
 
 자동화가 대신 해 주는 것과 해 주지 않는 것:
 
