@@ -130,6 +130,54 @@ def s_kpi():
             c.fill.fore_color.rgb = B.MIST
 
 
+# 과제 진척률 (2027~2029). 진척률 = 완료한 마일스톤의 누적 비중 (과제별 2029 = 100%), 종합 = 세 과제 평균.
+# 비중은 계획(안)이고 2027-07 기준선 확정 때 조정 (2026-12-07)
+PROGRESS = [
+    ("1. 1차 장비군 ARC 현장 적용", [
+        (30, "장비군별 목표 3건 달성"), (40, "현장 운영 안정화, 기준선 대비 측정"),
+        (70, "보조: 반복 입력 대행, Agent 개입 범위 기준선 대비 <N>배"), (100, "자율: 1차 장비군 ARC 적용 비율 90% 이상")]),
+    ("2. Recipe Setup 지식 자산화", [
+        (20, "1차 장비군 작업 녹화, Workflow 초안"), (40, "Workflow <N>건 DB 등록, 단위 작업 성공 <X>%"),
+        (70, "2차 장비군 지식화, 지식 DB로 보조 수행"), (100, "지식 DB 기반 자율 셋업")]),
+    ("3. ARC 공통 플랫폼과 진척 관리", [
+        (30, "공통 플랫폼 베타, 1차 기준선 측정"), (50, "2차 장비군 합류, 2028~2029 목표 확정"),
+        (80, "보조 기능(반복 입력 대행, 막힘 감지) 정식 운영"), (100, "자율 운영, 공정 장비 확장 검토")]),
+]
+
+
+def s_progress():
+    s = slide("추진 지표: 과제 진척률 (2027~2029)",
+              "2027 지식 자산화 → 2028 보조 → 2029 자율, **2029 진척률 100%**")
+    avg = [round(sum(r[1][i][0] for r in PROGRESS) / len(PROGRESS)) for i in range(4)]
+    rows = [("중점 추진 과제", "2027-06", "2027-12", "2028", "2029")]
+    rows += [(name,) + tuple(f"{p}%" for p, _ in steps) for name, steps in PROGRESS]
+    rows += [("종합 진척률 (세 과제 평균)",) + tuple(f"{a}%" for a in avg)]
+    widths = [Inches(2.6)] + [B.Emu(int((W - 2 * M - Inches(2.6)) / 4))] * 4
+    hs = [Inches(0.42), Inches(0.95), Inches(0.95), Inches(0.95), Inches(0.5)]
+    t = table(s, rows, M, COL_Y, widths, size=13, row_h=Inches(0.95), bold_col0=True,
+              shade=lambda r: r[0].startswith("종합"))
+    for r, hh in zip(t.rows, hs):
+        r.height = hh
+        for c in r.cells:
+            c.vertical_anchor = B.MSO_ANCHOR.MIDDLE
+    o = box(s, M, COL_Y, sum(widths, Inches(0)), sum(hs, Inches(0)), fill=WHITE, line=INK)  # 표 바깥선 (table(border=True)는 행 높이가 같을 때만 맞음)
+    o.fill.background(); o.line.width = B.Pt(1.25)
+    for i, (_, steps) in enumerate(PROGRESS, start=1):  # 칸마다 진척률(굵게) + 그 시점 마일스톤
+        for j, (p, what) in enumerate(steps, start=1):
+            tf = t.cell(i, j).text_frame
+            tf.paragraphs[0].runs[0].font.bold = True
+            tf.paragraphs[0].runs[0].font.color.rgb = BLUE
+            q = tf.add_paragraph()
+            for part, opt in split_tbd([(what, {})]):
+                r = q.add_run(); r.text = part
+                r.font.name, r.font.size = B.FONT, B.Pt(12)
+                r.font.color.rgb = B.TBD if "<" in part else INK
+    text(s, M, COL_Y + sum(hs, Inches(0)) + Inches(0.15), W - 2 * M, Inches(0.6), [
+        [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("과제별 마일스톤의 __누적 비중__ (2029 = 100%), 종합은 세 과제 평균. 점검은 2027-06, 2027-12, 이후 연말"),
+        [("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("비중은 계획(안), **2027-07** 기준선 확정 때 2028~2029 마일스톤 수치와 함께 조정")],
+        size=13, gap=0.3)
+
+
 def s_task1():
     s = slide("과제 1: 1차 장비군 ARC 현장 적용",
               "갖춘 기능을 **현장 적용**까지, 장비군별 목표 3건으로 2027-06 점검")
@@ -203,7 +251,7 @@ def s_task3():
             "설계와 베타 2027-01 ~ 06, 2차 합류 2027-07 ~ 12. 2028~2029 목표 수치 2027-07 확정"])])
 
 
-B.DECKS["kpi"] = ("arc-tf-kpi.pptx", [s_cover, s_review, s_direction, s_kpi, s_task1, s_task2, s_task3])
+B.DECKS["kpi"] = ("arc-tf-kpi.pptx", [s_cover, s_review, s_direction, s_kpi, s_progress, s_task1, s_task2, s_task3])
 
 if __name__ == "__main__":
     B.build("kpi")
