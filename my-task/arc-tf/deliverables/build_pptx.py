@@ -283,7 +283,7 @@ def s_effects():  # 효과
 
 def s_status():  # 2026 추진 현황과 Lesson Learned
     s = slide("2026 ARC 추진 현황",
-              "장비군별 ARC 추진으로 **하이브리드 구조와 Recipe 노하우 지식 자산화** 필요성 확인")
+              "장비군별 ARC 추진으로 **하이브리드 구조** 필요성 확인")
     gap = Inches(0.3)
     cw = (W - 2 * M - 2 * gap) / 3
     ch = Inches(2.8)
