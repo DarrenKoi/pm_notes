@@ -56,10 +56,12 @@ def s_review():
              "Align Fail 자동 대응 Agent Offline 테스트 중. 자동화 비율 기준선 미측정", "과제 1 장비군별 목표로 재설정"),
             ("3. MI Recipe 생성 업무 환경 개선", "단계별 자동화, Data 이상 유무 판정 지능화",
              "장비군별 개별 자동화 (CD Align Fail, Thickness Pipeline, Inspection DRB Tuning). Data 이상 판정 <확인: 진행 여부>", "과제 1, 2"),
-            ("4. MI ARC 진척 점검과 진척률 관리", "주요 BP사 TR로 자동화 적용, 진척률 관리",
+            ("4. MI ARC 진척 점검과 진척률 관리", "주요 BP사 TRA*로 자동화 적용, 진척률 관리",
              "BP사 합류는 장비군별 선택으로 정리 (합류 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현", "과제 3 (공통 플랫폼 사내 개발, 기준선 측정 기반 진척 관리)")]
     table(s, rows, M, COL_Y, [Inches(2.9), Inches(2.9), Inches(4.2), W - 2 * M - Inches(10.0)],
-          size=14, row_h=Inches(1.0), bold_col0=True, border=True, col0_color=INK)
+          size=14, row_h=Inches(0.85), bold_col0=True, border=True, col0_color=INK)
+    text(s, M, COL_Y + Inches(0.85 * 5 + 0.04), W - 2 * M, Inches(0.2),  # 용어 부연은 표 아래 오른쪽 작은 글자 (style-guide)
+         "* TRA (Tech Roadmap Alignment): 자사와 BP사 간 기술 로드맵 조율", size=10, color=SUB, align=B.PP_ALIGN.RIGHT)
 
 
 def s_direction():
