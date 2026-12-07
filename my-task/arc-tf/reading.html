@@ -71,11 +71,12 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#06-platform-prd"><span class="num">07</span>ARC 플랫폼 1차 PRD: 측정 위치, Align 셋업 반자동화</a></li>
 <li><a href="#07-platform-architecture"><span class="num">08</span>공통 플랫폼 기술 설계: 녹화에서 절차를 뽑고, 화면을 확인하며 한 단계씩 실행</a></li>
 <li><a href="#08-exec-summary"><span class="num">09</span>Auto Recipe Creation TF: 한 장 요약</a></li>
-<li><a href="#codex-readme"><span class="num">10</span>Video-to-Workflow 발표자료 아카이브</a></li>
-<li><a href="#feedback-response-map"><span class="num">11</span>팀장 피드백 대응표</a></li>
-<li><a href="#decision-log"><span class="num">12</span>결정 기록</a></li>
-<li><a href="#risk-register"><span class="num">13</span>위험 목록</a></li>
-<li><a href="#deliverables-pptx-template"><span class="num">14</span>회사 보고용 pptx 템플릿</a></li>
+<li><a href="#09-kpi-2027"><span class="num">10</span>2027 ARC 중점 추진 과제와 KPI</a></li>
+<li><a href="#codex-readme"><span class="num">11</span>Video-to-Workflow 발표자료 아카이브</a></li>
+<li><a href="#feedback-response-map"><span class="num">12</span>팀장 피드백 대응표</a></li>
+<li><a href="#decision-log"><span class="num">13</span>결정 기록</a></li>
+<li><a href="#risk-register"><span class="num">14</span>위험 목록</a></li>
+<li><a href="#deliverables-pptx-template"><span class="num">15</span>회사 보고용 pptx 템플릿</a></li>
 </ol></nav>
 <section class="doc" id="readme"><p class="file"><span class="num">00</span>README.md</p><h1>ARC TF: 레시피 자동 생성 태스크포스</h1>
 <blockquote>
@@ -159,6 +160,13 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>초안, 2026-12 최종 승인용</td>
 </tr>
 <tr>
+<td>9</td>
+<td><a href="#09-kpi-2027">2027 중점 추진 과제와 KPI</a></td>
+<td>임원</td>
+<td>2026 과제 점검, 2027 추진 방향, KPI 목표 8개, 중점 추진 과제 3개(장비군 ARC 현장 적용, Recipe Setup 지식 자산화, 공통 플랫폼과 진척 관리). pptx: <a href="https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/deliverables/arc-tf-kpi.pptx">arc-tf-kpi.pptx</a> (7장, <code>build_kpi_pptx.py</code>)</td>
+<td>초안, 2026-12-07</td>
+</tr>
+<tr>
 <td>-</td>
 <td><a href="#codex-readme">Codex 설계 원문</a></td>
 <td>플랫폼 팀</td>
@@ -218,6 +226,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </table></div>
 <pre><code class="language-bash">python my-task/arc-tf/deliverables/build_docx.py          # 3종 모두, 하나만: team | boss | exec
 python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나만: team | boss | exec
+python my-task/arc-tf/deliverables/build_kpi_pptx.py      # 2027 KPI deck (arc-tf-kpi.pptx)
 </code></pre>
 <ul>
 <li>docx는 <code>.md</code>를 그대로 변환한다. <code>.md</code>를 고치면 명령만 다시 실행한다.</li>
@@ -479,7 +488,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <tbody>
 <tr>
 <td>2027 상반기</td>
-<td>1차 장비군별 목표: CD-SEM <strong>Align Fail 자동 대응 Agent 현장 배치</strong>, Thickness <strong>Film 10 layer 이하 의뢰건 90% 이상 자동화</strong>, Inspection <strong>Optical Inspection 장비군 전체로 ARC 확장</strong> (엔지니어 상주), <strong>공통 플랫폼 설계 완성과 베타 테스트</strong></td>
+<td>1차 장비군별 목표: CD-SEM <strong>Align Fail 자동 대응 Agent 모니터링 하 시범 투입</strong>, Thickness <strong>Film 10 layer 이하 의뢰건 90% 이상 자동화</strong>, Inspection <strong>Optical Inspection 장비군 전체로 ARC 확장</strong> (엔지니어 상주), <strong>공통 플랫폼 설계 완성과 베타 테스트</strong></td>
 <td>2027-06</td>
 </tr>
 <tr>
@@ -501,7 +510,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <li>엔지니어 1명이 하루 3~6시간을 Recipe 대응에 사용함</li>
 <li>노하우가 개인에게 있음. 담당자가 바뀌면 지식이 사라지고 사람마다 품질이 다름</li>
 <li>MI 엔지니어에게 Data 분석 업무와 기존보다 고도화된 장비 관리 능력이 요구되고 있으나, Recipe 대응에 시간을 쓰는 지금 구조로는 그 시간을 낼 수 없음</li>
-<li>관리 장비가 늘어나거나 개발 제품이 증가하면 셋업 인력도 같은 비율로 늘어나야 하나, 이 구조로는 한계가 있음</li>
+<li>MI 팀의 TF 파견 대상이 주로 노하우를 가진 고년차이고 본대에는 저년차 위주로 남아 Recipe Setup 품질 유지가 어려워지고 있음 ⟨확인: 최근 1년 TF 파견 인원과 연차, 본대 연차 구성 변화⟩</li>
 <li>CD, Thickness, Inspection이 각자 ARC를 추진하고 있어 같은 과제(화면 조작, AI 모델 평가 및 운영, Workflow 작성)를 장비군마다 따로 풀고 있음</li>
 <li>측정 중 Align Fail(정렬 실패) 알람이 나면 엔지니어가 원격으로 위치를 다시 잡을 때까지 장비가 멈춤</li>
 </ul>
@@ -511,7 +520,8 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <li>장비군마다 따로 자동화를 시도하면 공통 과제(조작, AI 모델 평가 및 운영, Workflow 작성)와 안전 장치를 매번 새로 풀게 되고, 효율적인 작업 방법도 장비군 사이에 공유되지 않음</li>
 <li>숙련 엔지니어의 셋업 노하우가 기록되지 않은 채 담당자 변경 때마다 사라짐</li>
 <li>⟨확인: 신규 제품, 공정 도입 때 레시피 셋업 대기로 늦어지는 기간⟩</li>
-<li>⟨확인: 장비군별 월 Recipe 의뢰 건수와 증가 추세⟩</li>
+<li>고년차 파견이 이어지면 저년차 위주의 본대가 Recipe Setup을 맡게 되어 품질 저하 위험</li>
+<li>⟨확인: 장비군별 월 Recipe 의뢰 건수⟩ (증가 추세는 없고 일정 규모 유지, 2026-12 확인)</li>
 <li>⟨확인: Align Fail 알람으로 멈추는 장비 시간 (월 기준)⟩</li>
 </ul>
 <h3 id="01-tf-proposal--이-과제를-해야-하는-이유">이 과제를 해야 하는 이유</h3>
@@ -552,7 +562,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </tbody>
 </table></div>
 <h2 id="01-tf-proposal--2026-arc-추진-현황">2026 ARC 추진 현황</h2>
-<p>MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 있습니다. 진행 방식은 장비군마다 다르지만 남은 과제는 같습니다.</p>
+<p>MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 있습니다. 지금은 단계마다 엔지니어가 개입하는 방식이며, 의뢰부터 Recipe 생성까지 이어지는 ARC Full Pipeline을 만들려면 하이브리드 방식이 필요합니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -577,8 +587,8 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </table></div>
 <h3 id="01-tf-proposal--lesson-learned">Lesson Learned</h3>
 <ol>
-<li>생성형 AI 모델만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작 등의 문제)</li>
-<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL을 생성형 AI 모델과 함께 쓰는 하이브리드 방식 필수</li>
+<li>단일 기술만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)</li>
+<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델을 함께 쓰는 하이브리드 방식이 ARC Full Pipeline의 전제</li>
 <li>엔지니어의 노하우인 Recipe 작업 방식을 지식 자산화 (DB)해야 생성형 AI 모델이 활용 가능</li>
 </ol>
 <h2 id="01-tf-proposal--2-arc-업무-전략-poc에서-확인한-것">2. ARC 업무 전략 (PoC에서 확인한 것)</h2>
@@ -820,7 +830,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <td>1차: 선발대</td>
 <td>2027 상반기</td>
 <td>CD-SEM, Thickness, Inspection</td>
-<td>장비군별 목표 (CD-SEM Align Fail 자동 대응 Agent 현장 배치, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장). 이 과정에서 공통 플랫폼 설계를 완성하고 베타 버전을 세 장비군 담당 엔지니어 PC에서 운영</td>
+<td>장비군별 목표 (CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장). 이 과정에서 공통 플랫폼 설계를 완성하고 베타 버전을 세 장비군 담당 엔지니어 PC에서 운영</td>
 <td>2027-06 목표 달성 확인: 장비군별 목표와 플랫폼 베타를 따로 점검, 2차 합류는 베타 배포 확인으로 결정</td>
 </tr>
 <tr>
@@ -916,7 +926,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </tr>
 <tr>
 <td>2029 자율</td>
-<td>의뢰가 늘면 셋업 인력도 같이 늘어야 함</td>
+<td>반복 셋업에 엔지니어 시간이 계속 묶임</td>
 <td>Agent가 셋업 진행, 엔지니어는 특이 사항과 위험 때만 개입</td>
 <td>1차 장비군 의뢰 Recipe ARC 적용 비율 90% 이상. 시간 효과는 ⟨확인: 기준선 측정 후 2027-07 확정⟩</td>
 </tr>
@@ -936,7 +946,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <tbody>
 <tr>
 <td>CD-SEM (1차)</td>
-<td>Align Fail 자동 대응 Agent 현장 배치</td>
+<td>Align Fail 자동 대응 Agent 모니터링 하 시범 투입</td>
 <td>셋업 절차 지식 자산화</td>
 <td>보조: 반복 입력 대행</td>
 <td>자율: ARC 적용 비율 90% 이상</td>
@@ -1099,10 +1109,10 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <pre><code>레시피 셋업 수요(건/월) × ARC 적용 비율 × 건당 셋업 시간 × Agent 개입 범위
   → 엔지니어 손을 거치지 않은 셋업 시간 (월 ⟨확인⟩시간)
   → 신규 제품, 공정 도입 때 셋업 대기 단축, 엔지니어가 분석, 개선 업무로 이동
-  → 장비가 늘어도 셋업 인력을 같은 비율로 늘리지 않아도 됨
+  → 노하우를 가진 엔지니어가 이동해도 셋업 품질 유지
 </code></pre>
 <ul>
-<li>가정: ⟨확인: 장비군별 월 셋업 수요와 증가 추세⟩. 셋업 수요가 장비, 제품 수와 함께 늘어야 "인력이 비례해야 한다"는 주장이 성립함</li>
+<li>가정: 장비군별 월 셋업 수요는 증가 없이 일정 규모 유지 (2026-12 확인, ⟨확인: 장비군별 월 셋업 수요⟩). 효과는 인력 증가 억제가 아니라 반복 셋업 시간의 전환과 셋업 품질 유지로 설명함</li>
 </ul>
 <h2 id="01-tf-proposal--5-추진-방안">5. 추진 방안</h2>
 <h3 id="01-tf-proposal--범위">범위</h3>
@@ -1120,7 +1130,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </tr>
 <tr>
 <td>2027 상반기 선행 과제</td>
-<td><strong>장비군별 목표</strong> (CD-SEM Align Fail 자동 대응 Agent 현장 배치, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장). 플랫폼 부품으로 만들어 공통 플랫폼 설계를 완성하고 베타로 운영</td>
+<td><strong>장비군별 목표</strong> (CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장). 플랫폼 부품으로 만들어 공통 플랫폼 설계를 완성하고 베타로 운영</td>
 </tr>
 <tr>
 <td>레시피 셋업 자동화 대상 구간</td>
@@ -1217,7 +1227,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <tr>
 <td>CD-SEM 담당 (선발대)</td>
 <td>MI 엔지니어 2명</td>
-<td>장비별 레시피 절차, 성공 판정 기준, 현장 검증. 목표: Align Fail 자동 대응 Agent 현장 배치</td>
+<td>장비별 레시피 절차, 성공 판정 기준, 현장 검증. 목표: Align Fail 자동 대응 Agent 모니터링 하 시범 투입</td>
 <td>2027-01</td>
 </tr>
 <tr>
@@ -1334,8 +1344,8 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </tr>
 <tr>
 <td>BP사 위탁</td>
-<td>내부 인력 부담 감소</td>
-<td>BP사의 API 개발과 DB 접근 허용이 필요함. BP사가 움직일 인센티브가 없어 Computer-use 기반으로 ARC 진행 (아래 "BP사 협업 검토")</td>
+<td>장비 API 활용 가능, 내부 인력 부담 감소</td>
+<td>BP사 일정, 계약, 협의만큼 개발 속도 저하. 합류는 장비군별 선택, 그 밖의 장비군은 Computer-use 기반으로 진행 (아래 "BP사 협업 검토")</td>
 </tr>
 <tr>
 <td><strong>ARC TF (제안)</strong></td>
@@ -1358,12 +1368,12 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <li><strong>두 조직을 가로지르는 보고 라인</strong>: 기반기술센터 AI/DT TF와 R&amp;D DMI가 같은 목표와 보고 체계를 가짐</li>
 </ul>
 <h3 id="01-tf-proposal--bp사-협업-검토">BP사 협업 검토</h3>
-<p>장비 BP사가 ARC에 참여할 수 있는 방법은 아래 세 가지뿐이며, 안정성, 경제성, IP 보호 문제로 BP사가 움직일 인센티브가 없습니다. ARC는 Computer-use(AI가 직접 마우스와 키보드, OS 프로세스를 컨트롤) 기반이라 장비 API 없이 진행할 수 있습니다.</p>
+<p>BP사와 함께 개발하는 장비군도 있어 BP사 합류는 장비군별로 선택합니다. 다만 BP사가 합류하면 BP사 일정, 계약, 요구사항 협의만큼 개발 속도가 느려질 수 있습니다. 공통 플랫폼은 사내 개발이 기본이고, ARC는 Computer-use(AI가 직접 마우스와 키보드, OS 프로세스를 컨트롤) 기반이라 장비 API 없이도 진행할 수 있습니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th>방법</th>
-<th>BP사가 해야 하는 일</th>
+<th>BP사가 하는 일</th>
 <th>판단</th>
 </tr>
 </thead>
@@ -1371,17 +1381,17 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <tr>
 <td>장비 API 제어</td>
 <td>장비를 외부에서 조작할 수 있는 API 개발과 제공</td>
-<td>장비 동작 안정성 문제로 개발 요청 거부 가능성 큼. Computer-use 방식으로 대체</td>
+<td>BP사가 합류하는 장비군은 API 활용 가능. 그 밖의 장비군은 Computer-use로 진행</td>
 </tr>
 <tr>
 <td>Recipe 정보 API</td>
-<td>중요 Recipe 정보를 외부로 내보내는 API 제공</td>
-<td>경제적 이득이 없는 API 개발은 진행 어려움</td>
+<td>Recipe 정보를 외부로 내보내는 API 제공</td>
+<td>장비군별 BP사 협의 결과에 따름. 협의, 계약 기간만큼 착수 지연</td>
 </tr>
 <tr>
 <td>DB 접근 권한</td>
 <td>장비 DB를 외부에서 읽을 수 있는 권한 제공</td>
-<td>IP 보호 문제로 접근 권한을 열 이유 없음</td>
+<td>IP 보호 문제로 접근 범위 제한 가능성</td>
 </tr>
 <tr>
 <td>RCS 업체 협업</td>
@@ -1390,11 +1400,11 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </tr>
 </tbody>
 </table></div>
-<p>개발을 BP사에 맡기기 어려운 이유는 다음과 같습니다.</p>
+<p>BP사가 합류할 때 고려할 사항은 다음과 같습니다.</p>
 <ul>
-<li>요구사항을 미리 명세할 수 없음. 무엇을 자동화할지는 현업 엔지니어와 반복하면서 정해짐</li>
-<li>셋업 노하우와 PoC 자산은 사내에 남겨야 하는 자산임</li>
-<li>장비 화면과 녹화 영상에 외부 인력이 접근하려면 보안 절차가 필요함</li>
+<li>개발 속도 저하: BP사 일정, 계약, 요구사항 협의만큼 개발 주기 증가</li>
+<li>요구사항을 미리 명세하기 어려움: 무엇을 자동화할지는 현업 엔지니어와 반복하며 정해짐. BP사를 거치면 반복이 느려짐</li>
+<li>셋업 노하우와 결과물은 사내에 남겨야 하는 자산. 장비 화면과 녹화 영상에 외부 인력이 접근하려면 보안 절차 필요</li>
 </ul>
 <h2 id="01-tf-proposal--6-교육하며-운영">6. 교육하며 운영</h2>
 <p>현업 엔지니어 대부분은 장비와 레시피는 잘 알지만 개발과 AI에는 익숙하지 않습니다. 교육 과정을 따로 두지 않고 <strong>매주 미팅에서 개발 노하우를 공유하고 현재와 앞으로의 진행사항을 확인하면서 TF를 운영</strong>합니다.</p>
@@ -1463,7 +1473,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 </ul>
 <p>노하우 공유 주제와 기준선 측정 양식은 <a href="#04-onboarding">Weekly 미팅과 노하우 공유</a>에 있습니다.</p>
 <h2 id="01-tf-proposal--7-일정">7. 일정</h2>
-<p>2027년은 상반기 선발대, 하반기 영역 확장으로 진행합니다. 상반기에 <strong>1차 장비군별 목표(CD-SEM Align Fail 자동 대응 Agent 현장 배치, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장)를 달성하면서 공통 플랫폼 설계를 완성하고 베타로 운영</strong>합니다. Align Fail은 일회성 시제품이 아니라 플랫폼 부품(화면 캡처, 화면 영역 지도, 입력 실행기, 자체 중단, 실행 로그)으로 만들고, 그 과정에서 필요했던 요소를 장기 계획에 반영합니다.</p>
+<p>2027년은 상반기 선발대, 하반기 영역 확장으로 진행합니다. 상반기에 <strong>1차 장비군별 목표(CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장)를 달성하면서 공통 플랫폼 설계를 완성하고 베타로 운영</strong>합니다. Align Fail은 일회성 시제품이 아니라 플랫폼 부품(화면 캡처, 화면 영역 지도, 입력 실행기, 자체 중단, 실행 로그)으로 만들고, 그 과정에서 필요했던 요소를 장기 계획에 반영합니다.</p>
 <h3 id="01-tf-proposal--한눈에-보기-칸반">한눈에 보기 (칸반)</h3>
 <div class="tbl"><table>
 <thead>
@@ -1514,7 +1524,7 @@ python my-task/arc-tf/deliverables/build_pptx.py          # 3종 모두, 하나�
 <tbody>
 <tr>
 <td>CD-SEM</td>
-<td>Align Fail 자동 대응 Agent 현장 배치</td>
+<td>Align Fail 자동 대응 Agent 모니터링 하 시범 투입</td>
 </tr>
 <tr>
 <td>Thickness</td>
@@ -3979,8 +3989,8 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </table></div>
 <p><strong>Lesson Learned</strong></p>
 <ol>
-<li>생성형 AI 모델만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작 등의 문제)</li>
-<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL을 생성형 AI 모델과 함께 쓰는 하이브리드 방식 필수</li>
+<li>단일 기술만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)</li>
+<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델을 함께 쓰는 하이브리드 방식이 ARC Full Pipeline의 전제</li>
 <li>엔지니어의 노하우인 Recipe 작업 방식을 지식 자산화 (DB)해야 생성형 AI 모델이 활용 가능</li>
 </ol>
 <h2 id="08-exec-summary--핵심-개발-방향">핵심 개발 방향</h2>
@@ -4035,7 +4045,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <tr>
 <td>R&amp;D DMI 장비군 담당: CD-SEM (1차)</td>
 <td>2명</td>
-<td>Align Fail 자동 대응 Agent 현장 배치</td>
+<td>Align Fail 자동 대응 Agent 모니터링 하 시범 투입</td>
 </tr>
 <tr>
 <td>R&amp;D DMI 장비군 담당: Thickness (1차)</td>
@@ -4103,7 +4113,273 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <li><a href="#01-tf-proposal">TF 구성 기획안</a></li>
 <li><a href="#00-problem-statement">문제 정의</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="codex-readme"><p class="file"><span class="num">10</span>codex/README.md</p><h1>Video-to-Workflow 발표자료 아카이브</h1>
+<section class="doc" id="09-kpi-2027"><p class="file"><span class="num">10</span>09-kpi-2027.md</p><h1>2027 ARC 중점 추진 과제와 KPI</h1>
+<blockquote>
+<p>2026년에는 장비군별 ARC가 각자 진행되어 목표가 그대로 달성되지 못했습니다. 2027년은 장비군별 성과를 이어가면서 Recipe Setup 지식 자산화를 함께 추진하도록 KPI를 다시 정합니다.</p>
+</blockquote>
+<p>pptx 최종본: <code>deliverables/arc-tf-kpi.pptx</code> (<code>deliverables/build_kpi_pptx.py</code>로 생성, 장표 내용은 스크립트에 직접 적혀 있어 이 문서를 고치면 손으로 맞춰야 함)</p>
+<h2 id="09-kpi-2027--1-2026-과제-점검">1. 2026 과제 점검</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>2026 과제</th>
+<th>2026 목표</th>
+<th>진행 결과</th>
+<th>2027 반영</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 기반기술 Solution Agentic AI 환경 구축</td>
+<td>협업 조직 의뢰, Solution 제공, 결과 회신 자동화</td>
+<td>Thickness 의뢰부터 Recipe 생성까지 ARC Pipeline, Inspection 의뢰서 DB화. 장비군 공통 환경은 미구축</td>
+<td>과제 3 공통 플랫폼</td>
+</tr>
+<tr>
+<td>2. AI Agent MI 장비 ARC 개발</td>
+<td>CD-SEM 계측 Solution 1개 제품 Setup 자동화 30%</td>
+<td>Align Fail 자동 대응 Agent Offline 테스트 중. 자동화 비율 기준선 미측정</td>
+<td>과제 1 장비군별 목표로 재설정</td>
+</tr>
+<tr>
+<td>3. MI Recipe 생성 업무 환경 개선</td>
+<td>단계별 자동화, Data 이상 유무 판정 지능화</td>
+<td>장비군별 개별 자동화 (CD Align Fail, Thickness Pipeline, Inspection DRB Tuning). Data 이상 판정 ⟨확인: 진행 여부⟩</td>
+<td>과제 1, 2</td>
+</tr>
+<tr>
+<td>4. MI ARC 진척 점검과 진척률 관리</td>
+<td>주요 BP사 TRA(Tech Roadmap Alignment, 자사와 BP사 간 기술 로드맵 조율)로 자동화 적용, 진척률 관리</td>
+<td>BP사 합류는 장비군별 선택으로 정리 (합류 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현</td>
+<td>과제 3 (공통 플랫폼 사내 개발, 기준선 측정 기반 진척 관리)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="09-kpi-2027--2-2027-추진-방향">2. 2027 추진 방향</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>문제점과 과제 목표</th>
+<th>추진 전략 / 기대효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>장비군별 개별 추진</strong>: CD, Thickness, Inspection 각자 ARC 진행. 화면 조작, 모델 운영, Workflow 작성 중복</td>
+<td><strong>전략 1 장비군별 성과 확보</strong>: 진행 중인 CD, Thickness, Inspection ARC를 엔지니어 모니터링 하에 단계적 현장 투입</td>
+</tr>
+<tr>
+<td><strong>노하우 개인 보유</strong>: TF 파견은 주로 고년차, 본대는 저년차 위주로 남아 Setup 품질 유지 어려움. AI Agent가 활용할 지식 부재</td>
+<td><strong>전략 2 공통 플랫폼을 통한 Recipe Setup 지식 자산화</strong>: 엔지니어 작업에서 절차, 노하우를 추출해 Workflow DB로 축적, 생성형 AI와 Rule, CV, ML/DL을 결합한 하이브리드 실행 엔진으로 수행</td>
+</tr>
+<tr>
+<td><strong>2026 목표 미달</strong>: CD-SEM Setup 자동화 30% 목표 대비 Offline 테스트 단계, 자동화 비율 기준선 미측정</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>2027 과제 목표</strong>: 1차 장비군 ARC 단계적 현장 투입, Recipe Setup 지식 자산화, 공통 플랫폼 베타</td>
+<td><strong>기대효과</strong>: 정량 (장비군별 목표 3건, 단위 작업 Agent 수행 성공 비율 ⟨X⟩%), 정성 (노하우의 회사 자산화, 2028 보조와 2029 자율 단계의 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<p>전략 2 흐름 (장표 아래 그림): 엔지니어 작업 녹화 → 절차, 노하우 추출 (엔지니어 라벨링, 승인) → Workflow DB (지식 자산) → 하이브리드 실행 엔진 (생성형 AI + Rule, CV, ML/DL) → Recipe 생성, 수정 (저장은 엔지니어 승인)</p>
+<p>전략은 2개로 둡니다. 과제 2(지식 자산화)와 과제 3(공통 플랫폼)은 "공통 플랫폼을 통한 Recipe Setup 지식 자산화"라는 하나의 전략 아래 있습니다 (2026-12-07).</p>
+<h2 id="09-kpi-2027--3-2027-kpi-목표와-중점-추진-과제">3. 2027 KPI 목표와 중점 추진 과제</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>전략</th>
+<th>중점 추진 과제</th>
+<th>KPI (정량)</th>
+<th>2027 목표</th>
+<th>추진 기간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장비군별 성과 확보</td>
+<td>1. 1차 장비군 ARC 단계적 현장 투입</td>
+<td>CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입</td>
+<td>⟨확인: 대상 장비 수⟩대</td>
+<td>2027-01 ~ 06</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)</td>
+<td>90% 이상</td>
+<td>2027-01 ~ 06</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Inspection ARC 적용 범위</td>
+<td>Optical Inspection 장비군 전체</td>
+<td>2027-01 ~ 06</td>
+</tr>
+<tr>
+<td>공통 플랫폼을 통한 지식 자산화</td>
+<td>2. Recipe Setup 지식 자산화</td>
+<td>셋업 Workflow 지식 DB 등록</td>
+<td>1차 장비군 ⟨확인: N⟩건</td>
+<td>2027-01 ~ 12</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>단위 작업 Agent 수행 성공 비율</td>
+<td>⟨X⟩%</td>
+<td>2027-07 ~ 12</td>
+</tr>
+<tr>
+<td></td>
+<td>3. ARC 공통 플랫폼 구축과 진척 관리</td>
+<td>공통 플랫폼 베타 운영</td>
+<td>1차 장비군 엔지니어 PC 운영</td>
+<td>2027-01 ~ 06</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>2차 장비군 합류 (장비별 코드 없이)</td>
+<td>⟨확인: N⟩개 장비군</td>
+<td>2027-07 ~ 12</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>자동화 비율 기준선 측정과 목표 확정</td>
+<td>기준선 1차 2027-02, 2차 2027-08. 2028~2029 목표 2027-07 확정</td>
+<td>2027-01 ~ 08</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="09-kpi-2027--3-1-추진-지표-과제-진척률-20272029">3-1. 추진 지표: 과제 진척률 (2027~2029)</h2>
+<p>진척률은 과제별 마일스톤의 누적 비중입니다 (2029 = 100%). 종합 진척률은 세 과제의 평균이며, 비중은 계획(안)으로 2027-07 기준선 확정 때 2028~2029 마일스톤 수치와 함께 조정합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>중점 추진 과제</th>
+<th>2027-06</th>
+<th>2027-12</th>
+<th>2028</th>
+<th>2029</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 1차 장비군 ARC 단계적 현장 투입</td>
+<td>15%: 모니터링 하 제한 투입 (장비 ⟨N⟩대, Recipe 유형 한정)</td>
+<td>30%: 검증된 범위만 장비, 유형 확대</td>
+<td>60%: 보조 (모니터링 축소, Agent 개입 범위 기준선 대비 ⟨N⟩배)</td>
+<td>100%: 자율 (1차 장비군 ARC 적용 비율 90% 이상)</td>
+</tr>
+<tr>
+<td>2. Recipe Setup 지식 자산화</td>
+<td>20%: 1차 장비군 작업 녹화, Workflow 초안</td>
+<td>40%: Workflow ⟨N⟩건 DB 등록, 단위 작업 성공 ⟨X⟩%</td>
+<td>70%: 2차 장비군 지식화, 지식 DB로 보조 수행</td>
+<td>100%: 지식 DB 기반 자율 셋업</td>
+</tr>
+<tr>
+<td>3. ARC 공통 플랫폼과 진척 관리</td>
+<td>30%: 공통 플랫폼 베타, 1차 기준선 측정</td>
+<td>50%: 2차 장비군 합류, 2028~2029 목표 확정</td>
+<td>80%: 보조 기능 (반복 입력 대행, 막힘 감지) 정식 운영</td>
+<td>100%: 자율 운영, 공정 장비 확장 검토</td>
+</tr>
+<tr>
+<td><strong>종합 진척률 (세 과제 평균)</strong></td>
+<td><strong>22%</strong></td>
+<td><strong>40%</strong></td>
+<td><strong>70%</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="09-kpi-2027--4-과제-1-1차-장비군-arc-단계적-현장-투입">4. 과제 1: 1차 장비군 ARC 단계적 현장 투입</h2>
+<p>실제 생산라인에 들어가므로 엔지니어가 모니터링하는 상황에서 조심스럽게 투입하고, 검증된 범위만 점차 넓힙니다 (2026-12-08).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>문제점과 과제 목표</th>
+<th>추진 전략 / 기대효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>선정 배경</strong>: CD, Thickness, Inspection 모두 ARC 기능을 갖췄으나 Offline 테스트, 일부 Tech 대상에 머묾. 실제 생산라인 투입이라 Recipe 오류가 측정 결과에 직접 영향, 조심스러운 투입 필요</td>
+<td><strong>추진 방향 (3단계 투입)</strong>: ① Shadow 제안 (Agent는 제안만, 실행은 엔지니어) → ② 제한 투입 (엔지니어 모니터링 하에 장비 ⟨확인: N⟩대, 대상 Recipe 유형 한정) → ③ 단계적 확대 (검증된 범위만 장비, Recipe 유형 확대). 엔지니어 승인과 즉시 중단은 모든 단계에 유지</td>
+</tr>
+<tr>
+<td><strong>과제 목표 (정량)</strong>: CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입 (⟨확인: 장비 수⟩대), Thickness Film 10 layer 이하 의뢰 Recipe 90% 이상 자동 생성 (엔지니어 검토 후 적용), Inspection Optical Inspection 장비군 전체 ARC 확장 (엔지니어 승인 후 적용)</td>
+<td><strong>기대효과 (정량)</strong>: Align Fail 알람 뒤 장비 대기 ⟨확인⟩ 단축, Thickness Film 10 layer 이하 의뢰건 90% 이상 매뉴얼 Recipe 작성 불필요</td>
+</tr>
+<tr>
+<td><strong>과제 목표 (정성)</strong>: 생산 영향 없이 장비군별 ARC가 현장에서 쓰이는 사례 확보</td>
+<td><strong>기대효과 (정성)</strong>: 생산 영향 없이 ARC 실효성 확인, 엔지니어의 반복 대응 감소</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>추진 기간</strong>: Shadow, 제한 투입 2027-01 ~ 06, 단계적 확대 2027-07 ~ 12</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="09-kpi-2027--5-과제-2-recipe-setup-지식-자산화">5. 과제 2: Recipe Setup 지식 자산화</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>문제점과 과제 목표</th>
+<th>추진 전략 / 기대효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>선정 배경</strong>: MI 팀의 TF 파견 대상이 주로 고년차, 본대는 저년차 위주로 남아 Recipe Setup 품질 유지 어려움 ⟨확인: 최근 1년 TF 파견 인원과 연차⟩. 지식 자산화가 선행되어야 AI Agent가 Recipe 생성 가능 (2026 Lesson Learned). 현재 지식 DB는 Inspection(RAG)에만 있음</td>
+<td><strong>추진 방향</strong>: 엔지니어 작업 녹화 → 절차, 노하우, 결정 지점 추출 → 엔지니어 라벨링과 승인 → Workflow DB 등록. 녹화는 평소 작업 그대로, Workflow 초안은 AI가 작성</td>
+</tr>
+<tr>
+<td><strong>과제 목표 (정량)</strong>: 1차 장비군 셋업 Workflow ⟨확인: N⟩건 지식 DB 등록, 단위 작업 Agent 수행 성공 비율 ⟨X⟩%</td>
+<td><strong>기대효과 (정량)</strong>: 2027은 투입 단계 (라벨링, 검토에 엔지니어 시간 사용). 시간 효과는 2028 보조 단계부터 측정</td>
+</tr>
+<tr>
+<td><strong>과제 목표 (정성)</strong>: CD, Thickness, Inspection 셋업 절차를 회사 지식 자산으로 확보</td>
+<td><strong>기대효과 (정성)</strong>: 저년차도 고년차의 셋업 노하우 활용, 담당자가 바뀌어도 품질 유지. 2028 보조와 2029 자율 단계의 전제</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>추진 기간</strong>: 녹화 2027-01 ~ 06, 지식화 2027-07 ~ 12 (2027-12 목표 달성 확인)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="09-kpi-2027--6-과제-3-arc-공통-플랫폼-구축과-진척-관리">6. 과제 3: ARC 공통 플랫폼 구축과 진척 관리</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>문제점과 과제 목표</th>
+<th>추진 전략 / 기대효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>선정 배경</strong>: 장비군마다 화면 조작, 모델 운영, Workflow 작성을 개별로 풀어 중복. 생성형 AI 단독으로는 정밀 좌표, 결과 판단 한계. BP사 합류는 장비군별 선택이고 합류 시 개발 속도 저하, 공통 플랫폼은 사내 개발 필요. 자동화 비율 기준선이 없어 진척률 관리 불가</td>
+<td><strong>추진 방향</strong>: 생성형 AI(판단)와 Rule, CV, ML/DL(정밀 좌표, 검증)을 결합한 하이브리드 실행 엔진. Computer-use(VLM, PyAutoGUI, Win32) 공통화. 엔지니어 PC 설치형, 엔지니어 승인과 즉시 중단</td>
+</tr>
+<tr>
+<td><strong>과제 목표 (정량)</strong>: 2027-06 베타 1차 장비군 엔지니어 PC 운영, 2027-12 2차 장비군 ⟨확인: N⟩개 합류, 기준선 측정 (1차 2027-02, 2차 2027-08)</td>
+<td><strong>기대효과 (정량)</strong>: 새 장비군 적용 시 장비별 코드 개발 0건. 플랫폼 실행 로그로 자동화 비율 월간 자동 집계</td>
+</tr>
+<tr>
+<td><strong>과제 목표 (정성)</strong>: 장비군 공통 ARC 개발 환경과 진척 관리 기준 확보</td>
+<td><strong>기대효과 (정성)</strong>: 장비군 중복 개발 제거, 2차 장비군 빠른 적용, 공정 장비 확장 검증 기반</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>추진 기간</strong>: 설계와 베타 2027-01 ~ 06, 2차 합류 2027-07 ~ 12. 2028~2029 목표 수치 2027-07 확정</td>
+</tr>
+</tbody>
+</table></div><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="codex-readme"><p class="file"><span class="num">11</span>codex/README.md</p><h1>Video-to-Workflow 발표자료 아카이브</h1>
 <blockquote>
 <p>제작한 발표자료의 슬라이드 이미지와 텍스트를 함께 보관합니다.</p>
 </blockquote>
@@ -4123,7 +4399,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <li><a href="https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/codex/video-to-workflow-agent.md">전체 텍스트와 이미지</a></li>
 <li><a href="../video_to_workflow_recipe_agent.pptx">PowerPoint 발표자료</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="feedback-response-map"><p class="file"><span class="num">11</span>feedback-response-map.md</p><h1>팀장 피드백 대응표</h1>
+<section class="doc" id="feedback-response-map"><p class="file"><span class="num">12</span>feedback-response-map.md</p><h1>팀장 피드백 대응표</h1>
 <blockquote>
 <p>팀장 피드백 8건이 담당 임원용 장표(rev2)의 어디에서 답해지는지 한 장으로 정리한 표입니다. rev2와 함께 팀장에게 가져갑니다.</p>
 </blockquote>
@@ -4148,7 +4424,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <tr>
 <td>1</td>
 <td>BP사가 하면 안 되는가, 함께 할 수 없는가</td>
-<td>5장: BP사가 해야 하는 일과 판단, 맡기기 어려운 이유 3가지, RCS 녹화 영상 다운로드 구현 완료. 13장: 협업 보안 한 줄</td>
+<td>5장: BP사가 하는 일과 판단, BP사 합류는 장비군별 선택과 합류 시 고려 사항 3가지 (개발 속도 저하 등, 2026-12-07 수정), RCS 녹화 영상 다운로드 구현 완료. 13장: 협업 보안 한 줄</td>
 <td>별첨 3: RCS 업체 협업 범위</td>
 </tr>
 <tr>
@@ -4230,7 +4506,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <tr>
 <td>3</td>
 <td>피드백 1. BP사</td>
-<td>BP사가 할 수 있는 일 3가지와 판단, RCS 업체 협업, 맡기기 어려운 이유</td>
+<td>BP사가 할 수 있는 일 3가지와 판단, RCS 업체 협업, BP사 합류 시 고려 사항</td>
 <td>RCS 업체 협업 범위</td>
 </tr>
 <tr>
@@ -4336,7 +4612,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <li><a href="#decision-log">결정 기록</a></li>
 <li><a href="#readme">ARC TF 목차</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="decision-log"><p class="file"><span class="num">12</span>decision-log.md</p><h1>결정 기록</h1>
+<section class="doc" id="decision-log"><p class="file"><span class="num">13</span>decision-log.md</p><h1>결정 기록</h1>
 <blockquote>
 <p>날짜별로 정한 것과 그 이유. 뒤집을 때도 새 줄로 남기고 이전 줄을 지우지 않는다.</p>
 </blockquote>
@@ -5196,9 +5472,39 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td>참여 방법은 핵심 개발 방향 장에서 역할로 이미 설명함. UI/UX는 Computer Use 실행 엔진에 포함됨 (사용자 지시)</td>
 <td>확정</td>
 </tr>
+<tr>
+<td>2026-12-07</td>
+<td>BP사 협업 검토의 결론을 "안정성, 경제성, IP 보호 문제로 BP사가 움직일 인센티브 없음"에서 "BP사 합류는 장비군별 선택, 합류 시 개발 속도 저하 고려"로 바꾼다. 공통 플랫폼은 사내 개발이 기본. rev2, team, map 장표와 01, 09 문서에 반영하고 rev1은 그대로 둔다</td>
+<td>BP사와 함께 개발하는 장비군이 있음을 사용자가 확인해 기존 근거가 약해짐</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>"의뢰가 늘면 셋업 인력도 비례해 늘어야 함" 논리를 빼고, "MI 팀의 TF 파견 확대로 노하우를 가진 엔지니어가 이동해 Recipe Setup 품질 유지가 어려움"을 지식 자산화의 근거로 쓴다. 효과는 반복 셋업 시간의 전환과 셋업 품질 유지로 설명한다. 01 문서, rev2, team, exec 장표의 2029 행, KPI 문서와 장표에 반영</td>
+<td>장비군별 월 Recipe 의뢰 건수에 증가 추세가 없음을 사용자가 확인함</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>노하우 이동 근거를 "TF 파견은 주로 고년차, 본대는 저년차 위주로 남음"으로 구체화하고, Setup 품질 저하 사례와 재작업 건수 ⟨확인⟩ 자리는 뺀다. 과제 2 정성 효과에 "저년차도 고년차의 셋업 노하우 활용"을 넣는다</td>
+<td>품질 저하 사례와 재작업 건수는 알 수 없음 (사용자 확인)</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>KPI 과제 1을 "1차 장비군 ARC 단계적 현장 투입"으로 바꾼다. Shadow 제안 → 엔지니어 모니터링 하 제한 투입 → 검증된 범위만 확대의 3단계로 두고, 과제 1 진척률을 15%, 30%, 60%, 100%로 낮춘다. 장비군별 목표 수치(Thickness 90%, Inspection Optical 전체)는 유지하되 엔지니어 검토, 승인 후 적용 조건을 붙인다</td>
+<td>실제 생산라인 투입이라 엔지니어 모니터링 하에 조심스럽게 투입해야 함 (사용자 지시)</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>2027 상반기 CD-SEM 목표를 "Align Fail 자동 대응 Agent 현장 배치"에서 "모니터링 하 시범 투입"으로 바꾼다 (01, 08, CONTEXT, rev2, team, exec). rev1은 그대로 둔다</td>
+<td>KPI 장표 과제 1의 단계적 현장 투입과 맞춤 (사용자 지시)</td>
+<td>확정</td>
+</tr>
 </tbody>
 </table></div><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="risk-register"><p class="file"><span class="num">13</span>risk-register.md</p><h1>위험 목록</h1>
+<section class="doc" id="risk-register"><p class="file"><span class="num">14</span>risk-register.md</p><h1>위험 목록</h1>
 <blockquote>
 <p>TF 운영과 구현의 위험, 대응, 담당. Weekly 미팅에서 바뀐 것만 확인한다.</p>
 </blockquote>
@@ -5415,7 +5721,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </tr>
 </tbody>
 </table></div><p class="back"><a href="#top">목차로</a></p></section>
-<section class="doc" id="deliverables-pptx-template"><p class="file"><span class="num">14</span>deliverables/pptx-template.md</p><h1>회사 보고용 pptx 템플릿</h1>
+<section class="doc" id="deliverables-pptx-template"><p class="file"><span class="num">15</span>deliverables/pptx-template.md</p><h1>회사 보고용 pptx 템플릿</h1>
 <blockquote>
 <p>회사 마스터 슬라이드에 옮겨 쓰기 좋은 배치와 색 규칙, 그리고 그대로 실행되는 python-pptx 시작 코드. 이 파일 하나만 다른 저장소에 복사하면 같은 형태의 deck 을 만들 수 있다.</p>
 </blockquote>
