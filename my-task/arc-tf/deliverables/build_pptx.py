@@ -283,7 +283,7 @@ def s_effects():  # 효과
 
 def s_status():  # 2026 추진 현황과 Lesson Learned
     s = slide("2026 ARC 추진 현황",
-              "장비군별 ARC는 단계마다 엔지니어 개입, **ARC Full Pipeline**에는 **하이브리드 방식** 필요")
+              "장비군별 ARC 진행 중, **ARC 고도화**를 위해 **하이브리드 방식** 필요")
     gap = Inches(0.3)
     cw = (W - 2 * M - 2 * gap) / 3
     ch = Inches(2.8)
