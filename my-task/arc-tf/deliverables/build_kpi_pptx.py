@@ -84,7 +84,7 @@ def s_direction():
     two_panels(s, [
         ("문제점", [
             "**장비군별 개별 추진**: CD, Thickness, Inspection 각자 ARC 진행. 화면 조작, 모델 운영, Workflow 작성 __중복__",
-            "**노하우 개인 보유**: Recipe Setup 노하우가 기록되지 않아 __담당자 변경 시 소실__. AI Agent가 활용할 지식 부재",
+            "**노하우 개인 보유**: TF 파견 확대로 노하우를 가진 엔지니어가 이동, __Setup 품질 유지 어려움__. AI Agent가 활용할 지식 부재",
             "**2026 목표 미달**: CD-SEM Setup 자동화 30% 목표 대비 Offline 테스트 단계, __자동화 비율 기준선 미측정__"]),
         ("2027 과제 목표", [
             "!1차 장비군 ARC 현장 적용, Recipe Setup 지식 자산화, 공통 플랫폼 베타"])],
@@ -159,7 +159,7 @@ def s_task2():
               "엔지니어의 Setup 노하우를 **Workflow DB**로 축적해 AI Agent가 활용")
     two_panels(s, [
         ("선정 배경", [
-            "Recipe Setup 노하우가 개인에게 있어 __담당자 변경 시 소실__",
+            "MI 팀의 TF 파견 확대로 노하우를 가진 엔지니어가 이동, __Recipe Setup 품질 유지 어려움__",
             "지식 자산화가 선행되어야 __AI Agent가 Recipe 생성 가능__ (2026 Lesson Learned)",
             "현재 지식 DB는 Inspection(RAG)에만 있음"]),
         ("과제 목표 (정량)", [
