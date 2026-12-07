@@ -409,7 +409,7 @@ def s_team():  # TF 구성 (조직도)
                   ("백엔드\n(2명)", ["서버 개발/운영", "LLMOps", "녹화 DB 추출", "지식 자산화"]),
                   ("프론트엔드\n(1명)", ["설치형 에이전트", "대화형 서비스 구현", "Workflow 모니터링", "승인 화면"])]),
               ("R&D DMI 장비군 담당: 장비군마다 2명", 0.64, [
-                  ("CD-SEM\n(1차, 2명)", goal("Align Fail 자동 대응 Agent 현장 배치")),
+                  ("CD-SEM\n(1차, 2명)", goal("Align Fail 자동 대응 Agent 모니터링 하 시범 투입")),
                   ("Thickness\n(1차, 2명)", goal("Film 10 layer 이하 의뢰건 90% 이상 자동화")),
                   ("Inspection\n(1차, 2명)", goal("Optical Inspection 장비군 전체로 ARC 확장")),
                   ("다른 MI 장비군\n(2차, 각 2명)", ["상반기 인터뷰, Workflow 조사", "6월 베타 확인 후 7월 본격 참여"])])]
@@ -786,7 +786,7 @@ def s_equip(backup=False):  # 연도별 대상 장비 (01 4장). backup=True 는
                   "1차 장비군은 2029 ARC 적용 90% 이상 목표, 2차 장비군은 **2027 하반기 합류 후 목표 확정**")
         rows = [("장비군", "2027 상반기", "2027 하반기", "2028", "2029"),
                 ("1차: CD-SEM, Thickness, Inspection",
-                 "CD-SEM: Align Fail 자동 대응 Agent 현장 배치\nThickness: Film 10 layer 이하 의뢰건 90% 이상 자동화\nInspection: Optical Inspection 장비군 전체로 ARC 확장",
+                 "CD-SEM: Align Fail Agent 모니터링 하 시범 투입\nThickness: Film 10 layer 이하 의뢰건 90% 이상 자동화\nInspection: Optical Inspection 장비군 전체로 ARC 확장",
                  "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상 (목표)"),
                 ("2차: <확인: 장비군명>", "인터뷰, Workflow 조사, 작업 녹화", "7월 Weekly 미팅 합류, Workflow 구현과 자동화 테스트", "합류 후 확정", "합류 후 확정"),
                 ("공정 장비 (확장 검토)", "없음", "2차 합류 결과로 확장 구조 검증 (12월 확인)", "검증 결과를 본 뒤 검토", "검증 결과를 본 뒤 검토")]
@@ -799,7 +799,7 @@ def s_equip(backup=False):  # 연도별 대상 장비 (01 4장). backup=True 는
     s = slide(("별첨: " if backup else "") + "연도별 대상 장비",
               "1차 장비군은 **2029 ARC 적용 90% 이상**, 2차 장비군은 **2027 하반기 합류** 후 목표 확정")
     rows = [("장비군", "2027 상반기", "2027 하반기", "2028", "2029"),
-            ("CD-SEM (1차)", "Align Fail 자동 대응 Agent 현장 배치", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
+            ("CD-SEM (1차)", "Align Fail 자동 대응 Agent 모니터링 하 시범 투입", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
             ("Thickness (1차)", "Film 10 layer 이하 의뢰건 90% 이상 자동화", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
             ("Inspection (1차)", "Optical Inspection 장비군 전체로 ARC 확장", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
             ("2차: <장비군명 확인>", "인터뷰, Workflow 조사, 작업 녹화", "7월 Weekly 미팅 합류, Workflow 구현과 자동화 테스트", "<합류 후 확정>", "<합류 후 확정>"),
