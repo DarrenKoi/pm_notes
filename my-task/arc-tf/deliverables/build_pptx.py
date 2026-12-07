@@ -303,7 +303,7 @@ def s_status():  # 2026 추진 현황과 Lesson Learned
     box(s, M, ly, W - 2 * M, Inches(1.7), fill=MIST)
     text(s, M + Inches(0.3), ly + Inches(0.1), W - 2 * M - Inches(0.6), Inches(1.4), [
         [("Lesson Learned", {"bold": True, "color": BLUE})],
-        runs_of("1. **생성형 AI 모델만으로 ARC 구현 어려움** (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작 등의 문제)"),
+        runs_of("1. **단일 기술만으로 ARC 구현 어려움** (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)"),
         runs_of("2. Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL을 생성형 AI 모델과 **함께 쓰는 하이브리드 방식** __필수__"),
         runs_of("3. 엔지니어의 노하우인 **Recipe 작업 방식을 지식 자산화 (DB)**해야 __생성형 AI 모델이 활용 가능__")],
         size=15, gap=0.3)
