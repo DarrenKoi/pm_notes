@@ -35,11 +35,25 @@ def split_tbd(runs):
     return [(p, o) for t, o in runs for p in re.split(r"(<[^>]+>)", t) if p]
 
 
-def two_panels(s, left, right, size=14):
+def two_panels(s, left, right, size=14, h=COL_H):
     gap = Inches(0.4)
     cw = (W - 2 * M - gap) / 2
-    panel(s, M, COL_Y, cw, COL_H, "문제점과 과제 목표", left, size=size)
-    panel(s, M + cw + gap, COL_Y, cw, COL_H, "추진 전략 / 기대효과", right, strong=True, size=size)
+    panel(s, M, COL_Y, cw, h, "문제점과 과제 목표", left, size=size)
+    panel(s, M + cw + gap, COL_Y, cw, h, "추진 전략 / 기대효과", right, strong=True, size=size)
+
+
+def flow(s, y, label, steps, h=Inches(0.62)):
+    """가로 흐름 그림: 왼쪽 머리말 + 단계 상자와 화살표. steps: [(제목, 설명, 채움색, 글자색)]"""
+    lw = Inches(1.5)
+    text(s, M, y, lw, h, [[(label, {"bold": True, "color": BLUE})]], size=13, anchor=B.MSO_ANCHOR.MIDDLE)
+    gap = Inches(0.42)
+    x0 = M + lw
+    nw = (W - M - x0 - gap * (len(steps) - 1)) / len(steps)
+    for i, (title, sub, fill, fc) in enumerate(steps):
+        x = x0 + i * (nw + gap)
+        B.node(s, x, y, nw, h, title, sub, fill=fill, fc=fc, size=13)
+        if i:
+            B.arrow(s, x - gap + Inches(0.06), y + h / 2, x - Inches(0.06), y + h / 2, color=SUB)
 
 
 def s_cover():
@@ -66,7 +80,7 @@ def s_review():
 
 def s_direction():
     s = slide("2027 ARC 추진 방향",
-              "장비군별 ARC 성과를 이어가며 **Recipe Setup 지식 자산화** 병행")
+              "장비군별 ARC 성과를 이어가며 **공통 플랫폼을 통한 Recipe Setup 지식 자산화** 병행")
     two_panels(s, [
         ("문제점", [
             "**장비군별 개별 추진**: CD, Thickness, Inspection 각자 ARC 진행. 화면 조작, 모델 운영, Workflow 작성 __중복__",
@@ -77,29 +91,36 @@ def s_direction():
         [
         ("추진 전략", [
             "**전략 1 장비군별 성과 확보**: 진행 중인 CD, Thickness, Inspection ARC를 __상반기 현장 적용__까지",
-            "**전략 2 Recipe Setup 지식 자산화**: 엔지니어 작업 녹화에서 절차, 노하우, 결정 지점을 추출해 __Workflow DB로 축적__",
-            "**전략 3 하이브리드 공통 플랫폼**: 생성형 AI와 Rule, CV, ML/DL을 결합한 __장비군 공통 실행 엔진__"]),
+            "**전략 2 공통 플랫폼을 통한 Recipe Setup 지식 자산화**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"]),
         ("기대효과", [
             "**정량**: 장비군별 목표 3건 달성, 단위 작업 Agent 수행 성공 비율 <X>%",
-            "**정성**: 노하우의 __회사 자산화__, 2028 보조와 2029 자율 단계의 기반"])], size=16)
+            "**정성**: 노하우의 __회사 자산화__, 2028 보조와 2029 자율 단계의 기반"])], size=13.5, h=Inches(3.6))
+    # 전략 2 흐름 (2026-12-07 사용자 요청: 작은 그림 추가)
+    flow(s, COL_Y + Inches(3.8), "전략 2 흐름", [
+        ("엔지니어 작업 녹화", "평소 작업 그대로", B.MIST, INK),
+        ("절차, 노하우 추출", "엔지니어 라벨링, 승인", B.MIST, INK),
+        ("Workflow DB", "지식 자산", INK, WHITE),
+        ("하이브리드 실행 엔진", "생성형 AI + Rule, CV, ML/DL", B.MIST, INK),
+        ("Recipe 생성, 수정", "저장은 엔지니어 승인", B.ORANGE, WHITE)])
 
 
 def s_kpi():
     s = slide("2027 KPI 목표와 중점 추진 과제",
-              "3개 과제, **8개 KPI**로 2027-06, 2027-12 두 차례 점검")
+              "2개 전략, 3개 과제, **8개 KPI**로 2027-06, 2027-12 두 차례 점검")
     rows = [("전략", "중점 추진 과제", "KPI (정량)", "2027 목표", "추진 기간"),
             ("장비군별 성과 확보", "1. 1차 장비군 ARC 현장 적용", "CD-SEM Align Fail 자동 대응 Agent 현장 배치", "<확인: 대상 장비 수>대", "2027-01 ~ 06"),
             ("", "", "Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)", "90% 이상", "2027-01 ~ 06"),
             ("", "", "Inspection ARC 적용 범위", "Optical Inspection 장비군 전체", "2027-01 ~ 06"),
-            ("지식 자산화", "2. Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 <확인: N>건", "2027-01 ~ 12"),
+            ("공통 플랫폼을 통한 지식 자산화", "2. Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 <확인: N>건", "2027-01 ~ 12"),
             ("", "", "단위 작업 Agent 수행 성공 비율", "<X>%", "2027-07 ~ 12"),
-            ("하이브리드 공통 플랫폼", "3. ARC 공통 플랫폼 구축과 진척 관리", "공통 플랫폼 베타 운영", "1차 장비군 엔지니어 PC 운영", "2027-01 ~ 06"),
+            ("", "3. ARC 공통 플랫폼 구축과 진척 관리", "공통 플랫폼 베타 운영", "1차 장비군 엔지니어 PC 운영", "2027-01 ~ 06"),
             ("", "", "2차 장비군 합류 (장비별 코드 없이)", "<확인: N>개 장비군", "2027-07 ~ 12"),
             ("", "", "자동화 비율 기준선 측정과 목표 확정", "기준선 2027-02, 08 (목표 2027-07 확정)", "2027-01 ~ 08")]
     widths = [Inches(1.9), Inches(2.4), Inches(3.4), Inches(2.8), W - 2 * M - Inches(10.5)]
     t = table(s, rows, M, COL_Y, widths, size=13, row_h=Inches(0.5), bold_col0=True, border=True, col0_color=INK)
-    for col in (0, 1):  # 같은 과제의 앞 두 칸은 합침
-        for r0, r1 in ((1, 3), (4, 5), (6, 8)):
+    # 같은 전략, 같은 과제 칸은 합침. 전략은 2개(과제 2, 3은 공통 플랫폼을 통한 지식 자산화 하나, 2026-12-07)
+    for col, spans in ((0, ((1, 3), (4, 8))), (1, ((1, 3), (4, 5), (6, 8)))):
+        for r0, r1 in spans:
             t.cell(r0, col).merge(t.cell(r1, col))
             t.cell(r0, col).vertical_anchor = B.MSO_ANCHOR.MIDDLE
     for r in range(1, 9):  # 합친 칸 바탕은 과제 단위로 맞춤
