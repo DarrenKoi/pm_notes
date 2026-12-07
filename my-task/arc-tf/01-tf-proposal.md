@@ -94,7 +94,7 @@ status: 초안, 2026-12 담당 보고용
 
 ## 2026 ARC 추진 현황
 
-MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 있습니다. 진행 방식은 장비군마다 다르지만 남은 과제는 같습니다.
+MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 있습니다. 지금은 단계마다 엔지니어가 개입하는 방식이며, 의뢰부터 Recipe 생성까지 이어지는 ARC Full Pipeline을 만들려면 하이브리드 방식이 필요합니다.
 
 | 장비군 | 추진 현황 |
 |---|---|
@@ -105,7 +105,7 @@ MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 �
 ### Lesson Learned
 
 1. 단일 기술만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)
-2. Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL을 생성형 AI 모델과 함께 쓰는 하이브리드 방식 필수
+2. Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델을 함께 쓰는 하이브리드 방식이 ARC Full Pipeline의 전제
 3. 엔지니어의 노하우인 Recipe 작업 방식을 지식 자산화 (DB)해야 생성형 AI 모델이 활용 가능
 
 ## 2. ARC 업무 전략 (PoC에서 확인한 것)
