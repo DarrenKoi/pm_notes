@@ -72,11 +72,11 @@ def s_review():
             ("1. 기반기술 Solution Agentic AI 환경 구축", "협업 조직 의뢰, Solution 제공, 결과 회신 자동화",
              "Thickness 의뢰부터 Recipe 생성까지 ARC Pipeline, Inspection 의뢰서 DB화. 장비군 공통 환경은 미구축", "과제 2 (공통 플랫폼 기반)"),
             ("2. AI Agent MI 장비 ARC 개발", "CD-SEM 계측 Solution 1개 제품 Setup 자동화 30%",
-             "Align Fail 자동 대응 Agent Offline 테스트 중. 자동화 비율 기준선 미측정", "과제 1 장비군별 목표로 재설정"),
+             "Align Fail 자동 대응 Agent Offline 테스트 중. 현재 Setup 자동화 수준 측정 전", "과제 1 장비군별 목표로 재설정"),
             ("3. MI Recipe 생성 업무 환경 개선", "단계별 자동화, Data 이상 유무 판정 지능화",
              "장비군별 개별 자동화 (CD Align Fail, Thickness Pipeline, Inspection DRB Tuning). Data 이상 판정 <확인: 진행 여부>", "과제 1, 2"),
             ("4. MI ARC 진척 점검과 진척률 관리", "주요 BP사 TRA*로 자동화 적용, 진척률 관리",
-             "BP사 합류는 장비군별 선택으로 정리 (합류 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현", "과제 아님. 기준선 측정과 진척률은 KPI 보조 지표로 관리")]
+             "BP사 합류는 장비군별 선택으로 정리 (합류 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현", "과제 아님. 현재 자동화 수준 측정과 진척률은 KPI 보조 지표로 관리")]
     table(s, rows, M, COL_Y, [Inches(2.9), Inches(2.9), Inches(4.2), W - 2 * M - Inches(10.0)],
           size=14, row_h=Inches(0.85), bold_col0=True, border=True, col0_color=INK)
     text(s, M, COL_Y + Inches(0.85 * 5 + 0.04), W - 2 * M, Inches(0.2),  # 용어 부연은 표 아래 오른쪽 작은 글자 (style-guide)
@@ -89,14 +89,14 @@ PLAN = [
     ("ARC Agentic AI 개발과 공통 ARC 플랫폼 구축", "계측/분석 장비 Setup 자동화 Agent (CD-SEM, Thickness, Inspection)",
      [("선정 배경", [
          "신규 Device, Scheme, 공정 변경 시 의뢰부터 Recipe 수정까지 Manual Setup",
-         "장비군별 ARC 개별 진행 (ARC 작업 노하우 분산), 2026 목표(CD-SEM Setup 자동화 30%) 대비 Offline 테스트 단계",
-         "MI 엔지니어 순환 TF 파견(고년차 위주)으로 Setup 노하우 유지 어려움, 지식 DB는 Inspection(RAG)뿐"]),
+         "장비군별 ARC 개별 진행 (ARC 작업 노하우 분산), Offline 테스트 단계에 머물러 생산라인 투입으로 나아가기 위한 조치 필요",
+         "장기적인 Recipe 작성 이력과 노하우 관리 필요: 개인 경험으로만 남아 인력 이동(TF 파견, 순환) 때마다 다시 파악, 지식 DB는 Inspection(RAG)뿐"]),
       ("추진 방향", [
          "① 장비군별 ARC 단계적 현장 투입: 단위 작업 자동화 → 제한적 투입 (엔지니어 모니터링) → 검증 범위 확대",
          "② 공통 ARC 플랫폼 기반 지식 자산화: 작업 녹화 → 절차, 노하우 추출 → Workflow DB, 하이브리드 실행 엔진(생성형 AI + Rule, CV, ML/DL)",
          "단위 작업은 2027 간단한 작업부터, 2028 복잡한 작업으로 고도화"])],
      [("정량", [
-         "CD-SEM: Align Fail Agent 모니터링 하 시범 투입 <확인: N>대 (상반기)",
+         "CD-SEM: Align Fail 자동 대응 Agent 투입, R3 26대 (상반기)",
          "Thickness: Recipe 자동 생성 90% 이상, Film 10 layer 이하 (상반기)",
          "Inspection (BF): ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용 (상반기)",
          "Workflow DB 10건 이상, 간단한 단위 작업 무수정 완료 90% 이상 (유형별 20회 이상)",
@@ -149,9 +149,9 @@ def s_plan():
 
 
 def s_summary():
-    # KPI 요약표: 중점 추진 과제보다 상위 관리용 (2026-12-08 사용자 양식). 2026 KPI(MI 장비 ARC 적용 15% 이상 @12월) 미달이라 보수적으로
+    # KPI 요약표: 중점 추진 과제보다 상위 관리용 (2026-12-08 사용자 양식). 목표와 근거는 우리 2027 계획 기준 (2026 KPI 형식, 80점 따르지 않음)
     s = slide("2027 KPI 요약",
-              "2026 적용 비율 목표에서 **3개 장비군 상반기 생산라인 적용**으로 범위를 좁혀 보수적 설정")
+              "2026 Offline 테스트 단계에서 **3개 장비군 상반기 생산라인 적용**으로 한 단계 진전")
     rows = [("구분", "KPI", "비중", "2027 목표", "목표 설정 근거"), ("", "", "", "", "")]
     widths = [Inches(1.3), Inches(2.5), Inches(0.9), Inches(3.6), W - 2 * M - Inches(8.3)]
     t = table(s, rows, M, COL_Y, widths, size=12, row_h=Inches(2.6))
@@ -160,19 +160,18 @@ def s_summary():
         [[("<확인: 구분>", {"bold": True})]],
         [[("계측/분석 장비 Setup 자동화 Agent", {"bold": True})], [("ARC Agentic AI (AI/DT)", {})]],
         [[("15%", {"bold": True, "color": BLUE})]],
-        [[("CD-SEM, Thickness, Inspection 3개 장비군 ARC 생산라인 적용 @6월 (80점)", {"bold": True})],
-         [("▪ CD-SEM: Align Fail 자동 대응 Agent 모니터링 하 시범 투입 <확인: N>대", {})],
+        [[("CD-SEM, Thickness, Inspection 3개 장비군 ARC 생산라인 적용 @6월", {"bold": True})],
+         [("▪ CD-SEM: Align Fail 자동 대응 Agent 투입 (R3 26대)", {})],
          [("▪ Thickness: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
          [("▪ Inspection (BF): ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", {})],
          [("▪ 적용 기준: 엔지니어 모니터링 하 투입, Recipe 저장은 엔지니어 승인", {})],
          [("▪ 보조 지표: ARC 과제 진척률 35% @12월 (마일스톤 완료 기준*)", {})]],
-        [[("2026 목표 미달", {"bold": True, "color": BLUE})],
-         [("▪ MI 장비 ARC 적용 15% 이상 목표 대비 장비군별 개별 진행, Offline 테스트 단계에 머묾", {})],
-         [("범위 축소", {"bold": True, "color": BLUE})],
-         [("▪ 2026 우선 적용 장비(THK, DarkField)에 CD-SEM을 더하고, Inspection은 장비군 전체 대신 BF부터 (2026 진행 기반이 있는 범위)", {})],
-         [("보수적 투입", {"bold": True, "color": BLUE})],
-         [("▪ 생산라인 Recipe이므로 제한 투입 후 검증된 범위만 확대", {})],
-         [("▪ 공통 플랫폼 기반 지식 자산화로 2028 이후 확장 기반 (진척률 2029 100%)", {})]],
+        [[("2026 Offline 테스트 단계", {"bold": True, "color": BLUE})],
+         [("▪ 장비군별 ARC(CD-SEM Align Fail Agent, Thickness ARC Pipeline, Inspection DRB Tuning)가 Offline 테스트 단계에 머묾, 생산라인 투입으로 나아가기 위한 조치 필요", {})],
+         [("단계적 현장 투입", {"bold": True, "color": BLUE})],
+         [("▪ 단위 작업 자동화 → 제한적 투입 (엔지니어 모니터링) → 검증 범위 확대, 생산라인 Recipe이므로 검증된 범위만 확대", {})],
+         [("공통 플랫폼 지식 자산화", {"bold": True, "color": BLUE})],
+         [("▪ 하반기 Workflow DB 10건 이상, 단위 작업 무수정 완료 90% 이상으로 2028 보조, 2029 자율 단계 기반 (진척률 2029 100%)", {})]],
     ]
     for j, paras in enumerate(cells):
         cell_paras(t.cell(1, j), paras, size=12)
@@ -230,8 +229,8 @@ def s_direction():
     frame(s, lx, cw, "문제점과 과제 목표")
     text(s, lx + pad, COL_Y + Inches(0.6), iw, Inches(1.6), sec_paras([("문제점", [
         "**장비군별 개별 추진**: CD, Thickness, Inspection 각자 ARC 진행. 화면 조작, 모델 운영, Workflow 작성 __중복__",
-        "**노하우 유지 어려움**: MI 엔지니어 순환 TF 파견 정책으로 __Recipe Setup 품질 유지 어려움__ (고년차 위주 파견)",
-        "**2026 목표 미달**: CD-SEM Setup 자동화 30% 목표 대비 Offline 테스트 단계, __자동화 비율 기준선 미측정__"])], size),
+        "**장기적인 Recipe 작성 이력과 노하우 관리 필요**: 이력과 노하우가 개인 경험으로만 남아 인력 이동(TF 파견, 순환) 때마다 __다시 파악__",
+        "**Offline 테스트 단계에 머묾**: 장비군별 ARC 기능은 구현했으나 생산라인 투입 전, __현장 투입으로 나아가기 위한 조치 필요__"])], size),
         size=size, gap=0.25, spacing=1.05)
     fy = COL_Y + Inches(2.1)
     # 2026 장비군별 개별 구현: 같은 단계를 장비군마다 다른 기술로 풀었고 지식 DB는 Inspection뿐 (2026-12-08, 같은 칸 3개 반복 대신)
@@ -292,7 +291,7 @@ def s_kpi():
     s = slide("2027 KPI 목표와 중점 추진 과제",
               "2개 전략, 2개 과제, **7개 KPI**로 2027-06, 2027-12 두 차례 점검")
     rows = [("전략", "중점 추진 과제", "KPI (정량)", "2027 목표", "추진 기간"),
-            ("장비군별 ARC 단계적 현장 투입", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입", "<확인: 대상 장비 수>대", "2027-01 ~ 06"),
+            ("장비군별 ARC 단계적 현장 투입", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 26대 CD-SEM 대응", "2027-01 ~ 06"),
             ("", "", "Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)", "90% 이상", "2027-01 ~ 06"),
             ("", "", "Inspection (BF) ARC 적용", "ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", "2027-01 ~ 06"),
             ("공통 플랫폼을 통한 지식 자산화", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
@@ -314,11 +313,11 @@ def s_kpi():
 
 
 # 과제 진척률 (2027~2029). 진척률 = 완료한 마일스톤의 누적 비중 (과제별 2029 = 100%), 종합 = 두 과제 평균.
-# 비중은 계획(안)이고 2027-07 기준선 확정 때 조정 (2026-12-07)
+# 비중은 계획(안)이고 2027-07 현재 자동화 수준 측정 결과 확정 때 조정 (2026-12-07)
 PROGRESS = [
     ("1. 1차 장비군 ARC 단계적 현장 투입", [
         (15, "모니터링 하 제한 투입 (장비 <N>대, Recipe 유형 한정)"), (30, "검증된 범위만 장비, 유형 확대"),
-        (60, "보조: 모니터링 축소, Agent 개입 범위 기준선 대비 <N>배"), (100, "자율: 1차 장비군 ARC 적용 비율 90% 이상")]),
+        (60, "보조: 모니터링 축소, Agent 개입 범위 2027 측정치 대비 <N>배"), (100, "자율: 1차 장비군 ARC 적용 비율 90% 이상")]),
     ("2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", [
         (20, "작업 녹화, Workflow 초안, 공통 플랫폼 베타"), (40, "Workflow 10건 이상 DB 등록, 간단한 단위 작업 무수정 완료 90%, 2차 장비군 합류"),
         (70, "2차 장비군 지식화, 복잡한 단위 작업으로 고도화, 보조 기능 정식 운영"), (100, "지식 DB 기반 자율 셋업, 공정 장비 확장 검토")]),
@@ -354,7 +353,7 @@ def s_progress():
                 r.font.color.rgb = B.TBD if "<" in part else INK
     text(s, M, COL_Y + sum(hs, Inches(0)) + Inches(0.15), W - 2 * M, Inches(0.6), [
         [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("과제별 마일스톤의 __누적 비중__ (2029 = 100%), 종합은 두 과제 평균. 점검은 2027-06, 2027-12, 이후 연말"),
-        [("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("자동화 비율 기준선 측정 2027-02, 08. 비중은 계획(안), **2027-07** 기준선 확정 때 2028~2029 마일스톤 수치와 함께 조정")],
+        [("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("현재 Setup 자동화 수준 측정 2027-02, 08. 비중은 계획(안), **2027-07** 측정 결과 확정 때 2028~2029 마일스톤 수치와 함께 조정")],
         size=13, gap=0.3)
 
 
@@ -368,7 +367,7 @@ def s_task1():
             "CD, Thickness, Inspection 모두 ARC 기능을 갖췄으나 __Offline 테스트, 일부 Tech 대상__에 머묾",
             "실제 생산라인 투입이라 Recipe 오류가 __측정 결과에 직접 영향__, 조심스러운 투입 필요"]),
         ("과제 목표 (정량)", [
-            "**CD-SEM**: Align Fail 자동 대응 Agent __모니터링 하 시범 투입__ (<확인: 장비 수>대)",
+            "**CD-SEM**: Align Fail 자동 대응 Agent __투입__ (R3 26대)",
             "**Thickness**: Film 10 layer 이하 의뢰 Recipe __90% 이상 자동 생성__ (엔지니어 검토 후 적용)",
             "**Inspection (BF)**: __ARC 파이프라인 구축__ 및 RCP 최적화에 ARC 적용 (엔지니어 승인 후 반영)"]),
         ("과제 목표 (정성)", [
@@ -391,7 +390,7 @@ def s_task2():
               "엔지니어의 Setup 노하우를 **Workflow DB**로 축적, **하이브리드 공통 플랫폼**에서 실행")
     two_panels(s, [
         ("선정 배경", [
-            "MI 엔지니어 순환 TF 파견 정책(고년차 위주)으로 __Recipe Setup 노하우 유지 어려움__",
+            "__장기적인 Recipe 작성 이력과 노하우 관리__ 필요: 기록 없이 개인 경험으로만 남아 인력 이동(TF 파견, 순환) 때마다 다시 파악",
             "장비군마다 화면 조작, 모델 운영, Workflow 작성을 개별로 풀어 __중복__",
             "지식 자산화가 선행되어야 __AI Agent가 Recipe 생성 가능__, 단일 기술로는 구현 어려움 (2026 Lesson Learned)"]),
         ("과제 목표 (정량)", [
@@ -406,7 +405,7 @@ def s_task2():
             "단위 작업은 2027 __간단한 작업__(Recipe Copy, Parameter 추가, 삭제)부터 시작, 2028 __복잡한 작업__(Recipe 이미지 재등록 등)으로 점차 고도화"]),
         ("기대효과", [
             "**정량**: 새 장비군 적용 시 __장비별 코드 개발 0건__. 시간 효과는 2028 보조 단계부터 측정",
-            "**정성**: 저년차도 고년차의 __셋업 노하우 활용__, 장비군 중복 개발 제거"]),
+            "**정성**: Recipe 작성 이력과 노하우가 DB에 남아 __담당자가 바뀌어도 바로 활용__, 장비군 중복 개발 제거"]),
         ("추진 기간", [
             "녹화와 베타 2027-01 ~ 06, 지식화와 2차 합류 2027-07 ~ 12"])], size=13)
 
