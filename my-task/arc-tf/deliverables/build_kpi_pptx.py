@@ -355,6 +355,18 @@ PROGRESS = [
 ]
 
 
+# 과제 1 장비군별 단계 기준 (2026-12-08 사용자): 장비군마다 목표가 달라도 거치는 단계는 같으므로, 단계는 공통으로 두고
+# 통과 기준만 장비군별로 둔다. 장비군 진척률 = 통과한 단계의 누적 비중, 과제 1 = 세 장비군 평균. 2028 보조, 2029 자율은 공통
+STAGES = [("단계 (누적 비중, 시점)", "CD", "THK", "INS"),
+          ("① Offline 검증 (5%)", "Offline 테스트 성공률 <확인>%",
+           "Offline 생성 Recipe 무수정 승인 <확인>%", "BF ARC 파이프라인 Offline 구축, 시험"),
+          ("② 제한 투입 (15%, 2027-06)", "모니터링 하 R3 <N>대 투입",
+           "대상 의뢰 일부 인라인 생성 (승인 후 적용)", "<N>개 디바이스 RCP 최적화에 ARC 적용"),
+          ("③ 2027 목표 (25%, 2027-09)", "R3 CD-SEM 전체 (현 26대) 투입", "Film 10 layer 이하 의뢰 90% 이상 자동화",
+           "RCP 최적화 작업에 ARC 적용 (범위 <확인>)"),
+          ("④ 범위 확대 (30%, 2027-12)", "검증된 범위만 장비, Recipe 유형 확대 (장비군별 범위 <확인>)", "", "")]
+
+
 def s_progress():
     s = slide("추진 지표: 과제 진척률 (2027~2029)",
               "2027 지식 자산화 → 2028 보조 → 2029 자율, **2029 진척률 100%**")
@@ -363,8 +375,9 @@ def s_progress():
     rows += [(name,) + tuple(f"{p}%" for p, _ in steps) for name, steps in PROGRESS]
     rows += [("종합 진척률 (두 과제 평균)",) + tuple(f"{a}%" for a in avg)]
     widths = [Inches(2.6)] + [B.Emu(int((W - 2 * M - Inches(2.6)) / 4))] * 4
-    hs = [Inches(0.42), Inches(1.1), Inches(1.1), Inches(0.5)]
-    t = table(s, rows, M, COL_Y, widths, size=13, row_h=Inches(0.95), bold_col0=True,
+    # 아래에 과제 1 단계 기준 표를 두므로 행을 낮춤 (단계 설명 10pt)
+    hs = [Inches(0.32), Inches(0.7), Inches(0.7), Inches(0.34)]
+    t = table(s, rows, M, COL_Y, widths, size=12, row_h=Inches(0.6), bold_col0=True,
               shade=lambda r: r[0].startswith("종합"))
     for r, hh in zip(t.rows, hs):
         r.height = hh
@@ -380,12 +393,44 @@ def s_progress():
             q = tf.add_paragraph()
             for part, opt in split_tbd([(what, {})]):
                 r = q.add_run(); r.text = part
-                r.font.name, r.font.size = B.FONT, B.Pt(12)
+                r.font.name, r.font.size = B.FONT, B.Pt(10)
                 r.font.color.rgb = B.TBD if "<" in part else INK
-    text(s, M, COL_Y + sum(hs, Inches(0)) + Inches(0.15), W - 2 * M, Inches(0.6), [
-        [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("과제별 단계 목표의 __누적 비중__ (2029 = 100%), 종합은 두 과제 평균. 점검은 2027-06, 2027-12, 이후 연말"),
-        [("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("현재 Setup 자동화 수준 측정 2027-02, 08. 비중은 계획(안), **2027-07** 측정 결과 확정 때 2028~2029 단계 목표 수치와 함께 조정")],
-        size=13, gap=0.3)
+
+    # 과제 1 장비군별 단계 기준 표
+    y2 = COL_Y + sum(hs, Inches(0)) + Inches(0.12)
+    text(s, M, y2, W - 2 * M, Inches(0.26), [[("과제 1 장비군별 단계 기준  ", {"bold": True, "color": BLUE}),
+                                              ("단계는 공통, 통과 기준은 장비군별 목표에 맞춤", {"color": SUB})]], size=12)
+    sw = [Inches(2.6)] + [B.Emu(int((W - 2 * M - Inches(2.6)) / 3))] * 3
+    shs = [Inches(0.3)] * 5  # 칸마다 한 줄 (10pt, 안쪽 여백 0.08): 글 폭을 칸 안쪽 95% 안에 맞춤
+    ty = y2 + Inches(0.3)
+    t2 = table(s, STAGES, M, ty, sw, size=10, row_h=Inches(0.3), bold_col0=True,
+               shade=lambda r: r[0].startswith("③"))  # 2027 목표(9월) 단계 강조
+    for r, hh in zip(t2.rows, shs):
+        r.height = hh
+        for c in r.cells:
+            c.vertical_anchor = B.MSO_ANCHOR.MIDDLE
+            c.margin_left = c.margin_right = Inches(0.08)
+    for i in range(1, len(STAGES)):  # <확인>, <N> 자리만 빨강 (table() 은 칸 전체를 칠함)
+        for j in range(1, 4):
+            p = t2.cell(i, j).text_frame.paragraphs[0]
+            hl = STAGES[i][0].startswith("③")
+            runs = [(r.text, {}) for r in p.runs]
+            for r in list(p.runs):
+                p._p.remove(r._r)
+            for part, _ in split_tbd(runs):
+                r = p.add_run(); r.text = part
+                r.font.name, r.font.size, r.font.bold = B.FONT, B.Pt(10), hl
+                r.font.color.rgb = B.TBD if "<" in part else INK
+    m = t2.cell(4, 1)
+    m.merge(t2.cell(4, 3))  # ④ 는 세 장비군 공통
+    m.text_frame.paragraphs[0].alignment = B.PP_ALIGN.CENTER
+    o = box(s, M, ty, sum(sw, Inches(0)), sum(shs, Inches(0)), fill=WHITE, line=INK)
+    o.fill.background(); o.line.width = B.Pt(1.25)
+
+    text(s, M, ty + sum(shs, Inches(0)) + Inches(0.1), W - 2 * M, Inches(0.5), [
+        [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("장비군 진척률 = 통과한 단계의 __누적 비중__, 과제 1 = 세 장비군 평균 (예: CD ③, THK ②, INS ③ → 22%), 종합 = 두 과제 평균"),
+        [("판정, 확정  ", {"bold": True, "color": BLUE})] + split_tbd(runs_of("단계 통과는 담당 엔지니어가 확인해 월간 보고. 기준 수치 <확인>은 2027-01 말, 비중은 계획(안)으로 **2027-07** 측정 결과와 함께 조정"))],
+        size=12, gap=0.25)
 
 
 def s_task1():
