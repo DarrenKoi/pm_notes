@@ -5,7 +5,7 @@ category_middle: "ARC TF (Auto Recipe Creation)"
 category_minor: "TF 구성 기획안"
 note_kind: "기획안"
 classified_on: "2026-10-29"
-last_updated: 2026-12-01
+last_updated: 2026-12-08
 status: 초안, 2026-12 담당 보고용
 ---
 
@@ -53,7 +53,7 @@ status: 초안, 2026-12 담당 보고용
 
 | 시점 | 타겟 | 점검 |
 |---|---|---|
-| 2027 상반기 | 1차 장비군별 목표: CD-SEM **Align Fail 자동 대응 Agent 모니터링 하 시범 투입**, Thickness **Film 10 layer 이하 의뢰건 90% 이상 자동화**, Inspection **Optical Inspection 장비군 전체로 ARC 확장** (엔지니어 상주), **공통 플랫폼 설계 완성과 베타 테스트** | 2027-06 |
+| 2027 상반기 | 1차 장비군별 목표: CD-SEM **Align Fail 자동 대응 Agent 모니터링 하 시범 투입**, Thickness **Film 10 layer 이하 의뢰건 90% 이상 자동화**, Inspection **BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용** (엔지니어 상주), **공통 플랫폼 설계 완성과 베타 테스트** | 2027-06 |
 | 2027 연말 | 1차 장비군 셋업 절차, 노하우의 **지식 자산** 축적, 2차 장비군 여러 개가 공통 플랫폼 위에서 녹화 시작 | 2027-12 |
 
 - 셋업 시간 단축은 2028 보조 단계부터, Agent가 레시피 셋업을 진행하는 자율 단계는 2029 타겟임. 2029 목표는 1차 장비군 의뢰 Recipe ARC 적용 비율 90% 이상
@@ -207,7 +207,7 @@ Align Fail 대응의 세부 자산은 [PoC 자산과 남은 과제](./05-poc-ass
 
 | 단계 | 시기 | 대상 | 하는 일 | 넘어가는 조건 |
 |---|---|---|---|---|
-| 1차: 선발대 | 2027 상반기 | CD-SEM, Thickness, Inspection | 장비군별 목표 (CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장). 이 과정에서 공통 플랫폼 설계를 완성하고 베타 버전을 세 장비군 담당 엔지니어 PC에서 운영 | 2027-06 목표 달성 확인: 장비군별 목표와 플랫폼 베타를 따로 점검, 2차 합류는 베타 배포 확인으로 결정 |
+| 1차: 선발대 | 2027 상반기 | CD-SEM, Thickness, Inspection | 장비군별 목표 (CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용). 이 과정에서 공통 플랫폼 설계를 완성하고 베타 버전을 세 장비군 담당 엔지니어 PC에서 운영 | 2027-06 목표 달성 확인: 장비군별 목표와 플랫폼 베타를 따로 점검, 2차 합류는 베타 배포 확인으로 결정 |
 | 2차: 영역 확장 | 2027 하반기부터 | 다른 MI 장비군 | 2차 장비군 본격 합류. 교육, 작업 녹화, 화면 영역 지도, 절차 정의를 공통 플랫폼 위에서 진행. 1차 장비군은 절차화와 지식 자산으로 진행 | 2027-12 목표 달성 확인: 지식 자산, 2차 합류 |
 
 - **선발대가 CD-SEM, Thickness, Inspection인 이유**: CD-SEM의 Align Fail PoC(화면 인식, Align Key 탐색, 반자동 운영), Thickness의 기존 PyAutoGUI 자동화와 ARC Pipeline, Inspection의 의뢰서 DB와 Recipe RAG를 재사용할 수 있음. 처음부터 만들지 않고 플랫폼 설계에 집중할 수 있음
@@ -238,7 +238,7 @@ Align Fail 대응의 세부 자산은 [PoC 자산과 남은 과제](./05-poc-ass
 
 | 시기 | 푸는 문제 | 산출물 | 업무 전환 효과 |
 |---|---|---|---|
-| 2027 상반기 | 단순, 반복 의뢰의 Recipe를 손으로 셋업 | 1차 장비군 목표 3건, 공통 플랫폼 베타, 기준선 측정 | Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, CD-SEM Align Fail 자동 대응, Inspection Optical 장비군 ARC 확장 |
+| 2027 상반기 | 단순, 반복 의뢰의 Recipe를 손으로 셋업 | 1차 장비군 목표 3건, 공통 플랫폼 베타, 기준선 측정 | Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, CD-SEM Align Fail 자동 대응, Inspection BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 |
 | 2027 하반기 | 셋업 노하우가 개인에게만 있음 | 절차서, Recipe 셋업 지식 DB | 시간 절감 없음. 투입 단계 (라벨링, 검토에 엔지니어 시간 사용). 단위 작업 Agent 수행 성공 비율 ⟨X⟩% |
 | 2028 보조 | 반복 입력 때문에 엔지니어가 화면 앞에 묶임 | Agent가 엔지니어 앞에서 반복 입력 대행 | 자동화 비율 상승으로 엔지니어의 다른 업무 병행. 확보한 시간은 Data 분석, 고도화된 장비 관리로 전환 (아래 "업무 전환 효과" 참고) |
 | 2029 자율 | 반복 셋업에 엔지니어 시간이 계속 묶임 | Agent가 셋업 진행, 엔지니어는 특이 사항과 위험 때만 개입 | 1차 장비군 의뢰 Recipe ARC 적용 비율 90% 이상. 시간 효과는 ⟨확인: 기준선 측정 후 2027-07 확정⟩ |
@@ -249,7 +249,7 @@ Align Fail 대응의 세부 자산은 [PoC 자산과 남은 과제](./05-poc-ass
 |---|---|---|---|---|
 | CD-SEM (1차) | Align Fail 자동 대응 Agent 모니터링 하 시범 투입 | 셋업 절차 지식 자산화 | 보조: 반복 입력 대행 | 자율: ARC 적용 비율 90% 이상 |
 | Thickness (1차) | Film 10 layer 이하 의뢰건 90% 이상 자동화 | 셋업 절차 지식 자산화 | 보조: 반복 입력 대행 | 자율: ARC 적용 비율 90% 이상 |
-| Inspection (1차) | Optical Inspection 장비군 전체로 ARC 확장 | 셋업 절차 지식 자산화 | 보조: 반복 입력 대행 | 자율: ARC 적용 비율 90% 이상 |
+| Inspection (1차) | BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 | 셋업 절차 지식 자산화 | 보조: 반복 입력 대행 | 자율: ARC 적용 비율 90% 이상 |
 | 2차: ⟨확인: 장비군명⟩ | 인터뷰, Recipe Workflow 조사, 작업 녹화 | 7월 Weekly 미팅 합류, 기준선 측정(8월), Workflow 구현과 자동화 테스트 | ⟨확인: 합류 후 확정⟩ | ⟨확인: 합류 후 확정⟩ |
 | 공정 장비 (확장 검토) | 없음 | 2차 장비군 합류 결과로 확장 구조 검증 (12월 목표 달성 확인) | ⟨확인: 확장 타당성 검토 시점⟩ | ⟨확인⟩ |
 
@@ -324,7 +324,7 @@ Align Fail 대응의 세부 자산은 [PoC 자산과 남은 과제](./05-poc-ass
 | 구분 | 내용 |
 |---|---|
 | 최종 목표 | 신규 레시피 셋업의 전 과정 자동화: 생성 → 측정 위치, Align Key 등록 → 파라미터 → 검증 측정 → 저장 |
-| 2027 상반기 선행 과제 | **장비군별 목표** (CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장). 플랫폼 부품으로 만들어 공통 플랫폼 설계를 완성하고 베타로 운영 |
+| 2027 상반기 선행 과제 | **장비군별 목표** (CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용). 플랫폼 부품으로 만들어 공통 플랫폼 설계를 완성하고 베타로 운영 |
 | 레시피 셋업 자동화 대상 구간 | 시행착오가 가장 많은 **측정 위치, Align 셋업 구간**. 2027에는 지식 자산화, 2028부터 엔지니어 앞에서 Agent가 입력을 대행, 2029에 Agent가 진행 |
 | 1차: 선발대 | CD-SEM, Thickness, Inspection. 공통 플랫폼 설계와 베타 |
 | 2차: 영역 확장 | 다른 MI 장비군. 2027 하반기 본격 합류, 공통 플랫폼을 실제로 적용 |
@@ -366,7 +366,7 @@ Align Fail 대응의 세부 자산은 [PoC 자산과 남은 과제](./05-poc-ass
 | 공통 플랫폼 개발 | 3명: 백엔드 2, 프론트엔드 1 (기반기술전략 AX 파트). ARC TF Champion(ARC TF 총괄)이 백엔드 2명 가운데 1명으로 개발을 겸함 | 화면 인식, 조작 엔진, 안전 규칙, 승인 화면, LLMOps, 녹화 DB 추출, 교육 | 2027-01 |
 | CD-SEM 담당 (선발대) | MI 엔지니어 2명 | 장비별 레시피 절차, 성공 판정 기준, 현장 검증. 목표: Align Fail 자동 대응 Agent 모니터링 하 시범 투입 | 2027-01 |
 | Thickness 담당 (선발대) | MI 엔지니어 2명 | 위와 같음. 기존 PyAutoGUI 자동화와 ARC Pipeline 공유. 목표: Film 10 layer 이하 의뢰건 90% 이상 자동화 | 2027-01 |
-| Inspection 담당 (선발대) | MI 엔지니어 2명 | 위와 같음. 의뢰서 DB와 Recipe RAG 공유. 목표: Optical Inspection 장비군 전체로 ARC 확장 | 2027-01 |
+| Inspection 담당 (선발대) | MI 엔지니어 2명 | 위와 같음. 의뢰서 DB와 Recipe RAG 공유. 목표: BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 | 2027-01 |
 | 다른 MI 장비군 담당 (2차) | 장비군마다 MI 엔지니어 2명 | 위와 같음. 공통 플랫폼을 실제로 적용하는 첫 대상 | 2027-01 인터뷰, Recipe Workflow 조사, 2027-07 본격 참여 |
 
 - **공통 플랫폼 팀 1차 인원**: 9명 (개발 3명 + 1차 장비군 담당 6명). 개발 인력과 장비군 담당이 한 팀으로 일하며, 같은 사람을 두 번 세지 않음
@@ -468,7 +468,7 @@ BP사가 합류할 때 고려할 사항은 다음과 같습니다.
 
 ## 7. 일정
 
-2027년은 상반기 선발대, 하반기 영역 확장으로 진행합니다. 상반기에 **1차 장비군별 목표(CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection Optical Inspection 장비군 전체로 ARC 확장)를 달성하면서 공통 플랫폼 설계를 완성하고 베타로 운영**합니다. Align Fail은 일회성 시제품이 아니라 플랫폼 부품(화면 캡처, 화면 영역 지도, 입력 실행기, 자체 중단, 실행 로그)으로 만들고, 그 과정에서 필요했던 요소를 장기 계획에 반영합니다.
+2027년은 상반기 선발대, 하반기 영역 확장으로 진행합니다. 상반기에 **1차 장비군별 목표(CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입, Thickness Film 10 layer 이하 의뢰건 90% 이상 자동화, Inspection BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용)를 달성하면서 공통 플랫폼 설계를 완성하고 베타로 운영**합니다. Align Fail은 일회성 시제품이 아니라 플랫폼 부품(화면 캡처, 화면 영역 지도, 입력 실행기, 자체 중단, 실행 로그)으로 만들고, 그 과정에서 필요했던 요소를 장기 계획에 반영합니다.
 
 ### 한눈에 보기 (칸반)
 
@@ -484,7 +484,7 @@ BP사가 합류할 때 고려할 사항은 다음과 같습니다.
 |---|---|
 | CD-SEM | Align Fail 자동 대응 Agent 모니터링 하 시범 투입 |
 | Thickness | Film 10 layer 이하 의뢰건 90% 이상 자동화 |
-| Inspection | Optical Inspection 장비군 전체로 ARC 확장 |
+| Inspection | BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 |
 
 | 시기 | CD-SEM | Thickness | Inspection | 공통 플랫폼 |
 |---|---|---|---|---|

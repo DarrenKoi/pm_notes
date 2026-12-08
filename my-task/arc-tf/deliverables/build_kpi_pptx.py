@@ -98,7 +98,7 @@ PLAN = [
      [("정량", [
          "CD-SEM: Align Fail Agent 모니터링 하 시범 투입 <확인: N>대 (상반기)",
          "Thickness: Recipe 자동 생성 90% 이상, Film 10 layer 이하 (상반기)",
-         "Inspection: Optical 장비군 전체 ARC 적용 (상반기)",
+         "Inspection (BF): ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 (상반기)",
          "Workflow DB 10건 이상, 간단한 단위 작업 무수정 완료 90% 이상 (유형별 20회 이상)",
          "공통 ARC 플랫폼 베타, 2차 장비군 <확인: N>개 합류"]),
       ("정성", ["노하우의 회사 자산화, 생산라인 투입 검증 절차 확립"])]),
@@ -163,13 +163,13 @@ def s_summary():
         [[("CD-SEM, Thickness, Inspection 3개 장비군 ARC 생산라인 적용 @6월 (80점)", {"bold": True})],
          [("▪ CD-SEM: Align Fail 자동 대응 Agent 모니터링 하 시범 투입 <확인: N>대", {})],
          [("▪ Thickness: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
-         [("▪ Inspection: Optical Inspection 장비군 전체 ARC 적용", {})],
+         [("▪ Inspection (BF): ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용", {})],
          [("▪ 적용 기준: 엔지니어 모니터링 하 투입, Recipe 저장은 엔지니어 승인", {})],
          [("▪ 보조 지표: ARC 과제 진척률 35% @12월 (마일스톤 완료 기준*)", {})]],
         [[("2026 목표 미달", {"bold": True, "color": BLUE})],
          [("▪ MI 장비 ARC 적용 15% 이상 목표 대비 장비군별 개별 진행, Offline 테스트 단계에 머묾", {})],
          [("범위 축소", {"bold": True, "color": BLUE})],
-         [("▪ 2026 우선 적용 장비(THK, DarkField)를 Inspection 장비군으로 넓히고 CD-SEM을 더한 3개 장비군, 2026 진행 기반이 있는 범위", {})],
+         [("▪ 2026 우선 적용 장비(THK, DarkField)에 CD-SEM을 더하고, Inspection은 장비군 전체 대신 BF부터 (2026 진행 기반이 있는 범위)", {})],
          [("보수적 투입", {"bold": True, "color": BLUE})],
          [("▪ 생산라인 Recipe이므로 제한 투입 후 검증된 범위만 확대", {})],
          [("▪ 공통 플랫폼 기반 지식 자산화로 2028 이후 확장 기반 (진척률 2029 100%)", {})]],
@@ -294,7 +294,7 @@ def s_kpi():
     rows = [("전략", "중점 추진 과제", "KPI (정량)", "2027 목표", "추진 기간"),
             ("장비군별 ARC 단계적 현장 투입", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입", "<확인: 대상 장비 수>대", "2027-01 ~ 06"),
             ("", "", "Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)", "90% 이상", "2027-01 ~ 06"),
-            ("", "", "Inspection ARC 적용 범위", "Optical Inspection 장비군 전체", "2027-01 ~ 06"),
+            ("", "", "Inspection (BF) ARC 적용", "ARC 파이프라인 구축, Recipe 최적화에 ARC 적용", "2027-01 ~ 06"),
             ("공통 플랫폼을 통한 지식 자산화", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
             ("", "", "단위 작업 Agent 수행 성공 (엔지니어 수정 없이 완료)", "90% 이상 (간단한 작업, 유형별 20회 이상 시행)", "2027-07 ~ 12"),
             ("", "", "공통 플랫폼 베타 운영", "1차 장비군 엔지니어 PC 운영", "2027-01 ~ 06"),
@@ -370,7 +370,7 @@ def s_task1():
         ("과제 목표 (정량)", [
             "**CD-SEM**: Align Fail 자동 대응 Agent __모니터링 하 시범 투입__ (<확인: 장비 수>대)",
             "**Thickness**: Film 10 layer 이하 의뢰 Recipe __90% 이상 자동 생성__ (엔지니어 검토 후 적용)",
-            "**Inspection**: __Optical Inspection 장비군 전체__로 ARC 확장 (엔지니어 승인 후 적용)"]),
+            "**Inspection (BF)**: __ARC 파이프라인 구축__과 Recipe 최적화에 ARC 적용 (엔지니어 승인 후 반영)"]),
         ("과제 목표 (정성)", [
             "생산 영향 없이 장비군별 ARC가 현장에서 쓰이는 사례 확보"])],
         [
