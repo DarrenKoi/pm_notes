@@ -46,12 +46,12 @@ Computer Use 기반 RAG Workflow 순환 플랫폼입니다.
 
 기반기술센터 AI/DT TF 담당 아래 ARC TF Champion이 총괄하며, 공통 플랫폼 팀과 R&D DMI 장비군 담당 엔지니어가 협업합니다.
 
-| 구분 | 구성 | 2027 상반기 |
+| 구분 | 구성 | 2027 목표 |
 |---|---|---|
-| 공통 플랫폼 개발 | 3명: 백엔드 2, 프론트엔드 1. 기반기술전략 AX 파트 | 플랫폼 설계, 베타 배포 |
-| R&D DMI 장비군 담당: CD-SEM (1차) | 2명 | Align Fail 자동 대응 Agent 투입 (R3 26대) |
-| R&D DMI 장비군 담당: Thickness (1차) | 2명 | Film 10 layer 이하 의뢰건 90% 이상 자동화 |
-| R&D DMI 장비군 담당: Inspection (1차) | 2명 | BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 |
+| 공통 플랫폼 개발 | 3명: 백엔드 2, 프론트엔드 1. 기반기술전략 AX 파트 | 플랫폼 설계, 베타 배포 (6월) |
+| R&D DMI 장비군 담당: CD-SEM (1차) | 2명 | 9월: Align Fail 자동 대응 Agent 투입 (R3 26대) |
+| R&D DMI 장비군 담당: Thickness (1차) | 2명 | 9월: Film 10 layer 이하 의뢰건 90% 이상 자동화 |
+| R&D DMI 장비군 담당: Inspection (1차) | 2명 | 9월: BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 |
 | R&D DMI 장비군 담당: 다른 MI 장비군 (2차) | 장비군마다 2명 | 인터뷰, Workflow 조사 후 7월 본격 참여 |
 
 - 운영: 매주 미팅(개발 노하우 공유, 진행사항 체크), 월간 AI/DT TF장 보고, 분기 부문장 보고
@@ -60,8 +60,8 @@ Computer Use 기반 RAG Workflow 순환 플랫폼입니다.
 
 | 시기 | 주요 내용 | 목표 |
 |---|---|---|
-| 2027 상반기 | 1차 장비군(CD-SEM, Thickness, Inspection) 평가와 Pilot 운영, 엔지니어 Recipe 작업 녹화 DB 구축 | 1차 장비군 목표 달성, 플랫폼 베타 배포 |
-| 2027 하반기 | 2차 장비군(다른 MI 장비군) Weekly 미팅 합류, workflow 구현 및 자동화 테스트 | 단위 작업 Agent 수행 성공 비율 ⟨X⟩% |
+| 2027 상반기 | 1차 장비군(CD-SEM, Thickness, Inspection) 평가와 Pilot 운영, 엔지니어 Recipe 작업 녹화 DB 구축 | 플랫폼 베타 배포 (6월) |
+| 2027 하반기 | 2차 장비군(다른 MI 장비군) Weekly 미팅 합류, workflow 구현 및 자동화 테스트 | 1차 장비군 목표 달성 (9월), 단위 작업 Agent 수행 성공 비율 ⟨X⟩% |
 | 2028 | 보조: 엔지니어 앞에서 반복 입력 대행 | 자동화 비율(Agent 개입 범위) 확대, 엔지니어의 다른 업무 병행 (목표값 2027-07 확정) |
 | 2029 | 자율: Agent가 셋업 진행 (특이 사항과 위험 때만 엔지니어 개입) | 1차 장비군 의뢰 Recipe ARC 적용 비율 90% 이상 |
 
