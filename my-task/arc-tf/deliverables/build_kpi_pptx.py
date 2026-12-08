@@ -83,35 +83,25 @@ def s_review():
          "* TRA (Tech Roadmap Alignment): 자사와 BP사 간 기술 로드맵 조율", size=10, color=SUB, align=B.PP_ALIGN.RIGHT)
 
 
-# 2027 중점 추진 과제 표: 실제 제출 장표 양식 (2026-12-08 사용자). 열 3개, 글자 9pt (내용이 길어서)
+# 2027 중점 추진 과제 표: 실제 제출 장표 양식 (2026-12-08 사용자). 열 3개, 글자 9pt.
+# 큰 과제는 "ARC Agentic AI 개발" 하나, 두 갈래(현장 투입, 지식 자산화)는 선정 배경 및 추진 방향 칸 안에 축약 (2026-12-08)
 PLAN = [
-    ("1. 1차 장비군 ARC 단계적 현장 투입", "(CD-SEM, Thickness, Inspection)",
+    ("ARC Agentic AI 개발", "계측/분석 장비 Setup 자동화 Agent (CD-SEM, Thickness, Inspection)",
      [("선정 배경", [
-         "신규 Device 투입, Scheme 변경, 공정 변경점 발생 시 계측 Solution Setup을 Manual로 대응. 2026 CD-SEM 계측 Solution Setup 자동화 시범 추진",
-         "2026 목표(CD-SEM Setup 자동화 30%) 대비 Offline 테스트 단계, 자동화 비율 기준선 미측정",
-         "생산라인에 들어가는 Recipe이므로 오동작 영향이 큼, 현재는 단계마다 엔지니어 개입"]),
+         "신규 Device, Scheme, 공정 변경 시 의뢰부터 Recipe 수정까지 Manual Setup",
+         "장비군별 개별 ARC 진행, 2026 목표(CD-SEM Setup 자동화 30%) 대비 Offline 테스트 단계",
+         "MI 엔지니어 순환 TF 파견(고년차 위주)으로 Setup 노하우 유지 어려움, 지식 DB는 Inspection(RAG)뿐"]),
       ("추진 방향", [
-         "3단계 투입: ① Shadow 제안 (Agent 제안과 엔지니어 판단 비교) ② 제한 투입 (장비 <확인: N>대, Recipe 유형 한정) ③ 검증된 범위만 장비, 유형 확대",
-         "엔지니어 모니터링 하 운영, Recipe 저장은 엔지니어 승인"])],
+         "① 장비군별 ARC 단계적 현장 투입: Shadow 제안 → 엔지니어 모니터링 하 제한 투입 → 검증 범위만 확대",
+         "② 공통 플랫폼 기반 지식 자산화: 작업 녹화 → 절차, 노하우 추출 → Workflow DB, 하이브리드 실행 엔진(생성형 AI + Rule, CV, ML/DL)",
+         "단위 작업은 2027 간단한 작업부터, 2028 복잡한 작업으로 고도화"])],
      [("정량", [
-         "CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입 <확인: N>대",
-         "Thickness 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)",
-         "Inspection ARC Optical 장비군 전체 적용"]),
-      ("정성", ["생산라인 투입 검증 절차 확립, 2028 보조 단계 기반"])]),
-    ("2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "",
-     [("선정 배경", [
-         "MI 엔지니어 순환 TF 파견 정책(고년차 위주)으로 Recipe Setup 노하우 유지 어려움. 지식 DB는 Inspection(RAG)에만 있음",
-         "검사계측 의뢰부터 Wafer Alignment, ROI 설정, Para 설정, Data 검증, Recipe 수정까지 Manual 진행, 장비군별 개별 자동화로 화면 조작, 모델 운영 중복",
-         "2026 Lesson Learned: 작업 방식을 지식 자산화(DB)해야 생성형 AI 모델이 활용 가능, 단일 기술로는 ARC 구현 어려움"]),
-      ("추진 방향", [
-         "엔지니어 평소 작업 녹화 → 절차, 노하우, 결정 지점 추출 → 엔지니어 라벨링, 승인 → Workflow DB 등록, 단계별 자동화로 반복 업무 고도화",
-         "공통 플랫폼 사내 개발: Rule 기반 자동화, CV, ML/DL과 생성형 AI의 역할 분담(하이브리드 실행 엔진), 장비별 코드 없이 장비군 합류",
-         "단위 작업은 2027 간단한 작업(Recipe Copy, Parameter 추가, 삭제)부터 시작, 2028 복잡한 작업(Recipe 이미지 재등록 등)으로 점차 고도화"])],
-     [("정량", [
-         "셋업 Workflow 지식 DB 등록 1차 장비군 10건 이상",
-         "간단한 단위 작업(Recipe Copy, Parameter 추가, 삭제 등) 유형별 20회 이상 시행, 엔지니어 수정 없이 완료 90% 이상",
-         "공통 플랫폼 베타 1차 장비군 엔지니어 PC 운영, 2차 장비군 <확인: N>개 합류"]),
-      ("정성", ["노하우의 회사 자산화, 저년차 엔지니어 Setup 품질 보완, 장비군 중복 개발 제거"])]),
+         "CD-SEM: Align Fail Agent 모니터링 하 시범 투입 <확인: N>대 (상반기)",
+         "Thickness: Recipe 자동 생성 90% 이상, Film 10 layer 이하 (상반기)",
+         "Inspection: Optical 장비군 전체 ARC 적용 (상반기)",
+         "Workflow DB 10건 이상, 간단한 단위 작업 무수정 완료 90% 이상 (유형별 20회 이상)",
+         "공통 플랫폼 베타, 2차 장비군 <확인: N>개 합류"]),
+      ("정성", ["노하우의 회사 자산화, 생산라인 투입 검증 절차 확립"])]),
 ]
 
 
@@ -142,10 +132,10 @@ def sections(secs):
 
 def s_plan():
     s = slide("2027 중점 추진 과제",
-              "2026 과제를 **2개 과제**로 재편, 정량, 정성 **2027 목표** 설정")
+              "2026 4개 과제를 **ARC Agentic AI 개발**로 통합, 정량, 정성 **2027 목표** 설정")
     rows = [("과제명", "선정 배경 및 추진 방향", "2027 목표")] + [("", "", "")] * len(PLAN)
-    widths = [Inches(2.3), Inches(6.2), W - 2 * M - Inches(8.5)]
-    hs = [Inches(0.35)] + [Inches(2.0)] * len(PLAN)
+    widths = [Inches(2.0), Inches(5.6), W - 2 * M - Inches(7.6)]
+    hs = [Inches(0.35)] + [Inches(1.75)] * len(PLAN)
     t = table(s, rows, M, COL_Y, widths, size=11, row_h=hs[1])
     for r, hh in zip(t.rows, hs):
         r.height = hh
