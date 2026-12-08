@@ -164,8 +164,8 @@ def s_summary():
          [("▪ CD-SEM: Align Fail 자동 대응 Agent 투입 (R3 26대)", {})],
          [("▪ Thickness: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
          [("▪ Inspection (BF): ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", {})],
-         [("▪ 적용 기준: 엔지니어 모니터링 하 투입, Recipe 저장은 엔지니어 승인", {})],
-         [("▪ 보조 지표: ARC 과제 진척률 35% @12월 (마일스톤 완료 기준*)", {})]],
+         [("▪ 투입 방식: 엔지니어 모니터링하에 투입, RCP 작업 성공 여부 판정은 엔지니어 → 지식 자산화", {})],
+         [("▪ 보조 지표: ARC 과제 진척률 35% @12월 (단계 목표 달성 기준*)", {})]],
         [[("2026 Offline 테스트 단계", {"bold": True, "color": BLUE})],
          [("▪ 장비군별 ARC(CD-SEM Align Fail Agent, Thickness ARC Pipeline, Inspection DRB Tuning)가 Offline 테스트 단계에 머묾, 생산라인 투입으로 나아가기 위한 조치 필요", {})],
          [("단계적 현장 투입", {"bold": True, "color": BLUE})],
@@ -179,7 +179,7 @@ def s_summary():
     o = box(s, M, COL_Y, sum(widths, Inches(0)), Inches(3.0), fill=WHITE, line=INK)  # 표 바깥선
     o.fill.background(); o.line.width = B.Pt(1.25)
     text(s, M, COL_Y + Inches(3.05), W - 2 * M, Inches(0.2),
-         "* 진척률: 과제별 마일스톤 완료분의 누적 비중을 두 과제 평균 (2027-12 = 과제 1 30%, 과제 2 40%)",
+         "* 진척률: 과제별 단계 목표 달성분의 누적 비중을 두 과제 평균 (2027-12 = 과제 1 30%, 과제 2 40%)",
          size=10, color=SUB, align=B.PP_ALIGN.RIGHT)
     text(s, M, COL_Y + Inches(3.35), W - 2 * M, Inches(0.5), [
         [("참고 2026  ", {"bold": True, "color": SUB})] + [("목표 \"Metrology & Inspection 장비 ARC 적용 15% 이상 @12월 (80점)\", "
@@ -312,7 +312,7 @@ def s_kpi():
             c.fill.fore_color.rgb = B.MIST
 
 
-# 과제 진척률 (2027~2029). 진척률 = 완료한 마일스톤의 누적 비중 (과제별 2029 = 100%), 종합 = 두 과제 평균.
+# 과제 진척률 (2027~2029). 진척률 = 달성한 단계 목표의 누적 비중 (과제별 2029 = 100%), 종합 = 두 과제 평균.
 # 비중은 계획(안)이고 2027-07 현재 자동화 수준 측정 결과 확정 때 조정 (2026-12-07)
 PROGRESS = [
     ("1. 1차 장비군 ARC 단계적 현장 투입", [
@@ -341,7 +341,7 @@ def s_progress():
             c.vertical_anchor = B.MSO_ANCHOR.MIDDLE
     o = box(s, M, COL_Y, sum(widths, Inches(0)), sum(hs, Inches(0)), fill=WHITE, line=INK)  # 표 바깥선 (table(border=True)는 행 높이가 같을 때만 맞음)
     o.fill.background(); o.line.width = B.Pt(1.25)
-    for i, (_, steps) in enumerate(PROGRESS, start=1):  # 칸마다 진척률(굵게) + 그 시점 마일스톤
+    for i, (_, steps) in enumerate(PROGRESS, start=1):  # 칸마다 진척률(굵게) + 그 시점 단계 목표
         for j, (p, what) in enumerate(steps, start=1):
             tf = t.cell(i, j).text_frame
             tf.paragraphs[0].runs[0].font.bold = True
@@ -352,8 +352,8 @@ def s_progress():
                 r.font.name, r.font.size = B.FONT, B.Pt(12)
                 r.font.color.rgb = B.TBD if "<" in part else INK
     text(s, M, COL_Y + sum(hs, Inches(0)) + Inches(0.15), W - 2 * M, Inches(0.6), [
-        [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("과제별 마일스톤의 __누적 비중__ (2029 = 100%), 종합은 두 과제 평균. 점검은 2027-06, 2027-12, 이후 연말"),
-        [("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("현재 Setup 자동화 수준 측정 2027-02, 08. 비중은 계획(안), **2027-07** 측정 결과 확정 때 2028~2029 마일스톤 수치와 함께 조정")],
+        [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("과제별 단계 목표의 __누적 비중__ (2029 = 100%), 종합은 두 과제 평균. 점검은 2027-06, 2027-12, 이후 연말"),
+        [("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("현재 Setup 자동화 수준 측정 2027-02, 08. 비중은 계획(안), **2027-07** 측정 결과 확정 때 2028~2029 단계 목표 수치와 함께 조정")],
         size=13, gap=0.3)
 
 
