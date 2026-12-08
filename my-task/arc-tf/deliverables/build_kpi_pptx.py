@@ -218,6 +218,44 @@ def mini(s, x, y, w, h, lines, fill=B.MIST, fc=INK, size=9, bold_first=True, lin
          anchor=B.MSO_ANCHOR.MIDDLE, spacing=1.0, gap=0.05)
 
 
+# 제안서 '핵심 개발 방향'(build_pptx.s_platform)의 RAG Workflow 순환을 반 컬럼 폭으로 줄인 것 (2026-12-08 사용자).
+# 제목은 제안서 그대로, 설명은 좁은 박스용 짧은 문구. 글 폭은 맑은 고딕 기준으로 박스 안쪽 폭의 95% 안에 들게 맞춤.
+# ③ 제목만 한 줄에 안 들어가 의미 단위로 끊고, 머리줄 높이는 네 박스 모두 두 줄 기준으로 같게 둠
+CYCLE = [("① 녹화 추출, 라벨링", "녹화에서 작업 추출", "엔지니어가 라벨링"),
+         ("② RAG 저장", "Recipe 셋업 지식 DB", "절차, 노하우 저장"),
+         ("③ Workflow\n생성, 실행", "RAG로 초안 생성", "승인 버전만 실행"),
+         ("④ 준수 확인, 수정", "Workflow 준수 확인", "틀리면 엔지니어 수정")]
+
+
+def platform_cycle(s, x0, y0, w):
+    """머리말 + ①~④ 상자(흰 바탕, 밝은 회색 머리줄, 회색 꺾쇠) + ④→② 주황 되먹임선 + 순환 설명 (모두 9pt)"""
+    text(s, x0, y0, w, Inches(0.2), [[("공통 플랫폼 흐름: RAG Workflow 순환", {"bold": True, "color": BLUE})]], size=9)
+    ag = Inches(0.12)
+    bw = (w - ag * 3) / 4
+    by, bh, hh = y0 + Inches(0.26), Inches(0.84), Inches(0.34)
+    for i, (head, *body) in enumerate(CYCLE):
+        x = x0 + i * (bw + ag)
+        box(s, x, by, bw, bh, fill=WHITE, line=LINE)
+        box(s, x, by, bw, hh, fill=SILVER)
+        text(s, x + Inches(0.04), by, bw - Inches(0.08), hh, head.split("\n"), size=9, bold=True,
+             align=B.PP_ALIGN.CENTER, anchor=B.MSO_ANCHOR.MIDDLE, spacing=1.0, gap=0)
+        text(s, x + Inches(0.04), by + hh, bw - Inches(0.08), bh - hh, list(body), size=9,
+             align=B.PP_ALIGN.CENTER, anchor=B.MSO_ANCHOR.MIDDLE, spacing=1.0, gap=0.25)
+        if i:
+            # 간격이 좁아 연한 회색 꺾쇠는 안 보임: 진회색 (연결선은 얇고 진한 회색, style-guide)
+            a = s.shapes.add_shape(B.MSO_SHAPE.CHEVRON, x - ag / 2 - Inches(0.035), by + bh / 2 - Inches(0.09),
+                                   Inches(0.07), Inches(0.18))
+            a.fill.solid(); a.fill.fore_color.rgb = B.DARK; a.line.fill.background(); a.shadow.inherit = False
+    # 되먹임: ④ 아래 → ② 아래 (제안서 그림과 같은 주황 선)
+    c2, c4 = x0 + bw * 1.5 + ag, x0 + bw * 3.5 + ag * 3
+    fb, ry = by + bh, by + bh + Inches(0.12)
+    B.arrow(s, c4, fb, c4, ry, color=B.ORANGE, head=False)
+    B.arrow(s, c4, ry, c2, ry, color=B.ORANGE, head=False)
+    B.arrow(s, c2, ry, c2, fb + Inches(0.02), color=B.ORANGE)
+    text(s, x0, y0 + Inches(1.3), w, Inches(0.2),  # 왼쪽 그림 설명 줄과 같은 높이
+         [[("순환: ④의 엔지니어 수정 내용은 검토, 승인 후 새 버전으로 ②에 저장, 다음 Workflow에 반영", {"color": B.ORANGE, "bold": True})]], size=9)
+
+
 def s_direction():
     # 제출 장표 양식 (2026-12-08): 본문 11pt, 그림은 컬럼 안에 9pt
     s = slide("2027 ARC 추진 방향",
@@ -266,29 +304,14 @@ def s_direction():
         "공통 플랫폼 기반 Recipe Setup 지식 자산화"])], size),
         size=size, gap=0.25, spacing=1.05)
 
-    # 오른쪽: 추진 전략 + 그림(공통 플랫폼 흐름) + 기대효과
-    fy = COL_Y + Inches(2.1)
+    # 오른쪽: 추진 전략 + 그림(공통 플랫폼 순환, 제안서 '핵심 개발 방향'의 그림) + 기대효과
+    fy = COL_Y + Inches(2.0)  # 왼쪽 그림 머리말과 같은 높이 (좌우 그림의 머리말, 설명 줄 기준선을 맞춤)
     frame(s, rx, cw, "추진 전략 / 기대효과", strong=True)
     text(s, rx + pad, COL_Y + Inches(0.6), iw, Inches(1.6), sec_paras([("추진 전략", [
         "**CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화**: 단위 작업부터 단계적 현장 투입 (__엔지니어 모니터링__ 필요)",
         "**ARC TF 운영을 통한 공통 플랫폼 구축**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"])], size),
         size=size, gap=0.25, spacing=1.05)
-    text(s, rx + pad, fy, iw, Inches(0.2), [[("공통 플랫폼 흐름", {"bold": True, "color": BLUE})]], size=9)
-    steps = [(["작업 녹화", "평소 작업 그대로"], B.MIST, INK),
-             (["절차,\n노하우 추출", "라벨링, 승인"], B.MIST, INK),
-             (["Workflow DB", "지식 자산"], INK, WHITE),
-             (["하이브리드 엔진", "생성형 AI +\nRule, CV, ML/DL"], B.MIST, INK),
-             (["Recipe\n생성, 수정", "저장은\n엔지니어 승인"], B.ORANGE, WHITE)]
-    ag = Inches(0.17)
-    nw = (iw - ag * (len(steps) - 1)) / len(steps)
-    ny, nh = fy + Inches(0.3), Inches(0.75)
-    for i, (lines, fill, fc) in enumerate(steps):
-        x = rx + pad + i * (nw + ag)
-        mini(s, x, ny, nw, nh, lines, fill=fill, fc=fc)
-        if i:
-            B.arrow(s, x - ag + Inches(0.02), ny + nh / 2, x - Inches(0.02), ny + nh / 2, color=SUB)
-    text(s, rx + pad, fy + Inches(1.24), iw, Inches(0.2),
-         [[("장비군별 노하우가 Workflow DB로 모여 다음 장비군에 재사용", {"color": B.ORANGE, "bold": True})]], size=9)
+    platform_cycle(s, rx + pad, fy, iw)
     text(s, rx + pad, COL_Y + Inches(3.7), iw, Inches(0.8), sec_paras([("기대효과", [
         "**정량**: 장비군별 목표 3건 달성, 단위 작업 무수정 완료 90% 이상",
         "**정성**: 노하우의 __회사 자산화__, 2028 보조와 2029 자율 단계의 기반"])], size),
