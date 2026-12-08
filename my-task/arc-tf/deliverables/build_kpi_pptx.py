@@ -187,12 +187,14 @@ def s_summary():
 
 
 def sec_paras(sections, size):
-    """소제목별 글머리 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조"""
+    """소제목별 글머리 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조, '=' 로 시작하면 글머리 없는 요약 문구(굵게)"""
     paras = []
     for sub, items in sections:
         paras.append([(sub, {"bold": True, "color": BLUE, "size": size + 1})])
         for t in items:
-            if t.startswith("!"):
+            if t.startswith("="):
+                paras.append([(t[1:], {"bold": True})])
+            elif t.startswith("!"):
                 paras.append([("▪ " + t[1:].replace("**", ""), {"bold": True, "underline": True})])
             else:
                 paras.append([("▪ ", {"bold": True})] + split_tbd(runs_of(t)))
@@ -227,12 +229,14 @@ def s_direction():
 
     # 왼쪽: 문제점 + 그림(장비군별 개별 구현) + 2027 과제 목표
     frame(s, lx, cw, "문제점과 과제 목표")
-    text(s, lx + pad, COL_Y + Inches(0.6), iw, Inches(1.6), sec_paras([("문제점", [
-        "**장비군별 개별 추진**: CD, Thickness, Inspection 각자 ARC 진행. 화면 조작, 모델 운영, Workflow 작성 __중복__",
-        "**장기적인 Recipe 작성 이력과 노하우 관리 필요**: 이력과 노하우가 개인 경험으로만 남아 인력 이동(TF 파견, 순환) 때마다 __다시 파악__",
-        "**Offline 테스트 단계에 머묾**: 장비군별 ARC 기능은 구현했으나 생산라인 투입 전, __현장 투입으로 나아가기 위한 조치 필요__"])], size),
+    text(s, lx + pad, COL_Y + Inches(0.6), iw, Inches(1.9), sec_paras([("문제점", [
+        "=AI 기반 MI Recipe 업무 개선 필요",
+        "**장비군별 개별 추진으로 인한 불합리**: 화면 조작, 모델 운영, Workflow 작성 __중복__",
+        "**장기적인 Recipe 작성 이력과 노하우 관리 필요**: 이동 때마다 __다시 파악__",
+        "**Offline 테스트 단계에 정체**: 생산라인 투입 전, __현장 투입을 위한 조치 필요__",
+        "**ARC 배포를 위한 필요 기술 구현 필요**: 엔지니어 PC 설치, __공통 기술__"])], size),
         size=size, gap=0.25, spacing=1.05)
-    fy = COL_Y + Inches(2.1)
+    fy = COL_Y + Inches(2.0)
     # 2026 장비군별 개별 구현: 같은 단계를 장비군마다 다른 기술로 풀었고 지식 DB는 Inspection뿐 (2026-12-08, 같은 칸 3개 반복 대신)
     text(s, lx + pad, fy, iw, Inches(0.2), [[("2026 장비군별 개별 구현: 같은 단계, 다른 방식", {"bold": True, "color": BLUE})]], size=9)
     lw, sg = Inches(0.85), Inches(0.08)
@@ -256,16 +260,19 @@ def s_direction():
     text(s, lx + pad, fy + Inches(1.3), iw, Inches(0.2),
          [[("같은 단계를 장비군마다 따로 구현, 셋업 지식 DB는 Inspection뿐", {"color": B.ORANGE, "bold": True})]], size=9)
     text(s, lx + pad, COL_Y + Inches(3.7), iw, Inches(0.8), sec_paras([("2027 과제 목표", [
-        "!1차 장비군 ARC 단계적 현장 투입, 공통 플랫폼 기반 Recipe Setup 지식 자산화"])], size),
+        "!ARC 현장 투입과 공통 플랫폼으로 MI Recipe 업무 개선",
+        "1차 장비군(CD, THK, INS) ARC 단계적 현장 투입",
+        "공통 플랫폼 기반 Recipe Setup 지식 자산화"])], size),
         size=size, gap=0.25, spacing=1.05)
 
-    # 오른쪽: 추진 전략 + 그림(전략 2 흐름) + 기대효과
+    # 오른쪽: 추진 전략 + 그림(공통 플랫폼 흐름) + 기대효과
+    fy = COL_Y + Inches(2.1)
     frame(s, rx, cw, "추진 전략 / 기대효과", strong=True)
     text(s, rx + pad, COL_Y + Inches(0.6), iw, Inches(1.6), sec_paras([("추진 전략", [
-        "**전략 1 CD, THK, INS 장비군별 ARC 단계적 현장 투입** (__엔지니어 모니터링__ 필요)",
-        "**전략 2 공통 플랫폼을 통한 Recipe Setup 지식 자산화**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"])], size),
+        "**CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화**: 단위 작업부터 단계적 현장 투입 (__엔지니어 모니터링__ 필요)",
+        "**ARC TF 운영을 통한 공통 플랫폼 구축**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"])], size),
         size=size, gap=0.25, spacing=1.05)
-    text(s, rx + pad, fy, iw, Inches(0.2), [[("전략 2 흐름", {"bold": True, "color": BLUE})]], size=9)
+    text(s, rx + pad, fy, iw, Inches(0.2), [[("공통 플랫폼 흐름", {"bold": True, "color": BLUE})]], size=9)
     steps = [(["작업 녹화", "평소 작업 그대로"], B.MIST, INK),
              (["절차, 노하우 추출", "라벨링, 승인"], B.MIST, INK),
              (["Workflow DB", "지식 자산"], INK, WHITE),
@@ -280,7 +287,7 @@ def s_direction():
         if i:
             B.arrow(s, x - ag + Inches(0.02), ny + nh / 2, x - Inches(0.02), ny + nh / 2, color=SUB)
     text(s, rx + pad, fy + Inches(1.24), iw, Inches(0.2),
-         [[("전략 1의 장비군별 노하우가 Workflow DB로 모여 다음 장비군에 재사용", {"color": B.ORANGE, "bold": True})]], size=9)
+         [[("장비군별 노하우가 Workflow DB로 모여 다음 장비군에 재사용", {"color": B.ORANGE, "bold": True})]], size=9)
     text(s, rx + pad, COL_Y + Inches(3.7), iw, Inches(0.8), sec_paras([("기대효과", [
         "**정량**: 장비군별 목표 3건 달성, 단위 작업 무수정 완료 90% 이상",
         "**정성**: 노하우의 __회사 자산화__, 2028 보조와 2029 자율 단계의 기반"])], size),
@@ -291,10 +298,10 @@ def s_kpi():
     s = slide("2027 KPI 목표와 중점 추진 과제",
               "2개 전략, 2개 과제, **7개 KPI**로 2027-06, 2027-12 두 차례 점검")
     rows = [("전략", "중점 추진 과제", "KPI (정량)", "2027 목표", "추진 기간"),
-            ("장비군별 ARC 단계적 현장 투입", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 26대 CD-SEM 대응", "2027-01 ~ 06"),
+            ("CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 26대 CD-SEM 대응", "2027-01 ~ 06"),
             ("", "", "Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)", "90% 이상", "2027-01 ~ 06"),
             ("", "", "Inspection (BF) ARC 적용", "ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", "2027-01 ~ 06"),
-            ("공통 플랫폼을 통한 지식 자산화", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
+            ("ARC TF 운영을 통한 공통 플랫폼 구축", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
             ("", "", "단위 작업 Agent 수행 성공 (엔지니어 수정 없이 완료)", "90% 이상 (간단한 작업, 유형별 20회 이상 시행)", "2027-07 ~ 12"),
             ("", "", "공통 플랫폼 베타 운영", "1차 장비군 엔지니어 PC 운영", "2027-01 ~ 06"),
             ("", "", "2차 장비군 합류 (장비별 코드 없이)", "<확인: N>개 장비군", "2027-07 ~ 12")]
