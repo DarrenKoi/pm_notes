@@ -163,8 +163,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>9</td>
 <td><a href="#09-kpi-2027">2027 중점 추진 과제와 KPI</a></td>
 <td>임원</td>
-<td>2026 과제 점검, 2027 추진 방향, KPI 목표 8개, 중점 추진 과제 3개(장비군 ARC 현장 적용, Recipe Setup 지식 자산화, 공통 플랫폼과 진척 관리). pptx: <a href="https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/deliverables/arc-tf-kpi.pptx">arc-tf-kpi.pptx</a> (7장, <code>build_kpi_pptx.py</code>)</td>
-<td>초안, 2026-12-07</td>
+<td>2026 과제 점검, KPI 요약, 2027 추진 방향, KPI 목표 7개, 중점 추진 과제 2개(장비군 ARC 단계적 현장 투입, 공통 플랫폼 기반 Recipe Setup 지식 자산화). pptx: <a href="https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/deliverables/arc-tf-kpi.pptx">arc-tf-kpi.pptx</a> (9장, <code>build_kpi_pptx.py</code>)</td>
+<td>초안, 2026-12-08</td>
 </tr>
 <tr>
 <td>-</td>
@@ -562,7 +562,7 @@ python my-task/arc-tf/deliverables/build_kpi_pptx.py      # 2027 KPI deck (arc-t
 </tbody>
 </table></div>
 <h2 id="01-tf-proposal--2026-arc-추진-현황">2026 ARC 추진 현황</h2>
-<p>MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 있습니다. 지금은 단계마다 엔지니어가 개입하는 방식이며, 의뢰부터 Recipe 생성까지 이어지는 ARC Full Pipeline을 만들려면 하이브리드 방식이 필요합니다.</p>
+<p>MI 장비군 가운데 CD, Thickness, Inspection이 각자 ARC를 추진하고 있습니다. 지금은 단계마다 엔지니어가 개입하는 방식이며, ARC 고도화를 위해서는 하이브리드 방식이 필요합니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -588,7 +588,7 @@ python my-task/arc-tf/deliverables/build_kpi_pptx.py      # 2027 KPI deck (arc-t
 <h3 id="01-tf-proposal--lesson-learned">Lesson Learned</h3>
 <ol>
 <li>단일 기술만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)</li>
-<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델을 함께 쓰는 하이브리드 방식이 ARC Full Pipeline의 전제</li>
+<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델의 역할 분담(하이브리드 방식)으로 단계별 자동화 연결</li>
 <li>엔지니어의 노하우인 Recipe 작업 방식을 지식 자산화 (DB)해야 생성형 AI 모델이 활용 가능</li>
 </ol>
 <h2 id="01-tf-proposal--2-arc-업무-전략-poc에서-확인한-것">2. ARC 업무 전략 (PoC에서 확인한 것)</h2>
@@ -3990,7 +3990,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <p><strong>Lesson Learned</strong></p>
 <ol>
 <li>단일 기술만으로 ARC 구현 어려움 (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)</li>
-<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델을 함께 쓰는 하이브리드 방식이 ARC Full Pipeline의 전제</li>
+<li>Rule 기반 자동화, 컴퓨터 비전(CV), ML/DL과 생성형 AI 모델의 역할 분담(하이브리드 방식)으로 단계별 자동화 연결</li>
 <li>엔지니어의 노하우인 Recipe 작업 방식을 지식 자산화 (DB)해야 생성형 AI 모델이 활용 가능</li>
 </ol>
 <h2 id="08-exec-summary--핵심-개발-방향">핵심 개발 방향</h2>
@@ -4115,7 +4115,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="09-kpi-2027"><p class="file"><span class="num">10</span>09-kpi-2027.md</p><h1>2027 ARC 중점 추진 과제와 KPI</h1>
 <blockquote>
-<p>2026년에는 장비군별 ARC가 각자 진행되어 목표가 그대로 달성되지 못했습니다. 2027년은 장비군별 성과를 이어가면서 Recipe Setup 지식 자산화를 함께 추진하도록 KPI를 다시 정합니다.</p>
+<p>2026년에는 장비군별 ARC가 각자 진행되어 목표가 그대로 달성되지 못했습니다. 2027년은 장비군별 성과를 이어가면서 공통 플랫폼 기반 Recipe Setup 지식 자산화를 함께 추진하고, 과제를 2개로 줄여 KPI를 다시 정합니다. 진척 점검과 진척률 관리는 과제가 아니라 KPI 보조 지표로 관리합니다.</p>
 </blockquote>
 <p>pptx 최종본: <code>deliverables/arc-tf-kpi.pptx</code> (<code>deliverables/build_kpi_pptx.py</code>로 생성, 장표 내용은 스크립트에 직접 적혀 있어 이 문서를 고치면 손으로 맞춰야 함)</p>
 <h2 id="09-kpi-2027--1-2026-과제-점검">1. 2026 과제 점검</h2>
@@ -4133,7 +4133,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td>1. 기반기술 Solution Agentic AI 환경 구축</td>
 <td>협업 조직 의뢰, Solution 제공, 결과 회신 자동화</td>
 <td>Thickness 의뢰부터 Recipe 생성까지 ARC Pipeline, Inspection 의뢰서 DB화. 장비군 공통 환경은 미구축</td>
-<td>과제 3 공통 플랫폼</td>
+<td>과제 2 (공통 플랫폼 기반)</td>
 </tr>
 <tr>
 <td>2. AI Agent MI 장비 ARC 개발</td>
@@ -4151,7 +4151,54 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td>4. MI ARC 진척 점검과 진척률 관리</td>
 <td>주요 BP사 TRA(Tech Roadmap Alignment, 자사와 BP사 간 기술 로드맵 조율)로 자동화 적용, 진척률 관리</td>
 <td>BP사 합류는 장비군별 선택으로 정리 (합류 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현</td>
-<td>과제 3 (공통 플랫폼 사내 개발, 기준선 측정 기반 진척 관리)</td>
+<td>과제 아님. 기준선 측정과 진척률은 KPI 보조 지표로 관리</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="09-kpi-2027--1-1-2027-kpi-요약">1-1. 2027 KPI 요약</h2>
+<p>중점 추진 과제(1-2)보다 상위에서 관리하는 KPI 요약표입니다. 2026 목표가 미달이었으므로 범위를 좁혀 보수적으로 정합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>KPI</th>
+<th>비중</th>
+<th>2027 목표</th>
+<th>목표 설정 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⟨확인: 구분⟩</td>
+<td>계측/분석 장비 Setup 자동화 Agent: ARC Agentic AI (AI/DT)</td>
+<td>15%</td>
+<td><strong>CD-SEM, Thickness, Inspection 3개 장비군 ARC 생산라인 적용 @6월 (80점)</strong><br>▪ CD-SEM: Align Fail 자동 대응 Agent 모니터링 하 시범 투입 ⟨확인: N⟩대<br>▪ Thickness: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)<br>▪ Inspection: Optical Inspection 장비군 전체 ARC 적용<br>▪ 적용 기준: 엔지니어 모니터링 하 투입, Recipe 저장은 엔지니어 승인<br>▪ 보조 지표: ARC 과제 진척률 35% @12월 (마일스톤 완료 기준)</td>
+<td><strong>2026 목표 미달</strong><br>▪ MI 장비 ARC 적용 15% 이상 목표 대비 장비군별 개별 진행, Offline 테스트 단계에 머묾<br><strong>범위 축소</strong><br>▪ 2026 우선 적용 장비(THK, DarkField)를 Inspection 장비군으로 넓히고 CD-SEM을 더한 3개 장비군, 2026 진행 기반이 있는 범위<br><strong>보수적 투입</strong><br>▪ 생산라인 Recipe이므로 제한 투입 후 검증된 범위만 확대<br>▪ 공통 플랫폼 기반 지식 자산화로 2028 이후 확장 기반 (진척률 2029 100%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>진척률은 과제별 마일스톤 완료분의 누적 비중을 두 과제 평균한 값입니다. 2027-12의 35%는 과제 1 30% (검증된 범위만 장비, 유형 확대)와 과제 2 40% (Workflow 10건 이상 DB 등록, 간단한 단위 작업 무수정 완료 90%, 2차 장비군 합류)의 평균입니다 (3-1 참고).</p>
+<p>참고 2026: 목표 "Metrology &amp; Inspection 장비 ARC 적용 15% 이상 @12월 (80점)", 근거 "주요 MI 장비 27종 대상 중 ARC를 통해 THK, DarkField 장비 우선 적용"</p>
+<h2 id="09-kpi-2027--1-2-2027-중점-추진-과제">1-2. 2027 중점 추진 과제</h2>
+<p>2026 과제 점검과 짝을 이루는 표입니다. 과제 2는 지식 자산화와 공통 플랫폼을 합친 것입니다. 진척 점검과 진척률 관리는 과제를 위한 과제가 되므로 넣지 않고 KPI 보조 지표로 관리합니다. 선정 배경과 추진 방향에는 2026 과제의 문구(신규 Device, Scheme 변경 시 Manual 대응, 의뢰부터 Recipe 수정까지 Manual 진행)를 살려 씁니다. 실제 제출 장표 양식(과제명, 선정 배경 및 추진 방향, 2027 목표)을 따르며, 내용이 길어 장표 글자는 9pt입니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제명</th>
+<th>선정 배경 및 추진 방향</th>
+<th>2027 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 1차 장비군 ARC 단계적 현장 투입 (CD-SEM, Thickness, Inspection)</td>
+<td><strong>선정 배경</strong><br>▪ 신규 Device 투입, Scheme 변경, 공정 변경점 발생 시 계측 Solution Setup을 Manual로 대응. 2026 CD-SEM 계측 Solution Setup 자동화 시범 추진<br>▪ 2026 목표(CD-SEM Setup 자동화 30%) 대비 Offline 테스트 단계, 자동화 비율 기준선 미측정<br>▪ 생산라인에 들어가는 Recipe이므로 오동작 영향이 큼, 현재는 단계마다 엔지니어 개입<br><strong>추진 방향</strong><br>▪ 3단계 투입: ① Shadow 제안 (Agent 제안과 엔지니어 판단 비교) ② 제한 투입 (장비 ⟨확인: N⟩대, Recipe 유형 한정) ③ 검증된 범위만 장비, 유형 확대<br>▪ 엔지니어 모니터링 하 운영, Recipe 저장은 엔지니어 승인</td>
+<td><strong>정량</strong><br>▪ CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입 ⟨확인: N⟩대<br>▪ Thickness 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)<br>▪ Inspection ARC Optical 장비군 전체 적용<br><strong>정성</strong><br>▪ 생산라인 투입 검증 절차 확립, 2028 보조 단계 기반</td>
+</tr>
+<tr>
+<td>2. 공통 플랫폼 기반 Recipe Setup 지식 자산화</td>
+<td><strong>선정 배경</strong><br>▪ MI 엔지니어 순환 TF 파견 정책(고년차 위주)으로 Recipe Setup 노하우 유지 어려움. 지식 DB는 Inspection(RAG)에만 있음<br>▪ 검사계측 의뢰부터 Wafer Alignment, ROI 설정, Para 설정, Data 검증, Recipe 수정까지 Manual 진행, 장비군별 개별 자동화로 화면 조작, 모델 운영 중복<br>▪ 2026 Lesson Learned: 작업 방식을 지식 자산화(DB)해야 생성형 AI 모델이 활용 가능, 단일 기술로는 ARC 구현 어려움<br><strong>추진 방향</strong><br>▪ 엔지니어 평소 작업 녹화 → 절차, 노하우, 결정 지점 추출 → 엔지니어 라벨링, 승인 → Workflow DB 등록, 단계별 자동화로 반복 업무 고도화<br>▪ 공통 플랫폼 사내 개발: Rule 기반 자동화, CV, ML/DL과 생성형 AI의 역할 분담(하이브리드 실행 엔진), 장비별 코드 없이 장비군 합류<br>▪ 단위 작업은 2027 간단한 작업(Recipe Copy, Parameter 추가, 삭제)부터 시작, 2028 복잡한 작업(Recipe 이미지 재등록 등)으로 점차 고도화</td>
+<td><strong>정량</strong><br>▪ 셋업 Workflow 지식 DB 등록 1차 장비군 10건 이상<br>▪ 단위 작업 엔지니어 수정 없이 완료 90% 이상 (유형별 20회 이상 시행) (Recipe Copy, Parameter 추가, 삭제 등), 실패 시 저장 전 중단<br>▪ 공통 플랫폼 베타 1차 장비군 엔지니어 PC 운영, 2차 장비군 ⟨확인: N⟩개 합류<br><strong>정성</strong><br>▪ 노하우의 회사 자산화, 저년차 엔지니어 Setup 품질 보완, 장비군 중복 개발 제거</td>
 </tr>
 </tbody>
 </table></div>
@@ -4166,10 +4213,10 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <tbody>
 <tr>
 <td><strong>장비군별 개별 추진</strong>: CD, Thickness, Inspection 각자 ARC 진행. 화면 조작, 모델 운영, Workflow 작성 중복</td>
-<td><strong>전략 1 장비군별 성과 확보</strong>: 진행 중인 CD, Thickness, Inspection ARC를 엔지니어 모니터링 하에 단계적 현장 투입</td>
+<td><strong>전략 1 CD, THK, INS 장비군별 ARC 단계적 현장 투입</strong> (엔지니어 모니터링 필요)</td>
 </tr>
 <tr>
-<td><strong>노하우 개인 보유</strong>: TF 파견은 주로 고년차, 본대는 저년차 위주로 남아 Setup 품질 유지 어려움. AI Agent가 활용할 지식 부재</td>
+<td><strong>노하우 유지 어려움</strong>: MI 엔지니어 순환 TF 파견 정책으로 Recipe Setup 품질 유지 어려움 (고년차 위주 파견)</td>
 <td><strong>전략 2 공통 플랫폼을 통한 Recipe Setup 지식 자산화</strong>: 엔지니어 작업에서 절차, 노하우를 추출해 Workflow DB로 축적, 생성형 AI와 Rule, CV, ML/DL을 결합한 하이브리드 실행 엔진으로 수행</td>
 </tr>
 <tr>
@@ -4177,13 +4224,13 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td></td>
 </tr>
 <tr>
-<td><strong>2027 과제 목표</strong>: 1차 장비군 ARC 단계적 현장 투입, Recipe Setup 지식 자산화, 공통 플랫폼 베타</td>
-<td><strong>기대효과</strong>: 정량 (장비군별 목표 3건, 단위 작업 Agent 수행 성공 비율 ⟨X⟩%), 정성 (노하우의 회사 자산화, 2028 보조와 2029 자율 단계의 기반)</td>
+<td><strong>2027 과제 목표</strong>: 1차 장비군 ARC 단계적 현장 투입, 공통 플랫폼 기반 Recipe Setup 지식 자산화</td>
+<td><strong>기대효과</strong>: 정량 (장비군별 목표 3건, 단위 작업 엔지니어 수정 없이 완료 90% 이상 (유형별 20회 이상 시행)), 정성 (노하우의 회사 자산화, 2028 보조와 2029 자율 단계의 기반)</td>
 </tr>
 </tbody>
 </table></div>
-<p>전략 2 흐름 (장표 아래 그림): 엔지니어 작업 녹화 → 절차, 노하우 추출 (엔지니어 라벨링, 승인) → Workflow DB (지식 자산) → 하이브리드 실행 엔진 (생성형 AI + Rule, CV, ML/DL) → Recipe 생성, 수정 (저장은 엔지니어 승인)</p>
-<p>전략은 2개로 둡니다. 과제 2(지식 자산화)와 과제 3(공통 플랫폼)은 "공통 플랫폼을 통한 Recipe Setup 지식 자산화"라는 하나의 전략 아래 있습니다 (2026-12-07).</p>
+<p>장표 그림 (컬럼 안, 9pt): 왼쪽은 "2026 장비군별 개별 구현: 같은 단계, 다른 방식" 표 (화면 조작은 CD-SEM 소형 VLM, Thickness와 Inspection Rule(PyAutoGUI). 자동화 범위는 CD-SEM Align Fail 대응, Thickness 의뢰 ~ Recipe 생성, Inspection DRB Tuning (1 Tech). 셋업 지식 DB는 Inspection RAG DB뿐). 오른쪽은 전략 2 흐름: 엔지니어 작업 녹화 → 절차, 노하우 추출 (엔지니어 라벨링, 승인) → Workflow DB (지식 자산) → 하이브리드 실행 엔진 (생성형 AI + Rule, CV, ML/DL) → Recipe 생성, 수정 (저장은 엔지니어 승인)</p>
+<p>전략은 2개로 둡니다. 지식 자산화와 공통 플랫폼은 목적과 수단 관계라 과제 2 하나로 합쳤습니다 (2026-12-08). 전략과 과제는 1:1입니다.</p>
 <h2 id="09-kpi-2027--3-2027-kpi-목표와-중점-추진-과제">3. 2027 KPI 목표와 중점 추진 과제</h2>
 <div class="tbl"><table>
 <thead>
@@ -4197,7 +4244,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </thead>
 <tbody>
 <tr>
-<td>장비군별 성과 확보</td>
+<td>장비군별 ARC 단계적 현장 투입</td>
 <td>1. 1차 장비군 ARC 단계적 현장 투입</td>
 <td>CD-SEM Align Fail 자동 대응 Agent 모니터링 하 시범 투입</td>
 <td>⟨확인: 대상 장비 수⟩대</td>
@@ -4219,21 +4266,21 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </tr>
 <tr>
 <td>공통 플랫폼을 통한 지식 자산화</td>
-<td>2. Recipe Setup 지식 자산화</td>
+<td>2. 공통 플랫폼 기반 Recipe Setup 지식 자산화</td>
 <td>셋업 Workflow 지식 DB 등록</td>
-<td>1차 장비군 ⟨확인: N⟩건</td>
+<td>1차 장비군 10건 이상</td>
 <td>2027-01 ~ 12</td>
 </tr>
 <tr>
 <td></td>
 <td></td>
-<td>단위 작업 Agent 수행 성공 비율</td>
-<td>⟨X⟩%</td>
+<td>단위 작업 Agent 수행 성공 (엔지니어 수정 없이 완료)</td>
+<td>유형별 20회 이상 시행, 90% 이상. 2027은 간단한 단위 작업 (Recipe Copy, Parameter 추가, 삭제 등), 2028부터 복잡한 단위 작업 (Recipe 이미지 재등록 등)으로 고도화. 실패 시 저장 전 중단</td>
 <td>2027-07 ~ 12</td>
 </tr>
 <tr>
 <td></td>
-<td>3. ARC 공통 플랫폼 구축과 진척 관리</td>
+<td></td>
 <td>공통 플랫폼 베타 운영</td>
 <td>1차 장비군 엔지니어 PC 운영</td>
 <td>2027-01 ~ 06</td>
@@ -4245,17 +4292,10 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td>⟨확인: N⟩개 장비군</td>
 <td>2027-07 ~ 12</td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td>자동화 비율 기준선 측정과 목표 확정</td>
-<td>기준선 1차 2027-02, 2차 2027-08. 2028~2029 목표 2027-07 확정</td>
-<td>2027-01 ~ 08</td>
-</tr>
 </tbody>
 </table></div>
 <h2 id="09-kpi-2027--3-1-추진-지표-과제-진척률-20272029">3-1. 추진 지표: 과제 진척률 (2027~2029)</h2>
-<p>진척률은 과제별 마일스톤의 누적 비중입니다 (2029 = 100%). 종합 진척률은 세 과제의 평균이며, 비중은 계획(안)으로 2027-07 기준선 확정 때 2028~2029 마일스톤 수치와 함께 조정합니다.</p>
+<p>진척률은 과제별 마일스톤의 누적 비중입니다 (2029 = 100%). 종합 진척률은 두 과제의 평균이며, 자동화 비율 기준선은 2027-02, 08에 측정하고, 비중은 계획(안)으로 2027-07 기준선 확정 때 2028~2029 마일스톤 수치와 함께 조정합니다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -4275,24 +4315,17 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td>100%: 자율 (1차 장비군 ARC 적용 비율 90% 이상)</td>
 </tr>
 <tr>
-<td>2. Recipe Setup 지식 자산화</td>
-<td>20%: 1차 장비군 작업 녹화, Workflow 초안</td>
-<td>40%: Workflow ⟨N⟩건 DB 등록, 단위 작업 성공 ⟨X⟩%</td>
-<td>70%: 2차 장비군 지식화, 지식 DB로 보조 수행</td>
-<td>100%: 지식 DB 기반 자율 셋업</td>
+<td>2. 공통 플랫폼 기반 Recipe Setup 지식 자산화</td>
+<td>20%: 작업 녹화, Workflow 초안, 공통 플랫폼 베타</td>
+<td>40%: Workflow 10건 이상 DB 등록, 간단한 단위 작업 무수정 완료 90%, 2차 장비군 합류</td>
+<td>70%: 2차 장비군 지식화, 복잡한 단위 작업 (Recipe 이미지 재등록 등)으로 고도화, 보조 기능 정식 운영</td>
+<td>100%: 지식 DB 기반 자율 셋업, 공정 장비 확장 검토</td>
 </tr>
 <tr>
-<td>3. ARC 공통 플랫폼과 진척 관리</td>
-<td>30%: 공통 플랫폼 베타, 1차 기준선 측정</td>
-<td>50%: 2차 장비군 합류, 2028~2029 목표 확정</td>
-<td>80%: 보조 기능 (반복 입력 대행, 막힘 감지) 정식 운영</td>
-<td>100%: 자율 운영, 공정 장비 확장 검토</td>
-</tr>
-<tr>
-<td><strong>종합 진척률 (세 과제 평균)</strong></td>
-<td><strong>22%</strong></td>
-<td><strong>40%</strong></td>
-<td><strong>70%</strong></td>
+<td><strong>종합 진척률 (두 과제 평균)</strong></td>
+<td><strong>18%</strong></td>
+<td><strong>35%</strong></td>
+<td><strong>65%</strong></td>
 <td><strong>100%</strong></td>
 </tr>
 </tbody>
@@ -4308,7 +4341,7 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </thead>
 <tbody>
 <tr>
-<td><strong>선정 배경</strong>: CD, Thickness, Inspection 모두 ARC 기능을 갖췄으나 Offline 테스트, 일부 Tech 대상에 머묾. 실제 생산라인 투입이라 Recipe 오류가 측정 결과에 직접 영향, 조심스러운 투입 필요</td>
+<td><strong>선정 배경</strong>: 신규 Device 투입, Scheme 변경, 공정 변경점마다 계측 Solution Setup을 Manual로 대응. CD, Thickness, Inspection 모두 ARC 기능을 갖췄으나 Offline 테스트, 일부 Tech 대상에 머묾. 실제 생산라인 투입이라 Recipe 오류가 측정 결과에 직접 영향, 조심스러운 투입 필요</td>
 <td><strong>추진 방향 (3단계 투입)</strong>: ① Shadow 제안 (Agent는 제안만, 실행은 엔지니어) → ② 제한 투입 (엔지니어 모니터링 하에 장비 ⟨확인: N⟩대, 대상 Recipe 유형 한정) → ③ 단계적 확대 (검증된 범위만 장비, Recipe 유형 확대). 엔지니어 승인과 즉시 중단은 모든 단계에 유지</td>
 </tr>
 <tr>
@@ -4325,7 +4358,8 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </tr>
 </tbody>
 </table></div>
-<h2 id="09-kpi-2027--5-과제-2-recipe-setup-지식-자산화">5. 과제 2: Recipe Setup 지식 자산화</h2>
+<h2 id="09-kpi-2027--5-과제-2-공통-플랫폼-기반-recipe-setup-지식-자산화">5. 과제 2: 공통 플랫폼 기반 Recipe Setup 지식 자산화</h2>
+<p>지식 자산화(목적)와 공통 플랫폼(수단)을 한 과제로 합칩니다 (2026-12-08).</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -4335,47 +4369,20 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 </thead>
 <tbody>
 <tr>
-<td><strong>선정 배경</strong>: MI 팀의 TF 파견 대상이 주로 고년차, 본대는 저년차 위주로 남아 Recipe Setup 품질 유지 어려움 ⟨확인: 최근 1년 TF 파견 인원과 연차⟩. 지식 자산화가 선행되어야 AI Agent가 Recipe 생성 가능 (2026 Lesson Learned). 현재 지식 DB는 Inspection(RAG)에만 있음</td>
-<td><strong>추진 방향</strong>: 엔지니어 작업 녹화 → 절차, 노하우, 결정 지점 추출 → 엔지니어 라벨링과 승인 → Workflow DB 등록. 녹화는 평소 작업 그대로, Workflow 초안은 AI가 작성</td>
+<td><strong>선정 배경</strong>: MI 엔지니어 순환 TF 파견 정책(고년차 위주)으로 Recipe Setup 노하우 유지 어려움. 장비군마다 화면 조작, 모델 운영, Workflow 작성을 개별로 풀어 중복. 지식 자산화가 선행되어야 AI Agent가 Recipe 생성 가능, 단일 기술로는 구현 어려움 (2026 Lesson Learned)</td>
+<td><strong>추진 방향</strong>: 엔지니어 작업 녹화 → 절차, 노하우 추출 → 엔지니어 라벨링, 승인 → Workflow DB 등록. 생성형 AI(판단)와 Rule, CV, ML/DL(정밀 좌표, 검증)을 결합한 하이브리드 실행 엔진, 엔지니어 PC 설치형, 엔지니어 승인과 즉시 중단. 단위 작업은 2027 간단한 작업(Recipe Copy, Parameter 추가, 삭제)부터 시작, 2028 복잡한 작업(Recipe 이미지 재등록 등)으로 점차 고도화</td>
 </tr>
 <tr>
-<td><strong>과제 목표 (정량)</strong>: 1차 장비군 셋업 Workflow ⟨확인: N⟩건 지식 DB 등록, 단위 작업 Agent 수행 성공 비율 ⟨X⟩%</td>
-<td><strong>기대효과 (정량)</strong>: 2027은 투입 단계 (라벨링, 검토에 엔지니어 시간 사용). 시간 효과는 2028 보조 단계부터 측정</td>
+<td><strong>과제 목표 (정량)</strong>: 1차 장비군 셋업 Workflow 10건 이상 지식 DB 등록, 단위 작업 엔지니어 수정 없이 완료 90% 이상 (유형별 20회 이상 시행). 2027-06 공통 플랫폼 베타 (1차 장비군 엔지니어 PC), 2027-12 2차 장비군 ⟨확인: N⟩개 합류</td>
+<td><strong>기대효과 (정량)</strong>: 새 장비군 적용 시 장비별 코드 개발 0건. 시간 효과는 2028 보조 단계부터 측정</td>
 </tr>
 <tr>
-<td><strong>과제 목표 (정성)</strong>: CD, Thickness, Inspection 셋업 절차를 회사 지식 자산으로 확보</td>
-<td><strong>기대효과 (정성)</strong>: 저년차도 고년차의 셋업 노하우 활용, 담당자가 바뀌어도 품질 유지. 2028 보조와 2029 자율 단계의 전제</td>
-</tr>
-<tr>
-<td></td>
-<td><strong>추진 기간</strong>: 녹화 2027-01 ~ 06, 지식화 2027-07 ~ 12 (2027-12 목표 달성 확인)</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="09-kpi-2027--6-과제-3-arc-공통-플랫폼-구축과-진척-관리">6. 과제 3: ARC 공통 플랫폼 구축과 진척 관리</h2>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>문제점과 과제 목표</th>
-<th>추진 전략 / 기대효과</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>선정 배경</strong>: 장비군마다 화면 조작, 모델 운영, Workflow 작성을 개별로 풀어 중복. 생성형 AI 단독으로는 정밀 좌표, 결과 판단 한계. BP사 합류는 장비군별 선택이고 합류 시 개발 속도 저하, 공통 플랫폼은 사내 개발 필요. 자동화 비율 기준선이 없어 진척률 관리 불가</td>
-<td><strong>추진 방향</strong>: 생성형 AI(판단)와 Rule, CV, ML/DL(정밀 좌표, 검증)을 결합한 하이브리드 실행 엔진. Computer-use(VLM, PyAutoGUI, Win32) 공통화. 엔지니어 PC 설치형, 엔지니어 승인과 즉시 중단</td>
-</tr>
-<tr>
-<td><strong>과제 목표 (정량)</strong>: 2027-06 베타 1차 장비군 엔지니어 PC 운영, 2027-12 2차 장비군 ⟨확인: N⟩개 합류, 기준선 측정 (1차 2027-02, 2차 2027-08)</td>
-<td><strong>기대효과 (정량)</strong>: 새 장비군 적용 시 장비별 코드 개발 0건. 플랫폼 실행 로그로 자동화 비율 월간 자동 집계</td>
-</tr>
-<tr>
-<td><strong>과제 목표 (정성)</strong>: 장비군 공통 ARC 개발 환경과 진척 관리 기준 확보</td>
-<td><strong>기대효과 (정성)</strong>: 장비군 중복 개발 제거, 2차 장비군 빠른 적용, 공정 장비 확장 검증 기반</td>
+<td><strong>과제 목표 (정성)</strong>: 셋업 절차를 회사 지식 자산으로 확보, 장비군 공통 ARC 개발 환경</td>
+<td><strong>기대효과 (정성)</strong>: 저년차도 고년차의 셋업 노하우 활용, 장비군 중복 개발 제거</td>
 </tr>
 <tr>
 <td></td>
-<td><strong>추진 기간</strong>: 설계와 베타 2027-01 ~ 06, 2차 합류 2027-07 ~ 12. 2028~2029 목표 수치 2027-07 확정</td>
+<td><strong>추진 기간</strong>: 녹화와 베타 2027-01 ~ 06, 지식화와 2차 합류 2027-07 ~ 12</td>
 </tr>
 </tbody>
 </table></div><p class="back"><a href="#top">목차로</a></p></section>
@@ -5500,6 +5507,30 @@ ARC TF Champion으로서, LLM이 제안한 조작이 승인된 범위 밖이면 
 <td>2026-12-08</td>
 <td>2027 상반기 CD-SEM 목표를 "Align Fail 자동 대응 Agent 현장 배치"에서 "모니터링 하 시범 투입"으로 바꾼다 (01, 08, CONTEXT, rev2, team, exec). rev1은 그대로 둔다</td>
 <td>KPI 장표 과제 1의 단계적 현장 투입과 맞춤 (사용자 지시)</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>2027 KPI 요약표(비중 15%)의 목표를 "CD-SEM, Thickness, Inspection 3개 장비군 ARC 생산라인 적용 @6월 (80점)"으로 둔다 (안, 처음 27종 중 3종 @12월에서 사용자 지시로 변경). 적용은 엔지니어 모니터링 하 투입과 승인 저장 기준, 보조 지표는 과제 진척률 40%</td>
+<td>2026 목표(MI 장비 ARC 적용 15% 이상)가 미달이라 범위를 좁혀 보수적으로 설정 (사용자 지시)</td>
+<td>제안</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>KPI 과제 2(Recipe Setup 지식 자산화)와 과제 3(ARC 공통 플랫폼)을 "공통 플랫폼 기반 Recipe Setup 지식 자산화" 하나로 합치고, 과제 3은 2026 과제 4 "MI ARC 진척 점검과 진척률 관리"를 유지한다. 선정 배경에는 2026 과제 문구(신규 Device, Scheme 변경 시 Manual 대응 등)를 살려 쓴다. KPI 8개와 진척률 수치는 그대로</td>
+<td>지식 자산화와 공통 플랫폼은 목적과 수단 관계, 유지할 2026 과제와 문구는 써도 됨 (사용자 지시)</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>과제 3 "MI ARC 진척 점검과 진척률 관리"를 뺀다. 중점 추진 과제는 2개(장비군 ARC 단계적 현장 투입, 공통 플랫폼 기반 Recipe Setup 지식 자산화), KPI는 7개. 기준선 측정과 진척률은 KPI 보조 지표로 관리하고 2027-12 보조 지표는 35% (두 과제 평균)</td>
+<td>진척 관리를 과제로 두면 과제를 위한 과제 관리가 됨 (사용자 지시)</td>
+<td>확정</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>과제 2 정량 목표를 "셋업 Workflow 지식 DB 등록 10건 이상", "단위 작업 엔지니어 수정 없이 완료 90% 이상 (유형별 20회 이상 시행) (엔지니어 수정 없이 완료, 실패하면 처음부터 다시 셈, Recipe Copy, Parameter 추가, 삭제 등 간단한 작업부터)"로 정한다. KPI 장표와 09 문서에 반영, 01, 08, rev2 등의 ⟨X⟩ 자리는 아직 그대로</td>
+<td>사용자 제안</td>
 <td>확정</td>
 </tr>
 </tbody>
