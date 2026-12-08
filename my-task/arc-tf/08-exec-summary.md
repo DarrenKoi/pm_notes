@@ -49,7 +49,7 @@ Computer Use 기반 RAG Workflow 순환 플랫폼입니다.
 | 구분 | 구성 | 2027 목표 |
 |---|---|---|
 | 공통 플랫폼 개발 | 3명: 백엔드 2, 프론트엔드 1. 기반기술전략 AX 파트 | 플랫폼 설계, 베타 배포 (6월) |
-| R&D DMI 장비군 담당: CD-SEM (1차) | 2명 | 9월: Align Fail 자동 대응 Agent 투입 (R3 26대) |
+| R&D DMI 장비군 담당: CD-SEM (1차) | 2명 | 9월: Align Fail 자동 대응 Agent 투입 (R3 CD-SEM 전체, 현 26대) |
 | R&D DMI 장비군 담당: Thickness (1차) | 2명 | 9월: Film 10 layer 이하 의뢰건 90% 이상 자동화 |
 | R&D DMI 장비군 담당: Inspection (1차) | 2명 | 9월: BF ARC 파이프라인 구축과 Recipe 최적화에 ARC 적용 |
 | R&D DMI 장비군 담당: 다른 MI 장비군 (2차) | 장비군마다 2명 | 인터뷰, Workflow 조사 후 7월 본격 참여 |

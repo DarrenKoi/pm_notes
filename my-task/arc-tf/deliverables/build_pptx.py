@@ -422,7 +422,7 @@ def s_team():  # TF 구성 (조직도)
                   ("백엔드\n(2명)", ["서버 개발/운영", "LLMOps", "녹화 DB 추출", "지식 자산화"]),
                   ("프론트엔드\n(1명)", ["설치형 에이전트", "대화형 서비스 구현", "Workflow 모니터링", "승인 화면"])]),
               ("R&D DMI 장비군 담당: 장비군마다 2명", 0.64, [
-                  ("CD-SEM\n(1차, 2명)", goal("Align Fail 자동 대응 Agent 투입\n(R3 26대)")),
+                  ("CD-SEM\n(1차, 2명)", goal("Align Fail 자동 대응 Agent 투입\nR3 CD-SEM 전체\n(현 26대)")),
                   ("Thickness\n(1차, 2명)", goal("Film 10 layer 이하 의뢰건 90% 이상 자동화")),
                   ("Inspection\n(1차, 2명)", goal("BF ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용")),
                   ("다른 MI 장비군\n(2차, 각 2명)", ["상반기 인터뷰, Workflow 조사", "6월 베타 확인 후 7월 본격 참여"])])]
@@ -800,12 +800,21 @@ def s_equip(backup=False):  # 연도별 대상 장비 (01 4장). backup=True 는
                   "1차 장비군은 2029 ARC 적용 90% 이상 목표, 2차 장비군은 **2027 하반기 합류 후 목표 확정**")
         rows = [("장비군", "2027 상반기 (1차 목표 9월)", "2027 하반기", "2028", "2029"),  # 목표 시점 9월 (2026-12-08). 칸 안에 줄을 더하면 표가 아래 메모를 덮음
                 ("1차: CD-SEM, Thickness, Inspection",
-                 "CD-SEM: Align Fail Agent 투입 (R3 26대)\nThickness: Film 10 layer 이하 의뢰건 90% 이상 자동화\nInspection: BF ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용",
+                 "CD-SEM: Align Fail Agent 투입 (R3 CD-SEM 전체, 현 26대)\nThickness: Film 10 layer 이하 의뢰건 90% 이상 자동화\nInspection: BF ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용",
                  "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상 (목표)"),
                 ("2차: <확인: 장비군명>", "인터뷰, Workflow 조사, 작업 녹화", "7월 Weekly 미팅 합류, Workflow 구현과 자동화 테스트", "합류 후 확정", "합류 후 확정"),
                 ("공정 장비 (확장 검토)", "없음", "2차 합류 결과로 확장 구조 검증 (12월 확인)", "검증 결과를 본 뒤 검토", "검증 결과를 본 뒤 검토")]
-        table(s, rows, M, COL_Y, [Inches(2.4), Inches(4.0), Inches(2.6), Inches(1.6), Emu(W - 2 * M - Inches(10.6))], size=12,
-              row_h=Inches(0.8), bold_col0=True, border=True, col0_color=INK)
+        # 행 높이: 머리줄은 낮게, 1차 행은 여섯 줄(R3 CD-SEM 전체 문구로 CD-SEM 줄이 두 줄)이 들어가게 (2026-12-08).
+        # 같은 높이 0.8 로 두면 1차 행이 늘어나 표가 바깥선과 아래 메모를 넘음
+        widths = [Inches(2.4), Inches(4.0), Inches(2.6), Inches(1.6), Emu(W - 2 * M - Inches(10.6))]
+        hs = [Inches(0.4), Inches(1.3), Inches(0.8), Inches(0.8)]
+        t = table(s, rows, M, COL_Y, widths, size=12, row_h=Inches(0.8), bold_col0=True, col0_color=INK)
+        for r, hh in zip(t.rows, hs):
+            r.height = hh
+            for c in r.cells:
+                c.vertical_anchor = MSO_ANCHOR.MIDDLE
+        o = box(s, M, COL_Y, sum(widths, Inches(0)), sum(hs, Inches(0)), fill=WHITE, line=INK)  # 표 바깥선
+        o.fill.background(); o.line.width = Pt(1.25)
         note_line(s, Inches(5.5), "2차 순서 기준", "월 의뢰 건수, 건당 셋업 시간, 1차 장비군과 접속 경로가 비슷한 정도", size=13)
         note_line(s, Inches(5.9), "2차 명단", "2026-12에 1차와 함께 지정, 목표는 합류 후 기준선 측정(2027-08)으로 확정", size=13)
         note_line(s, Inches(6.3), "2029 목표", "ARC 적용 90% 이상은 지향점, 2028~2029 목표 수치는 기준선 측정 후 __2027-07 확정__", size=13)
@@ -813,7 +822,7 @@ def s_equip(backup=False):  # 연도별 대상 장비 (01 4장). backup=True 는
     s = slide(("별첨: " if backup else "") + "연도별 대상 장비",
               "1차 장비군은 **2029 ARC 적용 90% 이상**, 2차 장비군은 **2027 하반기 합류** 후 목표 확정")
     rows = [("장비군", "2027 상반기", "2027 하반기", "2028", "2029"),
-            ("CD-SEM (1차)", "9월: Align Fail 자동 대응 Agent 투입 (R3 26대)", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
+            ("CD-SEM (1차)", "9월: Align Fail 자동 대응 Agent 투입 (R3 CD-SEM 전체, 현 26대)", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
             ("Thickness (1차)", "9월: Film 10 layer 이하 의뢰건 90% 이상 자동화", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
             ("Inspection (1차)", "9월: BF ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", "셋업 절차 지식 자산화", "보조: 반복 입력 대행", "자율: ARC 적용 90% 이상"),
             ("2차: <장비군명 확인>", "인터뷰, Workflow 조사, 작업 녹화", "7월 Weekly 미팅 합류, Workflow 구현과 자동화 테스트", "<합류 후 확정>", "<합류 후 확정>"),

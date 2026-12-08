@@ -97,7 +97,7 @@ PLAN = [
          "② 공통 ARC 플랫폼 기반 지식 자산화: 작업 녹화 → 절차, 노하우 추출 → Workflow DB, 하이브리드 실행 엔진(생성형 AI + Rule, CV, ML/DL)",
          "단위 작업은 2027 간단한 작업부터, 2028 복잡한 작업으로 고도화"])],
      [("정량", [
-         "CD-SEM: Align Fail 자동 대응 Agent 투입, R3 26대 (9월)",
+         "CD-SEM: Align Fail 자동 대응 Agent 투입, R3 CD-SEM 전체 (현 26대, 9월)",
          "Thickness: Recipe 자동 생성 90% 이상, Film 10 layer 이하 (9월)",
          "Inspection (BF): ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용 (9월)",
          "Workflow DB 10건 이상, 간단한 단위 작업 무수정 완료 90% 이상 (유형별 20회 이상)",
@@ -162,7 +162,7 @@ def s_summary():
         [[("계측/분석 장비 Setup 자동화 Agent", {"bold": True})], [("ARC Agentic AI (AI/DT)", {})]],
         [[("15%", {"bold": True, "color": BLUE})]],
         [[("3개 장비군 ARC 인라인 적용 @9월", {"bold": True})],  # 2026-12-08: @6월 → @9월, 장비군은 CD, THK, INS 로 줄여 씀
-         [("▪ CD: Align Fail 자동 대응 Agent 투입 (R3 26대)", {})],
+         [("▪ CD: Align Fail 자동 대응 Agent 투입 (R3 CD-SEM 전체, 현 26대)", {})],
          [("▪ THK: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
          [("▪ INS: RCP 최적화 작업에 ARC 적용", {})],
          [("▪ 투입 방식: Eng'r 모니터링하에 투입, RCP 작업 성공 여부 판정은 Eng'r → 지식 자산화", {})],
@@ -322,7 +322,7 @@ def s_kpi():
     s = slide("2027 KPI 목표와 중점 추진 과제",
               "2개 전략, 2개 과제, **7개 KPI**로 2027-06, 09, 12 세 차례 점검")
     rows = [("전략", "중점 추진 과제", "KPI (정량)", "2027 목표", "추진 기간"),
-            ("CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 26대 CD-SEM 대응", "2027-01 ~ 09"),
+            ("CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 CD-SEM 전체 (현 26대)", "2027-01 ~ 09"),
             ("", "", "Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)", "90% 이상", "2027-01 ~ 09"),
             ("", "", "Inspection (BF) ARC 적용", "ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", "2027-01 ~ 09"),
             ("ARC TF 운영을 통한 공통 플랫폼 구축", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
@@ -443,7 +443,7 @@ def s_task1():
             "CD, Thickness, Inspection 모두 ARC 기능을 갖췄으나 __Offline 테스트, 일부 Tech 대상__에 머묾",
             "실제 생산라인 투입이라 Recipe 오류가 __측정 결과에 직접 영향__, 조심스러운 투입 필요"]),
         ("과제 목표 (정량)", [
-            "**CD-SEM**: Align Fail 자동 대응 Agent __투입__ (R3 26대)",
+            "**CD-SEM**: Align Fail 자동 대응 Agent __투입__ (R3 CD-SEM 전체, 현 26대)",
             "**Thickness**: Film 10 layer 이하 의뢰 Recipe __90% 이상 자동 생성__ (엔지니어 검토 후 적용)",
             "**Inspection (BF)**: __ARC 파이프라인 구축__ 및 RCP 최적화에 ARC 적용 (엔지니어 승인 후 반영)"]),
         ("과제 목표 (정성)", [
