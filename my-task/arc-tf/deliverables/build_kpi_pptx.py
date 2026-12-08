@@ -60,6 +60,11 @@ def s_cover():
     B.s_cover("2027 ARC 중점 추진 과제와 KPI", "Auto Recipe Creation TF")
 
 
+def s_status():
+    # 제안서의 2026 ARC 추진 현황 장을 그대로 쓰고, 세 컬럼 아래 Computer-use 설명을 더함 (2026-12-08 사용자)
+    B.s_status(cu=True)
+
+
 def s_review():
     s = slide("2026 과제 점검",
               "2026 목표는 장비군별 개별 진행에 머묾, 2027은 **장비군별 KPI**로 재설정")
@@ -416,7 +421,7 @@ def s_task2():
             "녹화와 베타 2027-01 ~ 06, 지식화와 2차 합류 2027-07 ~ 12"])], size=13)
 
 
-B.DECKS["kpi"] = ("arc-tf-kpi.pptx", [s_cover, s_review, s_summary, s_plan, s_direction, s_kpi, s_progress, s_task1, s_task2])
+B.DECKS["kpi"] = ("arc-tf-kpi.pptx", [s_cover, s_status, s_review, s_summary, s_plan, s_direction, s_kpi, s_progress, s_task1, s_task2])
 
 if __name__ == "__main__":
     B.build("kpi")

@@ -281,12 +281,12 @@ def s_effects():  # 효과
          [[("확정 시점  ", {"bold": True, "color": BLUE})] + runs_of("기준선 선발대 2027-02, 2차 2027-08 / 장비군별 점검 기준 2027-01 말 / 지식화 목표는 시범 실측 후 확정 / 2028~2029 목표 수치 2027-07")],
          size=13, color=SUB, spacing=1.0)
 
-def s_status():  # 2026 추진 현황과 Lesson Learned
+def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세 컬럼 아래 Computer-use 설명 띠 (KPI 장표, 2026-12-08)
     s = slide("2026 ARC 추진 현황",
               "장비군별 ARC 진행 중, **ARC 고도화**를 위해 **하이브리드 방식** 필요")
     gap = Inches(0.3)
     cw = (W - 2 * M - 2 * gap) / 3
-    ch = Inches(2.8)
+    ch = Inches(2.45) if cu else Inches(2.8)
     cols = [("CD 추진 현황", [
                 "**Align Fail 자동 대응 Agent** 개발 진행 (Recipe Tuning 연계), 현재 __Offline 테스트 중__",
                 "**소형 VLM**(Vision Language Model) 기반 장비 컨트롤 (Computer-use) 기능 구현"]),
@@ -298,9 +298,21 @@ def s_status():  # 2026 추진 현황과 Lesson Learned
                 "DRB Tuning에 **Rule 기반 Computer-use** 사용",
                 "Recipe Setup AI 활용 __DB 구축 완료__ (RAG, 마이다스)"])]
     for i, (head, items) in enumerate(cols):
-        column(s, M + i * (cw + gap), COL_Y, cw, ch, head, items, BLUE, size=14)
+        column(s, M + i * (cw + gap), COL_Y, cw, ch, head, items, BLUE, size=13 if cu else 14)
     ly = COL_Y + ch + Inches(0.12)
-    box(s, M, ly, W - 2 * M, Inches(1.7), fill=MIST)
+    if cu:  # Computer-use 설명: 정의 + 두 방식 (VLM 기반, Rule 기반)
+        bh = Inches(0.62)
+        box(s, M, ly, W - 2 * M, bh, fill=WHITE, line=LINE)
+        lw = Inches(1.7)
+        box(s, M, ly, lw, bh, fill=INK)
+        text(s, M, ly, lw, bh, [[("Computer-use", {"bold": True, "color": WHITE})]], size=14,
+             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, M + lw + Inches(0.2), ly, W - 2 * M - lw - Inches(0.35), bh, [
+            runs_of("AI가 장비 화면을 보고 **마우스, 키보드, OS 프로세스를 직접 컨트롤** (장비 API 없이 Recipe 작업 가능)"),
+            runs_of("**VLM 기반** (CD): 화면을 보고 판단, __유연함__   |   **Rule 기반** (Thickness, Inspection): 정해진 좌표와 순서, __정밀함__")],
+            size=13, gap=0.12, anchor=MSO_ANCHOR.MIDDLE)
+        ly += bh + Inches(0.12)
+    box(s, M, ly, W - 2 * M, SRC_BOTTOM - ly if cu else Inches(1.7), fill=MIST)
     text(s, M + Inches(0.3), ly + Inches(0.1), W - 2 * M - Inches(0.6), Inches(1.4), [
         [("Lesson Learned", {"bold": True, "color": BLUE})],
         runs_of("1. **단일 기술만으로 ARC 구현 어려움** (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)"),
