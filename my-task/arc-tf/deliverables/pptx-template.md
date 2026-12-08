@@ -288,6 +288,10 @@ def save(path):
                 v = el.get(k)
                 if v and "." in v:
                     el.set(k, str(round(float(v))))
+        # 한국어 PowerPoint 는 '한글 단어 잘림 허용'(latinLnBrk=1)이 기본이라 회사 마스터에 붙이면 단어 중간에서
+        # 줄이 바뀐다. 문단마다 0 을 직접 적어 마스터 값을 물려받지 않게 한다.
+        for p in sl._element.iter(qn("a:p")):
+            p.get_or_add_pPr().set("latinLnBrk", "0")
         assert all(sh.top + sh.height <= BODY_BOTTOM + Emu(1) for sh in sl.shapes), "본문이 footer 자리를 침범함"
     prs.save(path)
     print(f"wrote {path}, {len(prs.slides)} slides")

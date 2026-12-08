@@ -286,7 +286,7 @@ def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세
               "장비군별 ARC 진행 중, **ARC 고도화**를 위해 **하이브리드 방식** 필요")
     gap = Inches(0.3)
     cw = (W - 2 * M - 2 * gap) / 3
-    ch = Inches(2.45) if cu else Inches(2.8)
+    ch = Inches(2.62) if cu else Inches(2.8)  # cu: Inspection 칸 세 항목이 박스 아래로 넘치지 않는 높이 (2026-12-08)
     cols = [("CD 추진 현황", [
                 "**Align Fail 자동 대응 Agent** 개발 진행 (Recipe Tuning 연계), 현재 __Offline 테스트 중__",
                 "**소형 VLM**(Vision Language Model) 기반 장비 컨트롤 (Computer-use) 기능 구현"]),
@@ -299,9 +299,10 @@ def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세
                 "Recipe Setup AI 활용 __DB 구축 완료__ (RAG, 마이다스)"])]
     for i, (head, items) in enumerate(cols):
         column(s, M + i * (cw + gap), COL_Y, cw, ch, head, items, BLUE, size=13 if cu else 14)
-    ly = COL_Y + ch + Inches(0.12)
+    vg = Inches(0.08) if cu else Inches(0.12)  # cu: 세 칸, 설명 띠, Lesson Learned 가 본문 높이에 다 들도록 간격을 줄임
+    ly = COL_Y + ch + vg
     if cu:  # Computer-use 설명: 정의 + 두 방식 (VLM 기반, Rule 기반)
-        bh = Inches(0.62)
+        bh = Inches(0.58)
         box(s, M, ly, W - 2 * M, bh, fill=WHITE, line=LINE)
         lw = Inches(1.7)
         box(s, M, ly, lw, bh, fill=INK)
@@ -311,14 +312,14 @@ def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세
             runs_of("AI가 장비 화면을 보고 **마우스, 키보드, OS 프로세스를 직접 컨트롤** (장비 API 없이 Recipe 작업 가능)"),
             runs_of("**VLM 기반** (CD): 화면을 보고 판단, __유연함__   |   **Rule 기반** (Thickness, Inspection): 정해진 좌표와 순서, __정밀함__")],
             size=13, gap=0.12, anchor=MSO_ANCHOR.MIDDLE)
-        ly += bh + Inches(0.12)
+        ly += bh + vg
     box(s, M, ly, W - 2 * M, SRC_BOTTOM - ly if cu else Inches(1.7), fill=MIST)
-    text(s, M + Inches(0.3), ly + Inches(0.1), W - 2 * M - Inches(0.6), Inches(1.4), [
+    text(s, M + Inches(0.3), ly + Inches(0.06 if cu else 0.1), W - 2 * M - Inches(0.6), Inches(1.4), [
         [("Lesson Learned", {"bold": True, "color": BLUE})],
         runs_of("1. **단일 기술만으로 ARC 구현 어려움** (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)"),
         runs_of("2. Rule 기반 자동화, CV, ML/DL과 생성형 AI의 **역할 분담**(하이브리드 방식)으로 __단계별 자동화 연결__"),
         runs_of("3. 엔지니어의 노하우인 **Recipe 작업 방식을 지식 자산화 (DB)**해야 __생성형 AI 모델이 활용 가능__")],
-        size=15, gap=0.3)
+        size=14 if cu else 15, gap=0.25 if cu else 0.3)
 
 
 def s_assets():  # 업무 전략 1: Agent의 Recipe 작업 방식과 공통 과제
@@ -339,7 +340,7 @@ def s_assets():  # 업무 전략 1: Agent의 Recipe 작업 방식과 공통 과�
     arrow(s, mx + mw + Inches(0.1), y2 + nh / 2, rx - Inches(0.1), y2 + nh / 2, "장비군별 도구", label_w=Inches(2.0))
     gap = Inches(0.6)
     cw = (W - 2 * M - gap) / 2
-    cy, chh = Inches(3.9), Inches(2.75)
+    cy, chh = Inches(3.8), Inches(2.88)  # 오른쪽 다섯 항목이 박스 안에 들도록 위로 0.1 올리고 늘림 (2026-12-08)
     column(s, M, cy, cw, chh, "Agent의 Recipe 작업 방식", [
                "**RAG**: 엔지니어의 Recipe 작업 방식을 모방하도록 __Context를 받을 수 있는 DB 구축__",
                "**Computer Use**: VLM(화면 판단), PyAutoGUI(키보드, 마우스 입력), Win32(창 단위 조작)를 조합해 구현",
@@ -534,7 +535,7 @@ def s_decision():  # 결정 필요 사항
             "필요 자원", [
                 "2027-01 전: 공통 프로젝트를 위한 **HCP 환경 및 자원** (현 H200 2장, 2027 하반기 4장 이상 확보)",
                 "2027-01 전: **RCS 녹화 스토리지 접근** 여부 확인, 영상 적재를 위한 **별도 스토리지 DB** 확보"],
-            h=Inches(3.4), size=16, arrow=False)
+            h=Inches(3.4), size=15, arrow=False)  # 16pt 는 왼쪽 네 항목이 박스 아래 선에 닿음 (2026-12-08)
     if REV2:  # 점검 시점은 승인의 위험을 줄이는 장치, R&D DMI 합의는 조직도 승인의 전제
         note_line(s, Inches(5.65), "단계 점검", "**2027-06, 2027-12**에 성공 기준으로 점검, 미달 시 __보완, 축소, 중단__ 가운데 하나를 월간 보고에서 승인", size=13)
         note_line(s, Inches(6.0), "승인 전 확인", "장비군 담당 **멤버 확정** 및 **개인 과제화 합의** 명시", size=13)
@@ -582,7 +583,7 @@ def s_platform(merged=False):  # 공통 플랫폼 구조. merged=True(exec)는 �
          align=PP_ALIGN.CENTER)
     gap = Inches(0.6)
     cw = (W - 2 * M - gap) / 2
-    cy, chh = Inches(4.25), Inches(2.0)
+    cy, chh = Inches(4.25), Inches(2.15)  # 현업 엔지니어 역할 네 항목이 들어가는 높이, 아래 '플랫폼의 역할' 줄과는 0.1 띄움
     column(s, M, cy, cw, chh, "공통 플랫폼 팀 역할", [
                "녹화 내용을 추출해 **Workflow로 변환** (**지식 자산화**), AI 활용 DB로 저장 (**RAG**)",
                "**Computer Use** 실행 엔진 개발"]
@@ -1069,6 +1070,10 @@ def build(target):
                 v = el.get(k)
                 if v and "." in v:
                     el.set(k, str(round(float(v))))
+        # 한글 단어 잘림 방지: 한국어 PowerPoint 는 '한글 단어 잘림 허용'(latinLnBrk=1)이 기본이라, 회사 마스터에
+        # 붙여 넣으면 마스터 값을 물려받아 단어 중간에서 줄이 바뀐다. 문단마다 0 을 직접 적어 둔다 (2026-12-08)
+        for p in sl._element.iter(qn("a:p")):
+            p.get_or_add_pPr().set("latinLnBrk", "0")
         cover = sl is prs.slides[0]
         for sh in sl.shapes:
             if sh.top <= Inches(1.1):  # 제목과 핵심 메시지는 그대로
