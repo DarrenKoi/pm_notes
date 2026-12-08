@@ -27,7 +27,8 @@ def panel(s, x, y, w, h, head, sections, strong=False, size=13):
                 paras.append([("▪ " + t[1:].replace("**", ""), {"bold": True, "underline": True})])
             else:
                 paras.append([("▪ ", {"bold": True})] + split_tbd(runs_of(t)))
-    text(s, x + Inches(0.25), y + Inches(0.65), w - Inches(0.5), h - Inches(0.8), paras, size=size, gap=0.35, spacing=1.1)
+    # 줄 간격 1.05: 1.1 은 과제 2 오른쪽 칸의 마지막 줄이 박스 아래 선에 닿음 (2026-12-08)
+    text(s, x + Inches(0.25), y + Inches(0.65), w - Inches(0.5), h - Inches(0.8), paras, size=size, gap=0.35, spacing=1.05)
 
 
 def split_tbd(runs):
@@ -151,7 +152,7 @@ def s_plan():
 def s_summary():
     # KPI 요약표: 중점 추진 과제보다 상위 관리용 (2026-12-08 사용자 양식). 목표와 근거는 우리 2027 계획 기준 (2026 KPI 형식, 80점 따르지 않음)
     s = slide("2027 KPI 요약",
-              "2026 Offline 테스트 단계에서 **3개 장비군 상반기 생산라인 적용**으로 한 단계 진전")
+              "2026 Offline 테스트 단계에서 **3개 장비군 9월 인라인 적용**으로 한 단계 진전")
     rows = [("구분", "KPI", "비중", "2027 목표", "목표 설정 근거"), ("", "", "", "", "")]
     widths = [Inches(1.3), Inches(2.5), Inches(0.9), Inches(3.6), W - 2 * M - Inches(8.3)]
     t = table(s, rows, M, COL_Y, widths, size=12, row_h=Inches(2.6))
@@ -160,16 +161,15 @@ def s_summary():
         [[("<확인: 구분>", {"bold": True})]],
         [[("계측/분석 장비 Setup 자동화 Agent", {"bold": True})], [("ARC Agentic AI (AI/DT)", {})]],
         [[("15%", {"bold": True, "color": BLUE})]],
-        [[("CD-SEM, Thickness, Inspection 3개 장비군 ARC 생산라인 적용 @6월", {"bold": True})],
-         [("▪ CD-SEM: Align Fail 자동 대응 Agent 투입 (R3 26대)", {})],
-         [("▪ Thickness: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
-         [("▪ Inspection (BF): ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", {})],
+        [[("3개 장비군 ARC 인라인 적용 @9월", {"bold": True})],  # 2026-12-08: @6월 → @9월, 장비군은 CD, THK, INS 로 줄여 씀
+         [("▪ CD: Align Fail 자동 대응 Agent 투입 (R3 26대)", {})],
+         [("▪ THK: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
+         [("▪ INS: RCP 최적화 작업에 ARC 적용", {})],
          [("▪ 투입 방식: 엔지니어 모니터링하에 투입, RCP 작업 성공 여부 판정은 엔지니어 → 지식 자산화", {})],
          [("▪ 보조 지표: ARC 과제 진척률 35% @12월 (단계 목표 달성 기준*)", {})]],
-        [[("2026 Offline 테스트 단계", {"bold": True, "color": BLUE})],
-         [("▪ 장비군별 ARC(CD-SEM Align Fail Agent, Thickness ARC Pipeline, Inspection DRB Tuning)가 Offline 테스트 단계에 머묾, 생산라인 투입으로 나아가기 위한 조치 필요", {})],
+        [[("ARC를 실제 Inline에 적용하기 위한 조치 필요", {"bold": True})],  # 2026-12-08: '2026 Offline 테스트 단계' 머리와 설명을 이 한 줄로
          [("단계적 현장 투입", {"bold": True, "color": BLUE})],
-         [("▪ 단위 작업 자동화 → 제한적 투입 (엔지니어 모니터링) → 검증 범위 확대, 생산라인 Recipe이므로 검증된 범위만 확대", {})],
+         [("▪ ARC 검증된 Recipe만 Inline에 투입 → 검증 범위 확대", {})],
          [("공통 플랫폼 지식 자산화", {"bold": True, "color": BLUE})],
          [("▪ 하반기 Workflow DB 10건 이상, 단위 작업 무수정 완료 90% 이상으로 2028 보조, 2029 자율 단계 기반 (진척률 2029 100%)", {})]],
     ]
@@ -210,9 +210,10 @@ def frame(s, x, w, head, strong=False):
 
 
 def mini(s, x, y, w, h, lines, fill=B.MIST, fc=INK, size=9, bold_first=True, line=None):
-    """그림용 작은 상자 (9pt)"""
+    """그림용 작은 상자 (9pt). 줄 안의 '\\n' 은 그 자리에서 줄을 바꾼다 (좁은 상자에서 한 단어만 다음 줄로 넘어가지 않게)"""
     box(s, x, y, w, h, fill=fill, line=line, shape=B.MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.12)
-    paras = [[(t, {"bold": bold_first and k == 0, "color": fc if (k == 0 or fc == WHITE) else SUB})] for k, t in enumerate(lines)]
+    paras = [[(part, {"bold": bold_first and k == 0, "color": fc if (k == 0 or fc == WHITE) else SUB})]
+             for k, t in enumerate(lines) for part in t.split("\n")]
     text(s, x + Inches(0.03), y, w - Inches(0.06), h, paras, size=size, align=B.PP_ALIGN.CENTER,
          anchor=B.MSO_ANCHOR.MIDDLE, spacing=1.0, gap=0.05)
 
@@ -274,10 +275,10 @@ def s_direction():
         size=size, gap=0.25, spacing=1.05)
     text(s, rx + pad, fy, iw, Inches(0.2), [[("공통 플랫폼 흐름", {"bold": True, "color": BLUE})]], size=9)
     steps = [(["작업 녹화", "평소 작업 그대로"], B.MIST, INK),
-             (["절차, 노하우 추출", "라벨링, 승인"], B.MIST, INK),
+             (["절차,\n노하우 추출", "라벨링, 승인"], B.MIST, INK),
              (["Workflow DB", "지식 자산"], INK, WHITE),
-             (["하이브리드 엔진", "생성형 AI + Rule, CV, ML/DL"], B.MIST, INK),
-             (["Recipe 생성, 수정", "저장은 엔지니어 승인"], B.ORANGE, WHITE)]
+             (["하이브리드 엔진", "생성형 AI +\nRule, CV, ML/DL"], B.MIST, INK),
+             (["Recipe\n생성, 수정", "저장은\n엔지니어 승인"], B.ORANGE, WHITE)]
     ag = Inches(0.17)
     nw = (iw - ag * (len(steps) - 1)) / len(steps)
     ny, nh = fy + Inches(0.3), Inches(0.75)
