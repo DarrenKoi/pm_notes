@@ -187,10 +187,10 @@ def s_summary():
 
 
 def sec_paras(sections, size):
-    """소제목별 글머리 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조, '=' 로 시작하면 글머리 없는 요약 문구(굵게)"""
+    """소제목(앞에 ○, 2026-12-09 사용자)별 글머리 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조, '=' 로 시작하면 글머리 없는 요약 문구(굵게)"""
     paras = []
     for sub, items in sections:
-        paras.append([(sub, {"bold": True, "color": BLUE, "size": size + 1})])
+        paras.append([("○ " + sub, {"bold": True, "color": BLUE, "size": size + 1})])
         for t in items:
             if t.startswith("="):
                 paras.append([(t[1:], {"bold": True})])
@@ -256,10 +256,19 @@ def platform_cycle(s, x0, y0, w):
          [[("순환: ④의 엔지니어 수정 내용은 검토, 승인 후 새 버전으로 ②에 저장, 다음 Workflow에 반영", {"color": B.ORANGE, "bold": True})]], size=9)
 
 
+FIG_Y = Inches(1.86)  # 좌우 그림 머리말 높이 (문제점 글이 길어져 2.0 에서 올림, 아래에 진척률 표 자리)
+# 과제별 진척률 타겟: PROGRESS 의 누적 비중과 같은 값 (2026-12-09 사용자)
+TARGET = [("과제별 진척률 타겟", "2027-06", "2027-12", "2028", "2029"),
+          ("1차 장비군 ARC 투입", "15%", "30%", "60%", "100%"),
+          ("공통 플랫폼 구축", "20%", "40%", "70%", "100%")]
+
+
 def s_direction():
     # 제출 장표 양식 (2026-12-08): 본문 11pt, 그림은 컬럼 안에 9pt
     s = slide("2027 ARC 추진 방향",
-              "장비군별 ARC 성과를 이어가며 **공통 플랫폼을 통한 Recipe Setup 지식 자산화** 병행")
+              "장비군별 ARC 고도화와 **공통 플랫폼을 통한 Recipe Setup 지식 자산화** 병행 (ARC 적용 진척률 65% @'28)")
+    for r in s.shapes[-1].text_frame.paragraphs[0].runs:  # 요약 문구가 길어 20pt 로는 두 줄: 이 장만 17pt
+        r.font.size = B.Pt(17)
     gap = Inches(0.4)
     cw = (W - 2 * M - gap) / 2
     pad, size = Inches(0.25), 11
@@ -268,14 +277,13 @@ def s_direction():
 
     # 왼쪽: 문제점 + 그림(장비군별 개별 구현) + 2027 과제 목표
     frame(s, lx, cw, "문제점과 과제 목표")
-    text(s, lx + pad, COL_Y + Inches(0.6), iw, Inches(1.9), sec_paras([("문제점", [
-        "=AI 기반 MI Recipe 업무 개선 필요",
-        "**장비군별 개별 추진으로 인한 불합리**: 화면 조작, 모델 운영, Workflow 작성 __중복__",
-        "**장기적인 Recipe 작성 이력과 노하우 관리 필요**: 이동 때마다 __다시 파악__",
-        "**Offline 테스트 단계에 정체**: 생산라인 투입 전, __현장 투입을 위한 조치 필요__",
-        "**ARC 배포를 위한 필요 기술 구현 필요**: 엔지니어 PC 설치, __공통 기술__"])], size),
-        size=size, gap=0.25, spacing=1.05)
-    fy = COL_Y + Inches(2.0)
+    # 메인 문구(○) 아래에 문제점 3개 (2026-12-09 사용자. ARC 배포 기술 항목은 뺌)
+    text(s, lx + pad, COL_Y + Inches(0.6), iw, Inches(1.2), sec_paras([("AI 기반 MI 업무 개선 필요", [
+        "**장비군별 개별 추진 불합리**: CD, THK, INS 각자 ARC 진행. 화면 조작, 모델 테스트 및 운영, Workflow __중복 작성__. 노하우 공유 없음",
+        "**Recipe 이력 관리**: MI 엔지니어 TF 순환 파견 정책으로 Recipe Setup 품질 유지 및 작성 __이력 파악 어려움__",
+        "**Offline 테스트 단계에 정체**: 장비군별 ARC 기능은 구현하고 __Inline 투입__으로 진행하기 위한 조치 필요"])], size),
+        size=size, gap=0.15, spacing=1.0)
+    fy = COL_Y + FIG_Y
     # 2026 장비군별 개별 구현: 같은 단계를 장비군마다 다른 기술로 풀었고 지식 DB는 Inspection뿐 (2026-12-08, 같은 칸 3개 반복 대신)
     text(s, lx + pad, fy, iw, Inches(0.2), [[("2026 장비군별 개별 구현: 같은 단계, 다른 방식", {"bold": True, "color": BLUE})]], size=9)
     lw, sg = Inches(0.85), Inches(0.08)
@@ -298,31 +306,40 @@ def s_direction():
                 mini(s, x, y, sw, Inches(0.22), [v], bold_first=False)
     text(s, lx + pad, fy + Inches(1.3), iw, Inches(0.2),
          [[("같은 단계를 장비군마다 따로 구현, 셋업 지식 DB는 Inspection뿐", {"color": B.ORANGE, "bold": True})]], size=9)
-    text(s, lx + pad, COL_Y + Inches(3.7), iw, Inches(0.8), sec_paras([("2027 과제 목표", [
+    text(s, lx + pad, COL_Y + FIG_Y + Inches(1.52), iw, Inches(0.8), sec_paras([("2027 과제 목표", [
         "!ARC 현장 투입과 공통 플랫폼으로 MI Recipe 업무 개선",
         "1차 장비군(CD, THK, INS) ARC 단계적 현장 투입",
         "공통 플랫폼 기반 Recipe Setup 지식 자산화"])], size),
-        size=size, gap=0.25, spacing=1.05)
+        size=size, gap=0.15, spacing=1.0)
 
     # 오른쪽: 추진 전략 + 그림(공통 플랫폼 순환, 제안서 '핵심 개발 방향'의 그림) + 기대효과
-    fy = COL_Y + Inches(2.0)  # 왼쪽 그림 머리말과 같은 높이 (좌우 그림의 머리말, 설명 줄 기준선을 맞춤)
+    fy = COL_Y + FIG_Y  # 왼쪽 그림 머리말과 같은 높이 (좌우 그림의 머리말, 설명 줄 기준선을 맞춤)
     frame(s, rx, cw, "추진 전략 / 기대효과", strong=True)
     text(s, rx + pad, COL_Y + Inches(0.6), iw, Inches(1.6), sec_paras([("추진 전략", [
-        "**CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화**: 단위 작업부터 단계적 현장 투입 (__엔지니어 모니터링__ 필요)",
+        "**CD, THK, INS 장비군별 ARC에 필요한 Workflow 구성 → 단위 작업화**: 단계적 현장 투입 (__엔지니어 모니터링__ 필요)",
         "**ARC TF 운영을 통한 공통 플랫폼 구축**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"])], size),
-        size=size, gap=0.25, spacing=1.05)
+        size=size, gap=0.15, spacing=1.0)
     platform_cycle(s, rx + pad, fy, iw)
-    text(s, rx + pad, COL_Y + Inches(3.7), iw, Inches(0.8), sec_paras([("기대효과", [
-        "**정량**: 장비군별 목표 3건 달성, 단위 작업 무수정 완료 90% 이상",
-        "**정성**: 노하우의 __지식 자산화__, 2028 보조와 2029 자율 단계의 기반"])], size),
-        size=size, gap=0.25, spacing=1.05)
+    ey = COL_Y + FIG_Y + Inches(1.52)
+    text(s, rx + pad, ey, iw, Inches(0.7), sec_paras([("기대효과", [
+        "**MI 구성원**: 핵심계측기술 확보 중심의 MI 업무 환경 제공, Recipe Setup 노하우의 __지식 자산화__로 2028 보조와 2029 자율 단계의 기반",
+        "**고객 (TD/공정)**: 선제적 & 품질 일관성 확보된 지능화된 MI 기술력 제공"])], size),
+        size=size, gap=0.15, spacing=1.0)
+    yw = int((iw - Inches(1.9)) / 4)
+    t = table(s, TARGET, rx + pad, ey + Inches(0.7), [Inches(1.9)] + [yw] * 4, size=9, row_h=Inches(0.17), bold_col0=True)
+    for r in t.rows:
+        for j, c in enumerate(r.cells):
+            c.margin_top = c.margin_bottom = Inches(0.02)
+            c.vertical_anchor = B.MSO_ANCHOR.MIDDLE
+            if j:
+                c.text_frame.paragraphs[0].alignment = B.PP_ALIGN.CENTER
 
 
 def s_kpi():
     s = slide("2027 KPI 목표와 중점 추진 과제",
               "2개 전략, 2개 과제, **7개 KPI**로 2027-06, 09, 12 세 차례 점검")
     rows = [("전략", "중점 추진 과제", "KPI (정량)", "2027 목표", "추진 기간"),
-            ("CD, THK, INS 장비군별 ARC에 필요한 작업 Workflow 구성 → 단위 작업화", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 CD-SEM 전체 (현 26대)", "2027-01 ~ 09"),
+            ("CD, THK, INS 장비군별 ARC에 필요한 Workflow 구성 → 단위 작업화", "1. 1차 장비군 ARC 단계적 현장 투입", "CD-SEM Align Fail 자동 대응 Agent 투입", "R3 CD-SEM 전체 (현 26대)", "2027-01 ~ 09"),
             ("", "", "Thickness 의뢰 Recipe 자동 생성 비율 (Film 10 layer 이하)", "90% 이상", "2027-01 ~ 09"),
             ("", "", "Inspection (BF) ARC 적용", "ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용", "2027-01 ~ 09"),
             ("ARC TF 운영을 통한 공통 플랫폼 구축", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
