@@ -137,7 +137,7 @@
    "id": "c",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "작은 LLM과 VLM을 파인튜닝하면 사내 업무에 실제로 도움이 되는지 2026년 12월 기준 공개 자료로 조사한 결과입니다. 수치는 대부분 저자와 배포자 보고값이고 원문 직접 확인은 하지 못했습니다.",
+   "notes": "작은 LLM과 VLM을 파인튜닝하면 사내 업무에 실제로 도움이 되는지 2026년 12월 기준 공개 자료로 조사한 결과입니다. 수치는 대부분 저자와 배포자 보고값입니다. 12월 9일에 2026년 하반기 사례를 보강했고, 공개 사례와 반도체 부분은 원문을 열어 확인했습니다.",
    "elements": [
     {
      "id": "c-1",
@@ -1724,6 +1724,161 @@
    ]
   },
   {
+   "id": "s-recent",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "2025년 이후 연구와 사례를 따로 찾았습니다. 큰 방향은 같습니다. 지식 주입은 문서를 수백 배 분량의 합성 문서로 불린 실험에서 RAG 효과의 80% 수준이었습니다. 다만 질문과 답 쌍으로 지도 학습해 RAG를 넘은 연구도 있습니다. 거절은 프롬프트만으로 부족합니다. 마지막 줄은 학습본이 기반 모델보다 낮게 나온 공개 실험입니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "후속 연구 (2024년에서 2026년)",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "지식 주입은 \u003cu>되지만 조건이 붙고\u003c/u> 거절은 \u003cu>학습해야\u003c/u> 함",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-recent-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 500,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.4
+      },
+      {
+       "w": 3.3
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "연구, 사례"
+        },
+        {
+         "html": "결과 (저자, 배포자 보고)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "EntiGraph (ICLR 2025)",
+         "bold": true
+        },
+        {
+         "html": "문서를 약 350배 합성 문서로 불려 학습한 실험에서 RAG 효과의 약 80%. RAG와 같이 쓰면 더 높음"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "새 지식 다단계 질문 (2026-01)",
+         "bold": true
+        },
+        {
+         "html": "문서만 읽히는 파인튜닝은 향상이 작음. 질문과 답으로 지도 학습하면 RAG보다 높음"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "GRAB-RAG (AACL 2026)",
+         "bold": true
+        },
+        {
+         "html": "거절 지시 프롬프트만 준 3.8B에서 8B 모델은 오도 문서가 섞인 질문의 41.6%에 답함"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "OCC-RAG, SIGIR 2026",
+         "bold": true
+        },
+        {
+         "html": "거절을 학습한 작은 모델이 일부 지표에서 2배에서 6배 큰 모델보다 충실. 거절 정확도 상대 43.3% 향상"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "NVIDIA Data Flywheel",
+         "bold": true
+        },
+        {
+         "html": "단순 도구 라우팅에서 운영 로그로 학습한 1B 모델이 70B 정확도의 약 98%"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "Qwen3.6-27B QLoRA 실험 (2026-06)",
+         "bold": true
+        },
+        {
+         "html": "기반 모델 42.7%, 학습본 28.1%와 40.4%. 같은 평가셋, 같은 조건 비교 필수"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 11,
+      "fontSize": 17,
+      "color": "#262626",
+      "radius": 6
+     }
+    }
+   ]
+  },
+  {
    "id": "s-rx",
    "background": "#FFFFFF",
    "transition": "none",
@@ -2053,7 +2208,7 @@
    "id": "s-qwen",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "Qwen3.8-27B는 2026년 8월에 공개된 이미지 입력 가능 모델입니다. Apache 2.0이라 사내 수정과 사용에 제약이 없습니다. QLoRA는 24GB에서 돌지만 4bit 가중치만 16GiB라 여유가 거의 없습니다. 이미지 학습은 48GB 이상을 권합니다.",
+   "notes": "Qwen3.8-27B는 2026년 8월에 공개된 이미지 입력 가능 모델입니다. Apache 2.0이라 사내 수정과 사용에 제약이 없습니다. QLoRA는 24GB에서 돌지만 4bit 가중치만 16GiB라 여유가 거의 없습니다. 이미지 학습은 48GB 이상을 권합니다. 12월 4일에 Qwen 4의 첫 공개 가중치인 Qwen4-35B-A3B가 나왔고 파인튜닝 효과는 아직 엇갈립니다. 사례가 쌓인 Qwen3.8-27B로 시작하고 평가셋으로 두 모델을 비교하기를 권합니다.",
    "elements": [
     {
      "id": "title",
@@ -2148,7 +2303,7 @@
      "y": 219,
      "w": 336,
      "h": 233,
-     "html": "Alibaba, 2026-08 공개\u003cbr>27B dense, 이미지 입력 VLM\u003cbr>컨텍스트 262K (1M 확장)\u003cbr>Apache 2.0: 수정, 상업 사용 허용",
+     "html": "Alibaba, 2026-08 공개\u003cbr>27B dense, 이미지 입력 VLM\u003cbr>컨텍스트 262K (1M 확장)\u003cbr>Apache 2.0: 수정, 상업 사용 허용\u003cbr>후속 Qwen4-35B-A3B: 12-04 공개",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -2646,7 +2801,7 @@
    "id": "s-cases",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "공개 사례입니다. 모델 카드 원문은 열지 못해 검색 결과 요약 기준입니다. 24GB GPU, 8B 이하 VLM, QLoRA가 제조 검사의 사실상 표준 구성이라는 점이 눈에 띕니다. 평가셋이 작고 LLM 채점이 많다는 한계도 같이 보셔야 합니다.",
+   "notes": "공개 사례입니다. 모델 카드와 논문 원문에서 확인한 보고값입니다. 제조 검사는 8B 이하 VLM에 LoRA를 붙인 구성이 대부분입니다. 24GB GPU 한 장으로 된 사례는 512 픽셀 같은 낮은 해상도 조건이었습니다. 평가셋이 작고 LLM 채점이 많다는 한계도 같이 보셔야 합니다.",
    "elements": [
     {
      "id": "title",
@@ -2674,7 +2829,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "\u003cu>24GB GPU, 8B 이하 VLM, QLoRA\u003c/u>가 제조 검사의 표준 구성",
+     "html": "제조 검사는 \u003cu>8B 이하 VLM + LoRA\u003c/u>가 대부분",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -2740,7 +2895,7 @@
          "html": "Qwen3.8-27B LoRA"
         },
         {
-         "html": "39%에서 55%, SWE-bench Pro 39.2%에서 64.7%"
+         "html": "39.5%에서 55.8%, SWE-bench Pro 39.2%에서 64.7%"
         }
        ]
       },
@@ -2751,13 +2906,13 @@
          "bold": true
         },
         {
-         "html": "WaferSAGE, wafer-defect-lora"
+         "html": "WaferSAGE"
         },
         {
          "html": "Qwen3-VL-4B LoRA"
         },
         {
-         "html": "LLM 채점 6.49, Gemini-3-Flash 7.15에 근접"
+         "html": "LLM 채점 6.49, Gemini 3 Flash 7.15에 근접. 웨이퍼 맵 54장"
         }
        ]
       },
@@ -2774,7 +2929,7 @@
          "html": "Qwen3-VL LoRA"
         },
         {
-         "html": "결함 수, 종류, 위치 예측. 2단계 교정"
+         "html": "2단계 교정으로 mAP@0.5 0.554에서 0.597"
         }
        ]
       },
@@ -2788,10 +2943,10 @@
          "html": "LNG 탱크 검사"
         },
         {
-         "html": "VLM 7종 QLoRA"
+         "html": "VLM 여러 종 QLoRA"
         },
         {
-         "html": "24GB 제약에서 Qwen3-VL-8B 최고"
+         "html": "24GB, 512 픽셀 조건에서 Qwen3-VL-8B 최고"
         }
        ]
       },
@@ -2822,10 +2977,189 @@
          "html": "UI-TARS-1.5-7B"
         },
         {
-         "html": "Qwen2-VL 기반"
+         "html": "Qwen2.5-VL 계열"
         },
         {
-         "html": "Apache 2.0, 산업 화면 평가는 없음"
+         "html": "Apache 2.0, 반도체 장비 화면 평가는 없음"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 11,
+      "fontSize": 16,
+      "color": "#262626",
+      "radius": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "s-cases2",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "2026년 하반기에 나온 사례입니다. 첫 줄을 보시면 같은 방식의 어댑터가 Qwen 4 프리뷰에서는 통과율을 올리지 못하고 토큰만 줄였습니다. 평가 설정이 달라 Qwen3.8 결과와 직접 비교는 안 되지만, 기반 모델이 바뀌면 어댑터 효과를 다시 재야 한다는 점을 보여 줍니다. 반도체에서는 POSTECH과 삼성전자가 실제 SEM 이미지로 작은 VLM의 탐지 성능을 크게 올렸습니다. 다만 유형과 위치까지 함께 맞히는 비율은 아직 낮고 전용 모델이 더 높았습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "최근 사례 (2026년 하반기)",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "실제 SEM에서 효과 확인, \u003cu>기반 모델이 바뀌면\u003c/u> 어댑터 효과 재확인",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-cases2-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 500,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.0
+      },
+      {
+       "w": 2.0
+      },
+      {
+       "w": 3.6
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "영역"
+        },
+        {
+         "html": "사례"
+        },
+        {
+         "html": "결과 (보고값)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "에이전트",
+         "bold": true
+        },
+        {
+         "html": "Qwen4-35B-A3B Pi 프리뷰 (12월)"
+        },
+        {
+         "html": "3회 평균 성공률 79.4%에서 74.6%로 오르지 않음. 출력 토큰은 38,300개에서 22,100개"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "실제 SEM",
+         "bold": true
+        },
+        {
+         "html": "OASIS (POSTECH, 삼성전자, BMVC 2026)"
+        },
+        {
+         "html": "정상 1만 장, 합성 결함 6천 장 학습. 탐지 F1 18.1에서 75.2"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "복합 웨이퍼 결함",
+         "bold": true
+        },
+        {
+         "html": "SEMICON West 2026 발표"
+        },
+        {
+         "html": "여부, 유형, 위치 동시 정답 0.7%에서 30.3%. CNN 기준선이 더 높음"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "산업 검사",
+         "bold": true
+        },
+        {
+         "html": "InspectorGPT (8월)"
+        },
+        {
+         "html": "Qwen2.5-VL-7B. 질의응답 평균 72.19%에서 82.38%"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "한국어 OCR",
+         "bold": true
+        },
+        {
+         "html": "BizOnAI-OCR"
+        },
+        {
+         "html": "Qwen3-VL-8B 학습. 한국어 산업 PDF 804개에서 전체 83.0, 표 68.0"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "화면 조작",
+         "bold": true
+        },
+        {
+         "html": "Harness Tax (11월)"
+        },
+        {
+         "html": "Qwen3.8-27B 지도 학습. OSWorld 평균 63.19에서 68.30"
         }
        ]
       }
@@ -2994,7 +3328,7 @@
          "html": "사내 도구를 적은 시도로 정확히 호출"
         },
         {
-         "html": "8B에서 27B"
+         "html": "1B에서 27B"
         }
        ]
       },
@@ -3028,7 +3362,7 @@
          "html": "장비, 사내 시스템 화면 요소 찾기"
         },
         {
-         "html": "GUI VLM 7B"
+         "html": "GUI VLM 4B에서 8B"
         }
        ]
       },
@@ -3310,6 +3644,17 @@
       {
        "cells": [
         {
+         "html": "실제 SEM 결함 탐지와 설명",
+         "bold": true
+        },
+        {
+         "html": "중간에서 높음 (F1 18.1에서 75.2)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
          "html": "소량 샘플로 새 유형 대응",
          "bold": true
         },
@@ -3358,7 +3703,7 @@
          "bold": true
         },
         {
-         "html": "중간에서 높음 (공개 사례 없음)"
+         "html": "미검증 (공개 사례 없음)"
         }
        ]
       }
@@ -3370,7 +3715,7 @@
       "borderColor": "#D0D0D0",
       "borderWidth": 1,
       "cellPadX": 14,
-      "cellPadY": 10,
+      "cellPadY": 8,
       "fontSize": 17,
       "color": "#262626",
       "radius": 6
@@ -4057,7 +4402,7 @@
          "html": "API 없는 장비 SW 화면을 보고 조작. 사내 화면 학습 필요"
         },
         {
-         "html": "높음. 산업 화면 공개 평가 없음"
+         "html": "높음. 반도체 장비 화면 공개 평가 없음"
         }
        ]
       },
@@ -4659,7 +5004,7 @@
    "id": "s-open",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "마지막으로 확인하지 못한 것입니다. 원문 수치는 사내에서 다시 확인이 필요하고, 산업 장비 화면과 CD-SEM 이미지에 대한 공개 사례는 찾지 못했습니다. 이 부분은 직접 해 봐야 알 수 있는 영역이고, 그래서 개념 검증의 가치가 있습니다.",
+   "notes": "마지막으로 확인하지 못한 것입니다. 보고값은 사내 평가로 다시 확인이 필요하고, 반도체 장비 화면과 CD-SEM 측정 실패 분류에 대한 공개 사례는 찾지 못했습니다. 이 부분은 직접 해 봐야 알 수 있는 영역이고, 그래서 개념 검증의 가치가 있습니다.",
    "elements": [
     {
      "id": "title",
@@ -4754,7 +5099,7 @@
      "y": 221,
      "w": 528,
      "h": 261,
-     "html": "모델 카드, 논문 원문의 세부 수치 미확인 (검색 요약 기준)\u003cbr>수치는 대부분 저자, 배포자 보고값\u003cbr>평가셋이 작고 LLM 채점인 사례 다수\u003cbr>학습과 추론은 실행하지 않음",
+     "html": "연구 근거 일부는 검색 요약 기준 (사례와 반도체는 원문 확인)\u003cbr>수치는 대부분 저자, 배포자 보고값\u003cbr>평가셋이 작고 LLM 채점인 사례 다수\u003cbr>학습과 추론은 실행하지 않음",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -4820,7 +5165,7 @@
      "y": 221,
      "w": 528,
      "h": 261,
-     "html": "산업 장비 화면에서의 GUI 모델 성능\u003cbr>CD-SEM 계측 이미지에 VLM을 쓴 사례\u003cbr>한국어 사내 문서의 임베딩 학습 향상 폭\u003cbr>사내 GPU, 반입 절차, 데이터 접근 조건",
+     "html": "반도체 장비 화면에서의 GUI 모델 성능\u003cbr>CD-SEM 측정 실패 분류에 VLM을 쓴 사례\u003cbr>한국어 제조 문서의 임베딩 학습 향상 폭\u003cbr>사내 GPU, 반입 절차, 데이터 접근 조건",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,

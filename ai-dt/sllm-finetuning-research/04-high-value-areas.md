@@ -20,13 +20,13 @@ last_updated: 2026-12-09
 
 | 순위 | 영역 | 효과 | 데이터 | 권장 모델 | 근거 수준 |
 |---|---|---|---|---|---|
-| 1 | 검색 모델 (임베딩, 리랭커) | 사내 용어 질의의 검색 적중률 향상. 환각 감소에 직접 연결 | 문서에서 만든 합성 질문과 문서 쌍 수천 건 | 임베딩, 리랭커 | 높음. ChipNeMo, Databricks. 데이터셋에 따라 향상 폭은 0에서 수 %p로 다름 |
-| 2 | 도메인 이미지 판독 (SEM, 웨이퍼 맵, 결함) | 공개 모델이 못 읽는 이미지를 분류하고 설명 | 라벨 이미지 수백에서 수천 장 | VLM 4B에서 8B | 중간에서 높음. 공개 사례 다수, 평가셋은 작음 |
+| 1 | 검색 모델 (임베딩, 리랭커) | 사내 용어 질의의 검색 적중률 향상. 환각 감소에 직접 연결 | 문서에서 만든 합성 질문과 문서 쌍 수천 건 | 임베딩, 리랭커 | 높음. ChipNeMo, Databricks, Cisco IT, Dell, 한국어 법률 사례. 향상 폭은 Recall@10 기준 2점에서 26점까지 데이터에 따라 크게 다름 |
+| 2 | 도메인 이미지 판독 (SEM, 웨이퍼 맵, 결함) | 공개 모델이 못 읽는 이미지를 분류하고 설명 | 라벨 이미지 수백에서 수천 장. 정상 이미지와 합성 결함도 쓸 수 있음 | VLM 0.5B에서 8B | 중간에서 높음. 실제 SEM에서 탐지 F1 18.1에서 75.2 (OASIS, POSTECH과 삼성전자). 유형과 위치까지 함께 맞히는 비율은 아직 낮음 |
 | 3 | 정형 추출과 분류 | 로그, 알람, 보고서에서 필드 추출, 유형 분류. 작은 모델로 빠르고 일관되게 | 입력과 정답 쌍 수백에서 수천 | 1B에서 8B | 높음. LoRA Land에서 좁은 언어 과제의 향상이 가장 큼 |
-| 4 | 도구 호출, 에이전트 행동 | 사내 도구를 적은 시도로 정확히 호출. 토큰과 시간 절감 | 성공한 실행 기록 수백에서 수천 | 8B에서 27B | 중간. harness adapter 39%에서 55%. 한 모델, 배포자 보고 |
-| 5 | 문서 읽기 행동 (RAFT, 거절) | 검색 문서 인용, 근거 없으면 거절 | 질문, 문서(정답 포함과 방해 문서), 인용 답 수천 건 | 8B에서 27B | 중간. RAFT, Honest AI |
-| 6 | 화면 조작 | 장비, 사내 시스템 화면에서 요소를 찾아 조작 | 화면 캡처와 동작 기록 | GUI 전용 VLM 7B | 낮음에서 중간. 산업 화면 공개 평가 없음 |
-| 7 | 문서 OCR, 파싱 | 사내 양식, 표, 도면 글자 추출 | 기성 모델이 틀리는 양식 수백 장 | OCR VLM 1B에서 7B | 높음 (기성 모델). 추가 학습은 필요할 때만 |
+| 4 | 도구 호출, 에이전트 행동 | 사내 도구를 적은 시도로 정확히 호출. 토큰과 시간 절감 | 성공한 실행 기록 수백에서 수천 | 좁은 호출은 1B 이하도 가능, 여러 단계 에이전트는 8B에서 27B | 중간에서 높음. harness adapter 39.5%에서 55.8%, NVIDIA Data Flywheel, FunctionGemma. 모두 배포자 보고. 다른 실행 환경에서의 효과는 어댑터마다 엇갈림 |
+| 5 | 문서 읽기 행동 (RAFT, 거절) | 검색 문서 인용, 근거 없으면 거절 | 질문, 문서(정답 포함과 방해 문서), 인용 답 수천 건 | 8B에서 27B | 중간에서 높음. RAFT, Honest AI, 2026년 OCC-RAG와 SIGIR 2026 연구 (일부 지표 기준) |
+| 6 | 화면 조작 | 장비, 사내 시스템 화면에서 요소를 찾아 조작 | 화면 캡처와 동작 기록 | GUI 전용 VLM 4B에서 8B, 또는 27B | 낮음에서 중간. 일반 데스크톱에서는 27B 지도 학습으로 평균 63.19에서 68.30 (Harness Tax). 반도체 장비 화면 공개 평가 없음 |
+| 7 | 문서 OCR, 파싱 | 사내 양식, 표, 도면 글자 추출 | 기성 모델이 틀리는 양식 수백 장 | OCR VLM 1B에서 8B | 높음 (기성 모델). 한국어 산업 문서는 추가 학습 효과가 보고됨 (BizOnAI-OCR) |
 | 제외 | 사내 지식 암기 | 환각 증가 위험, 갱신 불가, 출처 없음 | | | [01 문서](./01-finetuning-vs-rag.md) |
 
 ### 1. 검색 모델
@@ -36,6 +36,23 @@ last_updated: 2026-12-09
 - 방법: 사내 문서 조각마다 LLM으로 질문을 만들고 (질문, 정답 문서, 헷갈리는 문서) 묶음으로 학습
 - 장점: 모델이 작아 학습이 빠르고, 생성 모델은 그대로 둔다. 실패해도 잃는 것이 적다
 - 주의: 리랭커 학습은 LLM이 만든 합성 질의와 hard negative 라벨만으로도 가능하다는 보고가 있다 (arXiv 2510.01229)
+
+최근 공개 사례 (수치는 모두 배포자나 저자 보고값):
+
+| 사례 | 내용 | 결과 |
+|---|---|---|
+| Cisco IT (Cisco 블로그) | NVIDIA NV-EmbedQA 1B를 합성 도메인 데이터로 파인튜닝. 합성 데이터 생성, hard negative 선별, 대조 학습, 평가까지 GPU 한 장에서 몇 시간 | NDCG@1 약 7점 상승 (상대 10%에서 11%). Cisco는 최적화 전 초기 기준선이라고 밝힘. 리랭커는 다음 단계 |
+| Databricks (블로그) | 공개 임베딩 모델(gte)을 합성 질의로 파인튜닝 | Recall@10이 FinanceBench 0.293에서 0.552, DocsQA 0.849에서 0.884. 기준선이 높은 데이터에서도 오름 |
+| CustomIR (arXiv 2510.21729) | 사람 라벨 없이 LLM이 만든 질의와 문서 쌍으로 작은 임베딩 모델 학습. 기업 이메일과 메신저 데이터 | Recall@10 최대 약 2.1%p 상승 (본문 표 기준. 초록은 2.3으로 표기) |
+| Dell 발표 (InfoQ) | 사내 용어 검색 실패를 고치려고 공개 임베딩 모델 파인튜닝. hard negative 준비, InfoNCE 학습, LLM 채점. 전문가가 검증한 300문항으로 평가 | 발표자 언급 기준 정답 출처 검색 약 12%, 답변 일치 4% 초과 개선. 정확한 지표와 절대, 상대 구분은 확인하지 못함 |
+| `ysmeta/EVE-Embed-1.0-Legal` (한국어, 법률) | BGE-M3 한국어 파생 모델을 판례 검색용으로 파인튜닝 | 판례 검색 자체 평가(단일 정답 기준)에서 nDCG@10 0.6982에서 0.7800. 등급 관련도로 다시 평가한 2.0판에서는 0.6557에서 0.7223. 일반 한국어 검색 점수는 약 0.87로 유지. 따로 고른 hard negative 없이 배치 내 음성 예제로 학습 |
+| `sttempler/KORPatent-BGE` (한국어, 특허) | BGE-M3에 단계별 triplet 학습. 분류 코드와 키워드 규칙으로 hard negative 선별. 일반 성능 유지를 위해 KURE-v1과 가중치 보간 | 수치는 검색 요약에서 확인하지 못함 |
+
+읽을 점:
+
+- 한국어 도메인 임베딩 파인튜닝은 BGE-M3나 그 한국어 파생 모델(KURE-v1, BGE-m3-ko)에서 출발해 도메인 질의와 문서 쌍으로 대조 학습하는 방식이 공통이다. hard negative를 따로 고르는 사례(특허)와 배치 내 음성 예제만 쓰는 사례(법률)가 있다
+- 도메인 점수만 보지 않는다. 일반 검색 점수가 떨어지지 않았는지 같이 잰다 (위 법률 사례의 방식)
+- 향상 폭은 데이터에 따라 2점에서 26점까지 다르다. 공개 수치로 목표를 정할 수 없으므로 사내 기준선을 먼저 잰다. 평가셋에 사내 용어 질의를 따로 묶어 두고, 검색 점수와 최종 답변 정확도를 따로 본다
 
 ### 2. 도메인 이미지
 
@@ -47,14 +64,45 @@ last_updated: 2026-12-09
 
 - 예: 장비 알람 문장의 원인 유형 분류, 작업 이력에서 조치 항목 추출, 문의 유형별 담당 조직 분류
 - 평가가 쉽다. 정답이 필드 값이라 자동 채점이 된다
+- 운영 로그를 학습 데이터로 쓰는 방식이 2025년 이후 정형화됐다. NVIDIA Data Flywheel Blueprint는 운영 로그에서 모은 데이터로 작은 모델을 LoRA로 학습한다. 문의 분류(routing) 실험은 사용자 피드백으로 교정한 685건을 학습 60, 테스트 40으로 나눠 (학습 약 411건) 8B가 70B와 같은 96%, 1B가 94%였다 (NVIDIA의 EACL 2026 논문)
 
 ### 4. 도구 호출
 
 사내 에이전트가 쓰는 도구 목록과 호출 형식은 공개 모델이 본 적이 없다. 프롬프트에 설명을 넣으면 되지만, 도구가 많아질수록 프롬프트가 길어지고 잘못된 호출이 늘어난다. 성공한 실행 기록으로 LoRA를 학습하면 시도 횟수와 토큰이 줄어든다.
 
+| 사례 | 내용 | 결과 (배포자, 저자 보고) |
+|---|---|---|
+| Hugging Face harness adapter (2026-11) | Qwen3.8-27B 고정, 에이전트 실행 환경별 LoRA(rank 32)를 강화학습으로 학습. 환경 3종을 합친 어댑터도 배포 | Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 중앙값 약 절반. SWE-bench Pro 어려운 51문제 39.2%에서 64.7%. 실행 방식이 다른 업무 자동화 평가(AutomationBench)에서는 어댑터에 따라 17.7%에서 27.0%로 기반 모델 23.0%의 위아래에 분포 |
+| 같은 방식의 Qwen4-35B-A3B 프리뷰 (2026-12) | 새 기반 모델에 같은 강화학습 LoRA. 추론 설정과 집계 방식은 위 사례와 다름 | 3회 평균 성공률 79.4%에서 74.6%로 오르지 않음. 양쪽이 성공한 과제의 평균 출력 토큰은 38,300개에서 22,100개 |
+| OpenPipe ART (공개 도구) | 강화학습(GRPO)으로 LoRA 학습. 보상은 직접 설계하거나 LLM 채점(RULER)으로 대체. 이메일 검색 에이전트 과제 | Qwen2.5-14B 최종 학습 한 번에 H100 한 장, 약 80달러. 같은 이메일 평가에서 직접 설계 보상 96%, RULER 95%, OpenAI o3 90%. 도구 제작사 보고 |
+| NVIDIA Data Flywheel Blueprint | 70B 모델의 운영 로그로 Llama-3.2-1B를 LoRA 학습 | 사내 HR 챗봇의 단순 도구 라우팅에서 70B 정확도의 약 98%, 추론 비용 최대 98.6% 절감 |
+| FunctionGemma 270M (Google, 2025-12) | 함수 호출 전용 0.27B 모델. 파인튜닝해서 쓰는 것을 전제로 배포 | Mobile Actions 평가 58%에서 85% |
+| AWS, "Small Language Models for Efficient Agentic Tool Calling" (arXiv 2512.15943) | 0.35B 모델을 ToolBench로 파인튜닝 | 통과율 77.55%. 비교 대상이 구형 모델이고 워크숍 논문이라 참고 수준 |
+| Qwen3.6-27B QLoRA 학습 (Hugging Face 커뮤니티 글, 2026-06) | 상위 모델의 실행 기록을 지도 학습. 1차는 추론 기록 없는 실행 기록 위주, 2차는 추론 기록 포함 | Terminal-Bench 2.0에서 기반 모델 42.70%, 학습본 28.09%와 40.45%. 기반 모델이 가장 높음. 실행마다 시간 제한이 달라 참고 수준 |
+
+읽을 점:
+
+- 어댑터 효과는 실행 환경과 기반 모델에 따라 달라진다. 다른 환경에서는 기반 모델보다 높기도 낮기도 했고, 새 기반 모델의 프리뷰에서는 통과율이 오르지 않고 토큰만 줄었다. 사내 에이전트 플랫폼에서 직접 학습하고 직접 평가해야 한다
+- 호출할 도구가 정해진 좁은 과제(분류 후 호출, 인자 채우기)는 1B 이하 모델로 내려갈 수 있다. 여러 단계를 스스로 계획하는 에이전트는 27B급이 필요하다
+- 잘된 기록을 따라 하게 하는 지도 학습만으로는 오르지 않을 수 있다. 마지막 사례처럼 오히려 떨어지기도 한다. 성과가 뚜렷한 harness adapter는 실행 환경 안에서 과제 성공 여부를 보상으로 주는 강화학습을 썼다
+- 사내 적용은 좁은 호출부터 한다. 성공 여부를 자동으로 판정할 수 있는 과제여야 평가와 학습이 모두 된다
+
 ### 5. 문서 읽기 행동
 
 RAG를 붙였는데도 환각이 남을 때 쓴다. 학습 데이터에 "정답 문서가 없는 경우"를 일부 섞어 거절을 같이 가르친다.
+
+2026년 연구는 이 영역의 근거를 보강한다.
+
+- 프롬프트만으로는 부족하다. 학습하지 않은 3.8B에서 8B 모델은 거절 지시를 줘도 오도하는 문서가 섞인 질문의 41.6%에 답했다 (GRAB-RAG, AACL 2026). 정답 근거가 없는 방해 문서만 있을 때는 잘 거절하지만, 그럴듯하게 오도하는 문서가 들어오면 속는다
+- 학습하면 작은 모델이 큰 모델과 겨룬다. 답할 수 없는 경우를 섞은 합성 데이터로 학습한 작은 모델이 2배에서 6배 큰 모델과 비교해 일부 모델과 지표에서 근거 충실도와 거절이 높았다 (OCC-RAG, 저자 보고)
+- 부작용은 과잉 거절이다. 거절률만 보지 말고 답할 수 있는 질문의 정답률을 같이 잰다
+
+### 6. 화면 조작과 7. 문서 OCR
+
+두 영역 모두 기성 모델을 사내 화면과 문서로 먼저 평가한다. 사례는 [03 문서](./03-public-cases.md)의 4절과 5절에 있다.
+
+- 문서 OCR: 한국어 산업 문서 PDF 804개 평가에서 Qwen3-VL-8B를 한국어 산업 문서로 파인튜닝한 BizOnAI-OCR이 전체 83.0, 표 68.0을 보고했다. 같은 카드에서 비교한 초기 PaddleOCR-VL은 78.4와 57.6이다 (배포자 보고, 최신 PaddleOCR-VL-1.8과의 같은 조건 비교는 없음). 표가 많은 한국어 문서는 추가 학습 후보다. 전체 점수와 표 점수를 따로 본다
+- 화면 조작: 범용 데스크톱에서는 파인튜닝 효과가 확인됐다. 장비 화면은 공개 평가가 없으므로 읽기 전용 필드 추출부터 한다 ([05 문서](./05-semiconductor-vlm-automation.md))
 
 ## How: 영역을 고르는 순서
 
@@ -88,6 +136,19 @@ RAG를 붙였는데도 환각이 남을 때 쓴다. 학습 데이터에 "정답 
 - [LoRA Land](https://arxiv.org/abs/2405.00732)
 - [RAFT](https://arxiv.org/abs/2403.10131)
 - [Hugging Face harness adapters (InfoQ)](https://infoq.com/news/2026/12/huggingface-harness-adapters)
+- [Fine-Tuning Embedding Models for Enterprise Retrieval (Cisco 블로그)](https://blogs.cisco.com/ai/fine-tuning-embedding-models-for-enterprise-retrieval-a-practical-guide-with-nvidia-nemotron-recipe)
+- [CustomIR: Unsupervised Fine-Tuning of Dense Embeddings for Known Document Corpora](https://arxiv.org/html/2510.21729v1)
+- [Fine-tune enterprise RAG embeddings (Dell 발표, InfoQ)](https://www.infoq.com/presentations/fine-tune-enterprise-rag-embeddings/)
+- [ysmeta/EVE-Embed-1.0-Legal](https://huggingface.co/ysmeta/EVE-Embed-1.0-Legal), [sttempler/KORPatent-BGE](https://huggingface.co/sttempler/KORPatent-BGE), [nlpai-lab/KURE-v1](https://huggingface.co/nlpai-lab/KURE-v1), [EVE-Bench-Legal-2.0](https://huggingface.co/datasets/ysmeta/EVE-Bench-Legal-2.0#reference-results)
+- [NVIDIA Data Flywheel Blueprint 공식 저장소](https://github.com/NVIDIA-AI-Blueprints/data-flywheel/blob/main/README.md#real-world-results-and-what-to-expect), [NVIDIA EACL 2026 논문](https://aclanthology.org/2026.eacl-industry.33.pdf#page=6)
+- [FunctionGemma model card (Google)](https://ai.google.dev/gemma/docs/functiongemma/model_card?hl=en)
+- [Small Language Models for Efficient Agentic Tool Calling (AWS)](https://arxiv.org/abs/2512.15943)
+- [QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)](https://huggingface.co/blog/bytkim/qwen36-27b-reasoning)
+- [Hugging Face harness adapter 해설 (MarkTechPost)](https://www.marktechpost.com/2026/11/18/hugging-face-qwen3-8-27b-pi-adapted-lora/)
+- [Hugging Face Harness Adapters 공식 발표](https://huggingface.co/blog/harness-adapters-at-scale), [Qwen4 Pi 프리뷰 어댑터](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview)
+- [OASIS (BMVC 2026)](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf), [Harness Tax for GUI Agents](https://arxiv.org/html/2611.36377v1), [BizOnAI-OCR 모델 카드](https://huggingface.co/ONTHEIT/BizOnAI-OCR)
+- [OpenPipe ART](https://github.com/openpipe/art), [이메일 에이전트 발표](https://openpipe.ai/blog/art-e-mail-agent), [RULER 결과](https://openpipe.ai/blog/ruler)
+- [OCC-RAG](https://arxiv.org/pdf/2606.00683), [GRAB-RAG (AACL 2026)](https://aclanthology.org/2026.aacl-long.153.pdf)
 
 ## 관련 문서
 

@@ -73,7 +73,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <blockquote>
 <p>작은 LLM(sLLM)과 VLM을 파인튜닝하면 사내 지식 활용과 업무에 실제로 도움이 되는지, 2026년 12월 기준 공개 자료로 조사한 묶음이다.</p>
 <p>[!info] 조사 범위 (2026-12-09)
-웹 검색으로 찾은 논문, 공식 문서, 기사, Hugging Face 모델 소개를 근거로 썼다. 이 세션에서는 huggingface.co, arxiv.org 원문을 직접 열 수 없어 검색 결과에 나온 요약과 인용을 기준으로 했다. 수치는 대부분 저자나 배포자가 직접 보고한 값이다. 학습과 추론은 실행하지 않았다. 프로젝트에 쓰기 전에 원문과 사내 평가로 다시 확인한다.</p>
+웹 검색으로 찾은 논문, 공식 문서, 기사, Hugging Face 모델 소개를 근거로 썼다. 03과 05 문서, 그리고 12월 9일에 01, 02, 04, 06에 추가한 사례는 모델 카드, 논문 본문, 공식 발표를 열어 수치를 대조했다. 그 전에 쓴 01, 02, 04의 항목은 검색 결과에 나온 요약과 인용 기준인 것이 섞여 있다. 수치는 대부분 저자나 배포자가 직접 보고한 값이다. 학습과 추론은 실행하지 않았다. 프로젝트에 쓰기 전에 원문과 사내 평가로 다시 확인한다.</p>
 </blockquote>
 <h2 id="readme--결론-먼저">결론 먼저</h2>
 <div class="tbl"><table>
@@ -94,11 +94,11 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>Qwen3.8-27B를 파인튜닝해도 문제가 없는가</td>
-<td>없다. Apache 2.0 라이선스라 수정과 상업적 사용이 허용되고, QLoRA는 24GB GPU 한 장에서 돈다. 다만 27B는 좁은 과제에는 크다. 4B에서 8B급으로도 충분한 사례가 많다</td>
+<td>없다. Apache 2.0 라이선스라 수정과 상업적 사용이 허용되고, QLoRA는 24GB GPU 한 장에서 돈다. 다만 27B는 좁은 과제에는 크다. 4B에서 8B급으로도 충분한 사례가 많다. 12월 4일에 후속 Qwen4-35B-A3B가 같은 라이선스로 공개됐고 파인튜닝 효과는 아직 엇갈린다</td>
 </tr>
 <tr>
 <td>반도체, 이미지, 장비 자동화에서 실효성이 있는가</td>
-<td>있다. 웨이퍼 맵과 리소 결함 VLM, 산업 결함 검사, 화면 조작 에이전트 모두 4B에서 8B급 LoRA 사례가 공개되어 있다. 단순 분류는 전용 비전 모델이 여전히 더 싸고 정확하다</td>
+<td>있다. 웨이퍼 맵과 리소 결함 VLM, 실제 SEM 결함 탐지, 산업 결함 검사, 화면 조작 에이전트 모두 8B 이하 LoRA 사례가 공개되어 있다. 단순 분류와 수치 계측은 전용 모델이 여전히 더 싸고 정확하다. 반도체 장비 화면과 CD-SEM 계측 실패 분류는 공개 사례가 없다</td>
 </tr>
 <tr>
 <td>무엇부터 해야 하는가</td>
@@ -121,11 +121,11 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td><a href="#02-qwen38-27b-feasibility">02. Qwen3.8-27B 파인튜닝 가능성</a></td>
-<td>모델 사양, 라이선스, 필요한 GPU, 폐쇄망에서 주의할 점</td>
+<td>모델 사양, 라이선스, 필요한 GPU, 폐쇄망에서 주의할 점, 후속 Qwen 4 현황</td>
 </tr>
 <tr>
 <td><a href="#03-public-cases">03. Hugging Face와 논문 공개 사례</a></td>
-<td>Qwen 계열 어댑터, 반도체, 결함 검사, OCR, GUI 에이전트 사례</td>
+<td>2026년 하반기 중심. Qwen3.8과 Qwen4 어댑터, 반도체, 결함 검사, OCR, GUI 에이전트 사례</td>
 </tr>
 <tr>
 <td><a href="#04-high-value-areas">04. 업무에 도움이 되는 파인튜닝 영역</a></td>
@@ -141,6 +141,54 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 </tbody>
 </table></div>
+<h2 id="readme--2026-12-09-보강-최근-사례에서-새로-확인한-것">2026-12-09 보강: 최근 사례에서 새로 확인한 것</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>발견</th>
+<th>근거</th>
+<th>문서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>어댑터 효과는 기반 모델이 바뀌면 다시 재야 한다</td>
+<td>같은 강화학습 LoRA가 Qwen3.8-27B에서는 통과율 39.5%에서 55.8%, Qwen4-35B-A3B 프리뷰에서는 79.4%에서 74.6%로 오르지 않고 토큰만 줄어듦. 두 평가는 설정이 달라 직접 비교는 안 됨</td>
+<td>02, 03</td>
+</tr>
+<tr>
+<td>파인튜닝한 모델이 기반 모델보다 낮게 나오기도 한다</td>
+<td>Qwen3.6-27B QLoRA 실험에서 기반 모델 42.70%, 학습본 28.09%와 40.45% (시간 제한이 달라 참고 수준)</td>
+<td>01</td>
+</tr>
+<tr>
+<td>지식 주입은 되지만 조건이 붙는다</td>
+<td>문서를 약 350배 분량의 합성 문서로 불려 학습한 실험에서 RAG 효과의 약 80%. RAG와 같이 쓸 때 더 높음. 질문과 답 쌍으로 지도 학습해 RAG를 넘은 연구도 있음</td>
+<td>01</td>
+</tr>
+<tr>
+<td>거절은 프롬프트만으로 부족하다</td>
+<td>거절 지시를 줘도 작은 모델은 오도하는 문서가 섞인 질문의 41.6%에 답함. 학습한 작은 모델은 일부 지표에서 더 큰 모델보다 충실</td>
+<td>01, 04</td>
+</tr>
+<tr>
+<td>실제 SEM 이미지에서 작은 VLM 학습 효과가 확인됐다</td>
+<td>POSTECH과 삼성전자 OASIS: 탐지 F1 18.1에서 75.2. 다만 유형과 위치까지 함께 맞히는 비율은 낮고 전용 모델 기준선이 필요</td>
+<td>03, 05</td>
+</tr>
+<tr>
+<td>한국어 사례가 있다</td>
+<td>판례 검색 임베딩 nDCG@10 0.70에서 0.78, 한국어 산업 문서 OCR 파인튜닝 (BizOnAI-OCR)</td>
+<td>03, 04</td>
+</tr>
+<tr>
+<td>좁은 도구 호출은 1B급으로 내려간다</td>
+<td>단순 도구 라우팅에서 운영 로그로 학습한 1B 모델이 70B 정확도의 약 98% (NVIDIA 보고)</td>
+<td>04</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 보강은 Claude와 Codex가 나눠서 했다. Codex가 03, 05의 사례를 원문과 대조해 고치고, Claude가 01, 02, 04, 06과 이 목차, deck을 맡았다. Claude가 쓴 부분은 Codex가 원문과 대조해 검토했고 지적 사항을 반영했다.</p>
 <p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>).</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
@@ -200,6 +248,45 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 </tbody>
 </table></div>
+<h3 id="01-finetuning-vs-rag--후속-연구-2024년에서-2026년-지식-주입은-되지만-조건이-붙는다">후속 연구 (2024년에서 2026년): 지식 주입은 되지만 조건이 붙는다</h3>
+<p>위 결과가 이후에도 유지되는지 2024년 이후 후속 연구를 따로 찾았다. 큰 방향은 같고, "되기는 하는데 조건이 까다롭다"는 쪽으로 구체화됐다. 지도 학습이 RAG보다 높게 나온 연구도 있다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>연구</th>
+<th>핵심 결과</th>
+<th>읽을 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soudani, Kanoulas, Hasibi, "Fine Tuning vs. RAG for Less Popular Knowledge" (SIGIR-AP 2024, arXiv 2403.01432)</td>
+<td>Wikipedia의 저빈도 개체에 대한 질문에서 RAG가 파인튜닝보다 뚜렷하게 높음. 파인튜닝 효과는 작은 모델에서 더 크고, 파인튜닝한 작은 모델에 RAG를 붙이면 훨씬 큰 모델과 비슷하거나 높음</td>
+<td>사내 지식도 공개 모델이 거의 본 적 없다는 점에서 조건이 비슷하다. 작은 모델은 파인튜닝과 RAG를 같이 쓸 때 이득이 크다</td>
+</tr>
+<tr>
+<td>Yang 외, "Synthetic continued pretraining" (EntiGraph, ICLR 2025, arXiv 2409.07431)</td>
+<td>130만 토큰 문서 묶음을 개체 관계 중심으로 4.55억 토큰 합성 문서로 불린 뒤 Llama 3 8B를 추가 사전학습. QuALITY 정확도 향상이 추가 사전학습 16.73%p, RAG 20.86%p로 전자가 후자의 약 80%. 이 모델에 RAG를 붙이면 기반 모델 RAG보다 높음</td>
+<td>이 실험은 원문을 약 350배 분량의 합성 문서로 불렸다. 그래도 RAG를 대체하지 못하고 보완한다</td>
+</tr>
+<tr>
+<td>Meta FAIR, UC Berkeley, "Active Reading" (arXiv 2508.09494)</td>
+<td>모델이 스스로 학습 전략(바꿔 쓰기, 연결하기, 자기 질문)을 정해 합성 데이터를 만들게 함. 단순 파인튜닝과 다른 증강보다 전문 도메인 지식 흡수가 높고, 합성 분량을 약 40억 단어까지 늘려도 계속 오름</td>
+<td>합성 데이터를 얼마나 만드느냐가 성능을 좌우한다. 생성 비용과 학습 비용의 비교는 논문에 없다</td>
+</tr>
+<tr>
+<td>Yang 외, "Fine-Tuning vs. RAG for Multi-Hop QA with Novel Knowledge" (arXiv 2601.07054, 2026-01)</td>
+<td>학습 시점 이후의 새 지식으로 만든 다단계 질문에서 비지도 파인튜닝은 기반 모델 대비 향상이 작음. 2024년 사건 질문 정확도는 RAG 65.4%에서 75.3%, 객관식 질문과 답으로 지도 학습한 모델이 검색 없이 81.3%에서 88.4%</td>
+<td>문서를 그냥 읽히는 것으로는 부족하다. 질문과 답 쌍을 충분히 만들 수 있으면 지도 학습이 RAG를 넘기도 한다. 이 문서의 논지와 다른 방향의 결과다</td>
+</tr>
+<tr>
+<td>"SPA: A Simple but Tough-to-Beat Baseline for Knowledge Injection" (arXiv 2603.22213, 2026-03)</td>
+<td>같은 합성 토큰 예산(4.55억)의 QuALITY 정확도가 EntiGraph 56.22%, Active Reading 51.75%, SPA 57.03%. 합성에 쓴 생성 모델은 서로 다름</td>
+<td>지식 주입은 2026년에도 "합성 데이터를 얼마나 잘, 많이 만드느냐"의 연구 주제다</td>
+</tr>
+</tbody>
+</table></div>
+<p>사내 프로젝트 관점의 결론: 지식 주입은 불가능한 것이 아니라 조건이 붙는 것이다. 대량의 합성 문서나 질문과 답 쌍을 만드는 작업, 문서가 바뀔 때마다의 재학습, 출처와 권한 문제를 감수할 이유가 있을 때만 한다. 후보는 거의 바뀌지 않고 모든 사용자에게 열려 있는 지식(용어집, 약어, 공정 기본 개념)이다. 이것도 RAG를 떼는 용도가 아니라 RAG와 같이 쓴다.</p>
 <p>정리하면 다음과 같다.</p>
 <ul>
 <li>사실 하나를 안정적으로 외우게 하려면 같은 사실을 여러 표현으로 많이 보여 줘야 한다. 사내 문서는 대개 한 사실이 한 번만 나온다</li>
@@ -227,12 +314,20 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>"Honest AI" (KDD Cup 2024, arXiv 2410.09699). 작은 모델에 거절을 학습시키고 RAG와 결합했을 때 CRAG 벤치마크에서 가장 높음</td>
 </tr>
 <tr>
+<td>같은 행동의 2026년 근거</td>
+<td>OCC-RAG (arXiv 2606.00683): 합성 질문과 답 약 325만 건(단일 단계 278만, 다단계 42.7만, 거절 4.3만)으로 작은 모델을 학습. 2배에서 6배 큰 Qwen3 모델과 비교해 일부 모델과 지표에서 근거 충실도와 거절이 높음 (저자 보고). Rajapakse, de Rijke (SIGIR 2026): 보상 설계로 작은 모델의 거절 정확도 상대 43.3%, 방해 문서 견딤 39.8% 향상. 별도 연구인 GRAB-RAG (AACL 2026): 학습하지 않은 3.8B에서 8B 모델은 "모르면 거절하라"는 프롬프트를 줘도 오도하는 문서가 들어온 질문의 41.6%에 답함</td>
+</tr>
+<tr>
 <td>도메인 용어와 문체 이해</td>
-<td>ChipNeMo (NVIDIA, arXiv 2311.00176). 도메인 적응 사전학습이 성능 향상의 주된 요인. 도메인 데이터로 검색 모델을 파인튜닝하자 적중률이 크게 오름</td>
+<td>ChipNeMo (NVIDIA, arXiv 2311.00176). 도메인 적응 사전학습이 성능 향상의 주된 요인. 도메인 데이터로 검색 모델을 파인튜닝하자 적중률이 크게 오름. 엔지니어 챗봇 인간 평가(10점)에서 13B 도메인 학습 모델에 RAG를 붙이자 5.21에서 7.40으로 오름</td>
 </tr>
 <tr>
 <td>도구를 적게, 정확하게 호출하기</td>
-<td>Hugging Face harness adapter (2026-11). Qwen3.8-27B에 LoRA를 붙여 Terminal-Bench 2.1 통과율 39%에서 55%, 과제당 토큰은 약 절반 (배포자 보고값)</td>
+<td>Hugging Face harness adapter (2026-11). Qwen3.8-27B에 LoRA를 붙여 Terminal-Bench 2.1 통과율 39.5%에서 55.8%. 두 모델이 모두 푼 32문제의 생성 토큰 중앙값은 2,900개에서 1,500개 (배포자 보고값). 실행 방식이 다른 평가에서는 어댑터에 따라 기반 모델보다 높기도 낮기도 했다</td>
+</tr>
+<tr>
+<td>작은 모델로 도구 호출 옮기기</td>
+<td>NVIDIA Data Flywheel Blueprint: 사내 HR 챗봇의 단순 도구 라우팅에서 운영 로그로 LoRA 학습한 Llama-3.2-1B가 70B 모델 정확도의 약 98% (NVIDIA 보고). FunctionGemma 270M (Google): Mobile Actions 평가에서 파인튜닝 전 58%, 후 85% (Google 보고)</td>
 </tr>
 <tr>
 <td>좁은 과제의 정확도</td>
@@ -269,7 +364,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>근거가 없는데도 답을 만듦</td>
 <td>거절 행동 부족</td>
-<td>프롬프트로 먼저 시도, 부족하면 거절 예제로 파인튜닝</td>
+<td>프롬프트로 먼저 시도, 부족하면 거절 예제로 파인튜닝. 엉뚱한 문서가 섞여 들어오는 경우는 프롬프트만으로 잘 안 고쳐진다 (GRAB-RAG)</td>
 </tr>
 <tr>
 <td>사내 약어를 다른 뜻으로 해석</td>
@@ -291,7 +386,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <h3 id="01-finetuning-vs-rag--파인튜닝을-시작하기-전-확인-순서">파인튜닝을 시작하기 전 확인 순서</h3>
 <ol>
 <li>평가셋이 있는가. 실제 질문 100개에서 300개와 정답. 없으면 개선됐는지 알 수 없다</li>
-<li>프롬프트 개선과 RAG로 어디까지 되는가. 기준선 점수를 적는다</li>
+<li>프롬프트 개선과 RAG로 어디까지 되는가. 기준선 점수를 적는다. 검색이 맞는 문서를 가져왔는지와 답이 맞는지를 따로 잰다 (반도체 공정 문서 RAG 평가인 FAB-Bench가 이 방식이다. arXiv 2605.26476)</li>
 <li>남은 오류가 지식 부족인가, 행동 문제인가. 오류 50개를 직접 읽고 분류한다</li>
 <li>행동 문제가 많고 같은 유형이 반복될 때 파인튜닝을 시작한다</li>
 </ol>
@@ -304,7 +399,10 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <p>지식은 색인에, 행동은 가중치에 둔다. 문서가 바뀌어도 모델을 다시 학습하지 않아도 된다.</p>
 <h2 id="01-finetuning-vs-rag--한계">한계</h2>
 <ul>
-<li>위 연구는 대부분 2023년에서 2024년의 작은 모델이나 구형 모델로 실험했다. 최신 27B급 모델에서 수치는 다를 수 있다. 방향은 최근 연구에서도 유지된다</li>
+<li>초기 연구는 2023년에서 2024년의 작은 모델이나 구형 모델로 실험했다. 최신 27B급 모델에서 수치는 다를 수 있다. 2025년에서 2026년 연구도 방향은 같다 (위 "최근 연구" 절)</li>
+<li>어댑터 효과는 기반 모델과 설정마다 다시 재야 한다. 같은 방식의 어댑터가 Qwen3.8-27B(추론 모드 끔)에서는 통과율을 39.5%에서 55.8%로 올렸지만, Qwen4-35B-A3B 프리뷰(추론 설정 xhigh)에서는 79.4%에서 74.6%로 올리지 못하고 토큰만 줄였다. 두 평가는 설정이 달라 직접 비교할 수는 없다 (<a href="#03-public-cases">03 문서</a>)</li>
+<li>파인튜닝이 항상 올리는 것도 아니다. Qwen3.6-27B에 상위 모델의 실행 기록을 QLoRA로 학습시킨 공개 실험(Hugging Face 커뮤니티 글, 2026-06)에서는 Terminal-Bench 2.0 통과율이 기반 모델 42.70%, 1차 학습본(추론 기록 없는 실행 기록 위주) 28.09%, 2차 학습본(추론 기록 포함) 40.45%로 기반 모델이 가장 높았다 (89문제, 1회 실행). 실행마다 시간 제한이 달라(기반 모델 3시간, 2차 학습본 1시간) 엄밀한 비교는 아니다. 기반 모델과 같은 평가셋, 같은 조건으로 비교하지 않으면 나빠진 것을 모른다</li>
+<li>거절 학습에는 부작용이 있다. RAG를 붙인 모델은 답할 수 있는 질문까지 거절하는 과잉 거절을 보이고, 거절 학습 방식에 따라 이것이 더 커진다 (arXiv 2509.01476). 거절률과 정답률을 같이 본다</li>
 <li>"RAG가 항상 이긴다"는 뜻은 아니다. 검색이 나쁘면 RAG도 환각을 낸다. 검색 품질 평가가 먼저다</li>
 <li>고객 지원 과제 8종, 모델 13개를 비교한 Dialpad 연구(arXiv 2609.27262)는 여러 과제를 한 번에 학습하는 전체 파인튜닝이 가장 안정적인 기본값이라고 보고한다. 과제가 여러 개면 따로 학습하는 것보다 묶어서 학습하는 편이 낫다</li>
 </ul>
@@ -321,6 +419,20 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://arxiv.org/abs/2405.00732">LoRA Land: 310 Fine-tuned LLMs that Rival GPT-4</a></li>
 <li><a href="https://arxiv.org/pdf/2609.27262">Can One Adapted Model Do It All?</a></li>
 <li><a href="https://infoq.com/news/2026/12/huggingface-harness-adapters">Hugging Face harness adapters 기사 (InfoQ)</a></li>
+<li><a href="https://arxiv.org/html/2403.01432v3">Fine Tuning vs. RAG for Less Popular Knowledge</a></li>
+<li><a href="https://arxiv.org/abs/2409.07431">Synthetic continued pretraining (EntiGraph)</a></li>
+<li><a href="https://arxiv.org/html/2508.09494v1">Active Reading (Meta FAIR, UC Berkeley)</a></li>
+<li><a href="https://arxiv.org/abs/2601.07054">Fine-Tuning vs. RAG for Multi-Hop Question Answering with Novel Knowledge</a></li>
+<li><a href="https://arxiv.org/pdf/2603.22213">SPA: A Simple but Tough-to-Beat Baseline for Knowledge Injection</a></li>
+<li><a href="https://arxiv.org/pdf/2606.00683">OCC-RAG: Optimal Cognitive Core for Faithful Question Answering</a></li>
+<li><a href="https://doi.org/10.1145/3805712.3809891">Rajapakse, de Rijke: 작은 모델의 거절 보상 설계 (SIGIR 2026)</a></li>
+<li><a href="https://aclanthology.org/2026.aacl-long.153.pdf">GRAB-RAG (AACL 2026)</a></li>
+<li><a href="https://arxiv.org/html/2509.01476v3">Do Retrieval Augmented Language Models Know When They Don't Know?</a></li>
+<li><a href="https://huggingface.co/blog/bytkim/qwen36-27b-reasoning">QLoRA SFT Distillation Effects on Qwen3.6 27B Agentic Coding Harness Fluency (Hugging Face 커뮤니티 글)</a></li>
+<li><a href="https://arxiv.org/abs/2605.26476">FAB-Bench 공정 문서 RAG 평가</a></li>
+<li><a href="https://huggingface.co/blog/harness-adapters-at-scale">Hugging Face Harness Adapters 공식 발표</a></li>
+<li><a href="https://github.com/NVIDIA-AI-Blueprints/data-flywheel/blob/main/README.md#real-world-results-and-what-to-expect">NVIDIA Data Flywheel Blueprint 공식 저장소</a></li>
+<li><a href="https://ai.google.dev/gemma/docs/functiongemma/model_card?hl=en">FunctionGemma model card (Google)</a></li>
 </ul>
 <h2 id="01-finetuning-vs-rag--관련-문서">관련 문서</h2>
 <ul>
@@ -365,11 +477,52 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>후속</td>
-<td>Qwen 4 계열이 2026년 9월 이후 나왔으나 27B 공개 여부는 자료마다 달라 확인되지 않음</td>
+<td>Qwen4-Max (2026-11-16)는 가중치 비공개. 공개 가중치는 Qwen4-35B-A3B (2026-12-04, Apache 2.0)가 처음. Qwen 4의 27B dense 모델은 확인되지 않음. 아래 "후속 모델" 절 참고</td>
 </tr>
 </tbody>
 </table></div>
 <p>27B는 "작은 모델"의 위쪽 끝이다. GPU 한 장에서 돌아간다는 뜻에서 작지만, 과제 하나를 위한 모델로는 크다.</p>
+<h3 id="02-qwen38-27b-feasibility--후속-모델-qwen-4-2026-12-09-기준">후속 모델: Qwen 4 (2026-12-09 기준)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>공개</th>
+<th>가중치</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-Max</td>
+<td>2026-11-16</td>
+<td>비공개. QwenCloud API와 자사 제품(QwenWork, QwenStudio)으로 제공</td>
+<td>Qwen3.8-Max는 가중치를 공개했으나 Qwen4-Max에서 다시 비공개로 돌아감</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>2026-12-04</td>
+<td>공개, Apache 2.0</td>
+<td>MoE 구조. 모델 카드 기준 언어부 35B, 토큰당 활성 3B. 그 외 n-gram 임베딩 20B와 다중 토큰 예측(MTP) 2B를 따로 표기 (BF16 저장소는 57B로 표시). 글자, 이미지, 영상 입력, 컨텍스트 1M. BF16, FP8, GGUF 제공. vLLM, SGLang, llama.cpp 지원</td>
+</tr>
+<tr>
+<td>그 외 크기</td>
+<td>미정</td>
+<td></td>
+<td>Alibaba는 작은 공개 모델을 "곧" 낸다고만 밝힘. 27B, Plus, Flash 같은 이름은 일부 자료에만 있고 공식 확인 안 됨</td>
+</tr>
+</tbody>
+</table></div>
+<p>프로젝트에 주는 의미:</p>
+<ul>
+<li>Qwen4-35B-A3B는 공개 직후부터 파인튜닝 자료가 나왔다. Hugging Face가 공개 당일 파인튜닝 실험 글을 냈고, Unsloth 2026.12로 학습한 커뮤니티 LoRA도 있다 (추론 예제 12,392개, 96GB GPU 한 장, 약 1.2시간. 성능 비교는 없음)</li>
+<li>다만 효과는 아직 엇갈린다. Hugging Face의 Pi 환경 프리뷰 어댑터는 Terminal-Bench 2.1 공통 84과제의 3회 평균 성공률이 기반 모델 79.4%, 어댑터 74.6%로 오르지 않았다 (차이의 95% 신뢰구간 -12.9에서 +3.6%p). 줄어든 것은 출력 토큰이다 (양쪽이 성공한 70과제 평균 38,300개에서 22,100개). 같은 글의 보안 알림 분류 실험에서는 별도 평가 12과제 중 기반 모델 4개, 50회 갱신 어댑터 6개, 100회 갱신 어댑터 3개 통과였다. 표본이 작아 판단하기 이르다</li>
+<li>Qwen3.8-27B 어댑터(39.5%에서 55.8%)와는 추론 설정과 집계 방식이 달라 직접 비교할 수 없다. 새 기반 모델에서는 어댑터 효과를 처음부터 다시 잰다</li>
+<li>메모리는 다시 재야 한다. 활성 3B는 토큰당 계산량이고 메모리는 전체 가중치가 차지한다. n-gram 임베딩과 MTP 가중치까지 올리면 27B dense보다 크다. Qwen3.8-27B의 24GB QLoRA 수치를 그대로 옮기지 않는다</li>
+<li>권장: 사례와 가이드가 쌓인 Qwen3.8-27B로 시작한다. 평가셋이 준비되면 Qwen4-35B-A3B를 파인튜닝 없이 같은 평가셋에 돌려 비교하고, 그 결과로 기반 모델을 정한다</li>
+<li>기반 모델은 2개월에서 4개월 간격으로 바뀐다 (3.5는 2월, 3.6은 4월, 3.8은 8월, 4는 12월). 어댑터는 기반 모델에 묶이므로 모델이 바뀌면 다시 학습한다. 학습 데이터와 평가셋을 모델과 무관하게 관리하면 재학습은 며칠 일이다</li>
+<li>가중치 공개 정책도 바뀔 수 있다. 최상위 모델은 공개와 비공개를 오갔다. 사내에 반입한 가중치와 라이선스 사본은 버전별로 보관한다</li>
+</ul>
 <h3 id="02-qwen38-27b-feasibility--라이선스">라이선스</h3>
 <p>Apache 2.0은 파인튜닝한 결과물을 사내에서 쓰는 데 제약이 없다. 가중치를 외부에 배포하지 않는 한 고지 의무도 사내 사용에는 걸리지 않는다. 사내 반입 전에 모델 카드의 LICENSE 파일을 직접 확인한다 (이번 조사는 기사와 요약 기준).</p>
 <h3 id="02-qwen38-27b-feasibility--필요한-gpu">필요한 GPU</h3>
@@ -439,7 +592,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>성능 손상</td>
 <td>관리 필요</td>
-<td>LoRA는 원본 가중치를 건드리지 않으므로 어댑터만 떼면 원래대로 돌아온다. 과적합하면 일반 능력이 떨어지므로 원본과 같은 평가셋으로 비교</td>
+<td>LoRA는 원본 가중치를 건드리지 않으므로 어댑터만 떼면 원래대로 돌아온다. 과적합하면 일반 능력이 떨어지므로 원본과 같은 평가셋으로 비교. 같은 계열 Qwen3.6-27B QLoRA 공개 실험에서 학습본이 기반 모델보다 낮게 나온 사례가 있다 (Terminal-Bench 2.0 기준 42.70% 대 28.09%, 재학습 후 40.45%. 실행마다 시간 제한이 달라 참고 수준)</td>
 </tr>
 <tr>
 <td>환각</td>
@@ -506,6 +659,12 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/">QLoRA Fine-Tuning on One RTX 4090 (Towards Data Science)</a></li>
 <li><a href="https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/">Fine-Tuning Local Models for the GPU Poor</a></li>
 <li><a href="https://github.com/tkarcheski/talk-to-schematic-unsloth">talk-to-schematic: Qwen3.8-27B vision 학습 레시피</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 공식 모델 카드</a>, <a href="https://huggingface.co/blog/qwen4">Hugging Face 공개 및 파인튜닝 실험 글</a>, <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview">Qwen4 Pi 프리뷰 어댑터</a>, <a href="https://huggingface.co/rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled">Unsloth로 학습한 커뮤니티 LoRA</a></li>
+<li><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/">Alibaba opens Qwen4-35B-A3B (TechNode)</a></li>
+<li><a href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/">Alibaba Qwen4-35B-A3B open-weight MoE (MarkTechPost)</a></li>
+<li><a href="https://thenextweb.com/news/alibaba-launches-qwen4-max-flagship-ai-model-without-open-weights">Alibaba launches Qwen4-Max without open weights (The Next Web)</a></li>
+<li><a href="https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max">Alibaba Unveils Qwen4-Max (Alibaba Cloud)</a></li>
+<li><a href="https://huggingface.co/blog/bytkim/qwen36-27b-reasoning">QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)</a></li>
 </ul>
 <h2 id="02-qwen38-27b-feasibility--관련-문서">관련 문서</h2>
 <ul>
@@ -515,14 +674,14 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="03-public-cases"><p class="file"><span class="num">03</span>03-public-cases.md</p><h1>Hugging Face와 논문 공개 사례</h1>
 <blockquote>
-<p>Qwen 계열을 파인튜닝한 공개 사례를 영역별로 모았다. 작은 VLM(2B에서 8B)에 LoRA를 붙인 사례가 가장 많고, 27B는 코딩 에이전트용 어댑터가 대표적이다.</p>
+<p>2026년 하반기 공개 사례를 중심으로, 작은 언어 모델(sLLM)과 비전-언어 모델(VLM)을 업무 과제에 맞춰 학습시킨 방법과 평가 결과를 모았다.</p>
 <p>[!info] 확인 수준
-모델 카드 원문은 이 세션에서 열지 못했다. 아래 내용은 검색 결과에 나온 모델 카드, 논문 요약, 기사 인용 기준이다. 다운로드 수, 최종 수정일, 유지 여부는 확인하지 못했다. 수치는 모두 배포자나 저자 보고값이다.</p>
+2026-12-09 기준으로 모델 카드, 논문 본문, 공식 발표를 열어 확인했다. 검색 결과에 표시된 초록이나 제목만 확인한 경우에는 표에 표시했다. 수치와 학습 조건은 저자나 배포자 보고값이며, 벤치마크를 재실행하거나 생산 현장 적용을 별도로 검증하지 않았다.</p>
 </blockquote>
 <h2 id="03-public-cases--why-사례를-보는-이유">Why: 사례를 보는 이유</h2>
-<p>"된다더라"와 "누가 어떤 데이터로 어떤 결과를 냈다"는 다르다. 프로젝트 범위를 정하려면 모델 크기, 데이터 양, 결과 수준을 실제 사례에서 가져와야 한다.</p>
+<p>과제를 정할 때는 모델 크기와 함께 어떤 데이터를 쓰고 어떤 오류를 줄였는지 봐야 한다. 같은 모델도 입력 이미지, 출력 형식, 실행 환경이 바뀌면 학습 효과가 달라질 수 있다.</p>
 <h2 id="03-public-cases--what-영역별-사례">What: 영역별 사례</h2>
-<h3 id="03-public-cases--1-qwen38-27b-직접-파인튜닝">1. Qwen3.8-27B 직접 파인튜닝</h3>
+<h3 id="03-public-cases--1-qwen38-27b와-qwen4-직접-파인튜닝">1. Qwen3.8-27B와 Qwen4 직접 파인튜닝</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -533,29 +692,55 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </thead>
 <tbody>
 <tr>
-<td><code>harness-hub/Qwen3.8-27B-pi-adapted</code>, <code>-opencode-adapted</code> (Hugging Face 공식, 2026-11)</td>
-<td>코딩 에이전트 실행 환경(Pi, OpenCode, Hermes Agent) 안에서 강화학습으로 LoRA 학습. 기반 모델은 고정</td>
-<td>Pi 환경 Terminal-Bench 2.1: 39%에서 55%, 과제당 토큰 2.9K에서 1.5K. SWE-bench Pro 어려운 51문제: 39.2%에서 64.7%. AutomationBench 300문제는 기반 모델과 비슷</td>
+<td>Hugging Face Harness Adapters (2026-11-20) [1]</td>
+<td>Pi, OpenCode, Hermes Agent에서 Qwen3.8-27B의 저랭크 적응(LoRA) 어댑터를 강화학습(RL)</td>
+<td>Pi에서 추론 모드 끔. Terminal-Bench 2.1 공통 86문제 통과율 39.5%에서 55.8%, 두 모델이 모두 푼 32문제의 생성 토큰 중앙값 2,900개에서 1,500개. SWE-bench Pro 어려운 51문제는 39.2%에서 64.7%</td>
 </tr>
 <tr>
-<td><code>PixelProof/qwen3.8-27b-pixelproof-lora-adapters</code></td>
-<td>이미지 질문 데이터로 지도 학습한 LoRA 12종</td>
-<td>수치 확인 못함</td>
+<td><code>harness-hub/Qwen3.8-27B-super-adapter</code> (2026-11) [1]</td>
+<td>세 실행 환경의 어댑터를 LoRA 하나로 병합</td>
+<td>추론 모드를 켠 채 세 환경과 두 벤치마크 조합의 평균 pass@1이 55.5%에서 63.5%. 업무 자동화 300과제(AutomationBench)에서 병합형 23.7%, 기반 모델 23.0%</td>
 </tr>
 <tr>
-<td><code>tkarcheski/talk-to-schematic-unsloth</code> (GitHub)</td>
-<td>회로도 이미지를 읽고 검토하는 vision LoRA 레시피. 96GB GPU, 16bit LoRA</td>
-<td>수치 확인 못함</td>
+<td>PixelProof (2026-12-02 논문) [2]</td>
+<td>장면 명세에서 계산한 답을 렌더링된 이미지에서 독립적으로 복원해 합성 정답을 검증. Qwen3.8-27B의 언어 층에만 지도 미세조정(SFT) LoRA 적용</td>
+<td>생성 규칙 단위로 분리한 합성 평가에서 Qwen3.8-27B 정확도 59.8%에서 70.2%(4개 분할 평균). 논문 v1의 외부 15개 벤치마크는 세 모델 평균 +1.3%p</td>
 </tr>
 <tr>
-<td>Towards Data Science 글 (Shimin Zhang)</td>
-<td>RTX 4090 한 장, QLoRA, 예제 2,000개(상위 모델이 작성한 Blender 스크립트)</td>
-<td>제목 기준 동작하는 스크립트 비율 약 2배</td>
+<td><code>tkarcheski/talk-to-schematic-mono</code> [3]</td>
+<td>Qwen3.8-27B가 회로도 이미지를 읽고 검토하도록 학습하는 Unsloth 레시피</td>
+<td>저장소의 학습 절차 확인. 기반 모델과 비교할 정량 평가 미확인</td>
+</tr>
+<tr>
+<td>Shimin Zhang의 Blender 실험 (2026-11) [4]</td>
+<td>RTX 4090 한 장으로 Qwen3.8-27B를 QLoRA 학습. 상위 모델이 생성한 Blender 스크립트 2,000개 사용</td>
+<td>별도 테스트 100개에서 오류 없이 실행한 스크립트 42개에서 85개. 실행 여부를 센 결과</td>
+</tr>
+<tr>
+<td>Qwen4-35B-A3B Pi 프리뷰 (Hugging Face, 2026-12) [5]</td>
+<td>Pi 실행 환경과 <code>xhigh</code> 추론 설정에 맞춘 강화학습 LoRA</td>
+<td>Terminal-Bench 2.1 공통 84과제의 3회 시도 평균 성공률 79.4%에서 74.6%(차이의 95% 신뢰구간 -12.9에서 +3.6%p). 양쪽이 성공한 70과제의 평균 출력 토큰은 38,300개에서 22,100개</td>
+</tr>
+<tr>
+<td>Hugging Face Qwen4 알림 분류 실험 (2026-12-04) [5]</td>
+<td>보안 알림 분류와 근거 인용으로 LoRA 강화학습</td>
+<td>별도 방어 벤치마크 12과제에서 기반 모델 4개, 50회 업데이트 모델 6개, 100회 업데이트 모델 3개 통과</td>
+</tr>
+<tr>
+<td><code>rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled</code> (2026-12) [5]</td>
+<td>커뮤니티 텍스트 LoRA. 추론 예제 12,392개, RTX PRO 6000 96GB 한 장으로 학습</td>
+<td>배포자 기록상 학습 약 1.2시간. 기반 모델과 성능 비교, 이미지 평가 미실시</td>
+</tr>
+<tr>
+<td><code>LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA</code> (2026-12) [5]</td>
+<td>릿지 회귀(Ridge Regression)로 출력층 저랭크 가중치를 계산해 외국어 문자 혼입을 완화한 어댑터</td>
+<td>배포자 자체 한국어 45문항에서 의도하지 않은 한자 혼입 31건에서 0건. 경사하강법으로 학습한 LoRA와는 별개</td>
 </tr>
 </tbody>
 </table></div>
-<p>모델 카드의 model tree에는 Qwen3.8-27B 파생 모델이 수십 개 표시된다 (어댑터, 병합, 양자화 포함 수치일 수 있음).</p>
-<p>읽을 점: 27B 파인튜닝 사례는 지식 주입이 아니라 도구 사용 행동과 특정 출력 생성에 집중되어 있다. harness adapter는 "모델이 쓰이는 환경에 맞춰 행동을 고친다"는 방향의 대표 사례다. 사내 에이전트 플랫폼의 도구 호출에도 같은 방식을 쓸 수 있다.</p>
+<p>Qwen 팀은 11월 16일 Qwen4-Max를 발표했고, 12월 4일 Qwen4-35B-A3B 가중치가 Apache 2.0으로 공개됐다. Qwen 모델 카드는 언어부 35B, 활성 3B 외에 n-gram 임베딩 20B와 다중 토큰 예측(MTP) 2B를 별도로 표기한다. 활성 파라미터는 토큰당 계산량을 설명하는 수치다. 학습 메모리는 전체 가중치 저장 방식, 학습 대상 층, 입력 길이도 고려해야 한다. [5]</p>
+<p>읽을 점: 27B급 파인튜닝 사례는 지식 주입이 아니라 실행 환경에 맞춘 행동 학습과 특정 출력 생성에 집중되어 있다. 효과는 기반 모델과 설정마다 다르다. Qwen4 프리뷰 어댑터는 통과율이 오르지 않았고 토큰 절감만 남았다 (Qwen3.8 사례와는 추론 설정과 집계 방식이 다름).</p>
+<p>코딩 환경에서 얻은 향상은 실행 환경이 바뀌면 작아질 수 있다. 다른 실행 루프를 쓰는 AutomationBench에서 Pi, OpenCode, Hermes 전용 LoRA의 pass@1은 각각 27.0%, 25.3%, 17.7%였고 기반 모델은 23.0%였다. [1]</p>
 <h3 id="03-public-cases--2-반도체">2. 반도체</h3>
 <div class="tbl"><table>
 <thead>
@@ -567,34 +752,49 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </thead>
 <tbody>
 <tr>
-<td>WaferSAGE (arXiv 2604.27629), <code>youknowho/qwen3vl-wafer-defect-lora</code>, 데이터 <code>Niraya666/wafermap-vqa-2602</code></td>
-<td>Qwen3-VL-4B에 LoRA(r=16, alpha=16, vision과 language layer 모두). 합성 웨이퍼 맵 질의응답 데이터로 학습 후 채점 기준표 기반 강화학습</td>
-<td>LLM 채점 10점 만점에서 6.49. Gemini-3-Flash 7.15에 근접. 평가셋은 웨이퍼 맵 54장으로 작다. 사내 설치용 대안으로 제시</td>
+<td>OASIS (POSTECH, 삼성전자, BMVC 2026) [6]</td>
+<td>실제 정상 주사전자현미경(SEM) 이미지 10,000장과 합성 결함 6,000장으로 시각 지시 학습(Visual Instruction Tuning)</td>
+<td>실제 SEM 평가셋 MIIC의 결함 탐지 F1이 LLaVA-OV 18.1에서 75.2, Anomaly-OV 4.7에서 60.9. 제품과 공정이 다른 경우의 적응도 별도 평가</td>
 </tr>
 <tr>
-<td>Failure-Aware Refinement (arXiv 2606.08908, 2026-06, 국내 연구진)</td>
-<td>Qwen3-VL에 LoRA. 리소그래피 이미지에서 결함 수, 종류, 위치 상자 예측. 2단계에서 1단계 오류를 교정</td>
-<td>수치 확인 못함. 분류가 아닌 위치 검출까지 VLM으로 한 사례</td>
+<td>WaferMapVQA (SEMI ASMC, 2026-05) [7]</td>
+<td>WM811K에서 탐지, 분류, 위치, 외형, 원인 분석을 5단계 객관식 시각 질의응답으로 구성. SFT 후 단계별 보상으로 GRPO 학습</td>
+<td>IEEE 검색 결과에 표시된 초록 확인. 질문 정확도, 이미지 단위 정답, 결함 누락과 오경보를 평가. 상세 수치 미확인</td>
 </tr>
 <tr>
-<td>SEM-CLIP (arXiv 2502.14884)</td>
-<td>CLIP 기반 few-shot SEM 결함 분류와 분할. 소수 샘플로 일부 층만 학습</td>
-<td>VLM 생성 모델이 아닌 CLIP 계열. SEM 이미지 소량 데이터 접근의 기준 사례</td>
+<td>WaferSAGE (2026-04, v4 2026-05) [8]</td>
+<td>Qwen3-VL-4B의 시각 층과 언어 층에 LoRA(rank 16, alpha 16)를 적용하고, 채점 기준표 기반 강화학습(GSPO)을 추가</td>
+<td>모델 채점(LLM-as-Judge, 10점 척도)에서 SFT 6.484, GSPO 6.493, Gemini 3 Flash 7.149. v4 평가는 웨이퍼 맵 54장, 질의 324개</td>
 </tr>
 <tr>
-<td>SPIE 발표 "GenAI applications of vision-language models for semiconductor defect classification"</td>
-<td>VLM을 반도체 이미지로 파인튜닝해 적은 학습 샘플로 분류</td>
-<td>초록만 확인</td>
+<td><code>youknowho/qwen3vl-wafer-defect-lora</code> [8]</td>
+<td>WaferSAGE 공개 데이터 15,253건으로 별도 SFT. LoRA(rank 16, alpha 32)를 Qwen3-VL-4B에 병합</td>
+<td>평가 질문 306개에서 결함 클래스 집합 F1(엄격 별칭)이 23.7에서 58.3. 평가 이미지가 질문과 불일치하면 38.6</td>
 </tr>
 <tr>
-<td>SemiKong (Aitomatic, Llama 3 계열 8B와 70B)</td>
-<td>반도체 공정 문서로 사전학습과 파인튜닝. 식각 공정 중심</td>
-<td>전문가 기준표 987문항: 70B 24.02 대 기반 22.35, 8B 20.81 대 기반 20.49. 작은 모델은 차이가 미미</td>
+<td>Failure-Aware Refinement (국내 연구진, 2026-06-08) [9]</td>
+<td>Qwen3-VL에 LoRA를 붙여 리소그래피 결함 수, 종류, 위치 상자를 생성하고 2차 모델로 교정</td>
+<td>단순 패턴 mAP@0.5 0.554에서 0.597. Pinch AP@0.5는 0.670에서 0.661. 실제 노광한 인쇄 배선 기판(PWB)의 복잡 패턴은 정성 예시</td>
 </tr>
 <tr>
-<td>ChipNeMo (NVIDIA)</td>
-<td>칩 설계 문서로 도메인 적응 사전학습, 검색 모델 파인튜닝</td>
-<td>70B가 엔지니어 챗봇과 EDA 스크립트에서 당시 GPT-4를 넘음. 사내 데이터 규모가 큰 회사의 사례</td>
+<td>SEM-CLIP (2025) [9]</td>
+<td>CLIP 계열로 소량 예제 기반(Few-Shot) SEM 결함 분류와 분할</td>
+<td>BSL 1-shot 이미지 AUROC 98.0%, 픽셀 AUROC 96.7%. 생성형 설명을 평가할 때 탐지 기준선으로 사용 가능</td>
+</tr>
+<tr>
+<td>GenAI Applications of VLMs for Semiconductor Defect Classification (SPIE 2025) [9]</td>
+<td>반도체 결함 분류 VLM 발표</td>
+<td>공개 목차에서 발표 제목 확인. SPIE 원문은 열리지 않아 학습 샘플 수와 성능 미확인</td>
+</tr>
+<tr>
+<td>SemiKong (Aitomatic, 2024) [10]</td>
+<td>Llama 3 8B와 70B를 식각(Etch) 중심 문서로 도메인 사전학습하고 SFT</td>
+<td>전문가 검토 987문항, 기준표 기반 모델 채점. 6개 지표 합계 70B 22.35에서 24.02, 8B 20.49에서 20.81</td>
+</tr>
+<tr>
+<td>ChipNeMo (NVIDIA, 2023) [10]</td>
+<td>칩 설계 도메인 사전학습, SFT, 검색 모델 파인튜닝을 적용</td>
+<td>엔지니어 챗봇 인간 평가에서 ChipNeMo 13B 도메인 SFT는 5.21, RAG 병행 시 7.40(10점 척도). Llama 2 70B + RAG도 7.40. EDA 스크립트 생성과 버그 요약은 별도 평가</td>
 </tr>
 </tbody>
 </table></div>
@@ -609,28 +809,39 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </thead>
 <tbody>
 <tr>
-<td>LNG 탱크 제조 검사 (Springer, Int J Adv Manuf Technol, 2026)</td>
-<td>Qwen, Gemma-3, LLaVA 계열 VLM 7종을 24GB GPU 제약에서 QLoRA</td>
-<td>Qwen3-VL-8B가 모든 지표에서 가장 높음</td>
+<td>SF-DST (2026-12) [11]</td>
+<td>InternVL3-8B에 주파수 특징과 이상 탐지용 어댑터(A-LoRA)를 추가</td>
+<td>MVTec-AD에서 이미지 AUROC 98.3%, 픽셀 AUROC 97.5%. 같은 구조의 일반 LoRA는 95.5%, 95.7%</td>
 </tr>
 <tr>
-<td>송전 설비 결함 등급 (arXiv 2605.28822)</td>
-<td>Qwen3-VL-8B LoRA (rank 32, alpha 128)</td>
-<td>수치 확인 못함</td>
+<td>InspectorGPT (2026-08) [11]</td>
+<td>Qwen2.5-VL-7B에서 정상 참조 이미지와 비교하는 설명 모델과 LoRA 분할 모델을 학습해 결합</td>
+<td>MMAD의 7개 시각 질의응답 과제 평균 정확도 72.19%에서 82.38%, 위치 60.35%에서 75.91%</td>
 </tr>
 <tr>
-<td>철강 표면 결함 (Qwen2.5-VL LoRA)</td>
-<td>결함 설명과 위치 표시</td>
-<td>수치 확인 못함</td>
+<td>LNG 탱크 제조 검사 (2026-04-27) [12]</td>
+<td>RTX 4090 24GB 한 장, 이미지 512×512에서 Qwen, Gemma, LLaVA 계열을 QLoRA. 결함 위치와 검사 보고서 JSON 생성</td>
+<td>테스트 이미지 7,500장에서 Qwen3-VL-8B mAP@50 87.42%, BLEU-4 84.55%. 두 지표와 여러 메타데이터 필드 F1에서 비교 모델 중 최고</td>
 </tr>
 <tr>
-<td><code>NonomiyaIzumi/qwen3-8b-defect-agent-lora</code></td>
-<td>결함 분석 에이전트용 LoRA</td>
-<td>수치 확인 못함</td>
+<td>송전 설비 결함 등급 (2026-05) [12]</td>
+<td>Qwen3-VL-8B의 언어 층에 LoRA(rank 32, alpha 128)</td>
+<td>3개 과제 정확도 63.06%에서 92.63%, 34.79%에서 85.85%, 30.61%에서 77.04%. 논문의 학습 환경은 가용 VRAM 640GB</td>
+</tr>
+<tr>
+<td>철강 표면 결함 (2025-09) [12]</td>
+<td>Qwen2.5-VL-3B LoRA로 결함 6종의 설명과 위치 예측</td>
+<td>정성 비교 예시. 전체 평가셋에서의 향상 폭 미확인</td>
+</tr>
+<tr>
+<td><code>NonomiyaIzumi/qwen3-8b-defect-agent-lora</code> [12]</td>
+<td>PCB, 금속, 휴대전화 결함 보고서와 질의응답 데이터 1,809건으로 언어 모델 QLoRA. 한국어, 베트남어, 영어 포함</td>
+<td>RTX 3060 12GB 한 장. 모델 카드에 성능 평가 미실시로 명시</td>
 </tr>
 </tbody>
 </table></div>
-<p>읽을 점: 24GB GPU, 8B 이하 VLM, QLoRA 조합이 제조 현장 검사의 사실상 표준 구성이다.</p>
+<p>읽을 점: 제조 검사 사례는 8B 이하 VLM에 LoRA를 붙인 구성이 대부분이다. 24GB GPU 한 장으로 된 사례는 512×512 같은 낮은 해상도 조건이었다.</p>
+<p>탐지, 위치, 설명은 각각 평가해야 한다. 2026년 10월 MMAD 연구에서는 일부 도메인 학습 모델이 결함 존재 판정에서 기반 모델보다 낮은 정확도를 보였다. 위치 판정에서는 해당 연구가 비교한 학습 모델 최고 75.5%, 전문가 92.3%였다. [11]</p>
 <h3 id="03-public-cases--4-문서-ocr과-파싱">4. 문서 OCR과 파싱</h3>
 <div class="tbl"><table>
 <thead>
@@ -642,118 +853,144 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </thead>
 <tbody>
 <tr>
-<td>olmOCR 2 (Allen AI)</td>
+<td>PaddleOCR-VL-1.8 (2026-12-03) [13]</td>
+<td>PP-DocLayoutV4 + 0.9B 인식 VLM</td>
+<td>OmniDocBench v1.6 97.44%, MDPBench 91.02%. 페이지 기하 보정과 페이지를 넘는 표 복원 지원</td>
+</tr>
+<tr>
+<td>ONTHEIT BizOnAI-OCR (한국 기업) [14]</td>
+<td>Qwen3-VL-8B를 한국어 산업 문서로 파인튜닝</td>
+<td>한국어 산업 PDF 804개(KDoc-OCRBench) 전체 83.0, 표 68.0. 카드에서 비교한 초기 PaddleOCR-VL은 78.4와 57.6. 1.8과 동일 조건 비교 미확인</td>
+</tr>
+<tr>
+<td>HyperCLOVA X KETI-HAECHI-32B (2026, 국내 파생 모델) [14]</td>
+<td>NAVER HyperCLOVA X SEED Think 32B를 한국 문화유산 인식, 도구 호출 등에 맞춰 학습</td>
+<td>한글 글꼴 OCR 완전 일치율(Exact Match) 18.36%에서 20.96%, 실외 OCR 33.59%에서 38.87%, 공공문서 OCR 2.47%에서 1.69%</td>
+</tr>
+<tr>
+<td>dots.ocr, dots.mocr (후속 논문 2026-03) [15]</td>
+<td>dots.ocr의 언어부 1.7B, dots.mocr 전체 모델 3B</td>
+<td>원본은 레이아웃과 텍스트를 JSON으로 출력. 후속은 차트와 도해를 SVG로 변환. dots.mocr 카드의 자체 olmOCR-Bench 평가 83.9±0.9</td>
+</tr>
+<tr>
+<td>olmOCR 2 (Ai2) [15]</td>
 <td>Qwen2.5-VL-7B 파인튜닝, Apache 2.0</td>
-<td>olmOCR-Bench 82.4. 영어 중심</td>
+<td>영어 문서 중심. 공식 저장소의 olmOCR v0.4.0 결과는 olmOCR-Bench 82.4±1.1</td>
 </tr>
 <tr>
-<td>PaddleOCR-VL</td>
-<td>레이아웃 검출 + 0.9B VLM</td>
-<td>글자, 표, 수식, 차트. 100개 이상 언어</td>
-</tr>
-<tr>
-<td>dots.ocr</td>
-<td>1.7B</td>
-<td>레이아웃과 글자를 JSON으로, 표는 HTML로. MIT</td>
-</tr>
-<tr>
-<td>Nanonets-OCR2-3B</td>
-<td>3B</td>
+<td>Nanonets-OCR2-3B [15]</td>
+<td>Qwen2.5-VL-3B-Instruct</td>
 <td>Markdown과 HTML 표 출력</td>
 </tr>
 <tr>
-<td><code>JackChew/Qwen2-VL-2B-OCR</code></td>
+<td><code>JackChew/Qwen2-VL-2B-OCR</code> [15]</td>
 <td>Qwen2-VL-2B</td>
-<td>급여명세서, 송장 같은 특정 양식 추출 개선</td>
+<td>급여명세서 공제 항목을 추출한 전후 예시. 카드의 OCRBench 794는 기반 모델 수치</td>
 </tr>
 </tbody>
 </table></div>
-<p>읽을 점: 문서 파싱은 이미 좋은 공개 모델이 많다. 처음부터 학습하지 말고 기성 모델을 사내 문서로 평가한 뒤, 틀리는 양식에만 추가 학습한다.</p>
+<p>읽을 점: 같은 문서 묶음에서 공개 OCR의 문자 오류율, 표 구조, 중요 필드 정답률을 비교한 뒤 반복적으로 틀리는 양식을 학습 대상으로 잡는다. 공개 벤치마크 점수는 언어와 채점 조건이 같을 때 비교한다.</p>
 <h3 id="03-public-cases--5-화면-조작-gui-에이전트">5. 화면 조작 (GUI) 에이전트</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>모델</th>
+<th>모델, 연구</th>
 <th>내용</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>UI-TARS-1.5-7B (ByteDance)</td>
-<td>Qwen2-VL 기반. 화면 캡처만 보고 클릭, 입력 동작 생성. Apache 2.0, 자체 설치 가능. 가장 강한 버전은 비공개 유료</td>
+<td>Harness Tax for GUI Agents (2026-11-26) [16]</td>
+<td>Qwen3.8-27B를 화면 조작 단계 데이터 약 30만 건으로 SFT. OSWorld 55과제와 실행 설정 126개에서 평균 63.19점에서 68.30점(100점 척도), 95개 설정에서 향상</td>
 </tr>
 <tr>
-<td>GUI-Owl-7B, OpenCUA, ScaleCUA</td>
-<td>공개 대안. MMBench-GUI-L2에서 GUI-Owl-7B 80.49, UI-TARS-1.5-7B 64.32</td>
+<td>AGW-35B (AutoGUIWorld, 2026년 하반기) [16]</td>
+<td>Qwen3.5-35B-A3B를 합성 화면 조작 단계 79,266건으로 SFT, BF16 가중치 공개. OSWorld 부분 점수 포함 평균 33.0에서 40.8, 361과제</td>
 </tr>
 <tr>
-<td><code>zaid646/multimodal-vision-agent-lora</code></td>
-<td>Qwen2.5-7B QLoRA. 화면 지시를 브라우저 동작(click, type, scroll)으로 변환</td>
+<td>ScaleCUA (2026-07-13) [17]</td>
+<td>검증 가능한 합성 데스크톱 과제로 온라인 강화학습. Qwen3.5-9B 기반 OSWorld SFT 체크포인트와 후속 RL 모델 공개</td>
 </tr>
 <tr>
-<td><code>Vokturz/Loyca-Qwen3-VL-2B-Instruct-OCR</code></td>
-<td>화면 캡처와 UI 글자 인식용 2B</td>
+<td>Qwen-UI-Agent (2026-07) [17]</td>
+<td>27B 기술 보고서 기준 OSWorld-Verified 79.5%, OSWorld-v2 완수율 13.9%, 부분 점수 40.0%. 공개 가중치는 확인하지 못했다</td>
 </tr>
 <tr>
-<td><code>kugelblytz/qwen-vla-libero-lora</code> (GitHub)</td>
-<td>Qwen3.5-4B, 2B에 LoRA를 붙여 로봇 조작 정책으로 사용. LIBERO-Object 성공 19/100에서 63/100</td>
+<td>GUI-Owl, GUI-Owl-1.5, OpenCUA [18]</td>
+<td>GUI-Owl-7B와 UI-TARS-1.5-7B의 MMBench-GUI-L2 화면 위치 찾기(Grounding) 점수는 80.49와 64.32. 후속 GUI-Owl-1.5-8B-Instruct 모델 카드는 OSWorld-Verified 52.3을 보고</td>
+</tr>
+<tr>
+<td>UI-TARS-1.5-7B (ByteDance) [18]</td>
+<td>Qwen2.5-VL 계열의 공개 가중치(Apache 2.0). 화면 캡처와 지시로 클릭, 입력 등 동작을 생성</td>
+</tr>
+<tr>
+<td><code>zaid646/multimodal-vision-agent-lora</code>, <code>Vokturz/Loyca-Qwen3-VL-2B-Instruct-OCR</code> [19]</td>
+<td>전자는 텍스트 모델 Qwen2.5-7B-Instruct에 지시-동작 짝 28건을 학습한 브라우저 동작 어댑터. 후자는 화면 캡처 약 1,100건으로 학습한 Qwen3-VL-2B 화면 OCR 어댑터</td>
+</tr>
+<tr>
+<td>Schall 산업 제어 연구 (2026-06) [19]</td>
+<td>감시 제어 및 데이터 수집(SCADA) 상태와 작업 절차를 텍스트로 처리하고, 제안은 운전자 화면(HMI)에 표시하는 구조. 합성 시나리오 5개에서 검증</td>
 </tr>
 </tbody>
 </table></div>
-<p>읽을 점: 산업 장비 HMI나 장비 제어 화면에서 평가한 공개 사례는 찾지 못했다. 사내 화면으로 직접 평가해야 한다.</p>
+<p>읽을 점: 범용 GUI 점수는 화면 요소 위치 찾기와 전체 작업 완수율을 구분해 읽는다. SCADA 연구는 구조화된 장비 상태를 사용하는 사례다. 반도체 실장비 화면에서 파인튜닝 전후의 클릭과 상태 변경 성공률을 비교한 공개 자료는 확인하지 못했다. [16][17][18][19]</p>
 <h2 id="03-public-cases--how-사례에서-가져올-기준">How: 사례에서 가져올 기준</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th>항목</th>
-<th>공개 사례의 범위</th>
+<th>공개 사례를 적용하는 방법</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>모델 크기</td>
-<td>이미지 과제 2B에서 8B, 추론과 에이전트 과제 27B</td>
+<td>2B에서 8B는 OCR과 이미지 검사 기준선으로 둔다. 화면 조작과 추론은 같은 과제에서 27B급과 비교한다</td>
 </tr>
 <tr>
-<td>방식</td>
-<td>LoRA, QLoRA가 대부분. rank 16에서 32</td>
+<td>학습 방식</td>
+<td>LoRA, 양자화 기반 LoRA(QLoRA), 지도 미세조정의 효과를 기반 모델과 같은 입력, 프롬프트, 실행 조건에서 비교한다</td>
 </tr>
 <tr>
-<td>데이터</td>
-<td>수백에서 수천 건. 상위 모델로 만든 합성 데이터를 많이 씀</td>
+<td>학습 데이터</td>
+<td>합성 데이터는 생성 규칙이나 원본 이미지가 평가셋과 겹치지 않게 나눈다. 실제 이미지, 미학습 제품, 용도가 다른 문서를 별도로 평가한다</td>
 </tr>
 <tr>
 <td>GPU</td>
-<td>24GB 한 장이 기준선</td>
+<td>24GB 한 장은 LNG 사례의 512×512 QLoRA 조건이다. 후보 모델별로 해상도, 컨텍스트 길이, 배치 크기를 정해 최대 VRAM을 실측한다</td>
 </tr>
 <tr>
 <td>평가</td>
-<td>LLM 채점이 많고 평가셋이 작다. 사내 프로젝트는 사람이 확인한 평가셋을 따로 둬야 한다</td>
+<td>탐지, 위치, 설명과 작업 완료를 각각 측정한다. 업무 자동화는 토큰 수와 함께 실패 복구와 완료 상태 확인도 평가한다</td>
 </tr>
 <tr>
 <td>비교 대상</td>
-<td>상용 대형 모델에 "근접"이 일반적. 좁은 과제에서만 넘어선다</td>
+<td>파인튜닝 전 모델, 기성 OCR 또는 전용 검출 모델, 필요할 경우 검색 증강 생성(RAG)이나 규칙 기반 실행을 같은 평가셋에 넣는다</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="03-public-cases--references">References</h2>
-<ul>
-<li><a href="https://infoq.com/news/2026/12/huggingface-harness-adapters">Hugging Face harness adapters (InfoQ)</a></li>
-<li><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted">harness-hub/Qwen3.8-27B-opencode-adapted</a></li>
-<li><a href="https://huggingface.co/PixelProof/qwen3.8-27b-pixelproof-lora-adapters">PixelProof/qwen3.8-27b-pixelproof-lora-adapters</a></li>
-<li><a href="https://arxiv.org/pdf/2604.27629">WaferSAGE</a>, <a href="https://huggingface.co/youknowho/qwen3vl-wafer-defect-lora">youknowho/qwen3vl-wafer-defect-lora</a></li>
-<li><a href="https://arxiv.org/abs/2606.08908">Failure-Aware Refinement of VLM for Lithography Defect Detection</a></li>
-<li><a href="https://arxiv.org/html/2502.14884">SEM-CLIP</a></li>
-<li><a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13426/3064772/GenAI-applications-of-vision-language-models-for-semiconductor-defect-classification/10.1117/12.3064772.short">GenAI applications of VLMs for semiconductor defect classification (SPIE)</a></li>
-<li><a href="https://arxiv.org/abs/2411.13802">SemiKong</a>, <a href="https://arxiv.org/abs/2311.00176">ChipNeMo</a></li>
-<li><a href="https://link.springer.com/article/10.1007/s00170-026-17818-y">LNG 탱크 결함 검사 VLM</a></li>
-<li><a href="https://huggingface.co/NonomiyaIzumi/qwen3-8b-defect-agent-lora">NonomiyaIzumi/qwen3-8b-defect-agent-lora</a></li>
-<li><a href="https://huggingface.co/blog/ocr-open-models">Supercharge your OCR Pipelines with Open Models (Hugging Face)</a></li>
-<li><a href="https://huggingface.co/JackChew/Qwen2-VL-2B-OCR">JackChew/Qwen2-VL-2B-OCR</a></li>
-<li><a href="https://themenonlab.blog/blog/ui-tars-desktop-open-source-gui-agent">UI-TARS Desktop 정리</a>, <a href="https://arxiv.org/pdf/2508.15144">Mobile-Agent-v3 (GUI-Owl)</a></li>
-<li><a href="https://huggingface.co/zaid646/multimodal-vision-agent-lora">zaid646/multimodal-vision-agent-lora</a></li>
-<li><a href="https://github.com/kugelblytz/qwen-vla-libero-lora">qwen-vla-libero-lora</a></li>
-</ul>
+<ol>
+<li><a href="https://huggingface.co/blog/harness-adapters-at-scale">Hugging Face Harness Adapters 공식 발표</a>, <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted">Pi</a>, <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted">OpenCode</a>, <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter">Super-adapter</a></li>
+<li><a href="https://arxiv.org/html/2612.04657v1">PixelProof 논문 v1</a>, <a href="https://huggingface.co/PixelProof/qwen3.8-27b-pixelproof-lora-adapters">Qwen3.8-27B 어댑터 모델 카드</a></li>
+<li><a href="https://github.com/tkarcheski/talk-to-schematic-mono">Talk to Schematic 공개 레시피</a></li>
+<li><a href="https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/">Shimin Zhang의 Blender QLoRA 실험</a></li>
+<li><a href="https://qwen.ai/blog?id=qwen4-max">Qwen4-Max 공식 발표</a>, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 공식 모델 카드</a>, <a href="https://huggingface.co/blog/qwen4">Hugging Face 공개 및 파인튜닝 실험</a>, <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview">Qwen4 Pi 프리뷰</a>, <a href="https://huggingface.co/rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled">텍스트 LoRA 사례</a>, <a href="https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA">Multilingual Fix 모델 카드</a></li>
+<li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf">OASIS BMVC 논문 PDF</a>, <a href="https://ai.postech.ac.kr/research/view/id/922">POSTECH 연구 소개</a></li>
+<li><a href="https://ieeexplore.ieee.org/abstract/document/11551195">WaferMapVQA IEEE 초록</a></li>
+<li><a href="https://arxiv.org/html/2604.27629v4">WaferSAGE 논문 v4</a>, <a href="https://huggingface.co/youknowho/qwen3vl-wafer-defect-lora">별도 SFT 모델 카드</a>, <a href="https://huggingface.co/datasets/Niraya666/WaferSAGE-Wafermap-VQA-Dataset">WaferSAGE 학습 데이터</a></li>
+<li><a href="https://arxiv.org/html/2606.08908v1">Failure-Aware Refinement 논문</a>, <a href="https://arxiv.org/html/2502.14884">SEM-CLIP 논문</a>, <a href="https://www.proceedings.com/content/080/080884webtoc.pdf#page=4">SPIE 발표가 수록된 목차</a></li>
+<li><a href="https://arxiv.org/html/2411.13802v1">SemiKong 논문</a>, <a href="https://arxiv.org/html/2311.00176v3">ChipNeMo 논문</a></li>
+<li><a href="https://arxiv.org/html/2612.01552v1">SF-DST 논문</a>, <a href="https://arxiv.org/html/2608.29783v1">InspectorGPT 논문</a>, <a href="https://arxiv.org/abs/2610.12310">MMAD 도메인 학습 비교 연구</a></li>
+<li><a href="https://link.springer.com/article/10.1007/s00170-026-17818-y">LNG 탱크 결함 검사 논문</a>, <a href="https://arxiv.org/html/2605.28822v1">송전 설비 결함 등급 논문</a>, <a href="https://aei.ewapub.com/article/view/26796">철강 결함 논문</a>, <a href="https://huggingface.co/NonomiyaIzumi/qwen3-8b-defect-agent-lora">결함 보고서 LoRA 모델 카드</a></li>
+<li><a href="https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0">PaddleOCR 3.8.0 릴리스</a>, <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8">VL-1.8 모델 카드</a></li>
+<li><a href="https://huggingface.co/ONTHEIT/BizOnAI-OCR">BizOnAI-OCR 모델 카드</a>, <a href="https://huggingface.co/KETI-NLP/HyperCLOVA-X-KETI-HAECHI-32B">KETI-HAECHI-32B 모델 카드</a></li>
+<li><a href="https://huggingface.co/dots-studio/dots.ocr">dots.ocr</a>, <a href="https://huggingface.co/dots-studio/dots.mocr">dots.mocr 모델 카드</a>, <a href="https://arxiv.org/abs/2603.13032">dots.mocr 논문</a>, <a href="https://huggingface.co/allenai/olmOCR-2-7B-1025">olmOCR 2 모델 카드</a>, <a href="https://github.com/allenai/olmocr">Ai2 공식 저장소 평가표</a>, <a href="https://huggingface.co/nanonets/Nanonets-OCR2-3B">Nanonets-OCR2-3B</a>, <a href="https://huggingface.co/JackChew/Qwen2-VL-2B-OCR">JackChew/Qwen2-VL-2B-OCR</a></li>
+<li><a href="https://arxiv.org/html/2611.36377v1">Harness Tax for GUI Agents 논문</a>, <a href="https://huggingface.co/YangC777/AGW-35B">AutoGUIWorld AGW-35B 모델 카드</a></li>
+<li><a href="https://arxiv.org/html/2607.11185v1">ScaleCUA 논문</a>, <a href="https://github.com/THUDM/SCALE-CUA">ScaleCUA 공개 체크포인트 안내</a>, <a href="https://arxiv.org/html/2607.28227v1">Qwen-UI-Agent 기술 보고서</a></li>
+<li><a href="https://arxiv.org/html/2508.15144">Mobile-Agent-v3 논문</a>, <a href="https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct">GUI-Owl-1.5-8B-Instruct 모델 카드</a>, <a href="https://github.com/xlang-ai/OpenCUA">OpenCUA 프로젝트</a>, <a href="https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B">UI-TARS-1.5-7B 모델 카드</a></li>
+<li><a href="https://huggingface.co/zaid646/multimodal-vision-agent-lora">브라우저 동작 LoRA</a>, <a href="https://huggingface.co/Vokturz/Loyca-Qwen3-VL-2B-Instruct-OCR">Loyca 화면 OCR</a>, <a href="https://link.springer.com/article/10.1007/s43684-026-00136-1">Schall의 SCADA와 HMI 연구</a></li>
+</ol>
 <h2 id="03-public-cases--관련-문서">관련 문서</h2>
 <ul>
 <li><a href="#05-semiconductor-vlm-automation">05. 반도체 이미지 인식과 장비 자동화</a></li>
@@ -790,15 +1027,15 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>사내 용어 질의의 검색 적중률 향상. 환각 감소에 직접 연결</td>
 <td>문서에서 만든 합성 질문과 문서 쌍 수천 건</td>
 <td>임베딩, 리랭커</td>
-<td>높음. ChipNeMo, Databricks. 데이터셋에 따라 향상 폭은 0에서 수 %p로 다름</td>
+<td>높음. ChipNeMo, Databricks, Cisco IT, Dell, 한국어 법률 사례. 향상 폭은 Recall@10 기준 2점에서 26점까지 데이터에 따라 크게 다름</td>
 </tr>
 <tr>
 <td>2</td>
 <td>도메인 이미지 판독 (SEM, 웨이퍼 맵, 결함)</td>
 <td>공개 모델이 못 읽는 이미지를 분류하고 설명</td>
-<td>라벨 이미지 수백에서 수천 장</td>
-<td>VLM 4B에서 8B</td>
-<td>중간에서 높음. 공개 사례 다수, 평가셋은 작음</td>
+<td>라벨 이미지 수백에서 수천 장. 정상 이미지와 합성 결함도 쓸 수 있음</td>
+<td>VLM 0.5B에서 8B</td>
+<td>중간에서 높음. 실제 SEM에서 탐지 F1 18.1에서 75.2 (OASIS, POSTECH과 삼성전자). 유형과 위치까지 함께 맞히는 비율은 아직 낮음</td>
 </tr>
 <tr>
 <td>3</td>
@@ -813,8 +1050,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>도구 호출, 에이전트 행동</td>
 <td>사내 도구를 적은 시도로 정확히 호출. 토큰과 시간 절감</td>
 <td>성공한 실행 기록 수백에서 수천</td>
-<td>8B에서 27B</td>
-<td>중간. harness adapter 39%에서 55%. 한 모델, 배포자 보고</td>
+<td>좁은 호출은 1B 이하도 가능, 여러 단계 에이전트는 8B에서 27B</td>
+<td>중간에서 높음. harness adapter 39.5%에서 55.8%, NVIDIA Data Flywheel, FunctionGemma. 모두 배포자 보고. 다른 실행 환경에서의 효과는 어댑터마다 엇갈림</td>
 </tr>
 <tr>
 <td>5</td>
@@ -822,23 +1059,23 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>검색 문서 인용, 근거 없으면 거절</td>
 <td>질문, 문서(정답 포함과 방해 문서), 인용 답 수천 건</td>
 <td>8B에서 27B</td>
-<td>중간. RAFT, Honest AI</td>
+<td>중간에서 높음. RAFT, Honest AI, 2026년 OCC-RAG와 SIGIR 2026 연구 (일부 지표 기준)</td>
 </tr>
 <tr>
 <td>6</td>
 <td>화면 조작</td>
 <td>장비, 사내 시스템 화면에서 요소를 찾아 조작</td>
 <td>화면 캡처와 동작 기록</td>
-<td>GUI 전용 VLM 7B</td>
-<td>낮음에서 중간. 산업 화면 공개 평가 없음</td>
+<td>GUI 전용 VLM 4B에서 8B, 또는 27B</td>
+<td>낮음에서 중간. 일반 데스크톱에서는 27B 지도 학습으로 평균 63.19에서 68.30 (Harness Tax). 반도체 장비 화면 공개 평가 없음</td>
 </tr>
 <tr>
 <td>7</td>
 <td>문서 OCR, 파싱</td>
 <td>사내 양식, 표, 도면 글자 추출</td>
 <td>기성 모델이 틀리는 양식 수백 장</td>
-<td>OCR VLM 1B에서 7B</td>
-<td>높음 (기성 모델). 추가 학습은 필요할 때만</td>
+<td>OCR VLM 1B에서 8B</td>
+<td>높음 (기성 모델). 한국어 산업 문서는 추가 학습 효과가 보고됨 (BizOnAI-OCR)</td>
 </tr>
 <tr>
 <td>제외</td>
@@ -857,6 +1094,54 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li>장점: 모델이 작아 학습이 빠르고, 생성 모델은 그대로 둔다. 실패해도 잃는 것이 적다</li>
 <li>주의: 리랭커 학습은 LLM이 만든 합성 질의와 hard negative 라벨만으로도 가능하다는 보고가 있다 (arXiv 2510.01229)</li>
 </ul>
+<p>최근 공개 사례 (수치는 모두 배포자나 저자 보고값):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>내용</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cisco IT (Cisco 블로그)</td>
+<td>NVIDIA NV-EmbedQA 1B를 합성 도메인 데이터로 파인튜닝. 합성 데이터 생성, hard negative 선별, 대조 학습, 평가까지 GPU 한 장에서 몇 시간</td>
+<td>NDCG@1 약 7점 상승 (상대 10%에서 11%). Cisco는 최적화 전 초기 기준선이라고 밝힘. 리랭커는 다음 단계</td>
+</tr>
+<tr>
+<td>Databricks (블로그)</td>
+<td>공개 임베딩 모델(gte)을 합성 질의로 파인튜닝</td>
+<td>Recall@10이 FinanceBench 0.293에서 0.552, DocsQA 0.849에서 0.884. 기준선이 높은 데이터에서도 오름</td>
+</tr>
+<tr>
+<td>CustomIR (arXiv 2510.21729)</td>
+<td>사람 라벨 없이 LLM이 만든 질의와 문서 쌍으로 작은 임베딩 모델 학습. 기업 이메일과 메신저 데이터</td>
+<td>Recall@10 최대 약 2.1%p 상승 (본문 표 기준. 초록은 2.3으로 표기)</td>
+</tr>
+<tr>
+<td>Dell 발표 (InfoQ)</td>
+<td>사내 용어 검색 실패를 고치려고 공개 임베딩 모델 파인튜닝. hard negative 준비, InfoNCE 학습, LLM 채점. 전문가가 검증한 300문항으로 평가</td>
+<td>발표자 언급 기준 정답 출처 검색 약 12%, 답변 일치 4% 초과 개선. 정확한 지표와 절대, 상대 구분은 확인하지 못함</td>
+</tr>
+<tr>
+<td><code>ysmeta/EVE-Embed-1.0-Legal</code> (한국어, 법률)</td>
+<td>BGE-M3 한국어 파생 모델을 판례 검색용으로 파인튜닝</td>
+<td>판례 검색 자체 평가(단일 정답 기준)에서 nDCG@10 0.6982에서 0.7800. 등급 관련도로 다시 평가한 2.0판에서는 0.6557에서 0.7223. 일반 한국어 검색 점수는 약 0.87로 유지. 따로 고른 hard negative 없이 배치 내 음성 예제로 학습</td>
+</tr>
+<tr>
+<td><code>sttempler/KORPatent-BGE</code> (한국어, 특허)</td>
+<td>BGE-M3에 단계별 triplet 학습. 분류 코드와 키워드 규칙으로 hard negative 선별. 일반 성능 유지를 위해 KURE-v1과 가중치 보간</td>
+<td>수치는 검색 요약에서 확인하지 못함</td>
+</tr>
+</tbody>
+</table></div>
+<p>읽을 점:</p>
+<ul>
+<li>한국어 도메인 임베딩 파인튜닝은 BGE-M3나 그 한국어 파생 모델(KURE-v1, BGE-m3-ko)에서 출발해 도메인 질의와 문서 쌍으로 대조 학습하는 방식이 공통이다. hard negative를 따로 고르는 사례(특허)와 배치 내 음성 예제만 쓰는 사례(법률)가 있다</li>
+<li>도메인 점수만 보지 않는다. 일반 검색 점수가 떨어지지 않았는지 같이 잰다 (위 법률 사례의 방식)</li>
+<li>향상 폭은 데이터에 따라 2점에서 26점까지 다르다. 공개 수치로 목표를 정할 수 없으므로 사내 기준선을 먼저 잰다. 평가셋에 사내 용어 질의를 따로 묶어 두고, 검색 점수와 최종 답변 정확도를 따로 본다</li>
+</ul>
 <h3 id="04-high-value-areas--2-도메인-이미지">2. 도메인 이미지</h3>
 <p>파인튜닝이 사실상 유일한 방법인 영역이다. SEM 이미지, 웨이퍼 맵은 공개 VLM 학습 데이터에 거의 없다. 자세한 내용은 <a href="#05-semiconductor-vlm-automation">05 문서</a>.</p>
 <h3 id="04-high-value-areas--3-정형-추출과-분류">3. 정형 추출과 분류</h3>
@@ -864,11 +1149,77 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <ul>
 <li>예: 장비 알람 문장의 원인 유형 분류, 작업 이력에서 조치 항목 추출, 문의 유형별 담당 조직 분류</li>
 <li>평가가 쉽다. 정답이 필드 값이라 자동 채점이 된다</li>
+<li>운영 로그를 학습 데이터로 쓰는 방식이 2025년 이후 정형화됐다. NVIDIA Data Flywheel Blueprint는 운영 로그에서 모은 데이터로 작은 모델을 LoRA로 학습한다. 문의 분류(routing) 실험은 사용자 피드백으로 교정한 685건을 학습 60, 테스트 40으로 나눠 (학습 약 411건) 8B가 70B와 같은 96%, 1B가 94%였다 (NVIDIA의 EACL 2026 논문)</li>
 </ul>
 <h3 id="04-high-value-areas--4-도구-호출">4. 도구 호출</h3>
 <p>사내 에이전트가 쓰는 도구 목록과 호출 형식은 공개 모델이 본 적이 없다. 프롬프트에 설명을 넣으면 되지만, 도구가 많아질수록 프롬프트가 길어지고 잘못된 호출이 늘어난다. 성공한 실행 기록으로 LoRA를 학습하면 시도 횟수와 토큰이 줄어든다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>내용</th>
+<th>결과 (배포자, 저자 보고)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hugging Face harness adapter (2026-11)</td>
+<td>Qwen3.8-27B 고정, 에이전트 실행 환경별 LoRA(rank 32)를 강화학습으로 학습. 환경 3종을 합친 어댑터도 배포</td>
+<td>Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 중앙값 약 절반. SWE-bench Pro 어려운 51문제 39.2%에서 64.7%. 실행 방식이 다른 업무 자동화 평가(AutomationBench)에서는 어댑터에 따라 17.7%에서 27.0%로 기반 모델 23.0%의 위아래에 분포</td>
+</tr>
+<tr>
+<td>같은 방식의 Qwen4-35B-A3B 프리뷰 (2026-12)</td>
+<td>새 기반 모델에 같은 강화학습 LoRA. 추론 설정과 집계 방식은 위 사례와 다름</td>
+<td>3회 평균 성공률 79.4%에서 74.6%로 오르지 않음. 양쪽이 성공한 과제의 평균 출력 토큰은 38,300개에서 22,100개</td>
+</tr>
+<tr>
+<td>OpenPipe ART (공개 도구)</td>
+<td>강화학습(GRPO)으로 LoRA 학습. 보상은 직접 설계하거나 LLM 채점(RULER)으로 대체. 이메일 검색 에이전트 과제</td>
+<td>Qwen2.5-14B 최종 학습 한 번에 H100 한 장, 약 80달러. 같은 이메일 평가에서 직접 설계 보상 96%, RULER 95%, OpenAI o3 90%. 도구 제작사 보고</td>
+</tr>
+<tr>
+<td>NVIDIA Data Flywheel Blueprint</td>
+<td>70B 모델의 운영 로그로 Llama-3.2-1B를 LoRA 학습</td>
+<td>사내 HR 챗봇의 단순 도구 라우팅에서 70B 정확도의 약 98%, 추론 비용 최대 98.6% 절감</td>
+</tr>
+<tr>
+<td>FunctionGemma 270M (Google, 2025-12)</td>
+<td>함수 호출 전용 0.27B 모델. 파인튜닝해서 쓰는 것을 전제로 배포</td>
+<td>Mobile Actions 평가 58%에서 85%</td>
+</tr>
+<tr>
+<td>AWS, "Small Language Models for Efficient Agentic Tool Calling" (arXiv 2512.15943)</td>
+<td>0.35B 모델을 ToolBench로 파인튜닝</td>
+<td>통과율 77.55%. 비교 대상이 구형 모델이고 워크숍 논문이라 참고 수준</td>
+</tr>
+<tr>
+<td>Qwen3.6-27B QLoRA 학습 (Hugging Face 커뮤니티 글, 2026-06)</td>
+<td>상위 모델의 실행 기록을 지도 학습. 1차는 추론 기록 없는 실행 기록 위주, 2차는 추론 기록 포함</td>
+<td>Terminal-Bench 2.0에서 기반 모델 42.70%, 학습본 28.09%와 40.45%. 기반 모델이 가장 높음. 실행마다 시간 제한이 달라 참고 수준</td>
+</tr>
+</tbody>
+</table></div>
+<p>읽을 점:</p>
+<ul>
+<li>어댑터 효과는 실행 환경과 기반 모델에 따라 달라진다. 다른 환경에서는 기반 모델보다 높기도 낮기도 했고, 새 기반 모델의 프리뷰에서는 통과율이 오르지 않고 토큰만 줄었다. 사내 에이전트 플랫폼에서 직접 학습하고 직접 평가해야 한다</li>
+<li>호출할 도구가 정해진 좁은 과제(분류 후 호출, 인자 채우기)는 1B 이하 모델로 내려갈 수 있다. 여러 단계를 스스로 계획하는 에이전트는 27B급이 필요하다</li>
+<li>잘된 기록을 따라 하게 하는 지도 학습만으로는 오르지 않을 수 있다. 마지막 사례처럼 오히려 떨어지기도 한다. 성과가 뚜렷한 harness adapter는 실행 환경 안에서 과제 성공 여부를 보상으로 주는 강화학습을 썼다</li>
+<li>사내 적용은 좁은 호출부터 한다. 성공 여부를 자동으로 판정할 수 있는 과제여야 평가와 학습이 모두 된다</li>
+</ul>
 <h3 id="04-high-value-areas--5-문서-읽기-행동">5. 문서 읽기 행동</h3>
 <p>RAG를 붙였는데도 환각이 남을 때 쓴다. 학습 데이터에 "정답 문서가 없는 경우"를 일부 섞어 거절을 같이 가르친다.</p>
+<p>2026년 연구는 이 영역의 근거를 보강한다.</p>
+<ul>
+<li>프롬프트만으로는 부족하다. 학습하지 않은 3.8B에서 8B 모델은 거절 지시를 줘도 오도하는 문서가 섞인 질문의 41.6%에 답했다 (GRAB-RAG, AACL 2026). 정답 근거가 없는 방해 문서만 있을 때는 잘 거절하지만, 그럴듯하게 오도하는 문서가 들어오면 속는다</li>
+<li>학습하면 작은 모델이 큰 모델과 겨룬다. 답할 수 없는 경우를 섞은 합성 데이터로 학습한 작은 모델이 2배에서 6배 큰 모델과 비교해 일부 모델과 지표에서 근거 충실도와 거절이 높았다 (OCC-RAG, 저자 보고)</li>
+<li>부작용은 과잉 거절이다. 거절률만 보지 말고 답할 수 있는 질문의 정답률을 같이 잰다</li>
+</ul>
+<h3 id="04-high-value-areas--6-화면-조작과-7-문서-ocr">6. 화면 조작과 7. 문서 OCR</h3>
+<p>두 영역 모두 기성 모델을 사내 화면과 문서로 먼저 평가한다. 사례는 <a href="#03-public-cases">03 문서</a>의 4절과 5절에 있다.</p>
+<ul>
+<li>문서 OCR: 한국어 산업 문서 PDF 804개 평가에서 Qwen3-VL-8B를 한국어 산업 문서로 파인튜닝한 BizOnAI-OCR이 전체 83.0, 표 68.0을 보고했다. 같은 카드에서 비교한 초기 PaddleOCR-VL은 78.4와 57.6이다 (배포자 보고, 최신 PaddleOCR-VL-1.8과의 같은 조건 비교는 없음). 표가 많은 한국어 문서는 추가 학습 후보다. 전체 점수와 표 점수를 따로 본다</li>
+<li>화면 조작: 범용 데스크톱에서는 파인튜닝 효과가 확인됐다. 장비 화면은 공개 평가가 없으므로 읽기 전용 필드 추출부터 한다 (<a href="#05-semiconductor-vlm-automation">05 문서</a>)</li>
+</ul>
 <h2 id="04-high-value-areas--how-영역을-고르는-순서">How: 영역을 고르는 순서</h2>
 <pre><code>1. 지금 가장 아픈 문제가 무엇인가
    ├ 답이 틀린다 (환각)        → 검색 평가부터. 검색이 문제면 1번, 생성이 문제면 5번
@@ -915,6 +1266,19 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://arxiv.org/abs/2405.00732">LoRA Land</a></li>
 <li><a href="https://arxiv.org/abs/2403.10131">RAFT</a></li>
 <li><a href="https://infoq.com/news/2026/12/huggingface-harness-adapters">Hugging Face harness adapters (InfoQ)</a></li>
+<li><a href="https://blogs.cisco.com/ai/fine-tuning-embedding-models-for-enterprise-retrieval-a-practical-guide-with-nvidia-nemotron-recipe">Fine-Tuning Embedding Models for Enterprise Retrieval (Cisco 블로그)</a></li>
+<li><a href="https://arxiv.org/html/2510.21729v1">CustomIR: Unsupervised Fine-Tuning of Dense Embeddings for Known Document Corpora</a></li>
+<li><a href="https://www.infoq.com/presentations/fine-tune-enterprise-rag-embeddings/">Fine-tune enterprise RAG embeddings (Dell 발표, InfoQ)</a></li>
+<li><a href="https://huggingface.co/ysmeta/EVE-Embed-1.0-Legal">ysmeta/EVE-Embed-1.0-Legal</a>, <a href="https://huggingface.co/sttempler/KORPatent-BGE">sttempler/KORPatent-BGE</a>, <a href="https://huggingface.co/nlpai-lab/KURE-v1">nlpai-lab/KURE-v1</a>, <a href="https://huggingface.co/datasets/ysmeta/EVE-Bench-Legal-2.0#reference-results">EVE-Bench-Legal-2.0</a></li>
+<li><a href="https://github.com/NVIDIA-AI-Blueprints/data-flywheel/blob/main/README.md#real-world-results-and-what-to-expect">NVIDIA Data Flywheel Blueprint 공식 저장소</a>, <a href="https://aclanthology.org/2026.eacl-industry.33.pdf#page=6">NVIDIA EACL 2026 논문</a></li>
+<li><a href="https://ai.google.dev/gemma/docs/functiongemma/model_card?hl=en">FunctionGemma model card (Google)</a></li>
+<li><a href="https://arxiv.org/abs/2512.15943">Small Language Models for Efficient Agentic Tool Calling (AWS)</a></li>
+<li><a href="https://huggingface.co/blog/bytkim/qwen36-27b-reasoning">QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)</a></li>
+<li><a href="https://www.marktechpost.com/2026/11/18/hugging-face-qwen3-8-27b-pi-adapted-lora/">Hugging Face harness adapter 해설 (MarkTechPost)</a></li>
+<li><a href="https://huggingface.co/blog/harness-adapters-at-scale">Hugging Face Harness Adapters 공식 발표</a>, <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview">Qwen4 Pi 프리뷰 어댑터</a></li>
+<li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf">OASIS (BMVC 2026)</a>, <a href="https://arxiv.org/html/2611.36377v1">Harness Tax for GUI Agents</a>, <a href="https://huggingface.co/ONTHEIT/BizOnAI-OCR">BizOnAI-OCR 모델 카드</a></li>
+<li><a href="https://github.com/openpipe/art">OpenPipe ART</a>, <a href="https://openpipe.ai/blog/art-e-mail-agent">이메일 에이전트 발표</a>, <a href="https://openpipe.ai/blog/ruler">RULER 결과</a></li>
+<li><a href="https://arxiv.org/pdf/2606.00683">OCC-RAG</a>, <a href="https://aclanthology.org/2026.aacl-long.153.pdf">GRAB-RAG (AACL 2026)</a></li>
 </ul>
 <h2 id="04-high-value-areas--관련-문서">관련 문서</h2>
 <ul>
@@ -925,13 +1289,15 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="05-semiconductor-vlm-automation"><p class="file"><span class="num">05</span>05-semiconductor-vlm-automation.md</p><h1>반도체 이미지 인식과 장비 자동화</h1>
 <blockquote>
-<p>작은 VLM 파인튜닝은 결함, 계측 이미지의 설명과 질의응답, 장비 화면 조작 보조에서 실효성이 있다. 단순 분류와 정밀 계측은 전용 비전 모델이 여전히 낫다.</p>
+<p>작은 비전 언어 모델(VLM)의 결함 판독과 설명은 공개 실험에서 개선됐다. 정밀 계측은 전용 알고리즘을 기준으로 삼고, 장비 화면은 읽기 전용 과제부터 검증한다.</p>
+<p>[!info] 확인 수준 (2026-12-09)
+2026년 하반기 사례를 중심으로 논문 본문, 학회 발표 초록, 모델 카드, 기업 발표를 직접 확인했다. 검색 결과에서만 읽을 수 있었던 자료와 2차 보도는 표에 표시했다. 실험 수치는 저자 또는 배포자 보고값이다. 학습, 추론, 실제 설비 동작은 검증하지 않았다.</p>
 </blockquote>
 <h2 id="05-semiconductor-vlm-automation--why-이-영역에서-파인튜닝이-맞는-이유">Why: 이 영역에서 파인튜닝이 맞는 이유</h2>
 <ul>
-<li>공개 VLM은 SEM 이미지, 웨이퍼 맵, 장비 제어 화면을 거의 본 적이 없다. 프롬프트나 RAG로는 "보는 능력"을 바꿀 수 없다</li>
-<li>이미지는 사내 반출이 안 되므로 외부 API를 쓸 수 없다. 사내 GPU에서 도는 작은 모델이 유일한 선택지다</li>
-<li>분류 결과와 조치 이력이 업무 시스템에 이미 쌓여 있어 학습 데이터를 만들기 쉽다</li>
+<li>범용 VLM의 주사전자현미경(SEM) 이미지 판독은 도메인 학습 전후 차이가 크다. 기성 모델과 입력 해상도, 정상 참조 이미지로 기준선을 잡은 뒤 자주 틀리는 유형을 학습 후보로 삼는다.</li>
+<li>반출 제한이 있는 이미지와 화면은 허용된 환경에서 처리해야 한다. 작은 공개 가중치 모델로 사내 추론과 학습 비용을 비교할 수 있다.</li>
+<li>분류 결과와 조치 이력은 학습 후보 데이터다. 이미지와 이력의 연결 여부, 판정 기준 일관성, 드문 결함의 표본 수를 먼저 확인한다.</li>
 </ul>
 <h2 id="05-semiconductor-vlm-automation--what-과제별-실효성">What: 과제별 실효성</h2>
 <h3 id="05-semiconductor-vlm-automation--이미지-인식">이미지 인식</h3>
@@ -947,46 +1313,54 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>결함 유형 분류만</td>
 <td>낮음</td>
-<td>전용 모델이 낫다. 웨이퍼 맵 분류는 작은 ViT로 F1 98.4% 보고 (arXiv 2504.02494). VLM은 느리고 비싸다</td>
+<td>2026년 8월 ViT-Tiny 논문 표 5에서 WM-38K의 macro F1 0.984 ± 0.003, 정확도 0.984 ± 0.002 (5회). 전용 분류 기준선</td>
 </tr>
 <tr>
 <td>결함 분류 + 자연어 설명 + 원인 후보</td>
 <td>높음</td>
-<td>VLM의 장점. WaferSAGE가 4B 모델로 상용 모델에 근접</td>
+<td>WaferSAGE(2026년 4월)의 Qwen3-VL-4B는 웨이퍼 맵 질의응답에서 LLM 채점 6.484(지도 파인튜닝, SFT), 6.493(후속 강화학습). Gemini-3-Flash는 7.149</td>
 </tr>
 <tr>
 <td>소량 샘플로 새 결함 유형 대응</td>
 <td>중간에서 높음</td>
-<td>SEM-CLIP 같은 few-shot 접근, SPIE 발표의 VLM 파인튜닝</td>
+<td>SEM-CLIP은 BSL 데이터 1-shot에서 이미지 AUROC 98.0%, 픽셀 AUROC 96.7%, F1-max 69.6%. 생성형 설명과 별도로 비교할 탐지 기준선</td>
+</tr>
+<tr>
+<td>실제 SEM 결함 탐지와 설명</td>
+<td>중간에서 높음</td>
+<td>POSTECH과 삼성전자 OASIS(BMVC 2026). 실제 정상 1만 장, 합성 결함 6천 장과 지시 데이터로 추가 학습. 실제 MIIC 이미지의 탐지 F1은 LLaVA-OV-0.5B 18.1에서 75.2, Anomaly-OV-0.5B 4.7에서 60.9 (표 2)</td>
 </tr>
 <tr>
 <td>결함 위치 표시 (bounding box)</td>
 <td>중간</td>
-<td>리소 결함에서 Qwen3-VL LoRA 사례. 2단계 교정이 필요했다는 점이 한계를 보여 준다</td>
+<td>리소그래피 결함 Qwen3-VL LoRA(2026년 6월). 단순 패턴에서 2단계 교정으로 mAP@0.5 0.554에서 0.597, pinch AP 0.670에서 0.661. 노광 후 인쇄 배선 기판(PWB) 이미지는 정성 예시</td>
 </tr>
 <tr>
-<td>이미지에 대한 질의응답 ("이 패턴에서 이상한 곳은")</td>
-<td>높음</td>
-<td>엔지니어 보조. 정답이 하나가 아니라 평가 설계가 어렵다</td>
+<td>복합 결함의 연쇄 진단</td>
+<td>중간</td>
+<td>Nanya와 국립칭화대 SEMICON West 발표(2026년 10월). 7B의 이상 여부, 유형, 위치 동시 정답률 0.7%(제로샷)에서 30.3%(학습 후). 구조화 단계에서 CNN과 답변 조회 기준선이 VLM보다 우세 (발표 초록)</td>
 </tr>
 <tr>
 <td>계측값 산출 (CD 등 수치)</td>
 <td>낮음</td>
-<td>VLM은 정밀한 수치 측정에 약하다. 측정은 기존 알고리즘, VLM은 이상 여부 판단과 설명</td>
+<td>Hitachi High-Tech와 Fractilia가 CD-SEM과 전용 계측 소프트웨어 결합을 발표(2026년 12월). NIST는 물리 기반 SEM 계측과 검출 한계 검증 과제를 공개(2026년 9월)</td>
 </tr>
 <tr>
 <td>계측 이미지 품질 판정, 측정 실패 원인 분류</td>
-<td>중간에서 높음</td>
-<td>분류 + 사유 설명 형태라 VLM에 맞는다. 공개 사례는 찾지 못함</td>
+<td>미검증</td>
+<td>결함 SEM 판독 결과와 별도 과제. CD-SEM 측정 실패 원인 분류의 공개 VLM 성능은 미확인</td>
 </tr>
 <tr>
 <td>장비 매뉴얼, 도면, 표 읽기</td>
-<td>높음 (기성 모델)</td>
-<td>OCR VLM을 그대로 쓰고 필요한 양식만 추가 학습</td>
+<td>기성 모델부터 평가</td>
+<td>문자 인식(OCR), 표 구조 추출, 도면 기호와 연결 관계를 따로 평가. ChipLayoutBench(EMNLP 2026)에서 레이아웃 이미지와 텍스트를 함께 넣어도 텍스트 단독 대비 점수가 내려가는 경우가 있었다</td>
 </tr>
 </tbody>
 </table></div>
 <p>핵심 구분: 숫자와 클래스 하나를 내는 일은 전용 모델, 여러 과제를 말로 묶어 설명하는 일은 VLM.</p>
+<p>결함의 존재, 유형, 위치, 설명을 각각 채점한다. 원인 후보는 영상에서 읽은 특징과 문헌에서 찾은 근거를 함께 남겨 엔지니어가 검토한다.</p>
+<p>SEMICON West 발표의 편향된 평가셋에서는 모든 웨이퍼를 불량으로 표시해도 정확도가 97.3%였다. 정상 오경보와 불량 미검출을 함께 보면 이 기준선의 문제를 확인할 수 있다.</p>
+<p>OASIS에서 추가 학습한 LLaVA-OV의 F1은 학습에 쓰지 않은 Carinthia SEM 데이터에서 84.8에서 93.2였다(표 4). MIIC와 Carinthia의 데이터 분포가 다르므로 향상 폭은 데이터별로 읽어야 한다.</p>
 <p>실용적인 구성은 둘을 같이 쓰는 것이다.</p>
 <pre><code>이미지 → 전용 분류, 검출 모델 (빠름, 전수)
         └ 신뢰도 낮음, 새 유형, 설명 필요 → 파인튜닝한 VLM (느림, 일부)
@@ -1006,30 +1380,51 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tbody>
 <tr>
 <td>인터페이스 기반</td>
-<td>장비 통신 인터페이스나 사내 시스템 API를 도구로 감싸 에이전트가 호출</td>
-<td>도구 호출 정확도용 LoRA (선택)</td>
-<td>낮음. 호출 범위를 코드로 제한할 수 있다</td>
+<td>장비 통신 인터페이스나 승인된 API로 상태 조회 및 명령 실행</td>
+<td>도구 선택과 인자 정확도에 따라 검토</td>
+<td>조회와 제어 권한에 따라 다름</td>
 </tr>
 <tr>
 <td>화면 기반 (GUI 에이전트)</td>
-<td>API가 없는 장비 SW 화면을 보고 클릭, 입력</td>
-<td>높음. 사내 화면에 맞춘 요소 위치 찾기 학습 필요</td>
-<td>높음. 잘못 누르면 실제 장비가 움직인다</td>
+<td>장비 소프트웨어 화면에서 값이나 요소 위치를 읽고 조작을 제안</td>
+<td>기성 OCR과 GUI 모델을 평가한 뒤 결정</td>
+<td>오인식, 잘못된 입력, 화면 변경</td>
 </tr>
 <tr>
 <td>판단 보조</td>
 <td>로그, 알람, 이미지를 읽고 조치 후보를 사람에게 제시</td>
-<td>정형 추출, 분류 파인튜닝</td>
-<td>낮음. 사람이 결정</td>
+<td>정형 추출이나 분류 오류가 반복될 때 검토</td>
+<td>잘못된 후보, 누락된 근거</td>
 </tr>
 </tbody>
 </table></div>
-<p>화면 기반 방식의 현재 수준:</p>
-<ul>
-<li>공개 GUI 모델(UI-TARS-1.5-7B, GUI-Owl-7B)은 일반 데스크톱과 웹 화면으로 학습됐다. 산업 장비 화면 평가는 공개된 것이 없다</li>
-<li>일반 화면 벤치마크에서도 요소 찾기 정확도가 60%에서 80%대다. 수십 단계 작업을 사람 없이 끝내기에는 부족하다</li>
-<li>따라서 현실적인 순서는 다음과 같다</li>
-</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>공개 사례</th>
+<th>확인 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen-UI-Agent 기술 보고서 (2026년 7월)</td>
+<td>고해상도 UI 요소 찾기(ScreenSpot-Pro)에서 4B 67.8%, 27B 76.6% (확대 없음, 표 8)</td>
+</tr>
+<tr>
+<td>GUI-Owl-1.5-4B-Instruct 모델 카드 (2026년 2월)</td>
+<td>일반 데스크톱의 작업 완료율은 OSWorld-Verified 48.2%, Windows Agent Arena 29.4%</td>
+</tr>
+<tr>
+<td>Harness Tax for GUI Agents (2026년 11월)</td>
+<td>Qwen3.8-27B 지도 파인튜닝 후 OSWorld 55개 과제, 실행 설정 126개에서 평균 63.19에서 68.30. 95개 설정에서 개선 (표 5와 부록 A.4)</td>
+</tr>
+<tr>
+<td>Schall, 산업 공정 제어 연구 (2026년 6월)</td>
+<td>인간-기계 인터페이스(HMI) 캡처에서 감시 제어 및 데이터 수집(SCADA) 상태를 추출하는 구성에 Qwen2.5-VL-3B-Instruct 사용. 핵심 정량 실험은 합성 시나리오 5개의 구조화 데이터와 조치 제안 평가</td>
+</tr>
+</tbody>
+</table></div>
+<p>요소 위치 정확도, 화면 필드 추출 정확도, 작업 전체 완료율은 별도 지표다. 공개 자료에서 반도체 장비 화면의 파인튜닝 전후 성능과 실제 제어 성공률은 확인하지 못했다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -1046,8 +1441,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>2</td>
-<td>다음 조작 제안: 사람이 보고 직접 누름</td>
-<td>없음</td>
+<td>다음 조작 제안: 사람이 판단해 직접 조작</td>
+<td>사람의 조작에 따름</td>
 </tr>
 <tr>
 <td>3</td>
@@ -1061,12 +1456,55 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 </tbody>
 </table></div>
-<p>1단계와 2단계만으로도 레시피 설정 확인, 값 대조 같은 반복 업무에 도움이 된다. 이 단계는 화면 캡처와 정답 값 쌍만 있으면 학습 데이터가 된다.</p>
+<p>화면 읽기부터 레시피 설정 확인과 값 대조에 적용한다. 조작 제안까지 평가하려면 화면과 정답 값에 더해 현재 상태, 허용된 조작, 제안 보류 조건이 필요하다.</p>
 <h3 id="05-semiconductor-vlm-automation--업계-동향">업계 동향</h3>
-<ul>
-<li>2026년 8월 보도: SK hynix가 청주 후공정 라인에 AI 에이전트를 단계적으로 투입, 장비 qualification 담당자 KPI에 AI 소프트웨어 검증과 투입을 반영. Samsung은 SoC 검증에 AI를 써 기간 단축 (TrendForce, 2차 보도)</li>
-<li>사내 전용 모델을 어떤 구조로 학습했는지 공개된 자료는 찾지 못했다</li>
-</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>공개 사례</th>
+<th>확인 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TrendForce (2026년 8월 13일, 2차 보도)</td>
+<td>디일렉을 인용해 SK하이닉스가 청주 후공정 라인에 AI 에이전트를 단계적으로 투입 중이라고 보도. 조선비즈를 인용해 삼성전자가 Claude Code 도입 후 한 달 넘게 걸릴 것으로 예상한 고객 맞춤형 시스템 온 칩(SoC) 검증을 이틀에 마친 사례를 소개</td>
+</tr>
+<tr>
+<td>삼성전자 GTC 발표 (2026년 3월)</td>
+<td>제조실행시스템(MES)과 연계한 팹 디지털 트윈과 생산 시나리오 사전 검증 시연. 장비 GUI 모델 학습 방법과 성능 미공개</td>
+</tr>
+<tr>
+<td>Applied Materials AIx 투자자 자료 (2026년 10월)</td>
+<td>장비 센서 데이터 기반 서비스로 양산 결함 분석(Defect Expert System)과 예지 보전 소개. LLM 파인튜닝 여부와 평가값 미공개</td>
+</tr>
+<tr>
+<td>ASML과 Mistral AI (2026년 6월 공개)</td>
+<td>광학 근접 보정(OPC) 레시피의 생성형 AI 기능을 고객과 초기 검증. 별도 장비 진단 파일럿에서 오류 로그와 서비스 이력 활용. 모델 학습 방식 미공개</td>
+</tr>
+<tr>
+<td>FAB-Bench (2026년 5월)</td>
+<td>공정 문서 검색 증강 생성(RAG) 평가. 200개 질의응답에 단일 문서와 다중 문서 질문 포함. 검색 관련성과 답변 정확성을 별도 측정</td>
+</tr>
+<tr>
+<td>아주대 산화물 반도체 공정 레시피 연구 (2026년 8월)</td>
+<td>문헌 RAG와 다중 에이전트로 박막 트랜지스터(TFT) 공정 후보 생성. 학위논문 초록에서 LLM 채점 확인. 파인튜닝 여부와 상세 수치 미확인</td>
+</tr>
+<tr>
+<td>IFAC 제조 문서 연구 (2026년)</td>
+<td>스키마 제약 프롬프트와 두 단계 추출로 공정 파라미터, 고장 모드 등의 관계를 구조화. 프롬프트 기반 사례</td>
+</tr>
+<tr>
+<td>물리 구조를 반영한 그래프 신경망(GNN) 기반 FDC (2026년 9월)</td>
+<td>센서 데이터 기반 합격 및 불합격 예측. 최근 20%를 시간순 테스트셋으로 분리. 검색 결과에 노출된 출판사 초록만 확인</td>
+</tr>
+<tr>
+<td>When LLMs Sit Above Diagnostic Tools (2026년 10월 개정)</td>
+<td>반도체 장비를 포함한 5개 진단 데이터셋에서 잘못된 외부 진단이 LLM의 원래 정답을 뒤집은 사례 확인. 전문 진단 도구의 단독 성능과 비교할 근거</td>
+</tr>
+</tbody>
+</table></div>
+<p>레시피 생성과 센서 기반 고장 탐지 및 분류(FDC)에 LLM을 파인튜닝해 양산 효과를 공개한 사례는 확인하지 못했다.</p>
 <h2 id="05-semiconductor-vlm-automation--how-개념-검증-설계">How: 개념 검증 설계</h2>
 <h3 id="05-semiconductor-vlm-automation--이미지-vlm">이미지 VLM</h3>
 <div class="tbl"><table>
@@ -1079,11 +1517,11 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tbody>
 <tr>
 <td>모델</td>
-<td>Qwen 계열 VLM 4B에서 8B. 27B는 그다음</td>
+<td>Qwen 계열 VLM 4B에서 8B로 시작. SEM 탐지는 OASIS의 0.5B급 결과도 후보 선정 근거로 활용</td>
 </tr>
 <tr>
 <td>방식</td>
-<td>QLoRA, vision과 language layer 모두 학습 (WaferSAGE 설정: r=16, alpha=16)</td>
+<td>저랭크 적응(LoRA)부터 비교. WaferSAGE는 시각과 언어 층에 LoRA(r=16, alpha=16)를 적용. 메모리가 제약이면 양자화 LoRA(QLoRA)를 별도 검증</td>
 </tr>
 <tr>
 <td>데이터</td>
@@ -1099,11 +1537,11 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>평가</td>
-<td>분류는 정확도와 유형별 재현율, 설명은 엔지니어 채점 표본. 학습에 쓴 lot, 제품과 다른 것으로 평가셋 분리</td>
+<td>정상 오경보, 불량 미검출, 유형별 재현율, 판정과 위치의 동시 정답률, 설명의 근거 일치율. 학습과 평가의 로트(lot), 제품을 분리하고 반복 학습 간 편차 확인</td>
 </tr>
 <tr>
 <td>통과 기준</td>
-<td>분류 정확도가 전용 모델에 근접하고, 설명이 엔지니어 판단과 일치하는 비율이 사전에 정한 값 이상</td>
+<td>정상 오경보와 불량 미검출이 사전에 정한 상한 이내이며, 설명의 근거 일치율이 하한 이상. 전용 모델의 같은 평가셋 결과와 비교</td>
 </tr>
 </tbody>
 </table></div>
@@ -1125,33 +1563,47 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tbody>
 <tr>
 <td>모델</td>
-<td>GUI 전용 VLM 7B 또는 Qwen 계열 VLM 4B에서 8B</td>
+<td>기성 OCR과 화면별 필드 추출을 기준선으로 측정한 뒤 GUI 전용 또는 범용 VLM 비교</td>
 </tr>
 <tr>
 <td>데이터</td>
-<td>화면 캡처와 그 화면의 실제 값(로그, DB에서 가져옴) 쌍. 라벨을 사람이 붙이지 않아도 된다</td>
+<td>화면 캡처와 같은 시점의 기준값(로그, 데이터베이스) 쌍. 시점이 어긋난 샘플은 검수</td>
 </tr>
 <tr>
 <td>평가</td>
-<td>필드별 정확 일치율</td>
+<td>필드별 정확 일치율, 값과 단위의 동시 일치율, 미판독 및 오인식률. 해상도와 화면 버전별 분리</td>
 </tr>
 <tr>
 <td>범위</td>
-<td>읽기 전용. 조작은 평가가 끝난 뒤 별도 승인</td>
+<td>읽기 전용. 오프라인 조작 평가에서는 모델 버전과 입력 해상도, 화면 이력, 실행 설정을 함께 기록</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="05-semiconductor-vlm-automation--references">References</h2>
 <ul>
-<li><a href="https://arxiv.org/pdf/2604.27629">WaferSAGE</a></li>
-<li><a href="https://arxiv.org/abs/2606.08908">Failure-Aware Refinement of VLM for Lithography Defect Detection</a></li>
+<li><a href="https://arxiv.org/html/2604.27629v4">WaferSAGE 본문, 표 1, 표 3, 부록 C.1</a></li>
+<li><a href="https://arxiv.org/html/2606.08908v1">리소그래피 결함 검출과 2단계 교정, 표 1</a></li>
 <li><a href="https://arxiv.org/html/2502.14884">SEM-CLIP</a></li>
-<li><a href="https://arxiv.org/pdf/2504.02494">Semiconductor Wafer Map Defect Classification with Tiny Vision Transformers</a></li>
-<li><a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13426/3064772/GenAI-applications-of-vision-language-models-for-semiconductor-defect-classification/10.1117/12.3064772.short">GenAI applications of VLMs for semiconductor defect classification (SPIE)</a></li>
-<li><a href="https://link.springer.com/article/10.1007/s00170-026-17818-y">LNG 탱크 결함 검사 VLM</a></li>
-<li><a href="https://themenonlab.blog/blog/ui-tars-desktop-open-source-gui-agent">UI-TARS Desktop 정리</a></li>
-<li><a href="https://arxiv.org/pdf/2508.15144">Mobile-Agent-v3 (GUI-Owl)</a></li>
-<li><a href="https://www.trendforce.com/news/2026/08/13/news-ai-agents-enter-chipmaking-sk-hynix-tests-back-end-deployment-samsung-cuts-soc-verification-to-2-days/">AI Agents Enter Chipmaking (TrendForce)</a></li>
+<li><a href="https://www.nature.com/articles/s41598-026-63752-0_reference.pdf#page=2">ViT-Tiny 웨이퍼 맵 분류, Scientific Reports 게재본 PDF 표 5</a></li>
+<li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf">OASIS, BMVC 2026 논문 표 2와 표 4</a></li>
+<li><a href="https://cse.postech.ac.kr/csepostech/research/latest-research.do?articleNo=49087&amp;mode=view">OASIS, POSTECH 연구 소개</a></li>
+<li><a href="https://semiconwest2026.eventscribe.net/fsPopup.asp?PresentationID=1878472&amp;mode=presInfo">복합 결함 연쇄 진단, SEMICON West 2026 발표 초록</a></li>
+<li><a href="https://www.hitachi-hightech.com/global/en/news/nr20261203.html">Hitachi High-Tech와 Fractilia의 CD-SEM 자동 계측 협력 발표</a></li>
+<li><a href="https://www.nist.gov/programs-projects/overlay-metrology-using-physics-and-ai-based-scanning-electron-microscopy">NIST, 물리 기반 SEM 계측 연구</a></li>
+<li><a href="https://aclanthology.org/2026.findings-emnlp.1569/">ChipLayoutBench, EMNLP 2026</a></li>
+<li><a href="https://arxiv.org/html/2607.28227">Qwen-UI-Agent 기술 보고서 표 8</a></li>
+<li><a href="https://huggingface.co/mPLUG/GUI-Owl-1.5-4B-Instruct">GUI-Owl-1.5-4B-Instruct 모델 카드</a></li>
+<li><a href="https://arxiv.org/html/2611.36377v1">Harness Tax for GUI Agents, 표 5와 부록 A.4</a></li>
+<li><a href="https://link.springer.com/article/10.1007/s43684-026-00136-1">산업 HMI와 SCADA 상태 추출, Schall 논문 4.3절</a></li>
+<li><a href="https://www.trendforce.com/news/2026/08/13/news-ai-agents-enter-chipmaking-sk-hynix-tests-back-end-deployment-samsung-cuts-soc-verification-to-2-days/">TrendForce, SK하이닉스 후공정 AI 에이전트와 삼성전자 SoC 검증 (2차 보도)</a></li>
+<li><a href="https://semiconductor.samsung.com/news-events/tech-blog/samsung-showcases-agentic-ai-driven-semiconductor-engineering-innovation-at-nvidia-gtc-2026/">삼성전자, GTC 2026 제조 디지털 트윈 발표</a></li>
+<li><a href="https://ir.appliedmaterials.com/static-files/2e2e3831-97bb-439c-a469-14b855b6d4f0#page=64">Applied Materials, AIx 투자자 자료</a>, <a href="https://ir.appliedmaterials.com/events/event-details/investor-breakfast-presentation/">발표 일정</a></li>
+<li><a href="https://www.asml.com/en/company/stories/2026/machines-behind-machines">ASML, Mistral AI와의 OPC 레시피 및 장비 진단 사례</a></li>
+<li><a href="https://arxiv.org/abs/2605.26476">FAB-Bench 공정 문서 RAG 평가</a></li>
+<li><a href="https://dcoll.ajou.ac.kr/dcollection/srch/srchDetail/000000036266?ajax=false&amp;insCode=241038&amp;mode=item&amp;navigationSize=10&amp;pageNum=24&amp;pageSize=10&amp;query=%28+%2A%3A%2A+%29&amp;rows=10&amp;searchTotalCount=0&amp;searthTotalPage=0&amp;sortDir=desc&amp;sortField=id&amp;start=0&amp;treePageNum=1">아주대, LLM 에이전트 기반 공정 레시피 생성 석사학위논문 초록</a></li>
+<li><a href="https://skoge.folk.ntnu.no/prost/proceedings/ifac2026_IFACWC26_preprints/files/3882.pdf">IFAC 제조 문서 고장 지식 추출</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2772508126000505">반도체 공정 FDC의 그래프 신경망 평가</a></li>
+<li><a href="https://arxiv.org/html/2610.05031v2">전문 진단 도구와 LLM 결합 평가</a></li>
 </ul>
 <h2 id="05-semiconductor-vlm-automation--관련-문서">관련 문서</h2>
 <ul>
@@ -1229,12 +1681,49 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>A</td>
 <td>문서 조각별 합성 질문 생성, hard negative 선별, 임베딩과 리랭커 학습</td>
-<td>평가셋 Recall@10이 기준선보다 뚜렷하게 상승, 답변 정확도 동반 상승</td>
+<td>평가셋 Recall@10이 기준선보다 뚜렷하게 상승, 답변 정확도 동반 상승. 일반 질의 점수는 유지</td>
 </tr>
 <tr>
 <td>B</td>
 <td>유형별 이미지와 설명 데이터 구성, 4B에서 8B VLM QLoRA</td>
-<td>분류 정확도가 전용 모델에 근접, 설명의 엔지니어 일치율 기준 이상</td>
+<td>정상 오경보와 불량 미검출이 사전에 정한 상한 이내, 분류 정확도가 전용 모델에 근접, 설명의 엔지니어 일치율 기준 이상</td>
+</tr>
+</tbody>
+</table></div>
+<p>통과 기준을 정할 때 참고할 공개 사례의 향상 폭 (모두 배포자, 저자 보고값. 자세한 내용은 <a href="#04-high-value-areas">04 문서</a>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제</th>
+<th>공개 사례의 향상 폭</th>
+<th>기대치 설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>임베딩 파인튜닝으로 NDCG@1 약 7점 (Cisco IT), Recall@10 약 2점 (CustomIR)에서 26점 (Databricks, FinanceBench), 한국어 판례 nDCG@10 0.70에서 0.78</td>
+<td>향상 폭이 데이터마다 크게 다르다. 공개 수치로 목표를 정하지 않고 0단계 기준선에서 정한다. 사내 용어 질의 묶음에서 따로 잰다</td>
+</tr>
+<tr>
+<td>B</td>
+<td>실제 SEM 결함 탐지 F1 18.1에서 75.2 (OASIS, 0.5B 모델). 복합 웨이퍼 결함에서 이상 여부, 유형, 위치를 모두 맞힌 비율은 7B 학습 후에도 30.3%이고 CNN 기준선이 더 높음 (SEMICON West 2026 발표 초록)</td>
+<td>탐지는 크게 오르지만 유형과 위치까지 한 번에 맞히는 것은 어렵다. 전용 모델 기준선을 같은 평가셋에 둔다. 모든 이미지를 불량으로 찍어도 정확도가 높게 나오는 평가셋이 있으므로 정상 오경보와 불량 미검출을 따로 잰다</td>
+</tr>
+<tr>
+<td>C</td>
+<td>고해상도 화면 요소 찾기 정확도 4B 67.8%, 27B 76.6% (Qwen-UI-Agent 보고서). 반도체 장비 화면 사례 없음</td>
+<td>읽기 전용 필드 추출로 한정한다. 실제 쓸 해상도와 실행 설정으로 평가한다</td>
+</tr>
+<tr>
+<td>D</td>
+<td>거절 지시 프롬프트만으로는 오도 문서가 섞인 질문의 41.6%에 답함 (GRAB-RAG). 별도 연구에서 보상 설계로 학습하면 거절 정확도 상대 43.3% 향상 (SIGIR 2026)</td>
+<td>프롬프트 기준선을 먼저 재고, 방해 문서가 섞인 질문에서 차이를 본다. 과잉 거절을 같이 잰다</td>
+</tr>
+<tr>
+<td>도구 호출 (후보 외)</td>
+<td>교정한 데이터 685건 중 약 411건으로 학습한 8B가 문의 분류에서 70B와 같은 96% (NVIDIA EACL 2026 논문)</td>
+<td>수백 건으로 시작할 수 있다. 에이전트 플랫폼 로그가 쌓이면 다음 후보로 올린다</td>
 </tr>
 </tbody>
 </table></div>
@@ -1269,7 +1758,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <ul>
 <li>평가셋을 만들 수 없다 (정답을 정의할 수 없음)</li>
 <li>기준선이 이미 목표를 넘는다</li>
-<li>두 번의 학습 반복 후에도 평가 점수가 기준선과 같다</li>
+<li>두 번의 학습 반복 후에도 평가 점수가 기준선과 같거나 낮다 (공개 실험에서도 학습본이 기반 모델보다 낮게 나온 사례가 있다. <a href="#01-finetuning-vs-rag">01 문서</a>의 한계 절)</li>
 <li>학습 데이터에 접근 권한이 다른 문서가 섞여 분리할 수 없다</li>
 </ul>
 <h2 id="06-project-plan--자원">자원</h2>
@@ -1307,15 +1796,19 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <h2 id="06-project-plan--운영에서-미리-정할-것">운영에서 미리 정할 것</h2>
 <ul>
 <li>어댑터 보안 등급. 학습 데이터와 같은 등급으로 관리</li>
-<li>재학습 주기. 기반 모델이 바뀌면 어댑터는 다시 학습해야 한다 (Qwen 계열은 2026년에만 3.5, 3.6, 3.8이 나왔다). 학습 데이터와 평가셋이 자산이고 어댑터는 소모품이다</li>
+<li>재학습 주기. 기반 모델이 바뀌면 어댑터는 다시 학습해야 한다 (Qwen 계열은 2026년에만 3.5, 3.6, 3.8이 나왔고 12월 4일에 Qwen4-35B-A3B가 공개됐다). 학습 데이터와 평가셋이 자산이고 어댑터는 소모품이다. 새 모델이 나오면 어댑터 없이 평가셋부터 돌려 본다. 기반 모델이 좋아져 어댑터가 필요 없어질 수 있다</li>
 <li>원본 모델과의 비교 기록. 어댑터를 붙인 뒤 일반 능력이 떨어지지 않았는지 같은 평가셋으로 확인</li>
 <li>실패 시 복귀. LoRA는 어댑터를 떼면 원본으로 돌아온다. 병합(merge) 배포는 복귀 경로를 확보한 뒤에</li>
 </ul>
 <h2 id="06-project-plan--확인하지-못한-것">확인하지 못한 것</h2>
 <ul>
-<li>Hugging Face 모델 카드와 논문 원문의 세부 수치 (이 세션의 네트워크 제한)</li>
-<li>산업 장비 화면에서의 GUI 모델 성능, CD-SEM 계측 이미지에 VLM을 쓴 공개 사례 (찾지 못함)</li>
-<li>한국어 사내 문서에서의 임베딩 파인튜닝 향상 폭 (공개 수치는 영어 중심)</li>
+<li>01, 02, 04 문서에 2026-12-09에 추가한 사례 일부의 원문 수치 (검색 요약 기준으로 쓴 항목은 본문에 표시). 03과 05는 원문을 열어 확인했다</li>
+<li>반도체 장비 화면에서 파인튜닝 전후의 GUI 모델 성능과 실제 제어 성공률 (공개 자료 없음. 합성 SCADA 환경의 화면 읽기 연구는 있음)</li>
+<li>CD-SEM 측정 실패 원인 분류에 VLM을 쓴 공개 사례 (결함 SEM 판독 사례는 있으나 계측 실패 분류는 없음)</li>
+<li>레시피 생성과 센서 기반 FDC에 LLM을 파인튜닝해 양산 효과를 공개한 사례</li>
+<li>한국어 제조, 반도체 문서에서의 임베딩 파인튜닝 향상 폭. 한국어 공개 사례는 법률과 특허에서 찾았고 (nDCG@10 0.70에서 0.78), 제조 문서 사례는 찾지 못함</li>
+<li>Qwen4-35B-A3B 파인튜닝의 효과. 가이드와 어댑터는 나왔으나 결과가 엇갈리고 표본이 작음</li>
+<li>제조사가 양산에 적용해 얻은 효과 수치. 연구 사례(POSTECH과 삼성전자의 OASIS)와 도입 보도는 있으나 양산 효과를 공개한 사례는 찾지 못함</li>
 <li>사내 GPU, 반입 절차, 데이터 접근 조건 (사내에서 확인)</li>
 </ul>
 <h2 id="06-project-plan--references">References</h2>
