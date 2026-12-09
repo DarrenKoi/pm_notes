@@ -22,6 +22,7 @@ deck 은 01, 07, 08 .md 의 요약이다. 그 문서를 고치면 아래 슬라�
           아래 좌표는 예전 배치 기준이고, build 가 본문을 BODY_TOP~BODY_BOTTOM 영역으로 옮기며 세로로 늘린다
   강조    **볼드**, __밑줄__ 표기를 본문 문자열에 직접 쓴다
 """
+import copy
 from lxml import etree
 from pptx.oxml.ns import qn
 import re
@@ -1065,6 +1066,44 @@ DECKS = {"boss": ("arc-tf-proposal-rev2.pptx", BOSS), "team": ("arc-tf-team-full
          "exec": ("arc-tf-exec-summary.pptx", EXEC), "map": ("arc-tf-feedback-map.pptx", MAP)}
 
 
+def _lang_parts(text):
+    """글을 한글 구간과 영문 구간으로 나눈다. 숫자, 공백, 기호는 앞 구간에 붙인다."""
+    parts = []  # [lang, text]
+    for ch in text:
+        if "\u3131" <= ch <= "\u318e" or "\uac00" <= ch <= "\ud7a3":
+            k = "ko-KR"
+        elif ch.isascii() and ch.isalpha():
+            k = "en-US"
+        else:
+            k = None
+        if not parts:
+            parts.append([k, ch])
+        elif k is None or parts[-1][0] in (None, k):
+            parts[-1][0] = parts[-1][0] or k
+            parts[-1][1] += ch
+        else:
+            parts.append([k, ch])
+    return [(k or "ko-KR", t) for k, t in parts]
+
+
+def set_proof_lang(el):
+    """교정 언어 지정. PowerPoint 가 직접 친 글에 하듯 run 을 한글, 영문 구간으로 쪼개
+    한글은 ko-KR, 영문은 en-US 로 둔다. 없으면 박스를 건드릴 때 한글에, 전부 ko-KR 이면
+    영문에 맞춤법 빨간 줄이 생긴다 (2026-12-09 사용자)."""
+    for r in list(el.iter(qn("a:r"))):
+        t = r.find(qn("a:t"))
+        last = r
+        for i, (lang, txt) in enumerate(_lang_parts(t.text or "")):
+            cur = r if i == 0 else copy.deepcopy(r)
+            if i:
+                last.addnext(cur)
+            cur.find(qn("a:t")).text = txt
+            rPr = cur.get_or_add_rPr()
+            rPr.set("lang", lang)
+            rPr.set("altLang", "en-US" if lang == "ko-KR" else "ko-KR")
+            last = cur
+
+
 def build(target):
     global REV2
     out_name, slides = DECKS[target]
@@ -1085,10 +1124,7 @@ def build(target):
         for p in sl._element.iter(qn("a:p")):
             p.get_or_add_pPr().set("latinLnBrk", "0")
         # 교정 언어 지정: 없으면 박스를 건드릴 때 한글에 맞춤법 빨간 줄이 생긴다 (2026-12-09 사용자)
-        for r in sl._element.iter(qn("a:r")):
-            rPr = r.get_or_add_rPr()
-            rPr.set("lang", "ko-KR")
-            rPr.set("altLang", "en-US")
+        set_proof_lang(sl._element)
         cover = sl is prs.slides[0]
         for sh in sl.shapes:
             if sh.top <= Inches(1.1):  # 제목과 핵심 메시지는 그대로
