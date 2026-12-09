@@ -1084,6 +1084,11 @@ def build(target):
         # 붙여 넣으면 마스터 값을 물려받아 단어 중간에서 줄이 바뀐다. 문단마다 0 을 직접 적어 둔다 (2026-12-08)
         for p in sl._element.iter(qn("a:p")):
             p.get_or_add_pPr().set("latinLnBrk", "0")
+        # 교정 언어 지정: 없으면 박스를 건드릴 때 한글에 맞춤법 빨간 줄이 생긴다 (2026-12-09 사용자)
+        for r in sl._element.iter(qn("a:r")):
+            rPr = r.get_or_add_rPr()
+            rPr.set("lang", "ko-KR")
+            rPr.set("altLang", "en-US")
         cover = sl is prs.slides[0]
         for sh in sl.shapes:
             if sh.top <= Inches(1.1):  # 제목과 핵심 메시지는 그대로
