@@ -75,7 +75,7 @@ last_updated: 2026-12-09
 | 사람 | 데이터와 학습 1명, 도메인 검수 1명 (부분 시간) | 평가 설계 담당 추가 |
 | 소프트웨어 | Unsloth 또는 Hugging Face PEFT, 추론 서버 (vLLM 등), 실험 기록 | 버전 고정, 폐쇄망 반입 목록 관리 |
 
-GPU 대수를 크게 늘릴지는 이 표가 아니라 서빙 작업량으로 판단한다. 학습에 드는 연산과 예산 규모별 구성은 [07 문서](./07-usecase-evaluation-and-investment.md), 과제별 데이터의 형태와 양은 [08 문서](./08-dataset-guide.md)에 있다.
+이 표는 검증에 필요한 자원이다. 학습에 드는 연산과 서빙에 드는 자원은 [07 문서](./07-usecase-evaluation.md), 과제별 데이터의 형태와 양은 [08 문서](./08-dataset-guide.md)에 있다.
 
 ## 운영에서 미리 정할 것
 
@@ -104,6 +104,6 @@ GPU 대수를 크게 늘릴지는 이 표가 아니라 서빙 작업량으로 �
 - [01. 파인튜닝과 RAG](./01-finetuning-vs-rag.md)
 - [04. 업무에 도움이 되는 파인튜닝 영역](./04-high-value-areas.md)
 - [05. 반도체 이미지 인식과 장비 자동화](./05-semiconductor-vlm-automation.md)
-- [07. 세 가지 사용처 평가와 GPU 투자 판단](./07-usecase-evaluation-and-investment.md)
+- [07. 파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가](./07-usecase-evaluation.md)
 - [08. 파인튜닝 데이터셋](./08-dataset-guide.md)
 - [목차](./README.md)
