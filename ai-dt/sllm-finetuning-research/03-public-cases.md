@@ -49,7 +49,7 @@ Qwen 팀은 11월 16일 Qwen4-Max를 발표했고, 12월 4일 Qwen4-35B-A3B 가�
 | SEM-CLIP (2025) [9] | CLIP 계열로 소량 예제 기반(Few-Shot) SEM 결함 분류와 분할 | BSL 1-shot 이미지 AUROC 98.0%, 픽셀 AUROC 96.7%. 생성형 설명을 평가할 때 탐지 기준선으로 사용 가능 |
 | GenAI Applications of VLMs for Semiconductor Defect Classification (SPIE 2025) [9] | 반도체 결함 분류 VLM 발표 | 공개 목차에서 발표 제목 확인. SPIE 원문은 열리지 않아 학습 샘플 수와 성능 미확인 |
 | SemiKong (Aitomatic, 2024) [10] | Llama 3 8B와 70B를 식각(Etch) 중심 문서로 도메인 사전학습하고 SFT | 전문가 검토 987문항, 기준표 기반 모델 채점. 6개 지표 합계 70B 22.35에서 24.02, 8B 20.49에서 20.81 |
-| ChipNeMo (NVIDIA, 2023) [10] | 칩 설계 도메인 사전학습, SFT, 검색 모델 파인튜닝을 적용 | 엔지니어 챗봇 인간 평가에서 ChipNeMo 13B 도메인 SFT는 5.21, RAG 병행 시 7.40(10점 척도). Llama 2 70B + RAG도 7.40. EDA 스크립트 생성과 버그 요약은 별도 평가 |
+| ChipNeMo (NVIDIA, 2023) [10] | 칩 설계 도메인 사전학습, SFT, 검색 모델 파인튜닝을 적용 | 엔지니어 챗봇 인간 평가에서 ChipNeMo 13B 도메인 SFT는 5.21, RAG 병행 시 7.40(10점 척도). Llama 2 70B + RAG도 7.40. 여기까지는 논문 v3 기준이다. 최종판 v5의 표 14(70B 모델, 캡션은 7점 척도)에서는 도메인 적응 모델 + RAG 5.26, 범용 Llama 2 70B + RAG 3.86, GPT-4 + RAG 4.52로 도메인 적응 쪽이 높다. EDA 스크립트 생성과 버그 요약은 별도 평가 |
 
 ### 3. 산업 결함 검사
 
@@ -117,7 +117,7 @@ Qwen 팀은 11월 16일 Qwen4-Max를 발표했고, 12월 4일 Qwen4-35B-A3B 가�
 7. [WaferMapVQA IEEE 초록](https://ieeexplore.ieee.org/abstract/document/11551195)
 8. [WaferSAGE 논문 v4](https://arxiv.org/html/2604.27629v4), [별도 SFT 모델 카드](https://huggingface.co/youknowho/qwen3vl-wafer-defect-lora), [WaferSAGE 학습 데이터](https://huggingface.co/datasets/Niraya666/WaferSAGE-Wafermap-VQA-Dataset)
 9. [Failure-Aware Refinement 논문](https://arxiv.org/html/2606.08908v1), [SEM-CLIP 논문](https://arxiv.org/html/2502.14884), [SPIE 발표가 수록된 목차](https://www.proceedings.com/content/080/080884webtoc.pdf#page=4)
-10. [SemiKong 논문](https://arxiv.org/html/2411.13802v1), [ChipNeMo 논문](https://arxiv.org/html/2311.00176v3)
+10. [SemiKong 논문](https://arxiv.org/html/2411.13802v1), [ChipNeMo 논문 v3](https://arxiv.org/html/2311.00176v3), [v5](https://arxiv.org/html/2311.00176v5)
 11. [SF-DST 논문](https://arxiv.org/html/2612.01552v1), [InspectorGPT 논문](https://arxiv.org/html/2608.29783v1), [MMAD 도메인 학습 비교 연구](https://arxiv.org/abs/2610.12310)
 12. [LNG 탱크 결함 검사 논문](https://link.springer.com/article/10.1007/s00170-026-17818-y), [송전 설비 결함 등급 논문](https://arxiv.org/html/2605.28822v1), [철강 결함 논문](https://aei.ewapub.com/article/view/26796), [결함 보고서 LoRA 모델 카드](https://huggingface.co/NonomiyaIzumi/qwen3-8b-defect-agent-lora)
 13. [PaddleOCR 3.8.0 릴리스](https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0), [VL-1.8 모델 카드](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8)
