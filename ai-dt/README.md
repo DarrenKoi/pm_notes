@@ -73,6 +73,14 @@ classified_on: "2026-10-05"
   - [데이터셋과 Chat Template 가이드](./unsloth/dataset-and-chat-template-guide.md) - synthetic data, role format, template mismatch 방지
   - [학습 및 배포 레시피](./unsloth/training-and-deployment-recipe.md) - 설치, SFT 코드, 하이퍼파라미터, GGUF export
 
+- [sLLM, VLM 파인튜닝 실효성 조사](./sllm-finetuning-research/README.md)
+  - [파인튜닝과 RAG](./sllm-finetuning-research/01-finetuning-vs-rag.md) - 환각은 무엇으로 줄이는가, 지식과 행동의 구분
+  - [Qwen3.8-27B 파인튜닝 가능성](./sllm-finetuning-research/02-qwen38-27b-feasibility.md) - 라이선스, GPU, 모델 크기 선택
+  - [공개 사례](./sllm-finetuning-research/03-public-cases.md) - Hugging Face와 논문의 Qwen 계열 파인튜닝 사례
+  - [효과가 큰 영역](./sllm-finetuning-research/04-high-value-areas.md) - 영역별 효과, 데이터, 권장 모델
+  - [반도체 이미지와 장비 자동화](./sllm-finetuning-research/05-semiconductor-vlm-automation.md) - VLM이 맞는 일, 단계별 자동화
+  - [프로젝트 후보와 순서](./sllm-finetuning-research/06-project-plan.md) - 후보 과제, 단계, 중단 기준
+
 ### Foundation Model / LLM 기초
 - [Foundation Model / LLM 기초](./foundation%20model/README.md)
   - [Attention이란 무엇인가?](./foundation%20model/attention.md) - attention의 직관, Q/K/V, self-attention, causal mask

@@ -28,6 +28,7 @@ document_type: agent_guidance
 | `ml-dl/` | 머신러닝·딥러닝 기초 |
 | `foundation model/` | 파운데이션 모델 |
 | `unsloth/` | 파인튜닝 (Unsloth) |
+| `sllm-finetuning-research/` | sLLM, VLM 파인튜닝 실효성 조사 (Bento deck 원본은 `tools/build_deck.py`) |
 | `ai-coding-dictionary/` | AI 코딩 용어 사전 |
 | `ai-terms-and-technologies/` | AI 용어·기술 해설 |
 | `openwiki/` | OpenWiki 가이드 |
