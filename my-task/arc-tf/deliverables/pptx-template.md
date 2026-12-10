@@ -24,18 +24,18 @@ last_updated: 2026-12-10
 |------|-------------|------|------|
 | 제목 | 왼쪽 0.3, 위 0.15, 높이 0.46 | 26pt 볼드, 검정 | 제목 아래 가로선을 그리지 않음 |
 | 요약문 | 위 0.75, 높이 0.45, 좌우 0.8 | 20pt 볼드, 가운데 정렬 | 장표마다 한 줄. 검정 글자에 중요 문구와 단어만 파랑. 배경색 없음. 지우지 않음 |
-| 본문 | 위 1.55 ~ 아래 6.95, 좌우 0.5 | 13~17pt | 요약문과 본문 사이 0.35. 아래 0.55 는 마스터 footer 자리라 비움 |
+| 본문 | 위 1.55 ~ 아래 6.95, 좌우 0.5 | 컬럼 머리 14pt, ○ 12pt, - 11pt, 약자 설명과 보충 설명 9pt | 요약문과 본문 사이 0.35. 아래 0.55 는 마스터 footer 자리라 비움 |
 | footer | 없음 | 없음 | 로고, 슬로건, 부서명, 경계선, 쪽 번호를 그리지 않음 |
 | 표지 제목 | 위 2.95, 가로 가운데 | 40pt 볼드 | 날짜와 가로선 없음 |
 | 표지 부제 | 위 3.85, 가로 가운데 | 18pt, 짙은 회색 | 제목 바로 아래 |
 
 ### 색
 
-글 컬럼은 박스에 넣지 않고 `[대괄호]` 머리와 검정 구분선으로 나눈다 (아래 "컬럼 구조"). 그림용 상자와 표는 회색 바탕에 검정 글자가 기본이다. 색은 몇 개만 쓴다.
+글 컬럼은 박스에 넣지 않고 `【머리】`와 검정 구분선으로 나눈다 (아래 "컬럼 구조"). 그림용 상자와 표는 회색 바탕에 검정 글자가 기본이다. 색은 몇 개만 쓴다.
 
 | 이름 | hex | 쓰는 곳 |
 |------|-----|---------|
-| 검정 `INK` | 262626 | 본문 글자, 글머리 기호, 컬럼 머리 구분선(1.5pt), 강조 상자 바탕(흰 글자와 함께) |
+| 검정 `INK` | 262626 | 본문 글자, 글머리 기호, 컬럼 머리 구분선(1pt 실선), 강조 상자 바탕(흰 글자와 함께) |
 | 짙은 회색 `SUB` | 595959 | 보조 글자, 화살표 |
 | 진회색 `DARK` | 404040 | 연결선 (0.75pt) |
 | 회색 `GRAY` | BFBFBF | 흐름 상자 사이 화살표 도형 |
@@ -53,15 +53,19 @@ last_updated: 2026-12-10
 
 요약문 아래 본문은 2~3 컬럼이고, 컬럼은 색 박스에 넣지 않는다. 세 단계의 장치로 나눈다.
 
-| 단계 | 모양 | 역할 |
-|------|------|------|
-| Lv1 | 굵은 `[대괄호]` 머리 + 그 아래 컬럼 폭 전체를 덮는 검정 구분선 | 섹션 구분. 2 컬럼이면 선 2개, 3 컬럼이면 3개. 머리와 선이 각 열의 상단 틀이 되어 시선이 좌에서 우로 이동 |
-| Lv2 | 글머리 `○`, 그 아래 항목은 `-` | 요점 나열 |
-| Lv3 | 문장 안 검정 밑줄 (`__밑줄__`) | 핵심 결론, 키워드 강조 |
+| 단계 | 모양 | 글자 | 역할 |
+|------|------|------|------|
+| Lv1 | 굵은 `【머리】` (렌티큘러 브래킷)를 구분선 가운데 위에 두고, 그 아래 컬럼 폭 전체를 덮는 검정 1pt 실선 | 14pt 볼드 | 섹션 구분. 2 컬럼이면 선 2개, 3 컬럼이면 3개. 머리와 선이 각 열의 상단 틀이 되어 시선이 좌에서 우로 이동 |
+| Lv2 | 글머리 `○` | 12pt | 요점 나열 |
+| Lv3 | 글머리 `-` (○ 아래 항목) | 11pt | 요점의 세부 |
+| 강조 | 문장 안 검정 밑줄 (`__밑줄__`) 또는 색 | 그 줄 크기 | 중요 문장, 핵심 결론, 키워드 |
+| 도움말 | 약자 설명, 보충 설명, 각주 | 9pt | 작은 글자로 구석에 둠 |
 
-- 머리 문구는 `[추진 전략]`, `[일정 및 계획]`, `[As-is]`, `[To-be]`, `[문제점]`, `[해결 방안]` 처럼 그 열이 무엇인지 그대로 적는다
+- 머리 문구는 `【추진 전략】`, `【일정 및 계획】`, `【As-is】`, `【To-be】`, `【문제점】`, `【해결 방안】` 처럼 그 열이 무엇인지 그대로 적는다
 - 좌에서 우로 읽는 순서가 논리 흐름이 되게 놓는다 (문제점 → 해결 방안, 전략 → 일정). 컬럼 사이에 화살표 도형은 두지 않는다
-- 흐름도, 조직도, 일정표 같은 그림과 표는 상자를 그대로 쓴다
+- 구분선은 단색 실선이다. 그라데이션, 그림자를 넣지 않는다 (python-pptx 선은 테마 효과를 물려받으므로 `p:style` 을 지운다)
+- 글자가 작아 컬럼에 남는 자리는 비워 두는 자리가 아니라 데이터, 차트, 표를 넣는 자리다
+- 표, 조직도, 그림 상자는 컬럼 구조가 아닌 자리(전체 폭)에서는 상자와 글자 크기를 그대로 쓴다. 컬럼 안에 넣을 때는 그 안에 압축되어 들어가게 글자를 줄인다 (상자 제목 11pt, 상자 안 설명과 화살표 글 9pt)
 
 ### 내용 구성
 
@@ -117,7 +121,8 @@ TITLE_X, TITLE_Y, TITLE_H = Inches(0.3), Inches(0.15), Inches(0.46)
 MSG_Y, MSG_H = Inches(0.75), Inches(0.45)
 BODY_TOP, BODY_BOTTOM = Inches(1.55), Inches(6.95)  # 아래 0.55 inch 는 마스터 footer 자리
 BODY_H = BODY_BOTTOM - BODY_TOP
-HEAD_H = Inches(0.4)                    # 컬럼 머리([대괄호] 제목)부터 구분선까지
+HEAD_H = Inches(0.32)                   # 컬럼 머리(【제목】)부터 구분선까지
+LV1, LV2, LV3, NOTE = 14, 12, 11, 9     # 컬럼 머리, ○ 항목, - 항목, 약자 설명과 보충 설명 (pt)
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = W, H
@@ -194,26 +199,32 @@ def cover(title, sub):
 
 
 # ---------- 본문 부품 ----------
-def section(s, x, y, w, head, size=17):
-    """Lv1 섹션 머리: 굵은 [대괄호] 제목 + 그 아래 컬럼 폭 전체를 덮는 검정 구분선."""
-    text(s, x, y, w, HEAD_H - Inches(0.04), "[" + head + "]", size=size, bold=True, anchor=MSO_ANCHOR.BOTTOM)
-    ln = s.shapes.add_connector(1, x, y + HEAD_H, x + w, y + HEAD_H).line
-    ln.color.rgb, ln.width = INK, Pt(1.5)
+def rule(s, x, y, w):
+    """검정 1pt 실선. 테마의 선 효과(그라데이션, 그림자)를 물려받지 않게 p:style 을 지운다."""
+    c = s.shapes.add_connector(1, x, y, x + w, y)
+    c.line.color.rgb, c.line.width = INK, Pt(1)
+    c._element.remove(c._element.find(qn("p:style")))
 
 
-def column(s, x, y, w, h, head, items, size=15, mark="○ "):
-    """Lv1 [머리] + 구분선, Lv2 글머리(○) 목록, Lv3 문장 안 __밑줄__. 박스와 채움은 없다."""
+def section(s, x, y, w, head):
+    """Lv1 섹션 머리: 굵은 【제목】(14pt)을 구분선 가운데 위에 두고, 그 아래 컬럼 폭 전체를 덮는 검정 1pt 실선."""
+    text(s, x, y, w, HEAD_H - Inches(0.04), "【" + head + "】", size=LV1, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.BOTTOM)
+    rule(s, x, y + HEAD_H, w)
+
+
+def column(s, x, y, w, h, head, items, mark="○ "):
+    """Lv1 【머리】 + 구분선, Lv2 글머리(○) 목록 12pt, 문장 안 핵심어는 __밑줄__. 박스와 채움은 없다."""
     section(s, x, y, w, head)
-    text(s, x + Inches(0.08), y + HEAD_H + Inches(0.18), w - Inches(0.16), h - HEAD_H - Inches(0.18),
-         [[(mark, {"bold": True})] + runs_of(t) for t in items], size=size, gap=0.6)
+    text(s, x + Inches(0.08), y + HEAD_H + Inches(0.15), w - Inches(0.16), h - HEAD_H - Inches(0.15),
+         [[(mark, {"bold": True})] + runs_of(t) for t in items], size=LV2, gap=0.6)
 
 
-def two_col(s, left_head, left, right_head, right, y=BODY_TOP, h=BODY_H, size=16):
+def two_col(s, left_head, left, right_head, right, y=BODY_TOP, h=BODY_H):
     """2 컬럼. 좌 → 우로 읽는다 (좌: 문제, 기존 / 우: 해결, 개선). 사이 화살표는 두지 않는다."""
     gap = Inches(0.6)
     cw = (W - 2 * M - gap) / 2
-    column(s, M, y, cw, h, left_head, left, size)
-    column(s, M + cw + gap, y, cw, h, right_head, right, size)
+    column(s, M, y, cw, h, left_head, left)
+    column(s, M + cw + gap, y, cw, h, right_head, right)
 
 
 def table(s, rows, y, widths, size=14, row_h=Inches(0.55), bold_col0=False, shade=None):
@@ -287,7 +298,7 @@ def connector(s, x0, y0, x1, y1):
     ln.color.rgb, ln.width = DARK, Pt(0.75)
 
 
-def note_line(s, y, label, body, size=13):
+def note_line(s, y, label, body, size=LV3):
     """본문 아래 한 줄 메모: 파란 머리말 + 내용."""
     text(s, M, y, W - 2 * M, Inches(0.4), [[(label + "  ", {"bold": True, "color": BLUE})] + runs_of(body)], size=size)
 
@@ -354,7 +365,7 @@ def s_diagram():  # 노드와 화살표
     arrow(s, (W + nw) / 2 + Inches(0.1), mid, W - M - nw - Inches(0.1), mid, "② 생성")
     two_col(s, "공통 도구가 하는 일", ["절차 실행과 기록", "결과 확인, 이상하면 **중단**"],
             "담당자가 하는 일", ["절차 검토와 __승인__", "사용 후 피드백"],
-            y=BODY_TOP + Inches(2.5), h=BODY_H - Inches(2.5), size=14)
+            y=BODY_TOP + Inches(2.5), h=BODY_H - Inches(2.5))
 
 
 SLIDES = [s_cover, s_before_after, s_flow_table, s_diagram]

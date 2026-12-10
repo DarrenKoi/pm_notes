@@ -7,17 +7,20 @@
 import re
 
 import build_pptx as B
-from build_pptx import BLUE, INK, LINE, M, SILVER, SUB, WHITE, W, Inches, column, runs_of, slide, table, text, box
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
+
+from build_pptx import BLUE, INK, LINE, M, SILVER, SUB, WHITE, W, Inches, col_x, fig_title, mini, runs_of, slide, table, text, box
 
 COL_Y = B.COL_Y
 COL_H = B.SRC_BOTTOM - B.COL_Y  # build 가 BODY_TOP~BODY_BOTTOM 으로 늘린다
 
 
-def panel(s, x, y, w, h, head, sections, strong=False, size=13):
+def panel(s, x, y, w, h, head, sections):
     """[머리] + 구분선 아래 소제목(○)별 글머리(-) 목록. sections: [(소제목, [항목])]. 항목이 '!' 로 시작하면 줄 전체 강조(최종 목표)."""
     B.section(s, x, y, w, head)
     text(s, x + Inches(0.08), y + B.HEAD_H + Inches(0.15), w - Inches(0.16), h - B.HEAD_H - Inches(0.15),
-         sec_paras(sections, size), size=size, gap=0.35, spacing=1.05)
+         sec_paras(sections), size=B.LV3, gap=0.35, spacing=1.05)
 
 
 def split_tbd(runs):
@@ -25,11 +28,11 @@ def split_tbd(runs):
     return [(p, o) for t, o in runs for p in re.split(r"(<[^>]+>)", t) if p]
 
 
-def two_panels(s, left, right, size=14, h=COL_H):
+def two_panels(s, left, right, h=COL_H):
     gap = Inches(0.4)
     cw = (W - 2 * M - gap) / 2
-    panel(s, M, COL_Y, cw, h, "문제점과 과제 목표", left, size=size)
-    panel(s, M + cw + gap, COL_Y, cw, h, "추진 전략 / 기대효과", right, strong=True, size=size)
+    panel(s, M, COL_Y, cw, h, "문제점과 과제 목표", left)
+    panel(s, M + cw + gap, COL_Y, cw, h, "추진 전략 / 기대효과", right)
 
 
 def flow(s, y, label, steps, h=Inches(0.62)):
@@ -70,7 +73,7 @@ def s_review():
     table(s, rows, M, COL_Y, [Inches(2.9), Inches(2.9), Inches(4.2), W - 2 * M - Inches(10.0)],
           size=14, row_h=Inches(0.85), bold_col0=True, border=True, col0_color=INK)
     text(s, M, COL_Y + Inches(0.85 * 5 + 0.04), W - 2 * M, Inches(0.2),  # 용어 부연은 표 아래 오른쪽 작은 글자 (style-guide)
-         "* TRA (Tech Roadmap Alignment): 자사와 BP사 간 기술 로드맵 조율", size=10, color=SUB, align=B.PP_ALIGN.RIGHT)
+         "* TRA (Tech Roadmap Alignment): 자사와 BP사 간 기술 로드맵 조율", size=B.NOTE, color=SUB, align=B.PP_ALIGN.RIGHT)
 
 
 # 2027 중점 추진 과제 표: 실제 제출 장표 양식 (2026-12-08 사용자). 열 3개, 글자 9pt.
@@ -169,17 +172,17 @@ def s_summary():
     o.fill.background(); o.line.width = B.Pt(1.25)
     text(s, M, COL_Y + Inches(3.05), W - 2 * M, Inches(0.2),
          "* 진척률: 과제별 단계 목표 달성분의 누적 비중을 두 과제 평균 (2027-12 = 과제 1 30%, 과제 2 40%)",
-         size=10, color=SUB, align=B.PP_ALIGN.RIGHT)
+         size=B.NOTE, color=SUB, align=B.PP_ALIGN.RIGHT)
     text(s, M, COL_Y + Inches(3.35), W - 2 * M, Inches(0.5), [
         [("참고 2026  ", {"bold": True, "color": SUB})] + [("목표 \"Metrology & Inspection 장비 ARC 적용 15% 이상 @12월 (80점)\", "
                                                         "근거 \"주요 MI 장비 27종 대상 중 ARC를 통해 THK, DarkField 장비 우선 적용\"", {"color": SUB})]], size=11)
 
 
-def sec_paras(sections, size):
+def sec_paras(sections):
     """소제목(앞에 ○, 2026-12-09 사용자)별 글머리(-, 2026-12-10 사용자) 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조, '=' 로 시작하면 글머리 없는 요약 문구(굵게)"""
     paras = []
     for sub, items in sections:
-        paras.append([("○ " + sub, {"bold": True, "color": BLUE, "size": size + 1})])
+        paras.append([("○ " + sub, {"bold": True, "color": BLUE, "size": B.LV2})])
         for t in items:
             if t.startswith("="):
                 paras.append([(t[1:], {"bold": True})])
@@ -190,18 +193,9 @@ def sec_paras(sections, size):
     return paras
 
 
-def frame(s, x, w, head, strong=False):
-    """[머리] + 구분선 (본문은 호출한 쪽이 y 를 정해 채움. strong 인자는 이제 쓰지 않음)"""
+def frame(s, x, w, head):
+    """[머리] + 구분선 (본문은 호출한 쪽이 y 를 정해 채움)"""
     B.section(s, x, COL_Y, w, head)
-
-
-def mini(s, x, y, w, h, lines, fill=B.MIST, fc=INK, size=9, bold_first=True, line=None):
-    """그림용 작은 상자 (9pt). 줄 안의 '\\n' 은 그 자리에서 줄을 바꾼다 (좁은 상자에서 한 단어만 다음 줄로 넘어가지 않게)"""
-    box(s, x, y, w, h, fill=fill, line=line, shape=B.MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.12)
-    paras = [[(part, {"bold": bold_first and k == 0, "color": fc if (k == 0 or fc == WHITE) else SUB})]
-             for k, t in enumerate(lines) for part in t.split("\n")]
-    text(s, x + Inches(0.03), y, w - Inches(0.06), h, paras, size=size, align=B.PP_ALIGN.CENTER,
-         anchor=B.MSO_ANCHOR.MIDDLE, spacing=1.0, gap=0.05)
 
 
 # 제안서 '핵심 개발 방향'(build_pptx.s_platform)의 RAG Workflow 순환을 반 컬럼 폭으로 줄인 것 (2026-12-08 사용자).
@@ -267,7 +261,7 @@ def s_direction():
     text(s, lx + pad, COL_Y + Inches(0.6), iw, Inches(1.2), sec_paras([("AI 기반 MI 업무 개선 필요", [
         "**장비군별 개별 추진 불합리**: CD, THK, INS 각자 ARC 진행. 화면 조작, 모델 테스트 및 운영, Workflow __중복 작성__. 노하우 공유 없음",
         "**Recipe 이력 관리**: MI 엔지니어 TF 순환 파견 정책으로 Recipe Setup 품질 유지 및 작성 __이력 파악 어려움__",
-        "**Offline 테스트 단계에 정체**: 장비군별 ARC 기능은 구현하고 __Inline 투입__으로 진행하기 위한 조치 필요"])], size),
+        "**Offline 테스트 단계에 정체**: 장비군별 ARC 기능은 구현하고 __Inline 투입__으로 진행하기 위한 조치 필요"])]),
         size=size, gap=0.15, spacing=1.0)
     fy = COL_Y + FIG_Y
     # 2026 장비군별 개별 구현: 같은 단계를 장비군마다 다른 기술로 풀었고 지식 DB는 Inspection뿐 (2026-12-08, 같은 칸 3개 반복 대신)
@@ -295,21 +289,21 @@ def s_direction():
     text(s, lx + pad, COL_Y + FIG_Y + Inches(1.52), iw, Inches(0.8), sec_paras([("2027 과제 목표", [
         "!ARC 현장 투입과 공통 플랫폼으로 MI Recipe 업무 개선",
         "1차 장비군(CD, THK, INS) ARC 단계적 현장 투입",
-        "공통 플랫폼 기반 Recipe Setup 지식 자산화"])], size),
+        "공통 플랫폼 기반 Recipe Setup 지식 자산화"])]),
         size=size, gap=0.15, spacing=1.0)
 
     # 오른쪽: 추진 전략 + 그림(공통 플랫폼 순환, 제안서 '핵심 개발 방향'의 그림) + 기대효과
     fy = COL_Y + FIG_Y  # 왼쪽 그림 머리말과 같은 높이 (좌우 그림의 머리말, 설명 줄 기준선을 맞춤)
-    frame(s, rx, cw, "추진 전략 / 기대효과", strong=True)
+    frame(s, rx, cw, "추진 전략 / 기대효과")
     text(s, rx + pad, COL_Y + Inches(0.6), iw, Inches(1.6), sec_paras([("추진 전략", [
         "**CD, THK, INS 장비군별 ARC에 필요한 Workflow 구성 → 단위 작업화**: 단계적 현장 투입 (__엔지니어 모니터링__ 필요)",
-        "**ARC TF 운영을 통한 공통 플랫폼 구축**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"])], size),
+        "**ARC TF 운영을 통한 공통 플랫폼 구축**: 엔지니어 작업에서 절차, 노하우를 추출해 __Workflow DB로 축적__, 생성형 AI와 Rule, CV, ML/DL을 결합한 __하이브리드 실행 엔진__으로 수행"])]),
         size=size, gap=0.15, spacing=1.0)
     platform_cycle(s, rx + pad, fy, iw)
     ey = COL_Y + FIG_Y + Inches(1.52)
     text(s, rx + pad, ey, iw, Inches(0.7), sec_paras([("기대효과", [
         "**MI 구성원**: 핵심계측기술 확보 중심의 MI 업무 환경 제공, Recipe Setup 노하우의 __지식 자산화__로 2028 보조와 2029 자율 단계의 기반",
-        "**고객 (TD/공정)**: 선제적 & 품질 일관성 확보된 지능화된 MI 기술력 제공"])], size),
+        "**고객 (TD/공정)**: 선제적 & 품질 일관성 확보된 지능화된 MI 기술력 제공"])]),
         size=size, gap=0.15, spacing=1.0)
     yw = int((iw - Inches(1.9)) / 4)
     t = table(s, TARGET, rx + pad, ey + Inches(0.7), [Inches(1.9)] + [yw] * 4, size=9, row_h=Inches(0.17), bold_col0=True)
@@ -436,6 +430,47 @@ def s_progress():
         size=12, gap=0.25)
 
 
+FIG_TOP = Inches(5.45)  # 과제 1, 2 장: 두 패널의 글 아래 남는 자리 (컬럼 안 시각 자료)
+
+
+def progress_chart(s, i):
+    """왼쪽 패널 아래: 과제 진척률 목표 막대 차트 (PROGRESS 의 누적 비중, PowerPoint 에서 고칠 수 있는 차트)"""
+    x, w = col_x(0, gap=Inches(0.4))
+    fig_title(s, x, FIG_TOP, w, "과제 진척률 목표 (계획안, 단계 목표 달성 기준)")
+    data = CategoryChartData()
+    data.categories = ["2027-06", "2027-12", "2028", "2029"]
+    data.add_series("진척률", [p for p, _ in PROGRESS[i][1]])
+    ch = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, x, FIG_TOP + Inches(0.2), w, Inches(1.05), data).chart
+    ch.has_legend = ch.has_title = False
+    ch.font.size, ch.font.name = B.Pt(B.NOTE), B.FONT
+    plot = ch.plots[0]
+    plot.gap_width = 120
+    plot.has_data_labels = True
+    plot.data_labels.number_format, plot.data_labels.number_format_is_linked = '0"%"', False
+    plot.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
+    fill = plot.series[0].format.fill
+    fill.solid()
+    fill.fore_color.rgb = B.DARK
+    ch.value_axis.visible = ch.value_axis.has_major_gridlines = False
+    ch.value_axis.minimum_scale, ch.value_axis.maximum_scale = 0, 125  # 100% 막대 위에 값 글자 자리
+    ch.category_axis.format.line.color.rgb = B.GRAY
+
+
+def gantt(s, rows, marks):
+    """오른쪽 패널 아래: 2027 월 단위 일정 막대. rows = [(이름, 시작월, 끝월, 강조)], marks = [(월, 글)] 은 그 달 끝의 목표 표시(주황)"""
+    x, w = col_x(1, gap=Inches(0.4))
+    fig_title(s, x, FIG_TOP, w, "2027 추진 일정 (월)")
+    mw = w / 12
+    for m in range(12):
+        text(s, x + m * mw, FIG_TOP + Inches(0.22), mw, Inches(0.16), str(m + 1), size=B.NOTE, color=SUB, align=B.PP_ALIGN.CENTER)
+    for k, (name, a, b_, strong) in enumerate(rows):
+        mini(s, x + (a - 1) * mw + Inches(0.02), FIG_TOP + Inches(0.42 + 0.28 * k), (b_ - a + 1) * mw - Inches(0.04), Inches(0.24),
+             [name], fill=INK if strong else SILVER, fc=WHITE if strong else INK)
+    for m, label in marks:
+        text(s, x, FIG_TOP + Inches(0.42 + 0.28 * len(rows)), m * mw, Inches(0.2),
+             [[(label + " ▲", {"bold": True, "color": B.ORANGE})]], size=B.NOTE, align=B.PP_ALIGN.RIGHT)
+
+
 def s_task1():
     # 2026-12-08: 생산라인 투입이라 보수적으로. 엔지니어 모니터링 하에 제한 투입 후 검증된 범위만 확대
     s = slide("과제 1: 1차 장비군 ARC 단계적 현장 투입",
@@ -460,7 +495,9 @@ def s_task1():
             "**정량**: Align Fail 알람 뒤 장비 대기 <확인> 단축, Thickness Film 10 layer 이하 의뢰건 90% 이상 매뉴얼 Recipe 작성 불필요",
             "**정성**: 생산 영향 없이 ARC 실효성 확인, 엔지니어의 반복 대응 감소"]),
         ("추진 기간", [
-            "단위 작업 자동화, 제한적 투입 2027-01 ~ 09 (장비군별 목표 9월), 검증 범위 확대 2027-10 ~ 12"])], size=13)
+            "단위 작업 자동화, 제한적 투입 2027-01 ~ 09 (장비군별 목표 9월), 검증 범위 확대 2027-10 ~ 12"])])
+    progress_chart(s, 0)
+    gantt(s, [("단위 작업 자동화, 제한적 투입", 1, 9, True), ("검증 범위 확대", 10, 12, False)], [(9, "장비군별 목표 (9월)")])
 
 
 def s_task2():
@@ -486,7 +523,10 @@ def s_task2():
             "**정량**: 새 장비군 적용 시 __장비별 코드 개발 0건__. 시간 효과는 2028 보조 단계부터 측정",
             "**정성**: Recipe 작성 이력과 노하우가 DB에 남아 __담당자가 바뀌어도 바로 활용__, 장비군 중복 개발 제거"]),
         ("추진 기간", [
-            "녹화와 베타 2027-01 ~ 06, 지식화와 2차 합류 2027-07 ~ 12"])], size=13)
+            "녹화와 베타 2027-01 ~ 06, 지식화와 2차 합류 2027-07 ~ 12"])])
+    progress_chart(s, 1)
+    gantt(s, [("녹화와 공통 플랫폼 베타", 1, 6, True), ("지식화와 2차 장비군 합류", 7, 12, False)],
+          [(6, "베타 (6월)"), (12, "2차 장비군 합류 (12월)")])
 
 
 B.DECKS["kpi"] = ("arc-tf-kpi.pptx", [s_cover, s_status, s_review, s_summary, s_plan, s_direction, s_kpi, s_progress, s_task1, s_task2])
