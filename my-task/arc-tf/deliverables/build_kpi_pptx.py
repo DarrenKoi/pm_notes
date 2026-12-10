@@ -14,21 +14,10 @@ COL_H = B.SRC_BOTTOM - B.COL_Y  # build 가 BODY_TOP~BODY_BOTTOM 으로 늘린�
 
 
 def panel(s, x, y, w, h, head, sections, strong=False, size=13):
-    """머리줄 + 소제목별 글머리 목록. sections: [(소제목, [항목])]. 항목이 '!' 로 시작하면 줄 전체 강조(최종 목표)."""
-    box(s, x, y, w, Inches(0.5), fill=INK if strong else SILVER)
-    text(s, x + Inches(0.25), y, w - Inches(0.5), Inches(0.5), head, size=17, bold=True,
-         color=WHITE if strong else INK, anchor=B.MSO_ANCHOR.MIDDLE)
-    box(s, x, y + Inches(0.5), w, h - Inches(0.5), fill=WHITE, line=LINE)
-    paras = []
-    for sub, items in sections:
-        paras.append([(sub, {"bold": True, "color": BLUE, "size": size + 1})])
-        for t in items:
-            if t.startswith("!"):
-                paras.append([("▪ " + t[1:].replace("**", ""), {"bold": True, "underline": True})])
-            else:
-                paras.append([("▪ ", {"bold": True})] + split_tbd(runs_of(t)))
-    # 줄 간격 1.05: 1.1 은 과제 2 오른쪽 칸의 마지막 줄이 박스 아래 선에 닿음 (2026-12-08)
-    text(s, x + Inches(0.25), y + Inches(0.65), w - Inches(0.5), h - Inches(0.8), paras, size=size, gap=0.35, spacing=1.05)
+    """[머리] + 구분선 아래 소제목(○)별 글머리(-) 목록. sections: [(소제목, [항목])]. 항목이 '!' 로 시작하면 줄 전체 강조(최종 목표)."""
+    B.section(s, x, y, w, head)
+    text(s, x + Inches(0.08), y + B.HEAD_H + Inches(0.15), w - Inches(0.16), h - B.HEAD_H - Inches(0.15),
+         sec_paras(sections, size), size=size, gap=0.35, spacing=1.05)
 
 
 def split_tbd(runs):
@@ -127,7 +116,7 @@ def sections(secs):
     out = []
     for head, items in secs:
         out.append([(head, {"bold": True, "color": BLUE})])
-        out += [[("▪ " + t, {})] for t in items]
+        out += [[("- " + t, {})] for t in items]
     return out
 
 
@@ -162,16 +151,16 @@ def s_summary():
         [[("계측/분석 장비 Setup 자동화 Agent", {"bold": True})], [("ARC Agentic AI (AI/DT)", {})]],
         [[("15%", {"bold": True, "color": BLUE})]],
         [[("3개 장비군 ARC 인라인 적용 @9월", {"bold": True})],  # 2026-12-08: @6월 → @9월, 장비군은 CD, THK, INS 로 줄여 씀
-         [("▪ CD: Align Fail 자동 대응 Agent 투입 (R3 CD-SEM 전체, 현 26대)", {})],
-         [("▪ THK: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
-         [("▪ INS: RCP 최적화 작업에 ARC 적용", {})],
-         [("▪ 투입 방식: Eng'r 모니터링하에 투입, RCP 작업 성공 여부 판정은 Eng'r → 지식 자산화", {})],
-         [("▪ 보조 지표: ARC 과제 진척률 35% @12월 (단계 목표 달성 기준*)", {})]],
+         [("- CD: Align Fail 자동 대응 Agent 투입 (R3 CD-SEM 전체, 현 26대)", {})],
+         [("- THK: 의뢰 Recipe 자동 생성 비율 90% 이상 (Film 10 layer 이하)", {})],
+         [("- INS: RCP 최적화 작업에 ARC 적용", {})],
+         [("- 투입 방식: Eng'r 모니터링하에 투입, RCP 작업 성공 여부 판정은 Eng'r → 지식 자산화", {})],
+         [("- 보조 지표: ARC 과제 진척률 35% @12월 (단계 목표 달성 기준*)", {})]],
         [[("ARC를 실제 Inline에 적용하기 위한 조치 필요", {"bold": True})],  # 2026-12-08: '2026 Offline 테스트 단계' 머리와 설명을 이 한 줄로
          [("단계적 현장 투입", {"bold": True, "color": BLUE})],
-         [("▪ ARC 검증된 Recipe만 Inline에 투입 → 검증 범위 확대", {})],
+         [("- ARC 검증된 Recipe만 Inline에 투입 → 검증 범위 확대", {})],
          [("공통 플랫폼 지식 자산화", {"bold": True, "color": BLUE})],
-         [("▪ 하반기 Workflow DB 10건 이상, 단위 작업 무수정 완료 90% 이상으로 2028 보조, 2029 자율 단계 기반 (진척률 2029 100%)", {})]],
+         [("- 하반기 Workflow DB 10건 이상, 단위 작업 무수정 완료 90% 이상으로 2028 보조, 2029 자율 단계 기반 (진척률 2029 100%)", {})]],
     ]
     for j, paras in enumerate(cells):
         cell_paras(t.cell(1, j), paras, size=12)
@@ -187,7 +176,7 @@ def s_summary():
 
 
 def sec_paras(sections, size):
-    """소제목(앞에 ○, 2026-12-09 사용자)별 글머리 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조, '=' 로 시작하면 글머리 없는 요약 문구(굵게)"""
+    """소제목(앞에 ○, 2026-12-09 사용자)별 글머리(-, 2026-12-10 사용자) 목록 문단. 항목이 '!' 로 시작하면 줄 전체 강조, '=' 로 시작하면 글머리 없는 요약 문구(굵게)"""
     paras = []
     for sub, items in sections:
         paras.append([("○ " + sub, {"bold": True, "color": BLUE, "size": size + 1})])
@@ -195,18 +184,15 @@ def sec_paras(sections, size):
             if t.startswith("="):
                 paras.append([(t[1:], {"bold": True})])
             elif t.startswith("!"):
-                paras.append([("▪ " + t[1:].replace("**", ""), {"bold": True, "underline": True})])
+                paras.append([("- " + t[1:].replace("**", ""), {"bold": True, "underline": True})])
             else:
-                paras.append([("▪ ", {"bold": True})] + split_tbd(runs_of(t)))
+                paras.append([("- ", {"bold": True})] + split_tbd(runs_of(t)))
     return paras
 
 
 def frame(s, x, w, head, strong=False):
-    """머리줄 + 테두리 칸 (본문은 호출한 쪽이 y 를 정해 채움)"""
-    box(s, x, COL_Y, w, Inches(0.5), fill=INK if strong else SILVER)
-    text(s, x + Inches(0.25), COL_Y, w - Inches(0.5), Inches(0.5), head, size=17, bold=True,
-         color=WHITE if strong else INK, anchor=B.MSO_ANCHOR.MIDDLE)
-    box(s, x, COL_Y + Inches(0.5), w, COL_H - Inches(0.5), fill=WHITE, line=LINE)
+    """[머리] + 구분선 (본문은 호출한 쪽이 y 를 정해 채움. strong 인자는 이제 쓰지 않음)"""
+    B.section(s, x, COL_Y, w, head)
 
 
 def mini(s, x, y, w, h, lines, fill=B.MIST, fc=INK, size=9, bold_first=True, line=None):

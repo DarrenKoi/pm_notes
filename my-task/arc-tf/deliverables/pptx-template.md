@@ -1,7 +1,7 @@
 ---
 tags: [pptx, python-pptx, template, report]
 level: intermediate
-last_updated: 2026-11-17
+last_updated: 2026-12-10
 ---
 
 # 회사 보고용 pptx 템플릿
@@ -31,28 +31,42 @@ last_updated: 2026-11-17
 
 ### 색
 
-상자는 회색 바탕에 검정 글자가 기본이다. 색은 몇 개만 쓴다.
+글 컬럼은 박스에 넣지 않고 `[대괄호]` 머리와 검정 구분선으로 나눈다 (아래 "컬럼 구조"). 그림용 상자와 표는 회색 바탕에 검정 글자가 기본이다. 색은 몇 개만 쓴다.
 
 | 이름 | hex | 쓰는 곳 |
 |------|-----|---------|
-| 검정 `INK` | 262626 | 본문 글자, 글머리 기호, 강조 상자 바탕(흰 글자와 함께) |
+| 검정 `INK` | 262626 | 본문 글자, 글머리 기호, 컬럼 머리 구분선(1.5pt), 강조 상자 바탕(흰 글자와 함께) |
 | 짙은 회색 `SUB` | 595959 | 보조 글자, 화살표 |
 | 진회색 `DARK` | 404040 | 연결선 (0.75pt) |
-| 회색 `GRAY` | BFBFBF | 컬럼 사이 화살표 도형 |
+| 회색 `GRAY` | BFBFBF | 흐름 상자 사이 화살표 도형 |
 | 테두리 `LINE` | D0D0D0 | 상자 테두리 |
-| 밝은 회색 `SILVER` | D9D9D9 | 표 머리줄, 컬럼 머리줄, 일반 상자 |
-| 연회색 `MIST` | F2F2F2 | 표 줄무늬, 텍스트 상자 바탕 |
+| 밝은 회색 `SILVER` | D9D9D9 | 표 머리줄, 그림용 일반 상자 |
+| 연회색 `MIST` | F2F2F2 | 표 줄무늬, 그림용 상자 바탕. 글 컬럼 바탕에는 쓰지 않음 |
 | 짙은 파랑 `BLUE` | 0B3C8F | 요약문의 중요 문구, "운영" 같은 메모 머리말. 상자 채움에는 쓰지 않음 |
 | 연한 파랑 `BLUE_PALE` | E8F0FA | 표 강조 행 |
 | 주황 `ORANGE` | F38B1F | 관문, 최종 목표, `⟨확인⟩` 자리에만 |
 
 - 강조 상자는 장표에 한두 개만 둔다. 검정 바탕에 흰 글자다
-- 전과 후를 나누는 2 컬럼에서는 "후" 컬럼 머리줄만 검정으로 강조한다
 - 연결선은 얇고 진하게 그린다. 두껍고 희미한 회색 선은 쓰지 않는다
+
+### 컬럼 구조 (2026-12-10)
+
+요약문 아래 본문은 2~3 컬럼이고, 컬럼은 색 박스에 넣지 않는다. 세 단계의 장치로 나눈다.
+
+| 단계 | 모양 | 역할 |
+|------|------|------|
+| Lv1 | 굵은 `[대괄호]` 머리 + 그 아래 컬럼 폭 전체를 덮는 검정 구분선 | 섹션 구분. 2 컬럼이면 선 2개, 3 컬럼이면 3개. 머리와 선이 각 열의 상단 틀이 되어 시선이 좌에서 우로 이동 |
+| Lv2 | 글머리 `○`, 그 아래 항목은 `-` | 요점 나열 |
+| Lv3 | 문장 안 검정 밑줄 (`__밑줄__`) | 핵심 결론, 키워드 강조 |
+
+- 머리 문구는 `[추진 전략]`, `[일정 및 계획]`, `[As-is]`, `[To-be]`, `[문제점]`, `[해결 방안]` 처럼 그 열이 무엇인지 그대로 적는다
+- 좌에서 우로 읽는 순서가 논리 흐름이 되게 놓는다 (문제점 → 해결 방안, 전략 → 일정). 컬럼 사이에 화살표 도형은 두지 않는다
+- 흐름도, 조직도, 일정표 같은 그림과 표는 상자를 그대로 쓴다
 
 ### 내용 구성
 
 - 장표 하나에 제목 하나, 요약문 한 줄, 본문 덩어리 하나에서 셋
+- 요약문은 그 장표의 무엇을, 어떻게, 언제까지를 한 문장으로 요약한다
 - 2 컬럼으로 전과 후를 나누는 구성을 먼저 고려한다. 좌는 이슈, 문제, 기존이고 우는 해결, 개선이다
 - 본문 문자열에 `**볼드**`, `__밑줄__` 표기를 직접 쓴다. 요약문에서는 `**문구**` 가 파랑이 된다
 - 근거 수치가 없으면 지어내지 않고 `⟨확인⟩` 으로 둔다. 이 글자는 자동으로 주황이 된다
@@ -88,7 +102,7 @@ FONT = "맑은 고딕"
 INK = RGBColor(0x26, 0x26, 0x26)        # 검정: 본문, 글머리 기호, 강조 상자 바탕
 SUB = RGBColor(0x59, 0x59, 0x59)        # 짙은 회색: 보조 글자, 화살표
 DARK = RGBColor(0x40, 0x40, 0x40)       # 진회색: 연결선
-GRAY = RGBColor(0xBF, 0xBF, 0xBF)       # 컬럼 사이 화살표 도형
+GRAY = RGBColor(0xBF, 0xBF, 0xBF)       # 흐름 상자 사이 화살표 도형
 LINE = RGBColor(0xD0, 0xD0, 0xD0)       # 상자 테두리
 SILVER = RGBColor(0xD9, 0xD9, 0xD9)     # 밝은 회색: 머리줄, 일반 상자
 MIST = RGBColor(0xF2, 0xF2, 0xF2)       # 연회색: 줄무늬, 텍스트 상자 바탕
@@ -103,7 +117,7 @@ TITLE_X, TITLE_Y, TITLE_H = Inches(0.3), Inches(0.15), Inches(0.46)
 MSG_Y, MSG_H = Inches(0.75), Inches(0.45)
 BODY_TOP, BODY_BOTTOM = Inches(1.55), Inches(6.95)  # 아래 0.55 inch 는 마스터 footer 자리
 BODY_H = BODY_BOTTOM - BODY_TOP
-HEAD_H = Inches(0.55)                   # 컬럼 머리줄 높이
+HEAD_H = Inches(0.4)                    # 컬럼 머리([대괄호] 제목)부터 구분선까지
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = W, H
@@ -180,28 +194,26 @@ def cover(title, sub):
 
 
 # ---------- 본문 부품 ----------
-def column(s, x, y, w, h, head, items, size=15, strong=False):
-    """머리줄 + 글머리 목록. strong=True 면 머리줄이 검정 바탕 + 흰 글자 (전/후 구성의 '후')."""
-    box(s, x, y, w, HEAD_H, fill=INK if strong else SILVER)
-    text(s, x + Inches(0.25), y, w - Inches(0.5), HEAD_H, head, size=17, bold=True,
-         color=WHITE if strong else INK, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, x, y + HEAD_H, w, h - HEAD_H, fill=WHITE, line=LINE)
-    text(s, x + Inches(0.3), y + HEAD_H + Inches(0.28), w - Inches(0.6), h - HEAD_H - Inches(0.4),
-         [[("▪ ", {"bold": True})] + runs_of(t) for t in items], size=size, gap=0.6)
+def section(s, x, y, w, head, size=17):
+    """Lv1 섹션 머리: 굵은 [대괄호] 제목 + 그 아래 컬럼 폭 전체를 덮는 검정 구분선."""
+    text(s, x, y, w, HEAD_H - Inches(0.04), "[" + head + "]", size=size, bold=True, anchor=MSO_ANCHOR.BOTTOM)
+    ln = s.shapes.add_connector(1, x, y + HEAD_H, x + w, y + HEAD_H).line
+    ln.color.rgb, ln.width = INK, Pt(1.5)
 
 
-def two_col(s, left_head, left, right_head, right, y=BODY_TOP, h=BODY_H, size=16, before=False, arrow=True):
-    """2 컬럼. before=True 면 전/후 구성으로 보고 오른쪽 머리줄만 검정으로 강조한다."""
+def column(s, x, y, w, h, head, items, size=15, mark="○ "):
+    """Lv1 [머리] + 구분선, Lv2 글머리(○) 목록, Lv3 문장 안 __밑줄__. 박스와 채움은 없다."""
+    section(s, x, y, w, head)
+    text(s, x + Inches(0.08), y + HEAD_H + Inches(0.18), w - Inches(0.16), h - HEAD_H - Inches(0.18),
+         [[(mark, {"bold": True})] + runs_of(t) for t in items], size=size, gap=0.6)
+
+
+def two_col(s, left_head, left, right_head, right, y=BODY_TOP, h=BODY_H, size=16):
+    """2 컬럼. 좌 → 우로 읽는다 (좌: 문제, 기존 / 우: 해결, 개선). 사이 화살표는 두지 않는다."""
     gap = Inches(0.6)
     cw = (W - 2 * M - gap) / 2
     column(s, M, y, cw, h, left_head, left, size)
-    column(s, M + cw + gap, y, cw, h, right_head, right, size, strong=before)
-    if arrow:
-        a = s.shapes.add_shape(MSO_SHAPE.CHEVRON, M + cw + Inches(0.17), y + h / 2 - Inches(0.25), Inches(0.26), Inches(0.5))
-        a.fill.solid()
-        a.fill.fore_color.rgb = GRAY
-        a.line.fill.background()
-        a.shadow.inherit = False
+    column(s, M + cw + gap, y, cw, h, right_head, right, size)
 
 
 def table(s, rows, y, widths, size=14, row_h=Inches(0.55), bold_col0=False, shade=None):
@@ -312,7 +324,7 @@ def s_before_after():  # 전/후 2 컬럼
                 "작업 절차를 **공통 도구**로 수행",
                 "판단 기준을 문서와 데이터로 축적",
                 "위험한 조작은 __담당자 승인__ 후 실행"],
-            h=BODY_H - Inches(0.6), before=True)
+            h=BODY_H - Inches(0.6))
     note_line(s, BODY_BOTTOM - Inches(0.4), "운영", "**매주 미팅**으로 진행사항 확인, 월간 보고")
 
 
@@ -342,7 +354,7 @@ def s_diagram():  # 노드와 화살표
     arrow(s, (W + nw) / 2 + Inches(0.1), mid, W - M - nw - Inches(0.1), mid, "② 생성")
     two_col(s, "공통 도구가 하는 일", ["절차 실행과 기록", "결과 확인, 이상하면 **중단**"],
             "담당자가 하는 일", ["절차 검토와 __승인__", "사용 후 피드백"],
-            y=BODY_TOP + Inches(2.5), h=BODY_H - Inches(2.5), size=14, arrow=False)
+            y=BODY_TOP + Inches(2.5), h=BODY_H - Inches(2.5), size=14)
 
 
 SLIDES = [s_cover, s_before_after, s_flow_table, s_diagram]

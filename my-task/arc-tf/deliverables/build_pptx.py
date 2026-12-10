@@ -18,7 +18,8 @@ deck 은 01, 07, 08 .md 의 요약이다. 그 문서를 고치면 아래 슬라�
 
 회사 스타일:
   Header  제목(좌측)만. 구분선은 회사 마스터 슬라이드 것을 쓴다
-  Body    제목 아래 핵심 메시지 한 줄 → 2 컬럼 박스(좌: 문제, 기존 / 우: 해결 방향, 개선). footer 는 넣지 않는다
+  Body    제목 아래 핵심 메시지 한 줄(무엇을, 어떻게, 언제까지) → 2~3 컬럼. 컬럼은 박스 없이 [대괄호] 머리 + 컬럼 폭 구분선(Lv1),
+          그 아래 글머리 ○, - (Lv2), 문장 안 핵심어 밑줄(Lv3). footer 는 넣지 않는다 (2026-12-10)
           아래 좌표는 예전 배치 기준이고, build 가 본문을 BODY_TOP~BODY_BOTTOM 영역으로 옮기며 세로로 늘린다
   강조    **볼드**, __밑줄__ 표기를 본문 문자열에 직접 쓴다
 """
@@ -179,29 +180,31 @@ def slide(title, msg):
     return s
 
 
-def column(s, x, y, w, h, head, items, accent, size=15, mark="▪ ", strong=False):
-    """머리줄은 밝은 회색 + 검정 글자. strong=True(전/후 구성의 '후')만 검정 + 흰 글자. 글머리 기호는 검정 (accent 인자는 이제 쓰지 않음)."""
-    box(s, x, y, w, Inches(0.5), fill=INK if strong else SILVER)
-    text(s, x + Inches(0.25), y, w - Inches(0.5), Inches(0.5), head, size=17, bold=True,
-         color=WHITE if strong else INK, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, x, y + Inches(0.5), w, h - Inches(0.5), fill=WHITE, line=LINE)
-    text(s, x + Inches(0.3), y + Inches(0.75), w - Inches(0.6), h - Inches(0.95),
+HEAD_H = Inches(0.4)  # 섹션 머리([대괄호] 제목)부터 구분선까지
+
+
+def section(s, x, y, w, head, size=17):
+    """Lv1 섹션 머리: 굵은 [대괄호] 제목 + 그 아래 컬럼 폭 전체를 덮는 검정 구분선 (2026-12-10 사용자).
+    색 박스(회색 머리줄 + 테두리 칸)를 대신한다. 본문은 호출한 쪽이 y + HEAD_H 아래에 쓴다."""
+    text(s, x, y, w, HEAD_H - Inches(0.04), "[" + head + "]", size=size, bold=True, anchor=MSO_ANCHOR.BOTTOM)
+    ln = s.shapes.add_connector(1, x, y + HEAD_H, x + w, y + HEAD_H).line
+    ln.color.rgb, ln.width = INK, Pt(1.5)
+
+
+def column(s, x, y, w, h, head, items, accent=None, size=15, mark="○ ", strong=False):
+    """Lv1 [머리] + 구분선, Lv2 글머리(○) 목록, Lv3 문장 안 __밑줄__. 박스와 채움은 없다 (accent, strong 인자는 이제 쓰지 않음)."""
+    section(s, x, y, w, head)
+    text(s, x + Inches(0.08), y + HEAD_H + Inches(0.18), w - Inches(0.16), h - HEAD_H - Inches(0.18),
          [[(mark, {"color": INK, "bold": True})] + runs_of(t) for t in items], size=size, gap=0.6)
 
 
 def two_col(s, left_head, left, right_head, right, y=COL_Y, h=COL_H, size=17, arrow=True, before=False):
-    """두 컬럼 모두 밝은 회색 머리줄. before=True면 우(변경, 해결)만 검정 머리줄로 강조."""
+    """두 컬럼 모두 [머리] + 구분선. 좌 → 우로 읽는 흐름은 머리와 구분선이 잡으므로 사이 꺾쇠는 그리지 않는다
+    (2026-12-10. arrow, before 인자는 이제 모양을 바꾸지 않음)."""
     gap = Inches(0.6)
     cw = (W - 2 * M - gap) / 2
-    column(s, M, y, cw, h, left_head, left, SUB if before else BLUE, size)
-    column(s, M + cw + gap, y, cw, h, right_head, right, BLUE, size, strong=before)
-    if not arrow:
-        return
-    a = s.shapes.add_shape(MSO_SHAPE.CHEVRON, M + cw + Inches(0.17), y + h / 2 - Inches(0.25), Inches(0.26), Inches(0.5))
-    a.fill.solid()
-    a.fill.fore_color.rgb = GRAY
-    a.line.fill.background()
-    a.shadow.inherit = False
+    column(s, M, y, cw, h, left_head, left, size=size)
+    column(s, M + cw + gap, y, cw, h, right_head, right, size=size)
 
 
 def node(s, x, y, w, h, title, sub=None, fill=MIST, fc=INK, size=14):
@@ -304,19 +307,16 @@ def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세
     ly = COL_Y + ch + vg
     if cu:  # Computer-use 설명: 정의 + 두 방식 (VLM 기반, Rule 기반)
         bh = Inches(0.58)
-        box(s, M, ly, W - 2 * M, bh, fill=WHITE, line=LINE)
-        lw = Inches(1.7)
-        box(s, M, ly, lw, bh, fill=INK)
-        text(s, M, ly, lw, bh, [[("Computer-use", {"bold": True, "color": WHITE})]], size=14,
-             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, M + lw + Inches(0.2), ly, W - 2 * M - lw - Inches(0.35), bh, [
+        lw = Inches(1.5)
+        text(s, M + Inches(0.08), ly, lw, bh, [[("Computer-use", {"bold": True, "color": BLUE})]], size=14,
+             anchor=MSO_ANCHOR.MIDDLE)
+        text(s, M + lw + Inches(0.1), ly, W - 2 * M - lw - Inches(0.1), bh, [
             runs_of("AI가 장비 화면을 보고 **마우스, 키보드, OS 프로세스를 직접 컨트롤** (장비 API 없이 Recipe 작업 가능)"),
             runs_of("**VLM 기반** (CD): 화면을 보고 판단, __유연함__   |   **Rule 기반** (Thickness, Inspection): 정해진 좌표와 순서, __정밀함__")],
             size=13, gap=0.12, anchor=MSO_ANCHOR.MIDDLE)
         ly += bh + vg
-    box(s, M, ly, W - 2 * M, SRC_BOTTOM - ly if cu else Inches(1.7), fill=MIST)
-    text(s, M + Inches(0.3), ly + Inches(0.06 if cu else 0.1), W - 2 * M - Inches(0.6), Inches(1.4), [
-        [("Lesson Learned", {"bold": True, "color": BLUE})],
+    section(s, M, ly, W - 2 * M, "Lesson Learned")
+    text(s, M + Inches(0.08), ly + HEAD_H + Inches(0.1), W - 2 * M - Inches(0.16), Inches(1.0), [
         runs_of("1. **단일 기술만으로 ARC 구현 어려움** (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)"),
         runs_of("2. Rule 기반 자동화, CV, ML/DL과 생성형 AI의 **역할 분담**(하이브리드 방식)으로 __단계별 자동화 연결__"),
         runs_of("3. 엔지니어의 노하우인 **Recipe 작업 방식을 지식 자산화 (DB)**해야 __생성형 AI 모델이 활용 가능__")],
@@ -768,9 +768,8 @@ def s_bp():  # BP사 협업 검토 상세 (team)
     text(s, M, COL_Y + Inches(0.48 * 5 + 0.02), W - 2 * M, Inches(0.2),
          "* API (Application Programming Interface): 장비의 기능과 데이터를 외부 프로그램이 호출할 수 있게 열어 둔 연결 통로", size=10, color=SUB, align=PP_ALIGN.RIGHT)
     ly = Inches(4.7)
-    box(s, M, ly, W - 2 * M, Inches(1.5), fill=MIST)
-    text(s, M + Inches(0.3), ly + Inches(0.12), W - 2 * M - Inches(0.6), Inches(1.6), [
-        [("BP사 합류 시 고려 사항", {"bold": True, "color": BLUE})],
+    section(s, M, ly, W - 2 * M, "BP사 합류 시 고려 사항")
+    text(s, M + Inches(0.08), ly + HEAD_H + Inches(0.1), W - 2 * M - Inches(0.16), Inches(1.0), [
         runs_of("1. **개발 속도 저하**: BP사 일정, 계약, 요구사항 협의만큼 __개발 주기 증가__"),
         runs_of("2. **요구사항을 미리 명세하기 어려움**: 무엇을 자동화할지는 현업 엔지니어와 반복하며 정해짐. BP사를 거치면 반복이 느려짐"),
         runs_of("3. 셋업 노하우와 결과물은 __사내에 남겨야 하는 자산__, 장비 화면과 녹화 영상 접근은 **보안 절차** 필요")],
@@ -1012,9 +1011,10 @@ def discuss_line(s, body):
                 for r in sh.table.rows:
                     r.height = round(r.height * f)
     y = SRC_BOTTOM - Inches(0.4)
-    box(s, M, y, W - 2 * M, Inches(0.4), fill=BLUE_PALE)
-    text(s, M + Inches(0.15), y, W - 2 * M - Inches(0.3), Inches(0.4),
-         [[("논의  ", {"bold": True, "color": BLUE})]
+    ln = s.shapes.add_connector(1, M, y, W - M, y).line
+    ln.color.rgb, ln.width = INK, Pt(1.5)
+    text(s, M + Inches(0.08), y, W - 2 * M - Inches(0.16), Inches(0.4),
+         [[("[논의]  ", {"bold": True})]
           + [r for part in re.split(r"(<[^>]+>)", body) for r in runs_of(part)]],  # <확인> 자리만 빨강 (text() 는 '<' 가 든 조각 전체를 칠함)
          size=13, anchor=MSO_ANCHOR.MIDDLE)
 
