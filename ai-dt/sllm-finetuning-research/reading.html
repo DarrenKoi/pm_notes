@@ -168,7 +168,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></td>
-<td>전용 모델과 생성형 모델의 차이, GPU시간의 뜻, 전용 모델 여러 개와 소형 모델 파인튜닝의 선택 기준, 합성 데이터를 만들고 쓰는 법 (검색 모델용 합성 질문 코드 예시 포함)</td>
+<td>전용 모델과 생성형 모델의 차이, GPU시간의 뜻, 전용 모델 여러 개와 소형 모델 파인튜닝의 선택 기준, 합성 데이터를 만들고 쓰는 법, RAFT, FAB-Bench, 사내망 소형 모델 운영, Clef 같은 결정 모델 (검색 모델용 합성 질문 코드 예시 포함)</td>
 </tr>
 </tbody>
 </table></div>
@@ -272,7 +272,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <p>이 보강은 Claude와 Codex가 나눠서 했다. Codex가 03, 05의 사례를 원문과 대조해 고치고, Claude가 01, 02, 04, 06과 이 목차, deck을 맡았다. Claude가 쓴 부분은 Codex가 원문과 대조해 검토했고 지적 사항을 반영했다.</p>
 <p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>).</p>
 <h2 id="readme--2026-12-11-추가-읽다가-생긴-질문과-답">2026-12-11 추가: 읽다가 생긴 질문과 답</h2>
-<p>문서를 읽으며 나온 질문 네 가지를 조사해 09 문서로 더했다. 질문이 더 나오면 09에 이어 붙인다.</p>
+<p>문서를 읽으며 나온 질문 여덟 가지를 조사해 09 문서로 더했다. 질문이 더 나오면 09에 이어 붙인다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -297,9 +297,25 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>합성 데이터는 어떻게 만들고 쓰는가</td>
 <td>실제 원천에 라벨, 질문, 결함만 만들어 붙인다. 만들고, 걸러내고, 실제에 섞고, 실제로만 평가한다. 걸러내기의 근거가 가장 강하고, SEM 이미지 합성은 결과가 엇갈린다</td>
 </tr>
+<tr>
+<td>RAFT 방식 파인튜닝은 무엇인가</td>
+<td>질문에 정답 문서와 방해 문서를 붙이고 인용하며 답하는 글을 정답으로 주는, 학습 데이터를 짜는 방법이다. 저자 실험은 다섯 과제 중 둘에서 효과가 컸고, 제3자 비교는 학습 없는 RAG보다 1점에서 2점 높은 것부터 F1 25점 향상까지 엇갈린다. 거절은 가르치지 않는다</td>
+</tr>
+<tr>
+<td>FAB-Bench는 무엇인가</td>
+<td>반도체 공개 문헌으로 만든 RAG 평가 문항 200개 (프리프린트). 검색 지표, 임베딩 비교, 파인튜닝 모델, 한국어가 없다. 01과 05의 "검색과 답을 따로 잰다"는 설명이 틀려 고쳤다. 가져올 것은 문항 형식과 평가 설계다</td>
+</tr>
+<tr>
+<td>사내망에서 소형 모델을 어떻게 운영하나</td>
+<td>떠 있는 기반 모델에 LoRA 어댑터를 얹는 것이 가장 가볍다 (vLLM). 따로 띄우면 8B가 24GB GPU 한 장. 전용 모델은 CPU로도 된다. 손이 가는 곳은 반입, 버전 맞추기, 배포 전 평가다</td>
+</tr>
+<tr>
+<td>Clef 같은 공개 결정 모델로 파인튜닝 없이 더 좋아지나</td>
+<td>근거 없음. 학습한 모델과 같은 평가에서 대부분 졌다 (테스트셋 46개 중 12개만 대체). 정확도는 일반 LLM의 선택지 확률 읽기와 비슷해, 새 모델 반입 전에 사내 모델로 먼저 해 볼 수 있다</td>
+</tr>
 </tbody>
 </table></div>
-<p>조사 에이전트 2개가 논문과 공식 문서를 찾아 대조했다. 01에서 08과 달리 Codex 교차 검토는 거치지 않았다.</p>
+<p>질문마다 조사 에이전트가 논문과 공식 문서를 찾아 대조했다. 01에서 08과 달리 Codex 교차 검토는 거치지 않았다.</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
 <li>01에서 파인튜닝이 맞는 문제와 아닌 문제를 구분한다</li>
@@ -498,7 +514,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <h3 id="01-finetuning-vs-rag--파인튜닝을-시작하기-전-확인-순서">파인튜닝을 시작하기 전 확인 순서</h3>
 <ol>
 <li>평가셋이 있는가. 실제 질문 100개에서 300개와 정답. 없으면 개선됐는지 알 수 없다</li>
-<li>프롬프트 개선과 RAG로 어디까지 되는가. 기준선 점수를 적는다. 검색이 맞는 문서를 가져왔는지와 답이 맞는지를 따로 잰다 (반도체 공정 문서 RAG 평가인 FAB-Bench가 이 방식이다. arXiv 2605.26476)</li>
+<li>프롬프트 개선과 RAG로 어디까지 되는가. 기준선 점수를 적는다. 검색이 맞는 문서를 가져왔는지와 답이 맞는지를 따로 잰다 (자체 검색으로 답한 점수와 정답 근거를 직접 넣어 준 점수를 같이 재는 방식. 반도체 문헌 RAG 평가인 FAB-Bench가 이 설계를 제안했으나 검색 지표와 차이 수치는 보고하지 않았다. arXiv 2605.26476, <a href="#09-reader-questions">09 문서</a>)</li>
 <li>남은 오류가 지식 부족인가, 행동 문제인가. 오류 50개를 직접 읽고 분류한다</li>
 <li>행동 문제가 많고 같은 유형이 반복될 때 파인튜닝을 시작한다</li>
 </ol>
@@ -1598,7 +1614,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>FAB-Bench (2026년 5월)</td>
-<td>공정 문서 검색 증강 생성(RAG) 평가. 200개 질의응답에 단일 문서와 다중 문서 질문 포함. 검색 관련성과 답변 정확성을 별도 측정</td>
+<td>반도체 공개 문헌(학회 논문, 특허, SEMI 표준) 검색 증강 생성(RAG) 평가. 200개 질의응답에 찾기, 여러 구간 종합, 심층 생성 유형 포함. 지표 6개는 모두 최종 답을 LLM이 채점한 값이고 검색 지표는 없음. 임베딩과 파인튜닝 모델 비교도 없음 (<a href="#09-reader-questions">09 문서</a>)</td>
 </tr>
 <tr>
 <td>아주대 산화물 반도체 공정 레시피 연구 (2026년 8월)</td>
@@ -3402,9 +3418,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="09-reader-questions"><p class="file"><span class="num">09</span>09-reader-questions.md</p><h1>읽다가 생긴 질문과 답</h1>
 <blockquote>
-<p>01에서 08까지 읽으면서 나온 질문을 모아 답한다. 전용 모델은 가중치를 가진 딥러닝 모델이 맞고, 생성형과 다른 점은 구조가 아니라 출력이다. GPU시간은 GPU 장수에 시간을 곱한 단위다. 전용 모델 여러 개와 소형 생성형 모델 하나는 과제의 모양에 따라 갈린다. 합성 데이터는 만들고, 거르고, 실제 데이터에 섞고, 실제 데이터로만 평가한다.</p>
+<p>01에서 08까지 읽으면서 나온 질문을 모아 답한다. 전용 모델은 가중치를 가진 딥러닝 모델이 맞고, 생성형과 다른 점은 구조가 아니라 출력이다. GPU시간은 GPU 장수에 시간을 곱한 단위다. 전용 모델 여러 개와 소형 생성형 모델 하나는 과제의 모양에 따라 갈린다. 합성 데이터는 만들고, 거르고, 실제 데이터에 섞고, 실제 데이터로만 평가한다. RAFT는 학습 데이터를 짜는 방법이고 거절은 가르치지 않는다. FAB-Bench에는 검색 지표가 없다. 사내망 운영은 떠 있는 모델에 어댑터를 얹는 것이 가장 가볍다. Clef 같은 결정 모델이 학습 없이 학습한 모델을 이긴다는 근거는 없다.</p>
 <p>[!info] 조사 방법 (2026-12-11)
-질문 1과 2는 기존 문서의 근거와 ChipNeMo 논문 v5 원문을 다시 열어 답했다. 질문 3과 4는 조사 에이전트 2개가 웹에서 논문과 공식 문서를 찾아 원문과 대조했다. "원문 확인"은 본문이나 공식 문서에서 수치를 대조한 것, "초록 확인"은 초록 문장만 본 것이다. 에이전트의 보고를 다른 모델이 다시 대조하지는 않았다. 수치는 대부분 저자나 배포자가 보고한 값이고, 사내 데이터로 실험한 결과는 없다. 질문이 더 나오면 이 문서에 이어 붙인다.</p>
+질문 1과 2는 기존 문서의 근거와 ChipNeMo 논문 v5 원문을 다시 열어 답했다. 질문 3에서 8은 질문마다 조사 에이전트 하나가 웹에서 논문과 공식 문서를 찾아 원문과 대조했다. "원문 확인"은 본문이나 공식 문서에서 수치를 대조한 것, "초록 확인"은 초록 문장만 본 것이다. 에이전트의 보고를 다른 모델이 다시 대조하지는 않았다. 수치는 대부분 저자나 배포자가 보고한 값이고, 사내 데이터로 실험한 결과는 없다. 질문이 더 나오면 이 문서에 이어 붙인다.</p>
 </blockquote>
 <h2 id="09-reader-questions--why-이-문서가-필요한-이유">Why: 이 문서가 필요한 이유</h2>
 <p>앞의 문서들은 "전용 모델", "GPU시간", "합성 데이터" 같은 말을 풀이 없이 썼다. 이 말들의 뜻이 분명하지 않으면 판정(어디에 파인튜닝을 쓰고 어디에 쓰지 않는가)을 읽어도 실제 과제에 옮기기 어렵다. 질문별로 뜻, 근거, 정렬 실패 분류 같은 실제 과제에 대입한 예를 적는다.</p>
@@ -3902,6 +3918,681 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><strong>실제로만 평가한다.</strong> LLM이 만든 질문으로 만든 시험셋은 점수를 후하게 주고, LLM 기반 시스템에 특히 유리했다 (TREC 2023 분석, 원문 확인). 평가셋은 실제 사례에 사람이 정답을 붙여 만들고, 합성 데이터와 같은 원천에서 나온 것이 섞이지 않게 한다</li>
 </ol>
 <p>합성 데이터가 맞지 않는 경우도 있다. 판정 기준이 주관적인 과제(<a href="#08-dataset-guide">08 문서</a>), 실제 데이터가 이미 충분한 과제(더해도 거의 오르지 않음), 합성이 실제와 얼마나 다른지 확인할 실제 사례가 한 건도 없는 과제다.</p>
+<h3 id="09-reader-questions--질문-5-raft-방식-파인튜닝은-무엇인가">질문 5. RAFT 방식 파인튜닝은 무엇인가</h3>
+<p><strong>짧은 답</strong>: RAFT(Retrieval-Augmented Fine-Tuning, Berkeley, 2024)는 새로운 학습 알고리즘이 아니라 학습 데이터를 짜는 방법이다. 질문에 정답 문서와 방해 문서를 함께 붙이고, 문서의 문장을 인용하면서 답하는 글을 정답으로 준다. 모델이 "검색된 문서 가운데 맞는 것을 골라 읽고 인용해 답하는 행동"을 배우게 하려는 것이다. 저자 실험에서는 효과가 컸지만 제3자 재현에서는 학습 없는 RAG보다 1점에서 2점 높은 데 그친 결과도 있다. 그리고 RAFT는 거절을 가르치지 않는다.</p>
+<p>풀려는 문제는 이렇다. 시험 볼 문서 묶음이 미리 정해진 상황(사내 문서)에서, RAG만 쓰는 것은 공부 없이 오픈북 시험을 보는 것이고, 문서 없이 질문과 답만 학습하는 것은 시험 때 책을 펴는 연습을 하지 않은 것이다. RAFT는 책을 펴 놓고 푸는 연습을 시킨다 (논문의 비유).</p>
+<h4 id="09-reader-questions--학습-데이터-한-건의-모양">학습 데이터 한 건의 모양</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구성</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>질문</td>
+<td>문서 조각에서 LLM이 만든 질문, 또는 실제 질문</td>
+</tr>
+<tr>
+<td>정답 문서</td>
+<td>답의 근거가 들어 있는 조각</td>
+</tr>
+<tr>
+<td>방해 문서</td>
+<td>답과 관계없는 조각. 논문 설정은 4개</td>
+</tr>
+<tr>
+<td>정답 문서를 넣는 비율 P</td>
+<td>전체 건의 P만큼은 정답 문서 + 방해 문서, 나머지는 방해 문서만 준다</td>
+</tr>
+<tr>
+<td>정답 글</td>
+<td>이유를 먼저 쓰고, 문서의 문장을 그대로 옮긴 인용을 표시하고, 마지막에 답을 쓴다</td>
+</tr>
+</tbody>
+</table></div>
+<p>정답 글의 형식은 다음과 같다 (논문 그림 3의 형식을 우리 말 예시로 바꾼 것. 내용은 설명용으로 지어낸 것이다).</p>
+<pre><code class="language-text">[질문] 정렬 재시도는 몇 회까지 허용되는가?
+[문서 1] (방해) ... 포커스 보정 절차 ...
+[문서 2] (정답) ... 정렬 재시도는 최대 3회까지 허용하며 ...
+[문서 3] (방해) ... 레시피 승인 절차 ...
+
+[정답 글]
+##Reason: 문서 2에 재시도 횟수가 적혀 있다.
+##begin_quote## 정렬 재시도는 최대 3회까지 허용하며 ##end_quote##
+다른 문서는 포커스 보정과 승인 절차에 관한 것으로 질문과 관계없다.
+##Answer: 최대 3회
+</code></pre>
+<p>읽을 때 주의할 점이 하나 있다. 정답 문서를 뺀 건에서도 정답 글은 그대로다. 논문은 이것이 문서에서 찾지 못할 때 답을 외우게 하려는 설계라고 적었다. "문서에 없으니 모른다"를 가르치는 것이 아니다. 공식 스크립트도 이때 정답 조각으로 인용문을 만들기 때문에, 컨텍스트에 없는 문장을 인용하는 학습 건이 생긴다 (조사 에이전트가 코드에서 확인). 01과 06 문서가 "RAFT, 거절"을 묶어 쓴 것은 두 가지 다른 학습이다. 근거 없는 답을 막는 것이 목적이면 정답 문서가 빠진 건의 정답 글을 거절 문장으로 바꿔야 한다 (작성자 해석. 거절 학습의 근거는 <a href="#01-finetuning-vs-rag">01 문서</a>).</p>
+<h4 id="09-reader-questions--저자가-보고한-결과">저자가 보고한 결과</h4>
+<p>LLaMA2-7B 기준이다 (논문 표 1과 표 2, 원문 확인. 지표 이름은 논문에 없다).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>PubMed</th>
+<th>HotpotQA</th>
+<th>HuggingFace</th>
+<th>Torch Hub</th>
+<th>TensorFlow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-3.5 + RAG (학습 없음)</td>
+<td>71.60</td>
+<td>41.5</td>
+<td>29.08</td>
+<td>60.21</td>
+<td>65.59</td>
+</tr>
+<tr>
+<td>문서 없이 질문과 답만 파인튜닝</td>
+<td>59.7</td>
+<td>6.38</td>
+<td>61.06</td>
+<td>84.94</td>
+<td>86.56</td>
+</tr>
+<tr>
+<td>위 모델 + RAG</td>
+<td>71.6</td>
+<td>4.41</td>
+<td>42.59</td>
+<td>82.80</td>
+<td>60.29</td>
+</tr>
+<tr>
+<td>RAFT</td>
+<td>73.30</td>
+<td>35.28</td>
+<td>74.00</td>
+<td>84.95</td>
+<td>86.86</td>
+</tr>
+<tr>
+<td>RAFT에서 이유와 인용을 뺀 것</td>
+<td>68.30</td>
+<td>25.62</td>
+<td>59.07</td>
+<td>86.56</td>
+<td>83.21</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>효과가 큰 곳은 HotpotQA와 HuggingFace다. Torch Hub와 TensorFlow는 문서 없이 파인튜닝한 모델과 사실상 같고, PubMed는 차이가 1.7이다</li>
+<li>HotpotQA는 학습 없는 GPT-3.5 + RAG(41.5)가 RAFT(35.28)보다 높다</li>
+<li>이유와 인용을 쓰게 하는 것이 효과의 큰 부분이다 (HotpotQA 9.66, HuggingFace 14.93 차이). Torch Hub에서는 오히려 1.61 낮았다</li>
+<li>알맞은 P와 방해 문서 수는 데이터마다 달랐다 (P는 40%에서 100% 사이). 수치는 그림으로만 있어 옮기지 못했다</li>
+<li>논문에 없는 것: 학습 건수, LoRA 사용 여부, 한계 절, 인용이 실제 문서와 맞는지에 대한 평가, 거절 평가</li>
+</ul>
+<h4 id="09-reader-questions--다른-사람이-해-본-결과">다른 사람이 해 본 결과</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>연구</th>
+<th>설정</th>
+<th>결과</th>
+<th>읽을 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRAFT (Clarifai, 원문 확인)</td>
+<td>폐쇄망을 가정. Llama 3.1 8B에 LoRA, 질문과 정답 글은 공개 가중치 70B가 생성. 학습 약 100건</td>
+<td>실제 검색 조건 F1이 HotpotQA 19.60에서 44.70, NewsQA 20.80에서 30.10. 정답 문서를 직접 준 조건은 41.95에서 48.21, 46.93에서 47.14</td>
+<td>우리 환경과 가장 가깝다. LoRA 학습은 9분에서 41분. 정답 문서를 준 조건에서는 이득이 작다</td>
+</tr>
+<tr>
+<td>소형 모델 재현 (arXiv 2407.15569, 원문 확인)</td>
+<td>LLaMA2-7B와 Qwen 1.5 7B (중국어)</td>
+<td>중국어 독해 F1이 문서 없이 파인튜닝 + RAG 39.91에서 RAFT 57.81. 방해 문서가 있는 HotpotQA EM 27.40에서 39.48</td>
+<td>비영어 재현은 이 한 건. 한국어 적용 사례는 찾지 못했다</td>
+</tr>
+<tr>
+<td>PA-RAG (IBM 기술 문서, 원문 확인)</td>
+<td>Mistral 7B, 기술 서적 2권, 학습 4,122건과 27,056건</td>
+<td>학습 없는 RAG 68.9, RAFT 70.6. 검색이 성공한 질문만 보면 학습 없는 RAG 76.1이 RAFT 73.0보다 높다. 일반 능력 점수는 RAFT가 5 안팎 떨어졌다</td>
+<td>개선안을 내는 저자가 RAFT를 기준선으로 다시 만든 결과다. 모델이 이미 아는 내용에서는 RAFT가 기반 모델보다 낮았다</td>
+</tr>
+<tr>
+<td>NoisyBench (원문 발췌 확인)</td>
+<td>Qwen3 4B, 30B 등에 방해 문서 대응 데이터로 지도 학습</td>
+<td>한 경우를 빼고 성능이 떨어졌다 (저자는 기존 능력을 잊은 탓으로 봄)</td>
+<td>RAFT 자체를 시험한 것은 아니다. 8B에서 30B 범위의 불리한 근거</td>
+</tr>
+<tr>
+<td>최신 모델의 견고성 평가 (arXiv 2505.21870, 원문 발췌 확인)</td>
+<td>Qwen3 4B, 8B, 32B와 상용 모델 11종, 학습 없음</td>
+<td>방해 문서에 대체로 강하다. 긴 글 생성은 덜 강하고, Qwen은 추론(thinking)을 끄면 뚜렷이 약해진다</td>
+<td>최신 모델에서는 RAFT가 메울 틈이 줄었을 수 있다</td>
+</tr>
+</tbody>
+</table></div>
+<p>2025년에서 2026년 공개 가중치 8B에서 30B 모델에 RAFT를 한 것과 하지 않은 것을 직접 비교한 공개 연구는 찾지 못했다. Llama 3.1 8B로 한 CRAFT가 가장 가깝다.</p>
+<h4 id="09-reader-questions--만드는-도구">만드는 도구</h4>
+<ul>
+<li>공식 스크립트: gorilla 저장소의 <code>raft/raft.py</code> (Apache-2.0, 마지막 갱신 2024-11). 문서를 조각내고, 조각마다 질문과 정답 글을 만들고, 방해 조각을 붙여 JSONL로 저장한다. 학습은 하지 않는다</li>
+<li>OpenAI 호환 endpoint를 환경 변수(<code>COMPLETION_OPENAI_BASE_URL</code>, <code>EMBEDDING_OPENAI_BASE_URL</code> 등)로 지정할 수 있다고 README가 안내한다. 조각 나누기에 임베딩 모델도 쓴다. 사내 endpoint에서 돌려 보지는 않았다</li>
+<li>기본값이 논문 설정과 다르다. 기본은 방해 문서 3개, <code>--p 1.0</code>(정답 문서를 항상 넣음), 조각당 질문 5개다</li>
+<li>방해 문서를 무작위로 뽑는다. 실제 검색기가 헷갈려 하는 문서가 아니다. 헷갈리기 쉬운 문서를 골라 학습하면 정확도가 최대 7.5% 높았다는 연구가 있다 (arXiv 2505.06914, 초록 확인). 질문 4의 <code>hn_mine.py</code>로 뽑은 문서를 방해 문서로 쓰는 편이 실제 조건에 가깝다 (작성자 해석)</li>
+</ul>
+<h4 id="09-reader-questions--우리에게-주는-뜻">우리에게 주는 뜻</h4>
+<ul>
+<li>RAFT는 <a href="#06-project-plan">06 문서</a>의 후보 D다. 검색 모델(후보 A)을 먼저 고친 뒤에 남는 문제를 다루는 순서가 맞다. CRAFT에서 보듯 정답 문서가 제대로 들어가면 RAFT의 이득은 작아진다</li>
+<li>시작 전에 재야 할 것: 사내 모델이 맞는 문서를 받고도 틀리는 비율. 질문 6의 두 가지 방식(자체 검색, 정답 근거 직접 주입)으로 잰다. 이 비율이 낮으면 RAFT로 얻을 것이 없다</li>
+<li>학습하지 않고 먼저 해 볼 것: 프롬프트에 "이유를 쓰고 문서 문장을 인용한 뒤 답하라"는 형식을 넣는 것, 추론 기능을 켜는 것. RAFT 효과의 큰 부분이 이 형식에서 왔다</li>
+<li>한다면: LoRA로, 검색 성공과 실패 조건을 나눠 평가하고, 인용이 실제 문서에 있는지와 일반 능력이 떨어지지 않았는지를 같이 잰다. 학습 건수는 공개 사례가 약 100건에서 2.7만 건까지로 기준이 없다</li>
+</ul>
+<h3 id="09-reader-questions--질문-6-fab-bench는-어떤-벤치마크인가">질문 6. FAB-Bench는 어떤 벤치마크인가</h3>
+<p><strong>짧은 답</strong>: 반도체 공개 문헌(학회 논문, 특허, SEMI 표준)으로 만든 RAG 평가 문항 200개와 그 문항을 만드는 방법을 제안한 2026년 5월 프리프린트다. 한 기업 소속 저자들이 썼고 학회 게재 기록은 찾지 못했다. 사내에 그대로 가져다 쓸 실행 틀은 없다. 가져올 것은 문항 형식과 설계 몇 가지다. 그리고 이 문서 묶음의 기존 설명 가운데 한 곳이 틀려서 고쳤다.</p>
+<blockquote class="callout callout-warning"><p class="callout-label">WARNING</p><p>기존 문서 정정 (2026-12-11)
+01과 05 문서는 FAB-Bench가 "검색이 맞는 문서를 가져왔는지와 답이 맞는지를 따로 잰다"고 적었다. 본문을 열어 보니 검색 지표(Recall@k, nDCG 등)는 없고, 지표 6개가 모두 최종 답을 LLM이 채점한 값이다. 초록이 지표를 "retrieval relevance"라고 불러 생긴 오해다. 두 문서의 해당 문장을 고쳤다.</p>
+</blockquote>
+<p>기본 정보 (arXiv HTML 본문과 저장소를 열어 확인).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제목</td>
+<td>FAB-Bench: A Framework for Adaptive RAG Benchmarking in Semiconductor Manufacturing (arXiv 2605.26476, 2026-05-26, v1 하나)</td>
+</tr>
+<tr>
+<td>저자</td>
+<td>6명 모두 FutureFab.AI 소속. 본문에 프리프린트로 표기</td>
+</tr>
+<tr>
+<td>문서</td>
+<td>IEDM, ISSCC, VLSI 심포지엄 논문 150편 이상, 특허 70건 이상, SEMI 표준. 모두 공개 문헌이고 영어. 사내 문서는 없다</td>
+</tr>
+<tr>
+<td>문항</td>
+<td>200개. 찾기(ROB) 59, 여러 구간 종합(MULTI) 90, 한 문서 안의 심층 생성(GEN) 51. 객관식 118, 주관식 82 (저장소 집계)</td>
+</tr>
+<tr>
+<td>만드는 법</td>
+<td>LLM 자동 생성. 방해 조각과 연결 조각을 골라 컨텍스트를 먼저 짜고 거기서 질문과 정답을 만든다. 후보 1,300개 이상에서 200개 선별. 만든 LLM의 이름과 선별 기준은 논문에 없다</td>
+</tr>
+<tr>
+<td>채점</td>
+<td>지표 6개(완전성, 기술 깊이, 사실성, 관련성, 컨텍스트 활용, 근거 품질)를 GPT-4.1-mini가 0점에서 10점으로 채점 (DeepEval의 G-Eval)</td>
+</tr>
+<tr>
+<td>시험 대상</td>
+<td>생성 모델 4종(DeepSeek-v3.2-Exp, Qwen-Plus, Gemini-2.5-Flash, Qwen-2.5-72B)과 RAG 도구 4종. 검색 설정은 한 도구의 기본값 하나</td>
+</tr>
+<tr>
+<td>공개 범위</td>
+<td>문항 JSON 200건과 논문 PDF. 생성 코드, 평가 코드, 원문 말뭉치는 없다. 논문에 적힌 저장소 주소는 열리지 않고, 같은 내용이 다른 계정에 있다. 라이선스 파일 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>결과의 중심은 모델에 넣는 컨텍스트 길이다 (지표 6개 평균, 논문 표 17에서 21).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>4K</th>
+<th>16K</th>
+<th>28K</th>
+<th>32K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-v3.2-Exp</td>
+<td>0.619</td>
+<td>0.780</td>
+<td>0.868</td>
+<td>0.883</td>
+</tr>
+<tr>
+<td>Qwen-Plus</td>
+<td>0.689</td>
+<td>0.789</td>
+<td>0.874</td>
+<td>0.853</td>
+</tr>
+<tr>
+<td>Gemini-2.5-Flash</td>
+<td>0.474</td>
+<td>0.731</td>
+<td>0.876</td>
+<td>0.836</td>
+</tr>
+<tr>
+<td>Qwen-2.5-72B</td>
+<td>0.594</td>
+<td>0.690</td>
+<td>없음</td>
+<td>0.802</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>컨텍스트가 짧으면 근거가 모자라 점수가 낮고, 28K까지는 길수록 오른다. 28K에서 32K로 가면 세 모델 중 둘이 떨어진다</li>
+<li>눈여겨볼 사례가 하나 있다. 연속 방식 원자층 식각(60V에서 100V)과 펄스 방식(600V에서 1,200V)의 수치가 한 컨텍스트에 섞이자 두 모델이 엉뚱한 전압 범위를 답했다. 그중 한 모델은 컨텍스트 활용 점수가 0.90인데 사실성이 0.17이었다. 문서를 읽고도 비슷한 조건의 수치를 섞어 답한 것이다. 조건만 다른 레시피와 규격이 많은 사내 문서에서 그대로 나올 수 있는 오류다</li>
+</ul>
+<p>우리 질문에 답하지 못하는 것.</p>
+<ul>
+<li>임베딩, 리랭커, 검색기를 비교하지 않았다. 검색 모델 파인튜닝의 효과를 이 벤치마크 결과에서 읽을 수 없다</li>
+<li>파인튜닝한 모델과 소형 공개 모델이 없다. 공개 가중치로 보이는 것은 72B 하나다</li>
+<li>문항 유형별 점수를 나눠 보고하지 않았다. 여러 문서를 엮는 질문에서 얼마나 떨어지는지 알 수 없다</li>
+<li>답할 수 없는 질문이 없어 거절을 재지 못한다</li>
+<li>한국어 문항이 없다</li>
+</ul>
+<p>믿기 전에 알아 둘 점 (조사 에이전트가 저장소 데이터를 직접 집계한 것과 논문이 밝힌 한계).</p>
+<ul>
+<li>"여러 문서" 문항 90개 가운데 정답 근거가 실제로 문서 2개 이상에 걸친 것은 31개(34%)다. 나머지는 한 문서 안의 여러 구간이다</li>
+<li>채점 모델이 하나이고 사람 채점과 맞는지 재지 않았다 (논문이 한계로 명시)</li>
+<li>지표 6개가 서로 0.90에서 0.99로 상관되어 있어 사실상 한 가지를 잰다 (논문 표 4)</li>
+<li>전문가 검수는 200문항 전체가 아니라 생성 방식 비교용 표본(조건당 18문항)에만 했다</li>
+<li>공개 논문과 특허가 재료라 모델이 이미 학습했을 수 있다. 말뭉치 규모로 적힌 3억 4,700만 토큰은 문서 수에 비해 너무 커서 의심스럽다 (에이전트 계산)</li>
+<li>이 논문을 인용하거나 다시 시험한 후속 연구는 찾지 못했다</li>
+</ul>
+<p>사내 RAG 평가셋을 만들 때 가져올 것.</p>
+<ol>
+<li><strong>문항 형식.</strong> 질문, 정답, 정답 근거의 발췌문과 문서 번호를 한 건에 담는다. 근거 문서 번호가 있으면 이 논문에는 없는 검색 지표(Recall@k)를 직접 계산할 수 있다</li>
+<li><strong>두 가지 방식으로 재기.</strong> 자체 검색으로 답하게 한 점수와 정답 근거를 직접 넣어 준 점수를 같이 잰다. 둘의 차이가 크면 검색이 문제이고, 정답 근거를 줘도 낮으면 생성이 문제다. 논문은 이 설계만 적고 수치는 내지 않았다. 01 문서가 말한 "검색과 답을 따로 잰다"는 이 방식으로 구현한다</li>
+<li><strong>비슷한 조건을 섞은 문항.</strong> 수치만 다른 공정 조건을 한 컨텍스트에 넣는다. 위 사례에서 모델 간 차이가 가장 크게 드러난 유형이다</li>
+<li><strong>논문이 빠뜨린 것 보완.</strong> 여러 문서 문항은 근거 문서가 실제로 2개 이상인지 확인하고, 답할 수 없는 질문을 넣고, 채점 모델의 점수를 사람 채점 표본과 대조한다. 채점 모델은 사내 모델로 바꿔야 한다 (논문은 외부 API를 썼다)</li>
+</ol>
+<h3 id="09-reader-questions--질문-7-사내망에서-소형-모델을-운영하려면-무엇이-필요한가">질문 7. 사내망에서 소형 모델을 운영하려면 무엇이 필요한가</h3>
+<p><strong>짧은 답</strong>: 사내망에서 소형 모델을 운영할 수 있다는 전제에서, 방법은 모델의 종류에 따라 세 갈래다. 소형 LLM과 VLM의 LoRA는 이미 떠 있는 기반 모델 위에 어댑터로 얹는 것이 가장 가볍다. 따로 띄운다면 8B는 24GB GPU 한 장에 들어간다. 분류기와 임베딩 같은 전용 모델은 CPU나 작은 GPU로 충분하다. 손이 가는 곳은 GPU가 아니라 반입, 버전 맞추기, 배포 전 평가다.</p>
+<blockquote class="callout callout-info"><p class="callout-label">INFO</p><p>확인 범위
+명령 옵션은 2026-12-11에 vLLM 개발판 문서(<code>latest</code>)에서 확인했다. 버전에 따라 옵션과 기본값이 다르므로 사내에 설치된 버전의 문서로 다시 대조한다. 사내에서 실행해 본 결과는 없다.</p>
+</blockquote>
+<h4 id="09-reader-questions--세-가지-운영-방식">세 가지 운영 방식</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>맞는 경우</th>
+<th>필요한 것</th>
+<th>주의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>떠 있는 기반 모델에 LoRA 어댑터를 얹는다</td>
+<td>어댑터를 사내에 서빙 중인 모델과 같은 가중치로 학습했을 때. 과제가 여럿일 때</td>
+<td>추가 GPU 거의 없음. 서빙 담당의 어댑터 등록</td>
+<td>기반 모델이 바뀌면 어댑터를 다시 학습해야 한다</td>
+</tr>
+<tr>
+<td>소형 모델을 따로 띄운다</td>
+<td>건수가 꾸준히 많거나 응답이 빨라야 할 때. 큰 모델의 대기가 문제일 때</td>
+<td>8B 기준 24GB GPU 1장, vLLM (Linux)</td>
+<td>요청이 적으면 GPU가 논다</td>
+</tr>
+<tr>
+<td>전용 모델(분류기, 임베딩, 리랭커)을 띄운다</td>
+<td>정해진 유형의 분류, 검색</td>
+<td>CPU 또는 작은 GPU. ONNX Runtime, TEI 등</td>
+<td>모델마다 따로 관리</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="09-reader-questions--lora-어댑터를-얹는-법-vllm">LoRA 어댑터를 얹는 법 (vLLM)</h4>
+<pre><code class="language-bash"># 인터넷 없이 로컬 경로의 모델과 어댑터로 띄운다
+export HF_HUB_OFFLINE=1        # Hugging Face로 나가는 호출을 막는다
+export VLLM_NO_USAGE_STATS=1   # vLLM의 사용 통계 전송을 끈다
+
+vllm serve /models/base-model \
+    --enable-lora \
+    --lora-modules log-classify=/adapters/log-classify-v3 report-style=/adapters/report-style-v1 \
+    --max-lora-rank 16
+</code></pre>
+<ul>
+<li>부를 때는 요청의 <code>model</code>에 어댑터 이름(<code>log-classify</code>)을 넣는다. 기반 모델 이름을 넣으면 어댑터 없이 답한다. 기존 OpenAI 호환 클라이언트를 그대로 쓴다</li>
+<li><code>--max-lora-rank</code>는 실제 어댑터의 rank에 맞춘다. 크게 잡으면 메모리가 낭비된다 (공식 문서)</li>
+<li>서버를 내리지 않고 어댑터를 올리고 내리는 기능(<code>VLLM_ALLOW_RUNTIME_LORA_UPDATING</code>)이 있다. 공식 문서는 완전히 믿을 수 있는 격리 환경이 아니면 운영에서 쓰지 말라고 적었다. 쓴다면 관리자만 닿게 막는다</li>
+<li><code>--api-key</code>는 <code>/v1</code> 등 일부 경로만 보호한다. <code>/metrics</code>, <code>/tokenize</code> 같은 경로는 인증 없이 열리므로 앞단에서 막는다 (공식 보안 문서)</li>
+<li>vLLM은 기본으로 익명 사용 통계를 밖으로 보내려 한다. 폐쇄망에서도 위 환경 변수로 꺼 둔다</li>
+<li>VLM의 LoRA는 제한이 있다. 이미지 쪽 부품(비전 타워, 커넥터)에 건 LoRA는 실험 기능이고 일부 모델만 된다. 학습 전에 서빙 쪽이 받아 줄 수 있는 형태인지 확인한다</li>
+<li>어댑터를 따로 얹을 때의 지연이 얼마인지 잰 공식 수치는 찾지 못했다. 직접 잰다</li>
+</ul>
+<p>어댑터를 따로 얹지 않고 기반 모델에 합쳐서(병합) 배포할 수도 있다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>따로 얹기</th>
+<th>병합</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>과제가 여럿</td>
+<td>기반 모델 하나를 같이 쓴다</td>
+<td>과제마다 모델 전체가 필요하다</td>
+</tr>
+<tr>
+<td>교체</td>
+<td>어댑터 파일만 바꾼다</td>
+<td>모델 전체를 다시 만든다</td>
+</tr>
+<tr>
+<td>지연</td>
+<td>조금 늘 수 있다 (PEFT 문서)</td>
+<td>늘지 않는다</td>
+</tr>
+<tr>
+<td>양자화</td>
+<td>해당 없음</td>
+<td>양자화된 가중치에 합치면 오차가 쌓인다. 16bit로 합친 뒤 양자화한다 (PEFT, Unsloth 문서)</td>
+</tr>
+</tbody>
+</table></div>
+<p>과제가 여럿이고 기반 모델이 같으면 따로 얹고, 과제가 하나이거나 CPU용으로 양자화해 배포하면 병합한다 (작성자 해석).</p>
+<h4 id="09-reader-questions--따로-띄울-때-필요한-자원">따로 띄울 때 필요한 자원</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>16bit</th>
+<th>8bit 계열</th>
+<th>4bit</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3 1.7B</td>
+<td>3.4GB</td>
+<td>2.7GB (FP8)</td>
+<td></td>
+<td>Qwen 공식 속도 벤치마크 (짧은 입력 기준)</td>
+</tr>
+<tr>
+<td>Qwen3 4B</td>
+<td>8.0GB</td>
+<td>5.3GB (FP8)</td>
+<td>2.9GB</td>
+<td>같음</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td>15.9GB</td>
+<td>9.3GB (FP8)</td>
+<td>6.2GB</td>
+<td>같음. 입력이 3만 토큰이면 16bit 20.3GB</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>24GB GPU 1장의 측정 (RTX 4090, vLLM, 16bit, 공개 저장소의 벤치마크): 8B 모델이 초당 요청 1건일 때 424 토큰/초, 32건이 몰릴 때 3,325 토큰/초와 첫 토큰까지 161ms였다. 같은 GPU가 요청이 몰릴 때 8배 일한다. 따로 띄운 GPU는 요청이 많아야 값을 한다</li>
+<li>한 GPU에 여러 모델을 올릴 수 있다. vLLM은 인스턴스마다 <code>--gpu-memory-utilization</code>으로 한도를 준다. 기본값이 GPU 대부분을 차지하므로 반드시 낮춰 준다</li>
+<li>CPU만으로도 돈다. 서버용 CPU(24스레드)에서 4bit 8B가 약 28 토큰/초, 첫 토큰까지 3.6초에서 4.8초였다 (호스팅 업체 측정, 참고용). 하루 몇십 건의 일괄 처리에는 쓸 만하고 대화형에는 느리다</li>
+<li>vLLM은 Windows를 직접 지원하지 않는다 (공식 문서). Windows PC에서 돌려야 하면 llama.cpp(GGUF 양자화, OpenAI 호환 서버 포함)나 ONNX Runtime 쪽이다</li>
+</ul>
+<h4 id="09-reader-questions--전용-모델-서빙">전용 모델 서빙</h4>
+<ul>
+<li>비전 인코더: DINOv2 ViT-S(2,200만 파라미터)가 GPU에서 초당 895장, CPU에서 배치 1로 초당 약 12장(장당 84ms)이다 (timm 공식 벤치마크, 518px). 정렬 실패 분류처럼 한 건씩 들어오는 일은 CPU로 받을 수 있다</li>
+<li>임베딩, 리랭커, 글 분류기: TEI(Hugging Face의 서빙 도구)가 CPU 이미지와 폐쇄망 절차(가중치를 미리 받아 폴더로 연결)를 문서로 제공한다. BGE-M3의 CPU 처리량 공식 수치는 찾지 못했다</li>
+<li>그 밖에 ONNX Runtime(8bit 양자화, Windows에서는 DirectML), Triton(요청을 묶어 처리)이 있다</li>
+</ul>
+<h4 id="09-reader-questions--반입할-때">반입할 때</h4>
+<ul>
+<li>가중치는 인터넷이 되는 곳에서 <code>hf download &lt;모델&gt; --revision &lt;커밋&gt; --local-dir &lt;폴더&gt;</code>로 받고, 폐쇄망에서는 <code>HF_HUB_OFFLINE=1</code>과 로컬 경로로 쓴다. 커밋 번호를 고정해 기록한다</li>
+<li>가중치 형식은 safetensors만 들인다. 옛 형식(pickle 기반의 <code>.bin</code>, <code>.pt</code>)은 읽는 순간 임의의 코드가 실행될 수 있다 (Hugging Face 보안 문서)</li>
+<li>파이썬 패키지는 <code>pip download</code>로 모아 <code>pip install --find-links</code>로 설치한다. 받는 곳과 쓰는 곳의 OS가 다르면 <code>--platform</code>을 준다. 변조 확인은 <code>--require-hashes</code></li>
+<li>컨테이너는 <code>docker save</code>로 내보내고 <code>docker load</code>로 올린다</li>
+<li>반입 목록, 금지 목록, 라이선스 확인은 사내 절차를 따른다 (<a href="#02-qwen38-27b-feasibility">02 문서</a>)</li>
+</ul>
+<h4 id="09-reader-questions--운영하면서">운영하면서</h4>
+<ul>
+<li><strong>어댑터는 기반 모델에 묶여 있다.</strong> LoRA는 특정 가중치에 더하는 차이값이다. 서빙 중인 기반 모델이 바뀌면 어댑터를 다시 학습하고 효과를 다시 잰다. 어댑터 설정 파일(<code>adapter_config.json</code>)에 기반 모델 이름과 판이 적혀 있으니 서빙 쪽과 대조한다</li>
+<li><strong>세 가지를 한 묶음으로 기록한다.</strong> 어댑터 버전, 평가셋 버전, 기반 모델 버전. 이것을 다룬 공식 지침은 찾지 못했고 일반적인 모델 운영 지침(배포 전 기준선과 비교, 배포 후 감시와 되돌리기)을 따른다</li>
+<li><strong>배포 전에 고정 평가셋으로 잰다.</strong> 이전 어댑터와 어댑터 없는 기반 모델을 같이 잰다</li>
+<li><strong>요청과 응답을 과제 이름표와 함께 남긴다.</strong> 다음 학습 데이터와 평가셋의 원천이다. NVIDIA는 이 로그로 1B 모델을 다시 학습해 도구 호출에서 70B 정확도의 98%를 냈다고 밝혔다 (자체 보고)</li>
+<li><strong>따로 띄울지 얹을지.</strong> 건수가 적고 응답 시간이 급하지 않으면 떠 있는 큰 모델에 얹는다. 건수가 꾸준히 많거나, 응답이 빨라야 하거나, 큰 모델의 대기가 문제이면 따로 띄운다. 건수 기준을 준 공개 자료는 찾지 못했다 (<a href="#07-usecase-evaluation">07 문서</a>의 클라우드 실험에서는 손익분기가 하루 약 40만 건이었으나 요금제가 있는 환경의 값이다)</li>
+</ul>
+<h4 id="09-reader-questions--운영-전-점검-목록">운영 전 점검 목록</h4>
+<ol>
+<li>어댑터를 사내에 서빙 중인 기반 모델과 같은 가중치, 같은 판으로 학습했는가</li>
+<li>설치된 vLLM 버전에서 LoRA 옵션과 메모리 기본값을 확인했는가</li>
+<li>실행 중 어댑터 등록 기능을 끄거나 관리자 전용으로 막았는가. 인증이 걸리지 않는 경로를 앞단에서 막았는가</li>
+<li>밖으로 나가는 호출(모델 저장소, 사용 통계)을 환경 변수로 껐는가</li>
+<li>반입한 가중치가 safetensors인가. 패키지와 이미지의 해시를 대조했는가</li>
+<li>한 GPU에 여러 모델을 올린다면 모델별 메모리 한도를 실측으로 정했는가</li>
+<li>고정 평가셋으로 배포 전 평가를 했고, 어댑터와 평가셋과 기반 모델의 버전을 함께 기록했는가</li>
+<li>Windows PC에서 돌릴 것은 vLLM이 아닌 경로로 계획했는가</li>
+</ol>
+<h3 id="09-reader-questions--질문-8-jev는-못-쓰지만-clef-같은-공개-모델로-파인튜닝-없이-더-좋은-결과를-낼-수-있는가">질문 8. Jev는 못 쓰지만 Clef 같은 공개 모델로 파인튜닝 없이 더 좋은 결과를 낼 수 있는가</h3>
+<p><strong>짧은 답</strong>: 공개 근거로는 뒷받침되지 않는다. Clef 같은 결정 모델(decision model)은 유형 이름과 설명만으로 판정이 되는 단순한 과제에서 학습 없이 쓸 만하다. 그러나 과제 데이터로 학습한 모델과 같은 평가에서는 대부분 졌고, 사내 고유의 판정 규약이 있는 과제일수록 차이가 컸다. 정확도는 같은 크기의 일반 LLM에서 선택지 확률을 읽는 것과 거의 같다. 그래서 새 모델을 반입하기 전에, 이미 떠 있는 사내 모델로 같은 방식을 먼저 해 볼 수 있다. 결정 모델의 이점은 정확도가 아니라 속도, 깨지지 않는 출력 형식, 선택지별 확률이다.</p>
+<h4 id="09-reader-questions--결정-모델이-무엇인가">결정 모델이 무엇인가</h4>
+<p>2026년에 생긴 분류다. 상태(글이나 JSON, 이미지)와 질문을 주면, 글을 쓰지 않고 허용된 선택지마다 확률을 돌려준다. 질문은 예/아니오, 이름 붙은 선택지 고르기, 등급 매기기 세 가지다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>선택지를 정하는 때</th>
+<th>출력</th>
+<th>학습</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전용 분류기 (질문 1)</td>
+<td>학습할 때 고정</td>
+<td>유형별 확률</td>
+<td>과제마다 필요</td>
+</tr>
+<tr>
+<td>결정 모델</td>
+<td>요청할 때 글로 준다</td>
+<td>선택지별 확률. 한 번의 계산으로 끝난다</td>
+<td>없이 쓴다. 얹을 수도 있다</td>
+</tr>
+<tr>
+<td>일반 LLM 프롬프트</td>
+<td>요청할 때 글로 준다</td>
+<td>글. 형식이 깨질 수 있다</td>
+<td>없이 쓴다</td>
+</tr>
+<tr>
+<td>일반 LLM + 구조화 출력</td>
+<td>요청할 때</td>
+<td>형식은 보장, 확률은 없다</td>
+<td>없이 쓴다</td>
+</tr>
+</tbody>
+</table></div>
+<p>질문 1의 구분으로 보면 결정 모델은 생성형 모델의 몸통에 판별형의 출력을 붙인 것이다. 전용 분류기와 달리 유형이 바뀌어도 다시 학습하지 않는다.</p>
+<ul>
+<li><strong>Jev</strong> (TypeSafe): 이 분류를 연 비공개 모델이다. 호스팅 API로만 쓸 수 있고 구조와 크기는 공개되지 않았다. 사내 설치 방식은 공식 문서에서 찾지 못했다. 폐쇄망에서 쓸 수 없는 이유다</li>
+<li><strong>Clef, Clef-flash</strong> (Cloudflare, 2026-10-01): 공개 가중치 대안이다. Apache-2.0. 학습 데이터는 공개하지 않았다</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Clef</th>
+<th>Clef-flash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>몸통</td>
+<td>Qwen3.8-27B + 비전 인코더 (고정한 채 LoRA와 작은 판정 헤드를 학습)</td>
+<td>Qwen3.5-9B + 비전 인코더</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>글, JSON, 이미지, 영상 프레임</td>
+<td>같음</td>
+</tr>
+<tr>
+<td>GPU 메모리</td>
+<td>85GB (배포자 발언, 64k 컨텍스트 가정)</td>
+<td>41GB 이상 (같은 발언). 제3자 실측 18.8GB (SGLang)</td>
+</tr>
+<tr>
+<td>지연 (배포자 보고, 중앙값)</td>
+<td>209ms</td>
+<td>39ms. 제3자의 로컬 이미지 검사 실측은 장당 173ms에서 257ms</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>다른 공개 대안: Kev(Qwen3.5 0.8B에서 27B, Apache-2.0), Nimble(Qwen3.5-9B LoRA), Laya(ModernBERT 기반 4억 파라미터 인코더. 모델 카드가 학습 없이 쓰는 용도가 아니라고 밝힘)</li>
+<li>두 논문(Microsoft, Harvard)은 일반 LLM에서 다음 토큰의 확률을 읽으면 이미 결정 모델이라고 주장한다. 새 기술이라기보다 기존 모델을 쓰는 방식에 이름이 붙은 면이 있다</li>
+</ul>
+<h4 id="09-reader-questions--학습-없이-더-좋은가-직접-근거">학습 없이 더 좋은가: 직접 근거</h4>
+<p><strong>일반 LLM과 비교하면 정확도가 거의 같다.</strong></p>
+<ul>
+<li>Clef의 몸통인 Qwen3.8-27B에서 선택지 확률을 그대로 읽으면 Clef보다 중앙값 1.7점 낮을 뿐이다 (arXiv 2611.20191, 원문 확인)</li>
+<li>학습하지 않은 27B에서 31B 공개 모델이 Jev 수준이다 (79.0과 79.6 대 80.1). 4B는 63.6으로 모델 크기에 크게 좌우된다 (arXiv 2610.17205, 원문 확인)</li>
+<li>같은 4B끼리는 생성형과 결정 모델이 벤치마크 5개 중 4개에서 구분되지 않았다. 추론을 켠 4B 생성형은 15.7점 높았지만 한 건에 117초가 걸렸고 결정 모델은 0.70초였다 (arXiv 2611.00505, 원문 확인)</li>
+</ul>
+<p><strong>과제 데이터로 학습한 모델과 비교하면 대부분 진다.</strong> 가장 직접적인 근거다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>평가</th>
+<th>학습 없는 결정 모델</th>
+<th>과제 데이터로 학습한 모델</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>논문 24편의 테스트셋 46개에서 원래 방법을 결정 모델로 바꿔 끼움</td>
+<td>Jev가 원래 방법을 대신할 수 있었던 것은 46개 중 12개. 원래 방법이 그 라벨로 학습한 경우는 38개 중 4개. 유형이 300개를 넘으면 5개 중 0개</td>
+<td>(왼쪽의 기준)</td>
+<td>arXiv 2611.20191</td>
+</tr>
+<tr>
+<td>증상 글 분류 24유형</td>
+<td>Clef 66.25%, Clef-flash 62.92%에서 65.00%</td>
+<td>TF-IDF와 선형 분류기 98.75%, CPU에서 0.7ms</td>
+<td>arXiv 2610.15029</td>
+</tr>
+<tr>
+<td>의도 분류 150유형 (CLINC150)</td>
+<td>Jev 86.0</td>
+<td>95.7</td>
+<td>arXiv 2611.20191</td>
+</tr>
+<tr>
+<td>법률 문장 분류</td>
+<td>Jev 52.0</td>
+<td>77.0</td>
+<td>같음</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>모자란 34개 가운데 18개의 원인은 "유형 이름에 드러나지 않는 주석 규약"이었다. 사람끼리 정한 판정 기준을 모델이 이름만 보고는 알 수 없다는 뜻이다. Clef는 45개 중 39개에서 Jev와 같은 결과였고, 규약이 문제인 테스트셋에서는 모두 원래 방법보다 낮았다</li>
+<li>사내 과제는 이 경우에 해당할 가능성이 높다. 정렬 실패 유형, 알람 분류, 조치 구분은 유형 이름만으로 갈리지 않고 현장에서 정한 기준이 있다 (작성자 해석)</li>
+</ul>
+<p><strong>학습 없이 올릴 수 있는 폭도 있다.</strong></p>
+<ul>
+<li>라벨 500건이 있을 때 격차를 메운 비율: 확률 보정과 질문 다듬기(GPU 학습 없음) 72%, 인코더 파인튜닝 59%, Qwen3.8-27B LoRA 97% (arXiv 2611.20191)</li>
+<li>판정 규약을 질문에 한 문장 적으면 2.5점, 질문 전체를 다듬으면 14.4점 올랐다 (같은 논문)</li>
+<li>이미지는 유형당 참조 이미지 2장을 같이 주면 5개 응용 중 3개에서 4개가 유의하게 올랐다 (arXiv 2610.41199)</li>
+<li>단, 이것도 라벨이 붙은 사례 수백 건을 쓴 결과다. 학습을 하지 않는다고 해서 데이터와 평가셋이 필요 없어지지는 않는다</li>
+</ul>
+<p><strong>결정 모델 위에 LoRA를 얹으면 오른다.</strong> Clef-flash가 4bit LoRA로 65.00%에서 95.42%가 됐다 (24GB GPU 1장, 34.6분, 학습 960건. 저자가 테스트 분할을 체크포인트 선택에도 썼다고 밝힘). 그래도 같은 과제의 선형 분류기 98.75%보다 낮았다.</p>
+<h4 id="09-reader-questions--결정-모델이-약한-조건">결정 모델이 약한 조건</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>조건</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사내 고유의 판정 규약</td>
+<td>위 46개 테스트셋 실험</td>
+</tr>
+<tr>
+<td>유형이 많다</td>
+<td>300개 초과에서 5개 중 0개. vLLM으로 일반 모델의 확률을 읽을 때 선택지 상한 26개</td>
+</tr>
+<tr>
+<td>입력이 길다</td>
+<td>4K 토큰에서 8K로 가면 약 20점 하락한 모델이 있음. Jev 문서도 상태가 커지면 정확도가 떨어진다고 밝힘</td>
+</tr>
+<tr>
+<td>지식과 여러 단계 추론</td>
+<td>배포자 표에서도 Clef가 Jev보다 크게 낮음 (MMLU-Pro 65.9 대 82.7)</td>
+</tr>
+<tr>
+<td>숫자, 날짜 비교, 세기</td>
+<td>Jev 문서가 약점으로 명시</td>
+</tr>
+<tr>
+<td>확률을 그대로 문턱값으로 쓰기</td>
+<td>제3자 측정에서 확률 보정 오차가 Jev 0.019, Clef 0.132, Clef-flash 0.093. Clef의 확률은 사내 라벨로 보정해야 한다</td>
+</tr>
+<tr>
+<td>입력에 섞인 지시문</td>
+<td>주입 공격 성공률 Clef 17.7%, Clef-flash 40.4%. 생성형 판정자는 0.4%에서 2.3% (arXiv 2611.00505)</td>
+</tr>
+<tr>
+<td>특수 이미지</td>
+<td>직물과 미세조직 검사에서 참조 2장을 준 Clef-flash가 참조 50장을 쓴 CLIP 분류보다 낮음 (0.840 대 0.975, 0.867 대 0.933)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Clef가 Jev보다 낫다는 주장은 배포자 자체 보고다. 제3자 판정 평가에서는 Clef가 Jev보다 낮았다.</p>
+<h4 id="09-reader-questions--네-과제에-대입하면">네 과제에 대입하면</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제</th>
+<th>공개 평가</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정렬 실패 이미지 분류</td>
+<td>제조 이미지 5종의 양불 판정 한 편 (참조 2장으로 Clef-flash 0.71에서 0.99). 여러 유형 분류, SEM, DINOv2와의 비교는 없음</td>
+<td>학습 없는 기준선의 하나로 잰다. DINOv2 + 분류기를 대신한다는 근거는 없다</td>
+</tr>
+<tr>
+<td>로그, 문서의 분류와 라우팅</td>
+<td>의도 분류는 있음. 로그 분류와 한국어 평가는 없음</td>
+<td>유형이 적고 이름으로 갈리면 써 볼 만하다. 규약이 있으면 학습한 분류기가 앞선다</td>
+</tr>
+<tr>
+<td>Agent의 도구 선택</td>
+<td>배포자 보고에서 도구 고르기 98점대. 도구를 부를지 말지의 판단은 Jev가 우세. 앞의 관찰을 기억해야 하는 루프에서 Clef가 86.5%에서 23.9%로 하락</td>
+<td>한 번에 끝나는 라우팅에는 맞고, 여러 단계 Agent의 두뇌로는 맞지 않는다</td>
+</tr>
+<tr>
+<td>화면에서 누를 요소 고르기</td>
+<td>화면에 표시 5개를 그려 놓고 고르게 하는 평가에서 Clef 계열은 하위권. 좌표를 직접 내는 기능은 Clef에 없음</td>
+<td>근거 약함</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="09-reader-questions--폐쇄망에서">폐쇄망에서</h4>
+<ul>
+<li>가중치 반입으로 쓸 수 있다. 다만 모델 저장소의 전용 코드를 실행해야 하고, 기존 대화 API(<code>/v1/chat/completions</code>)가 아니라 별도 경로(<code>/v1/systemone</code>)로 부른다. SGLang은 전용 이미지, vLLM은 Clef 지원이 들어간 최신 버전이 필요하다. 27B Clef의 vLLM 지원은 문서에서 확인하지 못했다</li>
+<li><strong>새 모델 없이 먼저 해 볼 방법.</strong> 이미 떠 있는 사내 LLM과 VLM에서 선택지 글자의 확률(logprobs)을 읽는다. 위 근거대로면 정확도가 Clef와 비슷하다. 사내 API가 <code>logprobs</code>를 돌려주는지부터 확인한다. 이 방법은 논문의 방식에서 추론한 것이고 사내에서 돌려 보지 않았다</li>
+</ul>
+<h4 id="09-reader-questions--먼저-해-볼-비교">먼저 해 볼 비교</h4>
+<p>같은 평가셋(과제별 사람 라벨 300건에서 500건, 유형 정의서 포함)에서 다음을 잰다.</p>
+<ol>
+<li>사내 모델의 선택지 확률 읽기, 사내 큰 모델의 프롬프트, (반입이 되면) Clef-flash</li>
+<li>질문을 두 벌로 만든다. 유형 이름만 준 것과 사내 판정 규약을 적은 것. 규약을 적는 효과를 가른다</li>
+<li>이미지 과제는 DINOv2 + 분류기를 기준선으로 두고, 참조 이미지 0장과 유형당 2장 조건을 잰다</li>
+<li>정확도만이 아니라 확률 보정, "오류 5%를 허용할 때 사람 없이 넘길 수 있는 비율", 건당 지연을 잰다</li>
+<li>라벨 약 100건으로 확률만 보정한 결과를 더해, 학습 없이 닿는 상한을 LoRA와 견준다</li>
+</ol>
+<p>여기서 학습 없는 쪽이 목표에 닿으면 파인튜닝을 할 이유가 없다. 닿지 않으면 그 평가셋과 라벨이 그대로 학습 데이터의 출발점이 된다. <a href="#06-project-plan">06 문서</a>의 0단계(평가셋과 기준선)에 결정 모델 방식을 기준선 하나로 더하면 된다.</p>
 <h2 id="09-reader-questions--how-검색-모델용-합성-질문-만들기-예시">How: 검색 모델용 합성 질문 만들기 예시</h2>
 <p>질문 4의 방법 가운데 가장 먼저 해 볼 만한 것을 코드로 옮겼다. 문서 조각마다 사내 LLM으로 질문을 만들고, 임베딩 모델로 왕복 검사를 해서 통과한 쌍만 FlagEmbedding 학습 형식으로 저장한다.</p>
 <pre><code class="language-python">&quot;&quot;&quot;문서 조각에서 합성 질문을 만들고 왕복 검사로 거른다.
@@ -3987,6 +4678,54 @@ if __name__ == &quot;__main__&quot;:
 </ol>
 <p>주의: 위의 왕복 검사는 지금 쓰는 임베딩 모델로 거른다. 그 모델이 이미 잘 찾는 쉬운 질문만 남기는 쪽으로 치우칠 수 있다. Promptagator는 합성 데이터로 한 번 학습한 검색 모델로 걸렀다. 1차 학습 뒤 그 모델로 다시 거르는 것을 고려한다.</p>
 <h2 id="09-reader-questions--references">References</h2>
+<p>질문 5:</p>
+<ul>
+<li><a href="https://arxiv.org/html/2403.10131v2">RAFT, arXiv 2403.10131</a></li>
+<li><a href="https://github.com/ShishirPatil/gorilla/tree/main/raft">RAFT 공식 스크립트 (gorilla 저장소)</a></li>
+<li><a href="https://arxiv.org/html/2409.17648">CRAFT: RAFT와 LoRA, arXiv 2409.17648</a></li>
+<li><a href="https://arxiv.org/html/2407.15569">소형 모델과 중국어 재현, arXiv 2407.15569</a></li>
+<li><a href="https://arxiv.org/html/2502.08356">PA-RAG, arXiv 2502.08356</a></li>
+<li><a href="https://arxiv.org/html/2601.07226v1">NoisyBench, arXiv 2601.07226</a></li>
+<li><a href="https://arxiv.org/html/2505.21870">검색 견고성 평가, arXiv 2505.21870</a></li>
+<li><a href="https://arxiv.org/abs/2505.06914">헷갈리기 쉬운 방해 문서로 학습, arXiv 2505.06914</a></li>
+</ul>
+<p>질문 8:</p>
+<ul>
+<li><a href="https://blog.cloudflare.com/clef-decision-models/">Cloudflare Clef 발표</a>, <a href="https://huggingface.co/Cloudflare/clef">Clef 모델 카드</a>, <a href="https://huggingface.co/Cloudflare/clef-flash">Clef-flash 모델 카드</a></li>
+<li><a href="https://theregister.com/ai-and-ml/2026/10/01/cloudflare-tries-to-outplay-jev-with-open-weight-clef-models/5300649">The Register: Cloudflare의 Clef 공개 보도</a></li>
+<li><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe Jev 소개</a>, <a href="https://docs.typesafe.ai/models">모델 문서</a>, <a href="https://docs.typesafe.ai/model-jaggedness">알려진 약점</a></li>
+<li><a href="https://arxiv.org/abs/2611.20191">논문 24편의 예측기를 결정 모델로 바꿔 끼운 실험, arXiv 2611.20191</a></li>
+<li><a href="https://arxiv.org/abs/2610.02076">LLM은 이미 결정 모델이다 (Microsoft), arXiv 2610.02076</a></li>
+<li><a href="https://arxiv.org/abs/2610.17205">공개 결정 모델 레시피 (Harvard), arXiv 2610.17205</a></li>
+<li><a href="https://arxiv.org/abs/2611.00505">결정 모델이 LLM 판정자를 대신할 수 있는가 (Scale AI), arXiv 2611.00505</a></li>
+<li><a href="https://arxiv.org/abs/2610.15029">증상 분류에서 Clef와 선형 분류기 비교, arXiv 2610.15029</a></li>
+<li><a href="https://arxiv.org/abs/2610.41199">제조 이미지 검사에서 결정 모델과 CLIP 비교, arXiv 2610.41199</a></li>
+<li><a href="https://arxiv.org/abs/2610.18579">Agent 루프에서의 결정 오류, arXiv 2610.18579</a></li>
+<li><a href="https://betterstack.com/community/guides/ai/jev-vs-clef-decision-model/">Jev와 Clef 비교 (Better Stack)</a></li>
+<li><a href="https://github.com/jaredpalmer/kev">Kev</a>, <a href="https://huggingface.co/convaiinnovations/laya">Laya 모델 카드</a></li>
+<li><a href="https://github.com/vllm-project/vllm/blob/main/docs/models/structured_decisions_models.md">vLLM 결정 모델 문서</a>, <a href="https://docs.sglang.io/cookbook/autoregressive/Cloudflare/clef">SGLang Clef 안내</a></li>
+</ul>
+<p>질문 7:</p>
+<ul>
+<li><a href="https://docs.vllm.ai/en/latest/features/lora.html">vLLM LoRA 어댑터</a>, <a href="https://docs.vllm.ai/en/latest/usage/security.html">보안</a>, <a href="https://docs.vllm.ai/en/latest/usage/usage_stats.html">사용 통계</a>, <a href="https://docs.vllm.ai/en/latest/configuration/conserving_memory.html">메모리 절약</a>, <a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html">설치 요구 사항</a></li>
+<li><a href="https://qwen.readthedocs.io/en/latest/getting_started/speed_benchmark.html">Qwen 속도와 메모리 벤치마크</a></li>
+<li><a href="https://github.com/IOG-Foundation/llm-inference-benchmarks">24GB GPU 서빙 벤치마크 (IOG-Foundation)</a></li>
+<li><a href="https://blog.leaseweb.com/2026/04/05/amd-epyc-llm-inference-benchmark-cpu-vs-gpu/">CPU 추론 측정 (Leaseweb)</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp 서버</a></li>
+<li><a href="https://huggingface.co/docs/peft/en/developer_guides/lora">PEFT LoRA 병합</a>, <a href="https://huggingface.co/docs/peft/en/developer_guides/quantization">양자화와 병합</a>, <a href="https://huggingface.co/docs/peft/en/developer_guides/checkpoint">어댑터 파일 구성</a></li>
+<li><a href="https://unsloth.ai/docs/basics/inference-and-deployment/vllm-guide">Unsloth vLLM 배포 안내</a></li>
+<li><a href="https://huggingface.co/docs/text-embeddings-inference/en/quick_tour">TEI 빠른 안내</a></li>
+<li><a href="https://github.com/huggingface/pytorch-image-models/tree/main/results">timm 추론 벤치마크</a></li>
+<li><a href="https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables">Hugging Face 오프라인 환경 변수</a>, <a href="https://huggingface.co/docs/hub/en/security-pickle">pickle 보안</a></li>
+<li><a href="https://pip.pypa.io/en/stable/cli/pip_download/">pip download</a>, <a href="https://docs.docker.com/reference/cli/docker/image/save/">docker image save</a></li>
+<li><a href="https://developer.nvidia.com/blog/build-efficient-ai-agents-through-model-distillation-with-nvidias-data-flywheel-blueprint">NVIDIA Data Flywheel Blueprint</a></li>
+<li><a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning">Google MLOps 지침</a></li>
+</ul>
+<p>질문 6:</p>
+<ul>
+<li><a href="https://arxiv.org/html/2605.26476v1">FAB-Bench, arXiv 2605.26476</a></li>
+<li><a href="https://github.com/futurefab-cn/fab-bench">FAB-Bench 문항 저장소 (논문에 적힌 주소와 다름)</a></li>
+</ul>
 <p>질문 4:</p>
 <ul>
 <li><a href="https://arxiv.org/abs/2209.11755">Promptagator, arXiv 2209.11755</a></li>
