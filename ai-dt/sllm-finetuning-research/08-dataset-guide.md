@@ -281,4 +281,5 @@ FlagEmbedding(BGE-M3) 형식:
 - [07. 파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가](./07-usecase-evaluation.md)
 - [04. 업무에 도움이 되는 파인튜닝 영역](./04-high-value-areas.md)
 - [06. 프로젝트 후보와 진행 순서](./06-project-plan.md)
+- [09. 읽다가 생긴 질문과 답](./09-reader-questions.md)
 - [목차](./README.md)

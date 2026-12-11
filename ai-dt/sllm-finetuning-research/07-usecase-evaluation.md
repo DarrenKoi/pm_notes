@@ -451,4 +451,5 @@ GPU와 비용
 - [01. 파인튜닝과 RAG](./01-finetuning-vs-rag.md)
 - [05. 반도체 이미지 인식과 장비 자동화](./05-semiconductor-vlm-automation.md)
 - [06. 프로젝트 후보와 진행 순서](./06-project-plan.md)
+- [09. 읽다가 생긴 질문과 답](./09-reader-questions.md)
 - [목차](./README.md)

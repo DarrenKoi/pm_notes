@@ -70,6 +70,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#06-project-plan"><span class="num">06</span>프로젝트 후보와 진행 순서</a></li>
 <li><a href="#07-usecase-evaluation"><span class="num">07</span>파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가</a></li>
 <li><a href="#08-dataset-guide"><span class="num">08</span>파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></li>
+<li><a href="#09-reader-questions"><span class="num">09</span>읽다가 생긴 질문과 답</a></li>
 </ol></nav>
 <section class="doc" id="readme"><p class="file"><span class="num">00</span>README.md</p><h1>sLLM, VLM 파인튜닝 실효성 조사</h1>
 <blockquote>
@@ -165,6 +166,10 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td><a href="#08-dataset-guide">08. 파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></td>
 <td>과제별 한 건의 형태(JSON 예시), 모으는 법, 건수 근거, 평가셋 크기</td>
 </tr>
+<tr>
+<td><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></td>
+<td>전용 모델과 생성형 모델의 차이, GPU시간의 뜻, 전용 모델 여러 개와 소형 모델 파인튜닝의 선택 기준, 합성 데이터를 만들고 쓰는 법 (검색 모델용 합성 질문 코드 예시 포함)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="readme--2026-12-09-보강-최근-사례에서-새로-확인한-것">2026-12-09 보강: 최근 사례에서 새로 확인한 것</h2>
@@ -246,8 +251,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>07</td>
 </tr>
 <tr>
-<td>파인튜닝은 GPU를 거의 쓰지 않는다</td>
-<td>32B LoRA가 GPU 1장 1시간, 70B 도메인 적응 사전학습도 20,500 GPU시간. GPU 8장 서버 한 대의 1년 용량이 약 7만 GPU시간</td>
+<td>LoRA 파인튜닝은 GPU 용량의 아주 작은 몫만 쓴다</td>
+<td>32B LoRA가 GPU 1장 1시간. 가장 무거운 70B 도메인 적응 사전학습(LoRA가 아니다)이 20,500 GPU시간으로, A100 128장을 약 일주일 돌린 양이다 (GPU시간은 장수 × 시간, 09 참고). GPU 8장 서버 한 대의 1년 용량이 약 7만 GPU시간</td>
 <td>07</td>
 </tr>
 <tr>
@@ -266,6 +271,35 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <p>Bento deck은 01에서 06까지의 요약이며 07, 08은 아직 반영하지 않았다.</p>
 <p>이 보강은 Claude와 Codex가 나눠서 했다. Codex가 03, 05의 사례를 원문과 대조해 고치고, Claude가 01, 02, 04, 06과 이 목차, deck을 맡았다. Claude가 쓴 부분은 Codex가 원문과 대조해 검토했고 지적 사항을 반영했다.</p>
 <p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>).</p>
+<h2 id="readme--2026-12-11-추가-읽다가-생긴-질문과-답">2026-12-11 추가: 읽다가 생긴 질문과 답</h2>
+<p>문서를 읽으며 나온 질문 네 가지를 조사해 09 문서로 더했다. 질문이 더 나오면 09에 이어 붙인다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>질문</th>
+<th>답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전용 모델은 딥러닝 가중치 모델인가, 생성형과 다른가</td>
+<td>대부분 가중치를 가진 딥러닝 모델이다. 생성형도 마찬가지이고, 다른 점은 출력이다. 전용 모델은 정해진 선택지의 점수나 숫자를, 생성형은 글을 낸다</td>
+</tr>
+<tr>
+<td>20,500 GPU시간은 무엇인가</td>
+<td>GPU 장수 × 시간이다. A100 128장으로 약 일주일. LoRA가 아니라 가장 무거운 도메인 적응 사전학습의 값이고, LoRA는 한 번에 1에서 14 GPU시간이다</td>
+</tr>
+<tr>
+<td>전용 모델을 여러 개 만드는 것이 소형 모델 파인튜닝보다 좋은가</td>
+<td>분류, 검출, 계측은 전용 모델이 낫다 (글 분류는 정확도가 비슷하고 처리량이 50배에서 128배, 이미지 검출은 정확도도 크게 앞섬). 설명과 다음 행동은 생성형이 맡는다. 공개 사례에서 반복되는 것은 둘을 섞는 구조다</td>
+</tr>
+<tr>
+<td>합성 데이터는 어떻게 만들고 쓰는가</td>
+<td>실제 원천에 라벨, 질문, 결함만 만들어 붙인다. 만들고, 걸러내고, 실제에 섞고, 실제로만 평가한다. 걸러내기의 근거가 가장 강하고, SEM 이미지 합성은 결과가 엇갈린다</td>
+</tr>
+</tbody>
+</table></div>
+<p>조사 에이전트 2개가 논문과 공식 문서를 찾아 대조했다. 01에서 08과 달리 Codex 교차 검토는 거치지 않았다.</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
 <li>01에서 파인튜닝이 맞는 문제와 아닌 문제를 구분한다</li>
@@ -273,6 +307,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li>06에서 첫 과제를 고른다</li>
 <li>구체적인 사용처에서 효용이 있는지 따질 때는 07, 데이터를 모으기 시작할 때는 08을 본다</li>
 <li>02와 03은 모델과 사례를 확인할 때 찾아본다</li>
+<li>용어나 수치의 뜻이 걸리면 09의 질문과 답을 본다</li>
 </ol>
 <h2 id="readme--휴대폰-태블릿에서-읽기">휴대폰, 태블릿에서 읽기</h2>
 <p>문서 전체를 한 페이지로 묶은 읽기용 페이지: <a href="https://claude.ai/artifact/NUyHDkuQbTm1NJXGSunYsg">sLLM, VLM 파인튜닝 실효성 조사 (claude.ai)</a></p>
@@ -2932,6 +2967,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#01-finetuning-vs-rag">01. 파인튜닝과 RAG</a></li>
 <li><a href="#05-semiconductor-vlm-automation">05. 반도체 이미지 인식과 장비 자동화</a></li>
 <li><a href="#06-project-plan">06. 프로젝트 후보와 진행 순서</a></li>
+<li><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></li>
 <li><a href="#readme">목차</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="08-dataset-guide"><p class="file"><span class="num">08</span>08-dataset-guide.md</p><h1>파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</h1>
@@ -3361,6 +3397,652 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#07-usecase-evaluation">07. 파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가</a></li>
 <li><a href="#04-high-value-areas">04. 업무에 도움이 되는 파인튜닝 영역</a></li>
 <li><a href="#06-project-plan">06. 프로젝트 후보와 진행 순서</a></li>
+<li><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></li>
+<li><a href="#readme">목차</a></li>
+</ul><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="09-reader-questions"><p class="file"><span class="num">09</span>09-reader-questions.md</p><h1>읽다가 생긴 질문과 답</h1>
+<blockquote>
+<p>01에서 08까지 읽으면서 나온 질문을 모아 답한다. 전용 모델은 가중치를 가진 딥러닝 모델이 맞고, 생성형과 다른 점은 구조가 아니라 출력이다. GPU시간은 GPU 장수에 시간을 곱한 단위다. 전용 모델 여러 개와 소형 생성형 모델 하나는 과제의 모양에 따라 갈린다. 합성 데이터는 만들고, 거르고, 실제 데이터에 섞고, 실제 데이터로만 평가한다.</p>
+<p>[!info] 조사 방법 (2026-12-11)
+질문 1과 2는 기존 문서의 근거와 ChipNeMo 논문 v5 원문을 다시 열어 답했다. 질문 3과 4는 조사 에이전트 2개가 웹에서 논문과 공식 문서를 찾아 원문과 대조했다. "원문 확인"은 본문이나 공식 문서에서 수치를 대조한 것, "초록 확인"은 초록 문장만 본 것이다. 에이전트의 보고를 다른 모델이 다시 대조하지는 않았다. 수치는 대부분 저자나 배포자가 보고한 값이고, 사내 데이터로 실험한 결과는 없다. 질문이 더 나오면 이 문서에 이어 붙인다.</p>
+</blockquote>
+<h2 id="09-reader-questions--why-이-문서가-필요한-이유">Why: 이 문서가 필요한 이유</h2>
+<p>앞의 문서들은 "전용 모델", "GPU시간", "합성 데이터" 같은 말을 풀이 없이 썼다. 이 말들의 뜻이 분명하지 않으면 판정(어디에 파인튜닝을 쓰고 어디에 쓰지 않는가)을 읽어도 실제 과제에 옮기기 어렵다. 질문별로 뜻, 근거, 정렬 실패 분류 같은 실제 과제에 대입한 예를 적는다.</p>
+<h2 id="09-reader-questions--what-질문별-답">What: 질문별 답</h2>
+<h3 id="09-reader-questions--질문-1-전용-모델은-딥러닝-가중치-모델인가-생성형-모델과-다른-개념인가">질문 1. 전용 모델은 딥러닝 가중치 모델인가, 생성형 모델과 다른 개념인가</h3>
+<p><strong>짧은 답</strong>: 대부분 딥러닝 가중치 모델이 맞다. 생성형 모델도 똑같이 가중치를 가진 딥러닝 모델이다. 둘을 가르는 것은 구조가 아니라 출력이다. 전용 모델은 미리 정한 선택지의 점수나 숫자를 내고(판별형, discriminative), 생성형 모델은 글자(토큰)를 하나씩 만들어 낸다(generative).</p>
+<p>이 문서 묶음에서 "전용 모델"이라고 부른 것은 다음과 같다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>문서에 나온 전용 모델</th>
+<th>정체</th>
+<th>출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DINOv2 + 작은 분류기 (IBM, SemiFA)</td>
+<td>이미지를 숫자 벡터로 바꾸는 비전 인코더(ViT 계열, 수천만에서 11억 파라미터) 뒤에 선형층이나 로지스틱 회귀를 붙인 것</td>
+<td>유형별 확률</td>
+</tr>
+<tr>
+<td>MT-former (정렬 오류 판별)</td>
+<td>한 과제를 위해 설계한 트랜스포머</td>
+<td>오류 여부 점수</td>
+</tr>
+<tr>
+<td>CNN, ViT 분류기</td>
+<td>이미지 분류 신경망</td>
+<td>유형별 확률</td>
+</tr>
+<tr>
+<td>임베딩, 리랭커 (BGE-M3 등)</td>
+<td>글을 벡터로 바꾸거나 질의와 문서의 관련도를 매기는 인코더</td>
+<td>벡터, 관련도 점수</td>
+</tr>
+<tr>
+<td>계측 알고리즘, 규칙, n-gram</td>
+<td>딥러닝이 아닌 것도 전용 모델에 넣어 부른 곳이 있다</td>
+<td>수치, 판정</td>
+</tr>
+</tbody>
+</table></div>
+<p>즉 "전용"은 구조의 이름이 아니라 쓰임새의 이름이다. 한 가지 일만 하도록 만들고 그 일의 정답으로만 학습한 모델을 가리킨다.</p>
+<p>생성형 모델(LLM, VLM)과의 차이:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>전용 모델 (판별형)</th>
+<th>생성형 모델 (LLM, VLM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출력</td>
+<td>정해진 선택지의 점수, 숫자, 좌표, 벡터</td>
+<td>자유로운 글. 분류를 시키면 유형 이름을 글자로 쓴다</td>
+</tr>
+<tr>
+<td>크기</td>
+<td>수백만에서 수억 파라미터가 보통</td>
+<td>수십억에서 수백억 (8B, 27B)</td>
+</tr>
+<tr>
+<td>하는 일을 바꾸려면</td>
+<td>다시 학습한다</td>
+<td>프롬프트를 바꾼다. 그래도 안 되면 파인튜닝</td>
+</tr>
+<tr>
+<td>새 유형이 생기면</td>
+<td>출력 칸을 늘리고 다시 학습</td>
+<td>프롬프트에 유형 설명을 더하는 것으로 시작할 수 있다</td>
+</tr>
+<tr>
+<td>설명</td>
+<td>점수만 낸다. 이유를 말하지 못한다</td>
+<td>이유와 다음 조치를 글로 쓴다. 다만 그 글이 틀릴 수 있다</td>
+</tr>
+<tr>
+<td>속도와 자원</td>
+<td>한 장당 밀리초 단위, CPU나 작은 GPU</td>
+<td>한 건당 수백 밀리초에서 수 초, 큰 GPU</td>
+</tr>
+<tr>
+<td>틀리는 방식</td>
+<td>없는 말을 지어내지 않는다. 대신 처음 보는 입력도 아는 유형 중 하나로 밀어 넣는다</td>
+<td>그럴듯한 틀린 글(환각)을 쓸 수 있다</td>
+</tr>
+<tr>
+<td>필요한 데이터</td>
+<td>입력과 정답 라벨</td>
+<td>입력, 지시문, 기대하는 답 글</td>
+</tr>
+</tbody>
+</table></div>
+<p>덧붙일 점 세 가지.</p>
+<ul>
+<li><strong>둘은 같은 부품을 쓴다.</strong> VLM은 앞쪽에 비전 인코더가 있고 그 뒤에 LLM이 붙은 구조다. DINOv2 + 분류기는 그 앞쪽 절반에 해당하는 부품만 쓰고, 뒤에 LLM 대신 작은 분류기를 붙인 것으로 볼 수 있다. 분류만 필요하면 뒤쪽의 수십억 파라미터가 하는 일이 없다</li>
+<li><strong>파인튜닝도 전용 모델을 만드는 방법이다.</strong> DINOv2를 고정하고 분류기만 학습하는 것, 인코더까지 미세조정하는 것, LLM에 LoRA를 붙이는 것은 모두 "기존 가중치에 우리 데이터를 더 학습시킨다"는 점에서 같다. 한 과제에 묶은 소형 LLM도 넓게 보면 전용 모델이다. 이 문서 묶음에서는 구분을 위해 "생성형이 아닌 과제 전용 판별 모델"만 전용 모델이라고 불렀다</li>
+<li><strong>좋은 지표가 전용 모델에서 많이 나온 이유.</strong> 공개 사례의 과제가 대부분 유형이 정해진 분류였기 때문이다. 출력이 선택지로 고정되면 모델이 배울 것이 적고, 적은 데이터로도 안정된다 (유형당 5장에서 15장으로 90% 초과, <a href="#07-usecase-evaluation">07 문서</a>). 설명, 새 유형 대응, 조치 제안처럼 출력이 글이어야 하는 과제에서는 전용 모델이 할 수 있는 일이 없다</li>
+</ul>
+<h3 id="09-reader-questions--질문-2-파인튜닝은-gpu를-거의-쓰지-않는다면서-20500-gpu시간은-무엇인가">질문 2. 파인튜닝은 GPU를 거의 쓰지 않는다면서 20,500 GPU시간은 무엇인가</h3>
+<p><strong>짧은 답</strong>: GPU시간(GPU-hour)은 GPU 장수에 사용 시간을 곱한 작업량 단위다. 사람 수에 기간을 곱한 인월(man-month)과 같은 방식이다. 20,500 GPU시간은 표에서 가장 무거운 작업의 값이고 LoRA가 아니다. "거의 쓰지 않는다"는 서버 한 대의 연간 용량이나 처음부터 학습하는 비용에 견준 말이다.</p>
+<p>20,500 GPU시간을 풀어 보면 다음과 같다 (ChipNeMo v5 3.4절과 표 1. 원문 확인).</p>
+<ul>
+<li>논문은 A100 128장으로 학습했다고 적었다. 20,500 ÷ 128 = 약 160시간, 즉 128장을 약 일주일 돌린 양이다 (나눗셈은 작성자 계산)</li>
+<li>GPU 1장으로 하면 20,500시간, 약 2.3년이다. 장수를 늘리면 기다리는 시간이 줄 뿐 GPU시간은 줄지 않는다</li>
+<li>이 작업은 도메인 적응 사전학습(DAPT)이다. 사내 글 231억 토큰을 70B 모델의 가중치 전체에 읽히는 작업으로, 파인튜닝이라는 이름으로 묶이는 것 중 가장 무겁다</li>
+</ul>
+<p>같은 표에 비교 대상이 있다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>작업 (Llama 2 70B)</th>
+<th>A100 GPU시간</th>
+<th>128장 기준 걸리는 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>처음부터 사전학습 (Meta가 한 일)</td>
+<td>1,720,320</td>
+<td>약 560일</td>
+</tr>
+<tr>
+<td>도메인 적응 사전학습 (DAPT)</td>
+<td>20,500</td>
+<td>약 일주일</td>
+</tr>
+<tr>
+<td>지도 파인튜닝 (SFT)</td>
+<td>840</td>
+<td>약 6.6시간</td>
+</tr>
+</tbody>
+</table></div>
+<p>논문은 DAPT가 처음부터 하는 사전학습의 1.5% 미만이라고 적었다. 지도 파인튜닝은 다시 그 DAPT의 4%다.</p>
+<p>학습의 층위를 가벼운 것부터 놓으면 다음과 같다 (출처는 <a href="#07-usecase-evaluation">07 문서</a>의 학습 연산 표).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>층위</th>
+<th>무엇을 학습하나</th>
+<th>GPU시간</th>
+<th>우리가 할 가능성</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류기만 학습</td>
+<td>고정한 인코더 뒤의 작은 분류기</td>
+<td>분 단위. CPU로도 된다</td>
+<td>높음 (정렬 실패 분류의 첫 단계)</td>
+</tr>
+<tr>
+<td>임베딩 파인튜닝</td>
+<td>작은 인코더 전체</td>
+<td>0.06 (1장 3분 26초)</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>가중치는 고정, 작은 어댑터만</td>
+<td>1에서 14</td>
+<td>높음</td>
+</tr>
+<tr>
+<td>전체 파인튜닝</td>
+<td>8B 가중치 전체</td>
+<td>약 600</td>
+<td>낮음</td>
+</tr>
+<tr>
+<td>도메인 적응 사전학습</td>
+<td>7B에서 70B 가중치 전체에 대량의 원문</td>
+<td>2,620에서 20,500</td>
+<td>권하지 않음 (<a href="#07-usecase-evaluation">07 문서</a>)</td>
+</tr>
+<tr>
+<td>처음부터 사전학습</td>
+<td>모델을 새로 만든다</td>
+<td>172만 (70B)</td>
+<td>해당 없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>"거의 쓰지 않는다"의 기준은 GPU 8장 서버 한 대의 연간 용량이다. 8장 × 24시간 × 365일 = 70,080 GPU시간이다.</p>
+<ul>
+<li>LoRA 한 번(1에서 14 GPU시간)은 그 0.02% 이하다. 8장을 다 쓰면 2시간 안에 끝난다</li>
+<li>가장 무거운 70B DAPT 한 번도 29%다. 서버 한 대로 석 달 반이다</li>
+<li>반면 서빙은 사용자가 있는 동안 계속 GPU를 잡고 있다. GPU 1장을 1년 내내 서빙에 쓰면 8,760 GPU시간이고, 이것은 LoRA 학습 약 600번에서 8,700번 분량이다. 그래서 자원 규모는 학습이 아니라 서빙이 정한다</li>
+</ul>
+<p>읽을 때 주의할 점.</p>
+<ul>
+<li>GPU 종류가 다르면 같은 GPU시간이 아니다. A100 20,500시간은 더 빠른 H200이나 B200으로는 더 적은 시간이다 (몇 배인지는 작업에 따라 달라 환산하지 않았다)</li>
+<li>장수를 2배로 늘려도 걸리는 시간이 정확히 절반이 되지는 않는다. 여러 장으로 나누는 데 드는 손실이 있다</li>
+<li>GPU시간에는 데이터 준비, 평가, 실패한 실험의 재시도가 들어 있지 않다. 07 문서가 3배를 잡은 이유다</li>
+</ul>
+<h3 id="09-reader-questions--질문-3-상황마다-전용-모델을-여러-개-만드는-것이-소형-모델-파인튜닝보다-좋은가">질문 3. 상황마다 전용 모델을 여러 개 만드는 것이 소형 모델 파인튜닝보다 좋은가</h3>
+<p><strong>짧은 답</strong>: 출력이 정해진 선택지나 숫자인 일(분류, 검출, 계측)은 전용 모델이 낫다. 정확도는 비슷하거나 높고 속도는 수십 배 빠르다. 그렇다고 결정이 필요한 자리마다 전용 모델을 하나씩 만들면 모델 수만큼 유지할 일이 늘고, 글로 설명하거나 다음 행동을 정하는 일은 전용 모델이 하지 못한다. 공개 사례에서 반복되는 구조는 둘을 섞는 것이다. 판정은 전용 모델이 하고, 생성형 모델은 그 결과를 받아 설명과 다음 행동을 맡는다.</p>
+<p>같은 과제에서 둘을 직접 비교한 결과 (원문 확인 여부를 붙였다).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제</th>
+<th>전용 모델 (인코더)</th>
+<th>파인튜닝한 생성형</th>
+<th>읽을 점</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>특허 분류 (학습 1,481건과 1,731건)</td>
+<td>ModernBERT-base F1 0.852, 0.806. 초당 93.45건</td>
+<td>Llama 3.2 3B LoRA 0.86, 0.785. 초당 1.88건. Mistral 7B는 초당 0.73건</td>
+<td>정확도 차이는 0.01 안팎, 처리량은 50배에서 128배 차이 (L4 1장)</td>
+<td>저자 보고, 원문 확인</td>
+</tr>
+<tr>
+<td>뉴스 20유형, 의도 분류</td>
+<td>RoBERTa-large 88.1%, 90.1%</td>
+<td>Llama 3 8B 91.6%, 90.6% (전체 파인튜닝)</td>
+<td>생성형이 이긴 사례. 속도 수치는 없음</td>
+<td>저자 보고, 원문 확인</td>
+</tr>
+<tr>
+<td>민원 113유형 (유형별 건수가 크게 치우침)</td>
+<td>ModernBERT-base 정확도 56.6%, macro F1 0.209. 건당 3ms</td>
+<td>Qwen2.5 0.5B LoRA 57.0%, 0.240. 건당 58ms</td>
+<td>유형이 많고 드문 유형이 있을 때 생성형 계열이 조금 앞섬. 19배 느림</td>
+<td>개인 실험, 심사 없음</td>
+</tr>
+<tr>
+<td>같은 데이터, 같은 학습법으로 구조만 바꾼 비교</td>
+<td>150M 인코더 MNLI 89.2</td>
+<td>400M 디코더 88.2</td>
+<td>크기가 같으면 분류는 인코더 구조가 유리. 위에서 생성형이 이긴 것은 구조가 아니라 크기와 사전학습량 덕</td>
+<td>저자 보고, 원문 확인</td>
+</tr>
+<tr>
+<td>X선 비파괴 검사의 결함 검출</td>
+<td>전용 검출기 F1 95.71%</td>
+<td>7B VLM 단독 2.05%</td>
+<td>이미지 검출은 전용 모델이 압도</td>
+<td>저자 보고, 원문 확인</td>
+</tr>
+<tr>
+<td>산업 이상 검출 질의응답 (MMAD)</td>
+<td>(전용 검출기는 이상 여부 판별이 어렵지 않다고 저자가 서술)</td>
+<td>이상 검출용으로 학습한 7B VLM 36.52%, 학습 없는 GPT-4o 74.92%, 전문가 86.65%</td>
+<td>좁게 학습한 VLM이 질문 형식이 바뀌자 무너짐</td>
+<td>벤치마크 저자 평가, 원문 확인</td>
+</tr>
+</tbody>
+</table></div>
+<p>정리하면 글 분류에서는 "전용 모델이 더 정확하다"보다 "정확도는 비슷하고 전용 모델이 훨씬 빠르고 가볍다"가 근거에 맞는 표현이다. 이미지 검출과 계측에서는 전용 모델이 정확도에서도 크게 앞선다. 이미지 분류에서 VLM이 뒤지는 것은 구조의 한계가 아니라 데이터 양의 문제라는 연구가 있다 (NeurIPS 2024, 초록 확인). 필요한 정보는 VLM 안에 있지만 그것을 끌어내는 데 라벨이 더 든다는 뜻이다.</p>
+<p>전용 모델을 여러 개 둘 때의 부담.</p>
+<ul>
+<li>모델마다 학습 데이터, 평가셋, 재학습 주기, 성능 저하 감시가 따로 붙는다. Netflix는 추천용 전용 모델이 늘면서 유지 비용이 커지고 한 모델의 개선을 다른 모델로 옮기기 어려워져 기반 모델 하나로 통합했다고 밝혔다 (기업 자체 보고, 추천 영역이고 수치 없음)</li>
+<li>25개국 실무자 설문(응답 188건, 초록 확인)에서는 운영 중인 모델 다수가 감시되지 않는다고 답했다</li>
+<li>모델 수가 늘 때 유지 비용이 얼마나 느는지 잰 공개 수치는 찾지 못했다</li>
+</ul>
+<p>생성형 모델 쪽의 대응 구조도 "하나"가 아니다.</p>
+<ul>
+<li><strong>기반 모델 하나에 과제별 LoRA 어댑터 여러 개.</strong> vLLM은 요청마다 어댑터를 골라 쓰는 기능을 공식 지원한다 (공식 문서 확인). 과제 수십 개는 공개 실험의 흔한 범위다 (논문 62편의 주 실험 어댑터 수 중앙값 20개). 다만 공개된 처리량 수치는 기준이 제각각이라 직접 재야 한다</li>
+<li><strong>어댑터 하나에 여러 과제를 함께 학습.</strong> 과제 2개를 합친 70B 전체 파인튜닝은 과제별 모델과 같은 수준이었다 (20유형 분류 92.1% 대 91.9%). 반대로 LoRA 하나를 여러 과제가 나눠 쓰면 과제끼리 충돌해 성능이 떨어진다는 연구가 있다 (초록 확인). 과제가 많으면 과제별 어댑터가 안전하다</li>
+<li>GPU 메모리에는 기반 모델 하나만 올라가므로, 과제가 늘어도 서빙 자원이 과제 수만큼 늘지 않는다. 전용 모델 여러 개도 하나하나가 작아서 자원 부담은 작다. 차이는 자원이 아니라 사람이 관리할 대상의 수와 종류다</li>
+</ul>
+<p>둘을 섞은 사례.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구조</th>
+<th>내용</th>
+<th>결과</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전용 검출기를 VLM이 도구로 부름</td>
+<td>7B VLM(LoRA)이 X선 결함 검출기를 부르고 결과를 다시 검토해 보고서 작성</td>
+<td>F1 검출기 단독 95.71%, 결합 96.54%. VLM이 더한 것은 0.8%p와 설명</td>
+<td>InsightX Agent, 원문 확인</td>
+</tr>
+<tr>
+<td>전용 모델 결과를 그림으로 VLM에 전달</td>
+<td>이상 검출기의 결과 그림을 VLM 입력에 덧붙임</td>
+<td>결함 위치만 좋아지고 판별, 분류, 설명은 떨어짐. 정답 영역을 주면 모두 좋아짐</td>
+<td>MMAD 표 6, 원문 확인</td>
+</tr>
+<tr>
+<td>큰 모델이 라벨을 만들고 작은 전용 모델이 배움 (증류)</td>
+<td>LLM이 만든 학습 데이터로 작은 분류기 학습</td>
+<td>LLM보다 추론 최대 130배 빠르고 25배 저렴</td>
+<td>PGKD, 초록 확인</td>
+</tr>
+<tr>
+<td>전용 모델이 먼저 보고 자신 없는 건만 LLM으로</td>
+<td>RoBERTa와 GPT-3.5 앙상블 (설문 16유형)</td>
+<td>F1 RoBERTa 96%, GPT-3.5 83%, 앙상블 97.5%. 비용은 GPT-3.5 단독의 4.4%</td>
+<td>초록 확인</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 번째 줄이 주는 교훈은 전용 모델의 결과를 넘기는 방식이 중요하다는 것이다. 전용 모델이 틀리면 VLM도 따라 틀린다. 결과를 그림에 덧칠하기보다 유형, 점수, 좌표 같은 값으로 넘기고, 전용 모델의 점수가 낮은 건은 사람에게 보내는 편이 안전하다 (작성자 해석).</p>
+<p>고르는 기준.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제의 모양</th>
+<th>맞는 쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출력이 정해진 유형, 숫자, 좌표다</td>
+<td>전용 모델</td>
+</tr>
+<tr>
+<td>건수가 많거나 응답이 빨라야 한다 (장비 안에서 실시간 판정)</td>
+<td>전용 모델</td>
+</tr>
+<tr>
+<td>입력이 이미지 한 종류로 고정되어 있다</td>
+<td>전용 모델</td>
+</tr>
+<tr>
+<td>유형이 자주 바뀌거나, 수백 개이고 드문 유형이 많다</td>
+<td>생성형 + LoRA, 또는 프롬프트</td>
+</tr>
+<tr>
+<td>이유 설명, 보고서, 다음 조치 제안이 필요하다</td>
+<td>생성형</td>
+</tr>
+<tr>
+<td>입력이 이미지, 로그, 글이 섞여 있고 건마다 다르다</td>
+<td>생성형</td>
+</tr>
+<tr>
+<td>비슷한 작은 과제가 수십 개인데 과제마다 데이터가 적다</td>
+<td>기반 모델 하나에 과제별 LoRA</td>
+</tr>
+<tr>
+<td>판정과 설명이 둘 다 필요하다</td>
+<td>전용 모델이 판정, 생성형이 설명</td>
+</tr>
+</tbody>
+</table></div>
+<p>정렬 실패 분류에 대입하면 다음과 같다 (설계 예시이고 사내 실험 결과가 아니다).</p>
+<ol>
+<li>장비 실패 코드와 로그로 갈리는 유형은 규칙으로 나눈다</li>
+<li>이미지로 갈라야 하는 유형은 DINOv2 + 분류기가 유형과 점수를 낸다</li>
+<li>점수가 낮거나 아는 유형에 맞지 않는 건은 사람에게 보낸다. 그 건이 다음 학습 데이터가 된다</li>
+<li>사내 VLM이나 LLM은 분류 결과, 로그, 레시피 정보를 받아 원인 후보와 조치 안내를 글로 쓴다. 이 단계에서 같은 오류가 반복될 때 LoRA를 검토한다</li>
+</ol>
+<p>모르는 것: 반도체 SEM이나 웨이퍼 이미지에서 같은 데이터로 전용 모델과 LoRA VLM을 제3자가 비교한 결과는 이번에도 찾지 못했다 (기존에 인용한 SemiFA 제외). 위의 글 분류 비교가 이미지 과제에 그대로 옮겨진다는 근거도 없다. 0단계 기준선에서 직접 재야 한다 (<a href="#06-project-plan">06 문서</a>).</p>
+<h3 id="09-reader-questions--질문-4-합성-데이터는-어떻게-만들고-어떻게-쓰는가">질문 4. 합성 데이터는 어떻게 만들고 어떻게 쓰는가</h3>
+<p><strong>짧은 답</strong>: 합성 데이터는 대부분 무에서 만들지 않는다. 실제 원천(사내 문서, 정상 이미지, 실제 화면, 실행되는 도구)은 그대로 두고 라벨, 질문, 결함 같은 일부만 만들어 붙인다. 쓰는 순서는 네 단계다. 만든다, 걸러낸다, 실제 데이터에 섞는다, 실제 데이터로만 평가한다. 공개 근거가 가장 강한 단계는 걸러내기다.</p>
+<h4 id="09-reader-questions--과제별로-만드는-법">과제별로 만드는 법</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>과제</th>
+<th>실제인 것</th>
+<th>만드는 것</th>
+<th>만드는 방법</th>
+<th>걸러내는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검색 모델 (임베딩, 리랭커)</td>
+<td>사내 문서 조각</td>
+<td>질문, 헷갈리는 문서</td>
+<td>LLM이 조각마다 질문을 쓴다. 현재 검색기가 상위로 올렸지만 답이 아닌 조각을 헷갈리는 문서로 쓴다</td>
+<td>만든 질문으로 검색해 원래 조각이 1위일 때만 남긴다 (왕복 검사)</td>
+</tr>
+<tr>
+<td>글 분류, 정형 추출</td>
+<td>실제 로그, 문서</td>
+<td>라벨</td>
+<td>큰 모델이 라벨을 붙이고 작은 모델이 그것으로 배운다 (증류)</td>
+<td>파싱이 안 되는 답 제거, 사람 정답 약 100건과 대조, 모델이 자신 없어 한 건 위주로 사람 검수</td>
+</tr>
+<tr>
+<td>도구 호출</td>
+<td>실제로 실행되는 사내 도구</td>
+<td>요청 문장과 호출문</td>
+<td>LLM이 도구 설명을 보고 요청과 호출을 JSON으로 쓴다</td>
+<td>형식 검사, 실제 실행, 다른 LLM의 의미 검사 3단계</td>
+</tr>
+<tr>
+<td>이미지 결함 분류, 검출</td>
+<td>정상 이미지, 소수의 실제 결함</td>
+<td>결함 이미지</td>
+<td>잘라 붙이기와 변형, 확산 모델 생성, 패턴을 직접 그리기</td>
+<td>흐릿하거나 결함이 드러나지 않는 생성물 제거, 엔지니어 눈 검수</td>
+</tr>
+<tr>
+<td>화면 요소 찾기</td>
+<td>실제 화면 캡처</td>
+<td>요소의 좌표와 이름, 지시문</td>
+<td>UI Automation 같은 접근성 정보에서 좌표와 이름을 자동으로 뽑고, VLM이 "저장 버튼" 같은 지시 표현을 다양하게 쓴다</td>
+<td>덜 그려진 화면 제거, 표본을 사람이 확인</td>
+</tr>
+<tr>
+<td>지식 주입</td>
+<td>원문</td>
+<td>원문을 다르게 풀어 쓴 글</td>
+<td>개체를 뽑고 개체 사이 관계를 서술하는 글을 대량 생성</td>
+<td><a href="#01-finetuning-vs-rag">01 문서</a> 참고. 권하는 방식은 아니다</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="09-reader-questions--과제별-근거">과제별 근거</h4>
+<p><strong>검색 모델.</strong> 가장 손쉽고 근거가 많다.</p>
+<ul>
+<li>Promptagator (Google): 예시 8개를 넣은 프롬프트로 문서당 질문 8개를 만들고, 왕복 검사에서 원래 문서가 1위인 것만 남겼다. 예시 8개로 만든 합성 데이터가 사람 라벨 5만 건과 비슷한 검색 성능을 냈다 (원문 확인)</li>
+<li>InPars-v2: 공개 모델만 썼다. 10만 쌍을 만들어 리랭커 점수 상위 1만 쌍만 남겼다. 질문 10만 개 생성에 A100 1장으로 30시간 (원문 확인)</li>
+<li>한국어 판례 임베딩 (EVE-Embed, 모델 카드 확인): 판례에서 만든 질문 약 13.5만 쌍으로 nDCG@10이 0.6472에서 0.7872로 올랐다. 같은 카드에 실패 기록이 있다. 검증하지 않고 채굴한 헷갈리는 문서를 그대로 쓰자 0.4434로 떨어졌다 (채굴한 문서에 실제로는 정답인 것이 섞였기 때문으로 보인다. 작성자 해석). 그리고 형식적인 질문 묶음에서는 5.7% 올랐는데 실무자 질문 묶음에서는 36.5% 떨어졌다</li>
+<li>합성만으로는 모자란다. E5-mistral은 합성 50만 건만으로 검색 점수 46.9, 실제 라벨을 섞어 56.9였다 (원문 확인, 표의 열 순서를 해석한 값)</li>
+<li>도구: FlagEmbedding의 <code>hn_mine.py</code>(헷갈리는 문서 채굴)와 <code>add_reranker_score.py</code>(리랭커 점수 붙이기). MIT 라이선스이고 사내 BGE-M3에 바로 쓸 수 있다</li>
+</ul>
+<p><strong>글 분류와 추출.</strong> 예제를 지어내기보다 실제 글에 라벨만 붙이는 쪽이 낫다.</p>
+<ul>
+<li>UniversalNER (Microsoft): 실제 글 5만 개에 큰 모델이 개체 라벨을 붙이고, 파싱이 안 되거나 유형이 불분명한 것을 지워 45,889쌍을 남겼다. 이것으로 배운 작은 모델이 43개 데이터셋 평균에서 라벨을 붙인 큰 모델보다 F1이 7점에서 9점 높았다 (원문 확인)</li>
+<li>LLMaAA: 사람 정답 약 100건을 기준으로 두고, 모델이 헷갈려 하는 건을 골라 LLM에 라벨을 요청했다. LLM 라벨 수백 건으로 배운 작은 모델이 라벨을 붙인 LLM보다 높았다 (원문 확인)</li>
+<li>예제 자체를 LLM이 지어낼 때: 실제 100건을 합성 1,000건에 섞으면 합성만 쓸 때보다 뚜렷이 좋아진다 (논문의 절 제목이 "실제 데이터를 섞어야 한다". 과제별 수치는 그림이라 미확인). 유형 이름만 주고 지어내라고 하면 비슷한 글만 나온다. 길이, 문체, 주제 같은 속성을 조합해 프롬프트를 바꿔 가며 만든다 (AttrPrompt)</li>
+<li>사람이 몇 %를 검수해야 하는지에 대한 표준 수치는 찾지 못했다. 확인된 방법은 사람 정답 약 100건을 고정해 두는 것, LLM의 확신이 낮은 건 위주로 검수하는 것이다 (후자는 사람 주석을 25% 넘게 줄임)</li>
+</ul>
+<p><strong>도구 호출.</strong> 검증이 데이터의 품질을 정한다.</p>
+<ul>
+<li>APIGen (Salesforce): 실행되는 API 3,673개로 요청과 호출을 만들고 형식, 실행, 의미 3단계로 걸렀다. 통과율은 만드는 모델에 따라 34.42%(33B)에서 84.15%(236B)였다. 탈락의 가장 큰 원인은 작은 모델에서는 실행 실패였다 (원문 확인)</li>
+<li>ToolACE: 검증으로 데이터가 줄었는데도 그것으로 배운 8B의 정확도가 올랐다 (원문 확인, 값은 그림이라 미확인)</li>
+<li>읽을 점: 사내 모델로 만들면 통과율이 논문과 다르다. 먼저 수백 건을 만들어 통과율을 재고 시작한다</li>
+</ul>
+<p><strong>이미지.</strong> 공개 결과가 엇갈린다. 가장 조심할 영역이다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>내용</th>
+<th>결과</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>잘라 붙이기, 무늬 섞기 (CutPaste, DRAEM)</td>
+<td>정상 이미지 일부를 잘라 다른 곳에 붙이거나, 무작위 얼룩 모양 영역에 다른 무늬를 섞는다. 결함 위치가 자동으로 라벨이 된다</td>
+<td>MVTec 이상 검출 AUROC 98.0 (DRAEM). 섞는 무늬를 바꿔도 결과가 비슷해, 결함이 진짜처럼 보일 필요는 크지 않았다</td>
+<td>원문 확인. 구현은 anomalib (Apache-2.0)</td>
+</tr>
+<tr>
+<td>패턴을 직접 그리기</td>
+<td>실제 SEM 없이 선과 공간 패턴을 그리고 Bridge, Break 결함을 넣어 1만 장 생성</td>
+<td>합성만으로 배운 YOLOv8이 실제 SEM에서 Bridge 84.6%, Break 78.3% 검출</td>
+<td>arXiv 2505.10192, 원문 확인</td>
+</tr>
+<tr>
+<td>확산 모델 (AnomalyDiffusion, DefectFill)</td>
+<td>실제 결함 몇 장으로 생성 모델을 맞추고 결함을 지정한 위치에 그려 넣는다</td>
+<td>결함 분류 정확도가 앞선 방법 대비 capsule 66.67에서 87.50 (DefectFill)</td>
+<td>원문 확인. 일반 산업 이미지</td>
+</tr>
+<tr>
+<td>확산 모델, SEM</td>
+<td>결함 종류를 지정해 SEM 이미지 생성</td>
+<td>실제 시험셋 mAP. 세 데이터셋 중 하나만 섞어서 올랐고(0.853에서 0.933), 둘은 실제만 쓴 쪽이 높았다(0.878 대 0.839, 0.973 대 0.951)</td>
+<td>arXiv 2407.10348, 원문 확인</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>실제 결함을 조금이라도 섞으면 크게 달라진다. 합성 결함만으로 배우면 실제 결함 AUROC 0.70, 실제 결함을 5% 넣으면 0.81, 10% 넣으면 0.88이었다 (짧은 프리프린트, 원문 확인). 무늬가 단순한 표면에서는 합성만으로도 0.995였다. 합성이 실제와 멀수록 실제 몇 장의 값어치가 크다</li>
+<li>합성 대 실제의 알맞은 비율을 주는 일반 근거는 없다. 제3자 벤치마크(ASBench)도 비율 하나를 제시하지 않았다. 과제마다 실제 시험셋으로 정한다</li>
+<li>정렬 어긋남을 이미지 이동이나 회전으로 만드는 방식은 장비사 특허(<a href="#08-dataset-guide">08 문서</a>) 외에 수치가 있는 공개 논문을 찾지 못했다</li>
+</ul>
+<p><strong>화면 요소 찾기.</strong> 화면이 접근성 정보를 내주는지가 먼저다.</p>
+<ul>
+<li>OS-Atlas: Windows는 pywinauto, Ubuntu는 pyatspi로 요소의 좌표와 이름을 자동으로 뽑아 화면 230만 장, 요소 1,300만 개를 모았다 (원문 확인, Apache-2.0)</li>
+<li>UGround: 좌표와 글자는 화면 정보에서 얻고, 13B VLM과 8B LLM으로 지시 표현만 다양하게 만들었다. 사내 모델 크기와 가장 가까운 사례다 (원문 확인)</li>
+<li>AutoGUI: 요소를 실제로 눌러 보고 전후 화면 변화를 LLM이 비교해 기능 설명을 붙였다. 주석 정확도 96.7% (원문 확인)</li>
+<li>GUIrilla: 앱 12,298개 중 접근성 정보가 제대로 나온 것은 1,108개(약 9%)였다. 장비 소프트웨어가 정보를 내주지 않으면 이 방법은 쓸 수 없고, 사람이 좌표를 찍어야 한다</li>
+<li>같은 OS-Atlas 논문이 공개 벤치마크 ScreenSpot의 11.32%가 잘못되어 다시 주석했다고 적었다. 평가셋도 검수 대상이다</li>
+</ul>
+<h4 id="09-reader-questions--쓰는-법-네-단계">쓰는 법: 네 단계</h4>
+<ol>
+<li><strong>만든다.</strong> 실제 원천에 라벨이나 변형만 더한다. 한 번에 대량으로 만들지 말고 수백 건으로 통과율과 품질을 먼저 본다</li>
+<li><strong>걸러낸다.</strong> 기계 검사(형식, 실행, 왕복 검사, 리랭커 점수) 뒤에 사람이 표본을 본다. 공개 사례의 탈락률은 16%에서 66%(APIGen), 90%(InPars-v2)였다. 많이 버리는 것이 정상이다</li>
+<li><strong>섞는다.</strong> 실제 데이터를 버리지 않고 합성을 더한다. 합성으로 배운 모델의 출력을 다시 학습 데이터로 돌리면 드문 사례부터 사라진다 (Shumailov 외, Nature 2024). 실제 데이터를 유지하면서 합성을 쌓으면 이 문제가 없다는 연구가 있다 (초록 확인)</li>
+<li><strong>실제로만 평가한다.</strong> LLM이 만든 질문으로 만든 시험셋은 점수를 후하게 주고, LLM 기반 시스템에 특히 유리했다 (TREC 2023 분석, 원문 확인). 평가셋은 실제 사례에 사람이 정답을 붙여 만들고, 합성 데이터와 같은 원천에서 나온 것이 섞이지 않게 한다</li>
+</ol>
+<p>합성 데이터가 맞지 않는 경우도 있다. 판정 기준이 주관적인 과제(<a href="#08-dataset-guide">08 문서</a>), 실제 데이터가 이미 충분한 과제(더해도 거의 오르지 않음), 합성이 실제와 얼마나 다른지 확인할 실제 사례가 한 건도 없는 과제다.</p>
+<h2 id="09-reader-questions--how-검색-모델용-합성-질문-만들기-예시">How: 검색 모델용 합성 질문 만들기 예시</h2>
+<p>질문 4의 방법 가운데 가장 먼저 해 볼 만한 것을 코드로 옮겼다. 문서 조각마다 사내 LLM으로 질문을 만들고, 임베딩 모델로 왕복 검사를 해서 통과한 쌍만 FlagEmbedding 학습 형식으로 저장한다.</p>
+<pre><code class="language-python">&quot;&quot;&quot;문서 조각에서 합성 질문을 만들고 왕복 검사로 거른다.
+
+실행 전 환경 변수: LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, EMBED_MODEL
+(사내 OpenAI 호환 endpoint와 모델 이름. 값은 코드에 넣지 않는다)
+&quot;&quot;&quot;
+import json
+import os
+
+import numpy as np
+from openai import OpenAI
+
+PROMPT = &quot;&quot;&quot;아래는 사내 기술 문서의 한 조각이다.
+이 조각을 읽어야만 답할 수 있는 질문을 {n}개 써라.
+- 엔지니어가 실제로 검색창에 칠 법한 짧은 말투로 쓴다
+- 조각의 문장을 그대로 베끼지 않는다
+- 한 줄에 질문 하나만 쓰고 번호는 붙이지 않는다
+
+[조각]
+{chunk}
+&quot;&quot;&quot;
+
+
+def generate_queries(client: OpenAI, model: str, chunk: str, n: int = 3) -&gt; list[str]:
+    &quot;&quot;&quot;조각 하나에서 질문 n개를 만든다.&quot;&quot;&quot;
+    response = client.chat.completions.create(
+        model=model,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: PROMPT.format(n=n, chunk=chunk)}],
+        temperature=0.7,
+    )
+    lines = (response.choices[0].message.content or &quot;&quot;).splitlines()
+    return [line.strip() for line in lines if line.strip()][:n]
+
+
+def embed(client: OpenAI, model: str, texts: list[str]) -&gt; np.ndarray:
+    &quot;&quot;&quot;글 목록을 단위 길이 벡터로 바꾼다.&quot;&quot;&quot;
+    response = client.embeddings.create(model=model, input=texts)
+    vectors = np.array([item.embedding for item in response.data])
+    return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
+
+
+def passes_round_trip(query_vec: np.ndarray, chunk_vecs: np.ndarray, source: int) -&gt; bool:
+    &quot;&quot;&quot;질문으로 검색했을 때 원래 조각이 1위이면 통과.&quot;&quot;&quot;
+    return int(np.argmax(chunk_vecs @ query_vec)) == source
+
+
+def build_pairs(chunks: list[str], out_path: str) -&gt; tuple[int, int]:
+    &quot;&quot;&quot;통과한 (질문, 조각) 쌍을 JSONL로 쓰고 (만든 수, 통과한 수)를 돌려준다.&quot;&quot;&quot;
+    client = OpenAI(base_url=os.environ[&quot;LLM_BASE_URL&quot;], api_key=os.environ[&quot;LLM_API_KEY&quot;])
+    chunk_vecs = embed(client, os.environ[&quot;EMBED_MODEL&quot;], chunks)
+    made = kept = 0
+    with open(out_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        for i, chunk in enumerate(chunks):
+            queries = generate_queries(client, os.environ[&quot;LLM_MODEL&quot;], chunk)
+            if not queries:
+                continue
+            query_vecs = embed(client, os.environ[&quot;EMBED_MODEL&quot;], queries)
+            for query, query_vec in zip(queries, query_vecs):
+                made += 1
+                if passes_round_trip(query_vec, chunk_vecs, i):
+                    kept += 1
+                    f.write(json.dumps({&quot;query&quot;: query, &quot;pos&quot;: [chunk]}, ensure_ascii=False) + &quot;\n&quot;)
+    return made, kept
+
+
+if __name__ == &quot;__main__&quot;:
+    # 왕복 검사 자체 점검 (endpoint 없이 돈다)
+    demo = np.eye(3)
+    assert passes_round_trip(demo[1], demo, 1)
+    assert not passes_round_trip(demo[1], demo, 2)
+
+    with open(&quot;chunks.json&quot;, encoding=&quot;utf-8&quot;) as f:
+        made, kept = build_pairs(json.load(f), &quot;synthetic_pairs.jsonl&quot;)
+    print(f&quot;생성 {made}건, 통과 {kept}건 ({kept / max(made, 1):.0%})&quot;)
+</code></pre>
+<p>이 코드는 문법과 왕복 검사 함수만 로컬에서 확인했다. 사내 endpoint에 붙여 돌린 결과는 없다.</p>
+<p>이어서 할 일.</p>
+<ol>
+<li>통과율을 본다. 너무 낮으면 프롬프트나 조각 크기를, 100%에 가까우면 질문이 조각을 베끼고 있지 않은지 본다</li>
+<li><code>hn_mine.py</code>로 헷갈리는 문서를 붙인다. 채굴한 문서 가운데 실제 정답이 섞이면 성능이 떨어지므로(EVE-Embed 사례) 최상위 구간은 빼고, 리랭커나 LLM으로 한 번 더 확인한다</li>
+<li>실제 질문 100개에서 300개로 만든 평가셋에서 학습 전과 후의 점수를 잰다 (<a href="#07-usecase-evaluation">07 문서</a>의 90일 검증). 합성 질문으로는 평가하지 않는다</li>
+</ol>
+<p>주의: 위의 왕복 검사는 지금 쓰는 임베딩 모델로 거른다. 그 모델이 이미 잘 찾는 쉬운 질문만 남기는 쪽으로 치우칠 수 있다. Promptagator는 합성 데이터로 한 번 학습한 검색 모델로 걸렀다. 1차 학습 뒤 그 모델로 다시 거르는 것을 고려한다.</p>
+<h2 id="09-reader-questions--references">References</h2>
+<p>질문 4:</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2209.11755">Promptagator, arXiv 2209.11755</a></li>
+<li><a href="https://arxiv.org/abs/2301.01820">InPars-v2, arXiv 2301.01820</a>, <a href="https://github.com/zetaalphavector/InPars">코드</a></li>
+<li><a href="https://arxiv.org/abs/2401.00368">E5-mistral: LLM 합성 데이터로 임베딩 학습, arXiv 2401.00368</a></li>
+<li><a href="https://github.com/FlagOpen/FlagEmbedding/blob/master/examples/finetune/embedder/README.md">FlagEmbedding 임베딩 파인튜닝 안내</a></li>
+<li><a href="https://huggingface.co/ysmeta/EVE-Embed-1.1-Legal">EVE-Embed-1.1-Legal 모델 카드</a></li>
+<li><a href="https://arxiv.org/abs/2308.03279">UniversalNER, arXiv 2308.03279</a></li>
+<li><a href="https://arxiv.org/abs/2310.19596">LLMaAA, arXiv 2310.19596</a></li>
+<li><a href="https://arxiv.org/abs/2407.12813">합성 텍스트에 실제 데이터 섞기, arXiv 2407.12813</a></li>
+<li><a href="https://arxiv.org/abs/2306.15895">AttrPrompt, arXiv 2306.15895</a></li>
+<li><a href="https://arxiv.org/abs/2408.15204">확신도 기반 사람 검수, arXiv 2408.15204</a></li>
+<li><a href="https://arxiv.org/abs/2406.18518">APIGen, arXiv 2406.18518</a></li>
+<li><a href="https://arxiv.org/abs/2409.00920">ToolACE, arXiv 2409.00920</a></li>
+<li><a href="https://arxiv.org/abs/2108.07610">DRAEM, arXiv 2108.07610</a>, <a href="https://arxiv.org/abs/2104.04015">CutPaste, arXiv 2104.04015</a></li>
+<li><a href="https://arxiv.org/abs/2505.10192">절차 생성 SEM 결함 이미지, arXiv 2505.10192</a></li>
+<li><a href="https://arxiv.org/abs/2312.05767">AnomalyDiffusion, arXiv 2312.05767</a>, <a href="https://arxiv.org/abs/2503.13985">DefectFill, arXiv 2503.13985</a></li>
+<li><a href="https://arxiv.org/abs/2407.10348">SEM 결함 확산 생성, arXiv 2407.10348</a></li>
+<li><a href="https://arxiv.org/abs/2611.26868">합성 결함에 실제 결함 소량 혼합, arXiv 2611.26868</a></li>
+<li><a href="https://arxiv.org/abs/2510.07927">ASBench 이상 합성 벤치마크, arXiv 2510.07927</a></li>
+<li><a href="https://arxiv.org/abs/2410.23218">OS-Atlas, arXiv 2410.23218</a></li>
+<li><a href="https://arxiv.org/abs/2410.05243">UGround, arXiv 2410.05243</a></li>
+<li><a href="https://arxiv.org/abs/2502.01977">AutoGUI, arXiv 2502.01977</a></li>
+<li><a href="https://arxiv.org/abs/2510.16051">GUIrilla, arXiv 2510.16051</a></li>
+<li><a href="https://arxiv.org/abs/2506.10301">LLM이 만든 시험셋의 점수 부풀림 (TREC DL 2023 분석), arXiv 2506.10301</a></li>
+<li><a href="https://arxiv.org/abs/2305.17493">모델 붕괴 (Shumailov 외), arXiv 2305.17493</a></li>
+<li><a href="https://arxiv.org/abs/2404.01413">실제 데이터에 합성을 쌓으면 붕괴가 없다는 연구, arXiv 2404.01413</a></li>
+</ul>
+<p>질문 3:</p>
+<ul>
+<li><a href="https://arxiv.org/html/2512.12677v1">특허 분류에서 인코더와 LoRA 디코더 비교, arXiv 2512.12677</a></li>
+<li><a href="https://arxiv.org/html/2412.08587v2">파인튜닝한 Llama 3와 RoBERTa 비교, 다과제 학습, arXiv 2412.08587</a></li>
+<li><a href="https://earino.github.io/applied-deep-learning/site/blog/07_half_a_percent">113유형 민원 분류 실험 (개인 블로그)</a></li>
+<li><a href="https://arxiv.org/html/2507.11412v2">Ettin: 인코더와 디코더의 통제 비교, arXiv 2507.11412</a></li>
+<li><a href="https://arxiv.org/abs/2405.18415">VLM이 이미지 분류에 약한 이유, arXiv 2405.18415</a></li>
+<li><a href="https://arxiv.org/html/2410.09453v3">MMAD 산업 이상 검출 벤치마크, arXiv 2410.09453</a></li>
+<li><a href="https://arxiv.org/html/2507.14899v3">InsightX Agent, arXiv 2507.14899</a></li>
+<li><a href="https://noise.getoto.net/2025/03/29/foundation-model-for-personalized-recommendation/">Netflix 추천 기반 모델 (원문은 Netflix 기술 블로그, 미러에서 확인)</a></li>
+<li><a href="https://arxiv.org/abs/2402.05333">머신러닝 운영 실무자 설문, arXiv 2402.05333</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/features/lora/">vLLM LoRA 어댑터 문서</a></li>
+<li><a href="https://arxiv.org/abs/2611.35270">multi-LoRA 서빙 논문 62편 메타 연구, arXiv 2611.35270</a></li>
+<li><a href="https://arxiv.org/abs/2601.09684">여러 과제가 LoRA 하나를 나눠 쓸 때의 충돌 (Ortho-LoRA), arXiv 2601.09684</a></li>
+<li><a href="https://arxiv.org/abs/2411.05045">PGKD: LLM에서 작은 분류기로 증류, arXiv 2411.05045</a></li>
+<li><a href="https://arxiv.org/abs/2610.24260">RoBERTa와 GPT-3.5 앙상블, arXiv 2610.24260</a></li>
+</ul>
+<p>질문 1, 2:</p>
+<ul>
+<li><a href="https://arxiv.org/html/2311.00176v5">ChipNeMo v5, arXiv 2311.00176</a>: 3.4절과 표 1 (A100 GPU시간, 128장), 부록 A.3 (231억 토큰)</li>
+<li><a href="https://arxiv.org/abs/2304.07193">DINOv2, arXiv 2304.07193</a></li>
+</ul>
+<h2 id="09-reader-questions--관련-문서">관련 문서</h2>
+<ul>
+<li><a href="#07-usecase-evaluation">07. 파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가</a></li>
+<li><a href="#08-dataset-guide">08. 파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></li>
+<li><a href="#04-high-value-areas">04. 업무에 도움이 되는 파인튜닝 영역</a></li>
+<li><a href="#05-semiconductor-vlm-automation">05. 반도체 이미지 인식과 장비 자동화</a></li>
 <li><a href="#readme">목차</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 </main>
