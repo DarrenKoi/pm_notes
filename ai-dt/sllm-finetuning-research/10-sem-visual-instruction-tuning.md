@@ -51,7 +51,7 @@ last_updated: 2026-12-11
 
 ### 데이터를 어떻게 만들었나
 
-논문이 짚은 출발점은 공개 SEM 결함 데이터의 빈약함이다. MIIC는 정상 이미지가 25,160장인데 실제 결함은 116장뿐이다. Carinthia는 결함이 4,364장이지만 회로 패턴이 없는 단순한 배경이라 실제 검사보다 쉽다. 기존 연구는 각자 비공개 사내 데이터를 썼다.
+논문이 짚은 출발점은 공개 SEM 결함 데이터의 빈약함이다. MIIC는 싱가포르 난양공대(NTU) 연구진이 2021년에 공개한 집적회로 SEM 이미지 데이터셋이다. 제조된 칩의 금속 배선층을 찍은 512x512 회색조 이미지이고, 비상업 연구용으로만 쓸 수 있다. 정상 이미지가 25,160장인데 실제 결함은 116장뿐이다. Carinthia는 결함이 4,364장이지만 회로 패턴이 없는 단순한 배경이라 실제 검사보다 쉽다. 기존 연구는 각자 비공개 사내 데이터를 썼다.
 
 | 구성 | 내용 |
 |---|---|
@@ -246,6 +246,8 @@ OASIS
 - [BMVC 2026 논문 페이지](https://bmvc2026.bmva.org/proceedings/papers/paper_01086/)
 - [POSTECH 컴퓨터공학과 연구 소개](https://cse.postech.ac.kr/csepostech/research/latest-research.do?articleNo=49087&mode=view)
 - [POSTECH 인공지능대학원 연구 소개](http://ai.postech.ac.kr/research/view/id/922)
+- [MIIC 데이터셋 저장소](https://github.com/wenbihan/MIIC-IAD)
+- [MIIC를 쓴 이상 탐지 비교 연구, arXiv 2505.07576](https://arxiv.org/abs/2505.07576)
 
 반도체, 전자현미경 사례
 
