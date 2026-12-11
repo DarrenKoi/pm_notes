@@ -1,7 +1,7 @@
 ---
 tags: [vlm, sem, visual-instruction-tuning, synthetic-data, anomaly-detection, semiconductor]
 level: intermediate
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 ---
 
 # SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례
@@ -187,9 +187,8 @@ SEM 이미지는 제품, 공정 단계, 장비마다 모양이 다르다. 논문
 | FabGPT (저장대, ICCAD 2024) 원문 확인 | 사내 SEM 웨이퍼 결함 데이터 SEM-WaD. 정상 1,226장, 결함 1,182장 (구멍, 이물, 패턴 변형, 긁힘). 결함 유형마다 질문과 답 15쌍, 결함과 무관한 질문과 답 100쌍 | PandaGPT 기반 (Vicuna-7B, ImageBind 고정). 탐지 모듈과 질의응답 모듈을 단계별 학습. 4090Ti 3장, 50 epoch | 탐지 이미지 AUC 91.81 (AnomalyGPT 89.96). 질의응답 정확도 96.86 (GPT-4 82.57, AnomalyGPT 69.08) | 결함 이미지로만 학습한 모델은 결함과 무관한 질문에 답하지 못했다 (AnomalyGPT 12.00, FabGPT 98.00). 일반 질문을 섞어 학습해야 한다. OASIS가 일반 데이터를 1:1로 섞은 이유와 같다. 사내 데이터라 재현할 수 없다 |
 | MVaEMa (TCS Research, 2024 프리프린트) 원문 확인 | 공개 SEM 이미지 21,283장, 10개 범주. 제목은 반도체지만 실제로는 나노 재료 이미지다 (섬유, 분말, 나노선, MEMS 등). GPT-4가 질문과 답을 생성 | 작은 이미지와 글 모델을 GPT-4가 만든 데이터로 학습. 사내 이미지를 외부 모델에 보낼 수 없다는 것이 동기 | 질의응답 ROUGE-L 0.822 (MiniGPT-4 0.753). 분류 정확도 0.947 (에이전트 요약 기준) | 큰 모델을 교사로 써서 지시 데이터를 만들고 작은 모델을 학습시키는 구조의 초기 사례. 결함 탐지가 아니라 재료 분류와 설명이다 |
 | ATOMIC (ECCV 2026) 원문 확인, Codex | 논문에서 모은 TEM 이미지 32,564장. GPT-4.1로 이미지와 글 12만 쌍, 대화 6만 건 | LLaVA-v1.5 7B, 13B. 프로젝터 학습 후 프로젝터와 언어 모델 학습. GPU 4장으로 단계별 2시간, 4.5시간 | TEM 객관식 정확도 70.9에서 75.2 (GPT-4o 92.3) | 학습해도 큰 범용 모델에 못 미친다. 문헌 이미지는 공개 모델도 본 적이 있기 때문으로 보인다 (이 문서의 해석) |
-| 리소그래피 결함 VLM (한양대, 고려대, KITECH, 2026 프리프린트) 원문 확인, Codex | 단순 패턴 데이터와 설계 기반 노광 후 이미지. 결함 수, 유형, 위치 상자가 답 | Qwen3-VL에 LoRA. 2단계에서 1단계의 틀린 예측을 고치는 예제로 다시 학습 | mAP@0.5 0.554에서 0.597. 오염 결함은 0.000에서 0.083 | 위치를 상자로 내는 과제는 학습해도 점수가 낮다. [05 문서](./05-semiconductor-vlm-automation.md)에 이미 있는 사례다 |
-| WaferSAGE (화홍 그레이스, 화둥이공대, 2026 프리프린트) 원문 확인, Codex | 공개 웨이퍼 맵에 합성 질문과 답 약 29,000개 | Qwen3-VL-4B에 LoRA 후 강화학습 | LLM 채점 10점 만점에 약 4.0에서 6.48. Gemini-3-Flash는 7.149 | SEM이 아니라 웨이퍼 맵이다. 05 문서에 있다 |
-| NVIDIA Cosmos Reason 1 (2025) 원문 확인, Codex | 공개 웨이퍼 맵 800장 (유형별 100장) | 7B 모델 지도 학습 | 8개 유형 분류 정확도 14.37%에서 96.8% | 유형 분류뿐이고 정상 오경보는 재지 않았다. 분류만이면 전용 모델이 기준선이다 |
+
+웨이퍼 맵과 리소그래피 결함에 VLM을 학습한 사례(WaferSAGE, 리소그래피 결함 VLM, NVIDIA Cosmos Reason)는 SEM 지시 학습이 아니어서 여기서는 뺐다. [03 문서](./03-public-cases.md)의 2절과 [07 문서](./07-usecase-evaluation.md)의 (가)에 있다.
 
 ### 학습하지 않고 쓰는 사례
 
@@ -253,7 +252,7 @@ SEM 이미지는 제품, 공정 단계, 장비마다 모양이 다르다. 논문
 - OASIS의 평가는 공개 데이터 두 종이고 실제 결함이 116장이다. 수치의 오차 범위가 넓다
 - OASIS 표 2의 평가 표본수는 이 문서가 역산한 값이다
 - 보충자료의 학습 설정과 표는 Codex만 확인했다. 비슷한 사례 중 "Codex"로 표시한 것은 Claude가 다시 대조하지 않았다
-- 프리프린트가 많다 (MVaEMa, 리소그래피 결함 VLM, WaferSAGE, IADGPT, LogicQA)
+- 프리프린트가 많다 (MVaEMa, IADGPT, LogicQA)
 - 회사 사례는 공개 자료만 봤다. 공개하지 않은 사내 적용은 알 수 없다
 
 ## References
@@ -273,9 +272,6 @@ OASIS
 - [FabGPT, arXiv 2407.10810](https://arxiv.org/abs/2407.10810)
 - [MVaEMa, arXiv 2409.07463](https://arxiv.org/abs/2409.07463)
 - [ATOMIC 저장소](https://github.com/SemiMIRTLab/ATOMIC)
-- [리소그래피 결함 VLM, arXiv 2606.08908](https://arxiv.org/abs/2606.08908)
-- [WaferSAGE, arXiv 2604.27629](https://arxiv.org/abs/2604.27629)
-- [NVIDIA Cosmos Reason 1 웨이퍼 맵 분류](https://nvidia-cosmos.github.io/cosmos-cookbook/recipes/post_training/reason1/wafermap_classification/post_training.html)
 - [LogicQA, arXiv 2503.20252](https://arxiv.org/abs/2503.20252)
 - [SEM-CLIP, arXiv 2502.14884](https://arxiv.org/abs/2502.14884)
 - [MT-former](https://www.light-am.com/en/article/doi/10.37188/lam.2025.032)

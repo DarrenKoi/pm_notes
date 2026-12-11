@@ -1,7 +1,7 @@
 ---
 tags: [huggingface, lora, vlm, qwen, case-study, semiconductor]
 level: intermediate
-last_updated: 2026-12-09
+last_updated: 2026-12-12
 ---
 
 # Hugging Face와 논문 공개 사례
@@ -31,7 +31,7 @@ last_updated: 2026-12-09
 | `rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled` (2026-12) [5] | 커뮤니티 텍스트 LoRA. 추론 예제 12,392개, RTX PRO 6000 96GB 한 장으로 학습 | 배포자 기록상 학습 약 1.2시간. 기반 모델과 성능 비교, 이미지 평가 미실시 |
 | `LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` (2026-12) [5] | 릿지 회귀(Ridge Regression)로 출력층 저랭크 가중치를 계산해 외국어 문자 혼입을 완화한 어댑터 | 배포자 자체 한국어 45문항에서 의도하지 않은 한자 혼입 31건에서 0건. 경사하강법으로 학습한 LoRA와는 별개 |
 
-Qwen 팀은 11월 16일 Qwen4-Max를 발표했고, 12월 4일 Qwen4-35B-A3B 가중치가 Apache 2.0으로 공개됐다. Qwen 모델 카드는 언어부 35B, 활성 3B 외에 n-gram 임베딩 20B와 다중 토큰 예측(MTP) 2B를 별도로 표기한다. 활성 파라미터는 토큰당 계산량을 설명하는 수치다. 학습 메모리는 전체 가중치 저장 방식, 학습 대상 층, 입력 길이도 고려해야 한다. [5]
+Qwen4-35B-A3B의 공개 경과, 구조, 학습 메모리에 관한 주의는 [02 문서](./02-qwen38-27b-feasibility.md)의 후속 모델 절에 있다. [5]
 
 읽을 점: 27B급 파인튜닝 사례는 지식 주입이 아니라 실행 환경에 맞춘 행동 학습과 특정 출력 생성에 집중되어 있다. 효과는 기반 모델과 설정마다 다르다. Qwen4 프리뷰 어댑터는 통과율이 오르지 않았고 토큰 절감만 남았다 (Qwen3.8 사례와는 추론 설정과 집계 방식이 다름).
 
@@ -41,11 +41,11 @@ Qwen 팀은 11월 16일 Qwen4-Max를 발표했고, 12월 4일 Qwen4-35B-A3B 가�
 
 | 사례 | 내용 | 결과와 한계 |
 |---|---|---|
-| OASIS (POSTECH, 삼성전자, BMVC 2026) [6] | 실제 정상 주사전자현미경(SEM) 이미지 10,000장과 합성 결함 6,000장으로 시각 지시 학습(Visual Instruction Tuning) | 실제 SEM 평가셋 MIIC의 결함 탐지 F1이 LLaVA-OV 18.1에서 75.2, Anomaly-OV 4.7에서 60.9. 제품과 공정이 다른 경우의 적응도 별도 평가 |
+| OASIS (POSTECH, 삼성전자, BMVC 2026) [6] | 실제 정상 주사전자현미경(SEM) 이미지 10,000장과 합성 결함 6,000장으로 시각 지시 학습(Visual Instruction Tuning) | 실제 SEM 평가셋 MIIC의 결함 탐지 F1이 LLaVA-OV 18.1에서 75.2, Anomaly-OV 4.7에서 60.9. 제품과 공정이 다른 경우의 적응도 별도 평가. 자세한 내용은 [10 문서](./10-sem-visual-instruction-tuning.md) |
 | WaferMapVQA (SEMI ASMC, 2026-05) [7] | WM811K에서 탐지, 분류, 위치, 외형, 원인 분석을 5단계 객관식 시각 질의응답으로 구성. SFT 후 단계별 보상으로 GRPO 학습 | IEEE 검색 결과에 표시된 초록 확인. 질문 정확도, 이미지 단위 정답, 결함 누락과 오경보를 평가. 상세 수치 미확인 |
-| WaferSAGE (2026-04, v4 2026-05) [8] | Qwen3-VL-4B의 시각 층과 언어 층에 LoRA(rank 16, alpha 16)를 적용하고, 채점 기준표 기반 강화학습(GSPO)을 추가 | 모델 채점(LLM-as-Judge, 10점 척도)에서 SFT 6.484, GSPO 6.493, Gemini 3 Flash 7.149. v4 평가는 웨이퍼 맵 54장, 질의 324개 |
+| WaferSAGE (2026-04, v4 2026-05) [8] | 공개 웨이퍼 맵에 합성 질문과 답 약 29,000개를 붙임. Qwen3-VL-4B의 시각 층과 언어 층에 LoRA(rank 16, alpha 16)를 적용하고, 채점 기준표 기반 강화학습(GSPO)을 추가 | 모델 채점(LLM-as-Judge, 10점 척도)에서 학습 전 약 4.0, SFT 6.484, GSPO 6.493, Gemini 3 Flash 7.149. v4 평가는 웨이퍼 맵 54장, 질의 324개 |
 | `youknowho/qwen3vl-wafer-defect-lora` [8] | WaferSAGE 공개 데이터 15,253건으로 별도 SFT. LoRA(rank 16, alpha 32)를 Qwen3-VL-4B에 병합 | 평가 질문 306개에서 결함 클래스 집합 F1(엄격 별칭)이 23.7에서 58.3. 평가 이미지가 질문과 불일치하면 38.6 |
-| Failure-Aware Refinement (국내 연구진, 2026-06-08) [9] | Qwen3-VL에 LoRA를 붙여 리소그래피 결함 수, 종류, 위치 상자를 생성하고 2차 모델로 교정 | 단순 패턴 mAP@0.5 0.554에서 0.597. Pinch AP@0.5는 0.670에서 0.661. 실제 노광한 인쇄 배선 기판(PWB)의 복잡 패턴은 정성 예시 |
+| Failure-Aware Refinement (국내 연구진, 2026-06-08) [9] | Qwen3-VL에 LoRA를 붙여 리소그래피 결함 수, 종류, 위치 상자를 생성하고 2차 모델로 교정 | 단순 패턴 mAP@0.5 0.554에서 0.597. Pinch AP@0.5는 0.670에서 0.661, 오염 결함은 0.000에서 0.083. 실제 노광한 인쇄 배선 기판(PWB)의 복잡 패턴은 정성 예시 |
 | SEM-CLIP (2025) [9] | CLIP 계열로 소량 예제 기반(Few-Shot) SEM 결함 분류와 분할 | BSL 1-shot 이미지 AUROC 98.0%, 픽셀 AUROC 96.7%. 생성형 설명을 평가할 때 탐지 기준선으로 사용 가능 |
 | GenAI Applications of VLMs for Semiconductor Defect Classification (SPIE 2025) [9] | 반도체 결함 분류 VLM 발표 | 공개 목차에서 발표 제목 확인. SPIE 원문은 열리지 않아 학습 샘플 수와 성능 미확인 |
 | SemiKong (Aitomatic, 2024) [10] | Llama 3 8B와 70B를 식각(Etch) 중심 문서로 도메인 사전학습하고 SFT | 전문가 검토 987문항, 기준표 기반 모델 채점. 6개 지표 합계 70B 22.35에서 24.02, 8B 20.49에서 20.81 |

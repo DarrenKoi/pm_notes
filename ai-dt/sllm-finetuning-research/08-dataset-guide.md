@@ -1,7 +1,7 @@
 ---
 tags: [finetuning, dataset, evaluation, vlm, gui-grounding, embedding]
 level: intermediate
-last_updated: 2026-12-09
+last_updated: 2026-12-12
 ---
 
 # 파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양
@@ -82,9 +82,9 @@ VLM에 설명까지 시킬 때는 대화 형식으로 바꾼다. 이미지 입�
 | IBM, 실제 팹 SEM 결함 11종, 7,400장 이상 (arXiv 2506.03345) | 검사 층 두 곳에서 고정한 DINOv2 특징과 k-NN은 유형당 50장과 100장으로 정확도 90% 초과. 인코더까지 지도 미세조정하면 5장과 15장으로 같은 수준 |
 | SEM-CLIP, 회색조 SEM 정상 226장과 결함 6종 1,106장 (arXiv 2502.14884) | 이상 여부 검출은 정상과 결함 유형마다 1장씩으로 iAUROC 98.0. 유형 분류는 유형당 10장으로 83.7%. CLIP에 변환층과 분류 헤드를 더해 학습한 구조 |
 | 연료전지 SEM 조각 (MDPI Batteries 12권 450, 반도체 아님) | DINOv2 위 선형 분류기는 유형당 조각 16개로 Macro-F1 0.770, 128개로 전체 학습 ResNet-50의 95%에 도달. CLIP 위 선형 분류기는 512개가 필요. 단위는 원본 이미지가 아니라 잘라 낸 조각 |
-| SK하이닉스와 POSTECH의 MT-former (Light: Advanced Manufacturing) | 실제 SEM 데이터의 정렬 오류 유형이 학습 178장, 시험 90장. 전용 모델의 판별 AUC 0.9534. 세부 유형 분류가 아니라 한 유형의 판별 |
-| NVIDIA Cosmos Reason 7B, 웨이퍼 맵 8종 800장 | 정확도 14.37%에서 96.8%. 정상과 새 유형은 시험에 없었고 전용 분류기와 비교하지 않음 |
-| OASIS (POSTECH과 삼성전자) | 실제 정상 1만 장과 합성 결함 6천 장. 합성은 실제를 대신하기보다 보탤 때 효과 |
+| SK하이닉스와 POSTECH의 MT-former | 실제 SEM 데이터의 정렬 오류 유형이 학습 178장, 시험 90장 ([07 문서](./07-usecase-evaluation.md)의 (가)) |
+| NVIDIA Cosmos Reason 7B | 웨이퍼 맵 8종 800장으로 VLM 분류 정확도 14.37%에서 96.8% ([07 문서](./07-usecase-evaluation.md)의 (가)) |
+| OASIS (POSTECH과 삼성전자) | 실제 정상 1만 장과 합성 결함 6천 장. 합성은 실제를 대신하기보다 보탤 때 효과 ([10 문서](./10-sem-visual-instruction-tuning.md)) |
 
 읽을 점: 이상 여부를 가르는 데는 유형당 몇 장이면 되지만 유형까지 가르려면 유형당 수십 장이 든다. 권장은 유형당 독립 사건 5, 15, 50, 100건으로 학습 곡선을 그리는 것이다 (설계안). 곡선이 평평해지면 그 유형은 더 모으지 않는다. 드문 유형은 30건이 모여도 그 유형의 재현율을 ±11%p(재현율 90%일 때)에서 ±18%p(50%일 때)로밖에 말할 수 없다는 점을 감안한다.
 
@@ -125,9 +125,9 @@ VLM에 설명까지 시킬 때는 대화 형식으로 바꾼다. 이미지 입�
 | 용어 평가셋 | 약어 뜻 묻기, 문장 속 오용 찾기, 용어가 들어간 요약 200문항 안팎 | 모델을 바꿀 때마다 돌려 보는 기준 |
 | 용어 학습 데이터 | 위 용어가 쓰인 승인 문서의 입력과 출력 쌍 | 문체 학습에 같이 섞음. 용어만 따로 외우게 하지 않음 |
 
-용어 뜻을 가중치에 넣는 방식은 근거가 엇갈린다. 사내 말뭉치 231억 토큰으로 사전학습한 ChipNeMo는 효과를 보고했지만, 범용 모델이 도메인 파인튜닝 모델보다 전문 용어 과제에서 높았던 연구도 있다 (EMNLP 2026). 자세한 판정은 [07 문서](./07-usecase-evaluation.md).
+용어 뜻을 가중치에 넣는 방식은 근거가 엇갈리고 문서별 열람 권한이 사라진다. 판정과 근거는 [07 문서](./07-usecase-evaluation.md)의 (나)에 있다.
 
-기밀: 파인튜닝에 쓴 자료는 모델을 통해 새어 나갈 수 있다. 학습 데이터의 50% 이상을 뽑았다고 보고한 공격 논문(arXiv 2402.17012)이 있으나 실험 코드 오류로 저자가 철회해 수치는 근거로 쓰지 않는다. 접근 권한이 다른 문서를 한 어댑터에 섞지 않고, 어댑터 파일은 학습 데이터와 같은 등급으로 관리한다. DRM 문서는 학습용 캡처가 승인된 범위에서만 쓴다.
+기밀: 파인튜닝에 쓴 자료는 모델을 통해 새어 나갈 수 있다 ([07 문서](./07-usecase-evaluation.md)의 (나)). 접근 권한이 다른 문서를 한 어댑터에 섞지 않고, 어댑터 파일은 학습 데이터와 같은 등급으로 관리한다. DRM 문서는 학습용 캡처가 승인된 범위에서만 쓴다.
 
 ### 3. 검색 모델 (임베딩, 리랭커)
 
@@ -258,8 +258,6 @@ FlagEmbedding(BGE-M3) 형식:
 - [LIMA, arXiv 2305.11206](https://arxiv.org/abs/2305.11206)
 - [ChipNeMo v5, arXiv 2311.00176](https://arxiv.org/html/2311.00176v5)
 - [AutoPresent](https://nlp.cs.berkeley.edu/pubs/Ge-Wang-Zhou-Peng-Subramanian-Tan-Sap-Suhr-Fried-Neubig-Darrell_2025_AutoPresent_paper.pdf)
-- [Domain-Specific Jargon in LLMs, EMNLP 2026](https://aclanthology.org/2026.emnlp-main.833/)
-- [학습 데이터 추출 공격, arXiv 2402.17012](https://arxiv.org/pdf/2402.17012)
 - [sentence-transformers 데이터셋 형식](https://sbert.net/docs/sentence_transformer/dataset_overview.html)
 - [FlagEmbedding 임베딩 파인튜닝 안내](https://github.com/FlagOpen/FlagEmbedding/blob/master/examples/finetune/embedder/README.md)
 - [임베딩 파인튜닝 실습 (Philipp Schmid)](https://www.philschmid.de/fine-tune-embedding-model-for-rag)
