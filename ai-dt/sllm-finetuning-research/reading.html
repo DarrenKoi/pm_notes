@@ -71,6 +71,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#07-usecase-evaluation"><span class="num">07</span>파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가</a></li>
 <li><a href="#08-dataset-guide"><span class="num">08</span>파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></li>
 <li><a href="#09-reader-questions"><span class="num">09</span>읽다가 생긴 질문과 답</a></li>
+<li><a href="#10-sem-visual-instruction-tuning"><span class="num">10</span>SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</a></li>
 </ol></nav>
 <section class="doc" id="readme"><p class="file"><span class="num">00</span>README.md</p><h1>sLLM, VLM 파인튜닝 실효성 조사</h1>
 <blockquote>
@@ -169,6 +170,10 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></td>
 <td>전용 모델과 생성형 모델의 차이, GPU시간의 뜻, 전용 모델 여러 개와 소형 모델 파인튜닝의 선택 기준, 합성 데이터를 만들고 쓰는 법, RAFT, FAB-Bench, 사내망 소형 모델 운영, Clef 같은 결정 모델 (검색 모델용 합성 질문 코드 예시 포함)</td>
+</tr>
+<tr>
+<td><a href="#10-sem-visual-instruction-tuning">10. SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</a></td>
+<td>OASIS(POSTECH과 삼성전자)의 데이터 합성 방법, 학습 방식, 표별 수치와 한계, 삼성전자의 역할. FabGPT, LogicQA, Anomaly-OV 등 비슷한 사례와 사내 과제에 옮길 때의 기준</td>
 </tr>
 </tbody>
 </table></div>
@@ -316,6 +321,16 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tbody>
 </table></div>
 <p>질문마다 조사 에이전트가 논문과 공식 문서를 찾아 대조했다. 01에서 08과 달리 Codex 교차 검토는 거치지 않았다.</p>
+<h2 id="readme--2026-12-11-추가-sem-이미지-시각-지시-학습-조사">2026-12-11 추가: SEM 이미지 시각 지시 학습 조사</h2>
+<p>05 문서에 한 줄로 있던 OASIS를 원문과 보충자료로 다시 읽고 비슷한 사례를 찾아 10 문서로 더했다. Claude와 Codex가 따로 조사해 합쳤다.</p>
+<ul>
+<li>삼성전자는 공저자 1명과 과제비로 참여했다. 데이터는 삼성전자 팹 이미지가 아니라 공개 데이터 MIIC와 Carinthia다</li>
+<li>학습하지 않은 0.5B에서 2B VLM은 SEM을 읽지 못한다 (학습 전 F1이 4.7, 6.1, 18.1). 합성 결함과 질문, 답으로 학습하면 75 안팎이 된다. 크게 바뀐 것은 정상을 결함이라고 부르지 않게 된 것이다</li>
+<li>평가의 실제 결함은 116장뿐이고 재현율은 73%에서 87%다</li>
+<li>같은 논문에서 탐지만 보면 시각 인코더에 작은 분류기를 붙인 쪽이 VLM의 글 답보다 높았다 (F1 83.00 대 64.71). 판정은 전용 모델, 설명은 VLM이라는 이 폴더의 결론과 같다</li>
+<li>합성 결함은 유형별로 만드는 법이 다르고, 실제에 섞을 때만 효과가 있다</li>
+<li>SEM에 VLM을 지시 학습해 팹에서 쓴다고 공개한 회사는 찾지 못했다</li>
+</ul>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
 <li>01에서 파인튜닝이 맞는 문제와 아닌 문제를 구분한다</li>
@@ -324,6 +339,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li>구체적인 사용처에서 효용이 있는지 따질 때는 07, 데이터를 모으기 시작할 때는 08을 본다</li>
 <li>02와 03은 모델과 사례를 확인할 때 찾아본다</li>
 <li>용어나 수치의 뜻이 걸리면 09의 질문과 답을 본다</li>
+<li>SEM 이미지에 VLM을 학습시키는 과제를 검토할 때는 10을 본다</li>
 </ol>
 <h2 id="readme--휴대폰-태블릿에서-읽기">휴대폰, 태블릿에서 읽기</h2>
 <p>문서 전체를 한 페이지로 묶은 읽기용 페이지: <a href="https://claude.ai/artifact/NUyHDkuQbTm1NJXGSunYsg">sLLM, VLM 파인튜닝 실효성 조사 (claude.ai)</a></p>
@@ -1456,7 +1472,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>실제 SEM 결함 탐지와 설명</td>
 <td>중간에서 높음</td>
-<td>POSTECH과 삼성전자 OASIS(BMVC 2026). 실제 정상 1만 장, 합성 결함 6천 장과 지시 데이터로 추가 학습. 실제 MIIC 이미지의 탐지 F1은 LLaVA-OV-0.5B 18.1에서 75.2, Anomaly-OV-0.5B 4.7에서 60.9 (표 2)</td>
+<td>POSTECH과 삼성전자 OASIS(BMVC 2026). 공개 데이터 MIIC의 정상 1만 장, 합성 결함 6천 장과 지시 데이터로 추가 학습 (삼성전자 팹 데이터가 아니다). 실제 MIIC 이미지의 탐지 F1은 LLaVA-OV-0.5B 18.1에서 75.2, Anomaly-OV-0.5B 4.7에서 60.9 (표 2). MIIC의 실제 결함은 116장뿐이고, 같은 논문에서 탐지만 보면 시각 인코더에 작은 분류기를 붙인 쪽이 VLM의 답보다 높았다 (<a href="#10-sem-visual-instruction-tuning">10 문서</a>)</td>
 </tr>
 <tr>
 <td>결함 위치 표시 (bounding box)</td>
@@ -4782,6 +4798,549 @@ if __name__ == &quot;__main__&quot;:
 <li><a href="#08-dataset-guide">08. 파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></li>
 <li><a href="#04-high-value-areas">04. 업무에 도움이 되는 파인튜닝 영역</a></li>
 <li><a href="#05-semiconductor-vlm-automation">05. 반도체 이미지 인식과 장비 자동화</a></li>
+<li><a href="#readme">목차</a></li>
+</ul><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="10-sem-visual-instruction-tuning"><p class="file"><span class="num">10</span>10-sem-visual-instruction-tuning.md</p><h1>SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</h1>
+<blockquote>
+<p>OASIS(POSTECH과 삼성전자, BMVC 2026)는 공개 SEM 정상 이미지에 결함을 합성하고 질문과 답을 붙여 0.5B급 VLM을 추가 학습시켰다. 실제 결함 탐지 F1은 18.1에서 75.2로 올랐다. 다만 삼성전자 팹 데이터가 아니라 공개 데이터로 한 실험이고, 같은 논문 안에서 탐지만 놓고 보면 시각 인코더에 작은 분류기를 붙인 쪽이 VLM의 답보다 정확했다. 비슷한 사례들도 "사내 이미지는 학습해야 읽는다"와 "판정은 전용 모델, 설명은 VLM"이라는 같은 결론으로 모인다.</p>
+<p>[!info] 조사 방법 (2026-12-11)
+Claude와 Codex가 따로 조사한 뒤 합쳤다. OASIS 본문(표 1에서 6, 감사의 글, 한계)은 두 쪽이 각각 PDF 원문을 열어 대조했고 수치가 일치했다. 보충자료(표 7에서 11, 학습 설정)는 Codex만 열었다. 비슷한 사례 중 FabGPT, MVaEMa, Anomaly-OV, IADGPT, LogicQA는 Claude 쪽 에이전트가 arXiv 원문을, 나머지는 Codex가 원문을 열었다. "원문 확인"은 본문이나 공식 자료에서 수치를 대조한 것, "초록 확인"은 초록만 본 것이다. 수치는 모두 저자나 발표 회사가 보고한 값이고, 사내 데이터로 실험한 결과는 없다.</p>
+</blockquote>
+<h2 id="10-sem-visual-instruction-tuning--why-이-조사가-필요한-이유">Why: 이 조사가 필요한 이유</h2>
+<p><a href="#01-finetuning-vs-rag">01 문서</a>의 처방표에서 SEM, 웨이퍼 맵 같은 이미지는 예외였다. 글로 된 사내 지식은 RAG로 넣으면 되지만, 모델이 본 적 없는 종류의 이미지는 검색해서 옆에 붙여 줘도 읽지 못한다. 그래서 이미지 쪽은 "학습해야 한다"고 적었고, 그 근거 중 하나가 OASIS였다.</p>
+<p><a href="#05-semiconductor-vlm-automation">05 문서</a>에는 OASIS가 표 한 줄로만 들어 있다. 실제 과제(정렬 실패 분류, 결함 판독)에 옮기려면 다음을 알아야 한다.</p>
+<ul>
+<li>데이터를 어떻게 만들었는가. 실제 결함이 거의 없는 상황은 사내도 같다</li>
+<li>무엇을 학습시켰고 얼마나 올랐는가</li>
+<li>삼성전자가 어디까지 관여했는가. 팹에서 검증된 결과인가</li>
+<li>같은 방식의 다른 사례가 있는가</li>
+</ul>
+<h2 id="10-sem-visual-instruction-tuning--what-oasis">What: OASIS</h2>
+<h3 id="10-sem-visual-instruction-tuning--시각-지시-학습이란">시각 지시 학습이란</h3>
+<p>시각 지시 학습(visual instruction tuning)은 이미지, 질문, 답의 묶음으로 VLM을 추가 학습하는 방식이다. 분류 모델 학습과 다른 점은 정답이 라벨 하나가 아니라 문장이라는 것이다.</p>
+<pre><code>이미지: SEM 사진 한 장
+질문:   이 이미지에 결함이 있는가? 있다면 유형과 위치를 설명하라
+답:     있다. 두 가로 배선 사이에 밝고 불규칙한 덩어리가 있는 이물(particle)이며,
+        가운데에서 조금 왼쪽, 배선 위쪽에 있다
+</code></pre>
+<p>이 형태의 데이터를 만들려면 결함 이미지와 그 설명 글이 둘 다 있어야 한다. SEM은 결함 이미지부터 구하기 어렵고 설명 글은 더 없다. OASIS가 푼 문제가 이것이다.</p>
+<h3 id="10-sem-visual-instruction-tuning--누가-했고-삼성전자는-무엇을-했나">누가 했고 삼성전자는 무엇을 했나</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용 (원문 확인)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>논문</td>
+<td>"Advancing Semiconductor Inspection: A New Dataset and Approach for Robust Anomaly Detection with Large Vision Language Models", BMVC 2026</td>
+</tr>
+<tr>
+<td>저자</td>
+<td>POSTECH 이남훈 교수 연구실 4명(Jaehyeon Jeong, Hyeondo Jang, Donghyun Oh, Namhoon Lee)과 삼성전자 1명(Seongeun Kim)</td>
+</tr>
+<tr>
+<td>삼성전자의 역할</td>
+<td>공저자 1명, 과제비 지원(감사의 글에 과제 코드 명시), 삼성전자 박사 2명의 논의와 지원</td>
+</tr>
+<tr>
+<td>데이터 출처</td>
+<td>삼성전자 팹 이미지가 아니다. 정상 이미지는 공개 데이터셋 MIIC에서 뽑았고 평가도 공개 데이터(MIIC, Carinthia)로 했다</td>
+</tr>
+<tr>
+<td>팹 적용</td>
+<td>삼성전자 사내 데이터 검증, 양산 적용 여부는 어디에도 없다 (미확인)</td>
+</tr>
+</tbody>
+</table></div>
+<p>"삼성전자가 SEM VLM을 쓴다"는 근거가 아니라 "삼성전자가 돈을 대고 같이 연구한 공개 데이터 실험"으로 읽어야 한다. POSTECH 소개 글에는 삼성전자가 언급되지 않는다.</p>
+<h3 id="10-sem-visual-instruction-tuning--데이터를-어떻게-만들었나">데이터를 어떻게 만들었나</h3>
+<p>논문이 짚은 출발점은 공개 SEM 결함 데이터의 빈약함이다. MIIC는 정상 이미지가 25,160장인데 실제 결함은 116장뿐이다. Carinthia는 결함이 4,364장이지만 회로 패턴이 없는 단순한 배경이라 실제 검사보다 쉽다. 기존 연구는 각자 비공개 사내 데이터를 썼다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구성</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실제 정상 이미지</td>
+<td>MIIC에서 10,000장 (학습 5,000, 시험 5,000)</td>
+</tr>
+<tr>
+<td>합성 결함 이미지</td>
+<td>6,000장. 이물(particle), 단선(cut), 브리지(bridge) 세 유형</td>
+</tr>
+<tr>
+<td>지시 데이터</td>
+<td>이미지마다 여러 번 묻고 답하는 대화 하나. 결함 유무, 유형, 위치, 모양을 다룬다</td>
+</tr>
+<tr>
+<td>실제로 학습에 넣은 양</td>
+<td>OASIS 약 8,000건(정상 약 5,000, 결함 약 3,000)과 일반 지시 데이터 약 8,000건을 1:1로 섞음 (보충자료, Codex 확인)</td>
+</tr>
+</tbody>
+</table></div>
+<p>결함 유형에 따라 합성 방법을 다르게 했다는 점이 핵심이다.</p>
+<p><strong>이물</strong>: 바깥에서 들어온 물질이라 모양이 다양하다. 생성 모델을 쓴다.</p>
+<ol>
+<li>AnomalyAny(글로 조건을 주는 생성 모델)로 후보를 많이 만든다</li>
+<li>GPT-5.1이 후보를 보고 SEM답게 보이는지, 이물로 그럴듯한지 걸러 낸다</li>
+<li>통과한 것을 TF-IDG(결함 무늬를 다른 배경에 옮기는 확산 모델)로 정상 SEM 이미지에 옮긴다</li>
+</ol>
+<p>생성 모델 하나만 쓰면 안 됐다. AnomalyAny만 쓰면 결과가 들쭉날쭉하고, TF-IDG만 쓰면 원본이 될 실제 결함이 116장뿐이라 다양성이 없다.</p>
+<p><strong>단선과 브리지</strong>: 무늬를 덧칠하는 것이 아니라 회로의 연결을 바꾸는 결함이다. 생성 모델은 흐릿한 얼룩이나 가짜 연결을 만들어서 실패했다. 규칙 기반으로 만든다.</p>
+<ol>
+<li>이미지를 이진화해 회로(전경)와 배경을 가른다</li>
+<li>무작위 보행(random walk)으로 결함 경로를 그린다. 단선은 배선 하나를 가로지르고, 브리지는 이웃한 두 배선을 잇는다</li>
+<li>경로를 채운다. 단선은 배경 픽셀로, 브리지는 배선과 비슷한 픽셀로 채우고 경계는 인페인팅으로 다듬는다</li>
+</ol>
+<p><strong>질문과 답</strong>: GPT-5.1을 두 번 쓴다. 먼저 결함 위치에 빨간 상자를 그린 이미지를 주고 회로 무늬와 결함 모양, 위치를 설명하게 한다. 그다음 원본 이미지와 그 설명으로 질문과 답 대화를 만든다. 결함 유형과 위치는 합성할 때 이미 정해져 있으므로 글이 지어낸 내용으로 흐르지 않는다. 사람이 문장을 검수했는지는 논문에 없다.</p>
+<h3 id="10-sem-visual-instruction-tuning--무엇을-학습시켰나">무엇을 학습시켰나</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기반 모델</td>
+<td>LLaVA-OneVision 0.5B와 Anomaly-OV 0.5B(LLaVA-OneVision에 이상 탐지 모듈을 붙인 모델). 보충자료에 InternVL2.5-2B도 있다</td>
+</tr>
+<tr>
+<td>시작점</td>
+<td>일반 산업 이상 탐지 지시 데이터(MVTec-AD 등)로 이미 학습한 모델에서 이어서 학습</td>
+</tr>
+<tr>
+<td>학습</td>
+<td>2 epoch, 학습률 1e-4. Anomaly-OV는 이상 탐지 모듈을 먼저 다시 학습한 뒤 지시 학습</td>
+</tr>
+<tr>
+<td>LoRA 여부</td>
+<td>논문에 명시가 없다. 따라 한 Anomaly-OV 방식은 시각 인코더를 고정하고 프로젝터와 언어 모델을 학습한다</td>
+</tr>
+<tr>
+<td>GPU와 시간</td>
+<td>논문과 보충자료에 없다 (미확인)</td>
+</tr>
+<tr>
+<td>코드와 데이터</td>
+<td>데이터셋 이름이 Open이고 보충자료 표도 공개로 분류하지만, 내려받는 곳, 라이선스, 코드는 찾지 못했다 (미확인)</td>
+</tr>
+</tbody>
+</table></div>
+<p>모델이 0.5B에서 2B로 매우 작다. <a href="#02-qwen38-27b-feasibility">02 문서</a>가 다루는 27B급과는 체급이 다르다.</p>
+<h3 id="10-sem-visual-instruction-tuning--결과">결과</h3>
+<p><strong>MIIC (학습과 같은 계열의 실제 SEM, 표 2)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align: right;">정확도</th>
+<th style="text-align: right;">특이도</th>
+<th style="text-align: right;">재현율</th>
+<th style="text-align: right;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLaVA-OV-0.5B</td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">64.7</td>
+<td style="text-align: right;">18.1</td>
+</tr>
+<tr>
+<td>+ OASIS</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">99.5</td>
+<td style="text-align: right;">73.3</td>
+<td style="text-align: right;">75.2</td>
+</tr>
+<tr>
+<td>Anomaly-OV-0.5B</td>
+<td style="text-align: right;">22.1</td>
+<td style="text-align: right;">20.3</td>
+<td style="text-align: right;">84.5</td>
+<td style="text-align: right;">4.7</td>
+</tr>
+<tr>
+<td>+ OASIS</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">87.1</td>
+<td style="text-align: right;">60.9</td>
+</tr>
+<tr>
+<td>InternVL2.5-2B (보충자료 표 11)</td>
+<td style="text-align: right;">39.4</td>
+<td style="text-align: right;">38.3</td>
+<td style="text-align: right;">87.1</td>
+<td style="text-align: right;">6.1</td>
+</tr>
+<tr>
+<td>+ OASIS</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">76.7</td>
+<td style="text-align: right;">75.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>특이도는 정상을 정상이라고 답한 비율, 재현율은 결함을 결함이라고 답한 비율이다.</p>
+<ul>
+<li>학습 전 모델은 SEM을 읽지 못한다. Anomaly-OV는 정상 이미지의 80%를 결함이라고 답했다. 논문의 예시에서는 정상 SEM 이미지를 보고 "창문에 긁힌 자국"이라고 답했다. 일반 사진으로 배운 것을 그대로 가져다 붙인 것이다</li>
+<li>학습 후 가장 크게 바뀐 것은 재현율이 아니라 특이도다. 결함을 더 잘 찾게 됐다기보다 정상을 결함이라고 부르지 않게 됐다</li>
+<li>재현율 73.3%는 실제 결함 네 개 중 하나를 놓친다는 뜻이다. InternVL에서는 재현율이 87.1에서 76.7로 내려갔다</li>
+<li>평가 규모가 작다. 표 2의 수치는 정상 5,000장과 실제 결함 116장을 넣어 역산하면 맞는다 (이 문서의 계산이고 논문에는 표본수가 없다). 결함 한 장이 재현율 약 0.9%p다</li>
+<li>설명 품질은 ROUGE-L과 SBERT(정답 문장과의 유사도)로만 쟀다. 결함 설명의 ROUGE-L은 0.269에서 0.304로 조금 올랐다. 유형 분류 정확도, 위치 정확도는 재지 않았다</li>
+</ul>
+<p><strong>Carinthia (학습에 쓰지 않은 다른 SEM, 표 4)</strong>: LLaVA-OV의 F1이 84.8에서 93.2로, Anomaly-OV는 특이도가 59.5에서 99.1로 올랐다. Anomaly-OV의 학습 전 F1 98.5는 결함이 대부분인 데이터에서 전부 결함이라고 답해 나온 값이다. F1 하나만 보면 속는다.</p>
+<p><strong>전용 탐지 모델에 합성 결함을 섞은 실험 (표 1, 보충자료 표 10)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>조건</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SuperSimpleNet (CNN 기반 탐지)</td>
+<td>실제 결함만</td>
+<td>F1 73.54, AUPRC 94.44</td>
+</tr>
+<tr>
+<td></td>
+<td>+ 합성 이물 200장</td>
+<td>F1 91.95, AUPRC 98.79</td>
+</tr>
+<tr>
+<td></td>
+<td>+ 합성 이물 600장</td>
+<td>F1 83.99, AUPRC 99.88</td>
+</tr>
+<tr>
+<td>MVFA-AD (CLIP 기반 소량 학습)</td>
+<td>실제 16장</td>
+<td>PR-AUC 0.430</td>
+</tr>
+<tr>
+<td></td>
+<td>실제와 합성 1:1, 16장</td>
+<td>PR-AUC 0.798</td>
+</tr>
+<tr>
+<td></td>
+<td>합성만 32장</td>
+<td>PR-AUC 0.441 (실제만 32장은 0.703)</td>
+</tr>
+</tbody>
+</table></div>
+<p>합성 결함은 실제에 섞을 때 효과가 있고, 합성만으로는 실제만 쓴 것보다 낮다. 많이 넣는다고 계속 오르지도 않는다 (F1은 200장에서 가장 높았다). 32장 조건에서는 섞은 쪽(0.608)이 실제만(0.703)보다 낮았다. 본문은 이 실험의 수치를 F1이라고 쓰지만 그림과 보충자료 표는 PR-AUC로 표기한다 (Codex 지적).</p>
+<h3 id="10-sem-visual-instruction-tuning--제품과-공정이-바뀌면-탐지는-인코더가-더-잘한다">제품과 공정이 바뀌면: 탐지는 인코더가 더 잘한다</h3>
+<p>SEM 이미지는 제품, 공정 단계, 장비마다 모양이 다르다. 논문은 더 어려운 평가셋(Carinthia-Hard)을 만들어 OASIS로 학습한 모델을 시험했다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>판정 방식</th>
+<th style="text-align: right;">재현율</th>
+<th style="text-align: right;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLaVA-OV</td>
+<td>VLM이 글로 답함</td>
+<td style="text-align: right;">48.08</td>
+<td style="text-align: right;">64.71</td>
+</tr>
+<tr>
+<td></td>
+<td>시각 인코더 + 2층 MLP 분류기</td>
+<td style="text-align: right;">71.00</td>
+<td style="text-align: right;">83.00</td>
+</tr>
+<tr>
+<td>Anomaly-OV</td>
+<td>VLM이 글로 답함</td>
+<td style="text-align: right;">84.00</td>
+<td style="text-align: right;">90.04</td>
+</tr>
+<tr>
+<td></td>
+<td>시각 인코더 + 이상 탐지 모듈 점수</td>
+<td style="text-align: right;">90.04</td>
+<td style="text-align: right;">94.58</td>
+</tr>
+</tbody>
+</table></div>
+<p>같은 모델 안에서, 시각 인코더가 뽑은 특징에 작은 분류기를 붙인 쪽이 VLM이 글로 낸 답보다 정확했다. 인코더는 결함을 보고 있는데 언어 쪽이 그것을 답으로 옮기지 못한다는 뜻이다. 이 폴더가 반복해 온 "판정은 전용 모델, 설명은 VLM"을 VLM 논문 스스로 확인해 준 결과다.</p>
+<p>논문은 이것을 이용해 라벨 없이 새 도메인에 맞추는 방법을 제안한다.</p>
+<ol>
+<li>새 도메인의 라벨 없는 이미지 256장을 인코더 쪽 분류기로 판정한다</li>
+<li>그 판정을 VLM 답의 첫 단어(Yes 또는 No)로 강제하고 나머지 설명은 VLM이 쓰게 한다</li>
+<li>이렇게 만든 질문과 답으로 프로젝터(이미지 특징을 언어 모델에 넘기는 작은 층)만 10 epoch 학습한다</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th style="text-align: right;">적응 전 F1</th>
+<th style="text-align: right;">라벨 없이 적응</th>
+<th style="text-align: right;">실제 라벨로 적응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLaVA-OV</td>
+<td style="text-align: right;">64.71</td>
+<td style="text-align: right;">85.14</td>
+<td style="text-align: right;">96.74</td>
+</tr>
+<tr>
+<td>Anomaly-OV</td>
+<td style="text-align: right;">90.04</td>
+<td style="text-align: right;">96.57</td>
+<td style="text-align: right;">96.12</td>
+</tr>
+</tbody>
+</table></div>
+<p>라벨 없이도 상당히 회복한다. LLaVA-OV는 실제 라벨을 쓴 쪽과 11점 차이가 남는다.</p>
+<h3 id="10-sem-visual-instruction-tuning--저자가-밝힌-한계">저자가 밝힌 한계</h3>
+<ul>
+<li>합성 결함이 실제와 얼마나 닮았는지 수치로 재지 못했다. 비교할 공개 실제 결함이 너무 적다</li>
+<li>합성은 겉모양만 흉내 낸다. 장비별 잡음, 대전(charging) 흔적, 스캔 왜곡 같은 장비 고유의 특성은 담지 않았다</li>
+<li>새 도메인 적응은 탐지만 회복한다. 위치와 모양을 정확히 설명하는 것은 남은 문제다</li>
+</ul>
+<h2 id="10-sem-visual-instruction-tuning--what-비슷한-사례">What: 비슷한 사례</h2>
+<h3 id="10-sem-visual-instruction-tuning--반도체-전자현미경-이미지에-지시-학습을-한-사례">반도체, 전자현미경 이미지에 지시 학습을 한 사례</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>데이터</th>
+<th>모델과 학습</th>
+<th>결과</th>
+<th>읽을 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FabGPT (저장대, ICCAD 2024) 원문 확인</td>
+<td>사내 SEM 웨이퍼 결함 데이터 SEM-WaD. 정상 1,226장, 결함 1,182장 (구멍, 이물, 패턴 변형, 긁힘). 결함 유형마다 질문과 답 15쌍, 결함과 무관한 질문과 답 100쌍</td>
+<td>PandaGPT 기반 (Vicuna-7B, ImageBind 고정). 탐지 모듈과 질의응답 모듈을 단계별 학습. 4090Ti 3장, 50 epoch</td>
+<td>탐지 이미지 AUC 91.81 (AnomalyGPT 89.96). 질의응답 정확도 96.86 (GPT-4 82.57, AnomalyGPT 69.08)</td>
+<td>결함 이미지로만 학습한 모델은 결함과 무관한 질문에 답하지 못했다 (AnomalyGPT 12.00, FabGPT 98.00). 일반 질문을 섞어 학습해야 한다. OASIS가 일반 데이터를 1:1로 섞은 이유와 같다. 사내 데이터라 재현할 수 없다</td>
+</tr>
+<tr>
+<td>MVaEMa (TCS Research, 2024 프리프린트) 원문 확인</td>
+<td>공개 SEM 이미지 21,283장, 10개 범주. 제목은 반도체지만 실제로는 나노 재료 이미지다 (섬유, 분말, 나노선, MEMS 등). GPT-4가 질문과 답을 생성</td>
+<td>작은 이미지와 글 모델을 GPT-4가 만든 데이터로 학습. 사내 이미지를 외부 모델에 보낼 수 없다는 것이 동기</td>
+<td>질의응답 ROUGE-L 0.822 (MiniGPT-4 0.753). 분류 정확도 0.947 (에이전트 요약 기준)</td>
+<td>큰 모델을 교사로 써서 지시 데이터를 만들고 작은 모델을 학습시키는 구조의 초기 사례. 결함 탐지가 아니라 재료 분류와 설명이다</td>
+</tr>
+<tr>
+<td>ATOMIC (ECCV 2026) 원문 확인, Codex</td>
+<td>논문에서 모은 TEM 이미지 32,564장. GPT-4.1로 이미지와 글 12만 쌍, 대화 6만 건</td>
+<td>LLaVA-v1.5 7B, 13B. 프로젝터 학습 후 프로젝터와 언어 모델 학습. GPU 4장으로 단계별 2시간, 4.5시간</td>
+<td>TEM 객관식 정확도 70.9에서 75.2 (GPT-4o 92.3)</td>
+<td>학습해도 큰 범용 모델에 못 미친다. 문헌 이미지는 공개 모델도 본 적이 있기 때문으로 보인다 (이 문서의 해석)</td>
+</tr>
+<tr>
+<td>리소그래피 결함 VLM (한양대, 고려대, KITECH, 2026 프리프린트) 원문 확인, Codex</td>
+<td>단순 패턴 데이터와 설계 기반 노광 후 이미지. 결함 수, 유형, 위치 상자가 답</td>
+<td>Qwen3-VL에 LoRA. 2단계에서 1단계의 틀린 예측을 고치는 예제로 다시 학습</td>
+<td>mAP@0.5 0.554에서 0.597. 오염 결함은 0.000에서 0.083</td>
+<td>위치를 상자로 내는 과제는 학습해도 점수가 낮다. <a href="#05-semiconductor-vlm-automation">05 문서</a>에 이미 있는 사례다</td>
+</tr>
+<tr>
+<td>WaferSAGE (화홍 그레이스, 화둥이공대, 2026 프리프린트) 원문 확인, Codex</td>
+<td>공개 웨이퍼 맵에 합성 질문과 답 약 29,000개</td>
+<td>Qwen3-VL-4B에 LoRA 후 강화학습</td>
+<td>LLM 채점 10점 만점에 약 4.0에서 6.48. Gemini-3-Flash는 7.149</td>
+<td>SEM이 아니라 웨이퍼 맵이다. 05 문서에 있다</td>
+</tr>
+<tr>
+<td>NVIDIA Cosmos Reason 1 (2025) 원문 확인, Codex</td>
+<td>공개 웨이퍼 맵 800장 (유형별 100장)</td>
+<td>7B 모델 지도 학습</td>
+<td>8개 유형 분류 정확도 14.37%에서 96.8%</td>
+<td>유형 분류뿐이고 정상 오경보는 재지 않았다. 분류만이면 전용 모델이 기준선이다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-sem-visual-instruction-tuning--학습하지-않고-쓰는-사례">학습하지 않고 쓰는 사례</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>내용</th>
+<th>읽을 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LogicQA (연세대, 2025 프리프린트) 원문 확인</td>
+<td>회사에서 받은 실제 공정 SEM 데이터 (정상 학습 342장, 시험 정상 169장, 결함 413장. 점 결함과 브리지). 학습 없이 정상 이미지 3장을 같이 보여 주고 GPT-4o에게 질문을 여러 개 던져 판정</td>
+<td>SEM에서 AUROC 90.3, F1-max 92.4 (전용 모델 PatchCore 79.2, 77.8). 작은 공개 모델 InternVL-2.5 8B는 F1-max 85.2</td>
+</tr>
+<tr>
+<td>SEM-CLIP (ICCAD 2024) 원문 확인, Codex</td>
+<td>실제 SEM 1,332장, 결함 6종. CLIP에 도메인 프롬프트와 작은 헤드만 학습</td>
+<td>결함 1장만 보여 준 조건에서 이미지 AUROC 98.0 (AnomalyGPT 86.8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-sem-visual-instruction-tuning--일반-산업-이상-탐지의-지시-학습-oasis의-뿌리">일반 산업 이상 탐지의 지시 학습 (OASIS의 뿌리)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>데이터</th>
+<th>모델과 학습</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnomalyGPT (AAAI 2024) 원문 확인, Codex</td>
+<td>MVTec-AD, VisA 정상 이미지에 결함을 합성하고 위치를 글 틀에 끼워 넣음</td>
+<td>PandaGPT (Vicuna-7B). 디코더와 프롬프트 학습기만 학습. 3090 2장</td>
+<td>MVTec-AD 1장 조건 이미지 AUROC 94.1. "결함을 합성해 지시 학습"의 출발점</td>
+</tr>
+<tr>
+<td>Anomaly-OV (존스홉킨스, Honda, CVPR 2025) 원문 확인</td>
+<td>Anomaly-Instruct-125k. 산업, 의료, 3D 데이터와 웹 이미지 약 72,000장. GPT-4o가 설명과 대화 생성</td>
+<td>LLaVA-OneVision 0.5B, 7B. 이상 탐지 모듈 학습 후 프로젝터와 언어 모델 학습. 일반 데이터 약 35만 건 추가</td>
+<td>9개 벤치마크 평균 AUROC 88.6. 탐지 F1은 7B 0.83, GPT-4o 0.68. 설명 점수는 GPT-4o가 더 높다 (6.89 대 6.34). OASIS가 이 모델과 방식 위에 SEM을 얹었다</td>
+</tr>
+<tr>
+<td>IADGPT (푸단대, ByteDance, 2025 프리프린트) 원문 확인</td>
+<td>산업 제품 400개 범주 10만 장. 3단계 학습에 100만 건 이상</td>
+<td>Qwen2.5-VL-7B 전체 학습. H100 8장</td>
+<td>정상 예시 몇 장을 같이 주는 방식. MVTec 이미지 AUC 96.3. SEM 데이터는 없다</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 모델들을 SEM에 그대로 쓰면 어떻게 되는지는 OASIS 표 2가 보여 준다. 일반 산업 이상 탐지 데이터로 지시 학습을 마친 Anomaly-OV가 SEM에서는 F1 4.7이었다.</p>
+<h3 id="10-sem-visual-instruction-tuning--반도체-회사와-장비사">반도체 회사와 장비사</h3>
+<p>삼성전자, SK하이닉스, TSMC, Intel, ASML, KLA, Applied Materials, Hitachi High-Tech의 공개 자료를 Codex가 찾았다. SEM 이미지에 VLM을 지시 학습해 팹에서 쓴다고 밝힌 회사는 없었다.</p>
+<ul>
+<li>SK하이닉스와 POSTECH의 MT-former는 팹의 실제 SEM으로 한 연구지만 VLM이 아니라 전용 트랜스포머다 (정렬 오류 판별 AUC 0.9534, <a href="#07-usecase-evaluation">07 문서</a>)</li>
+<li>Applied Materials는 SEMVision H20에 팹 데이터로 계속 학습하는 자체 영상 모델을 넣었다고 발표했다. 모델 구조와 수치는 없다</li>
+<li>TSMC, KLA, Hitachi High-Tech는 자동 결함 분류(ADC)를 제품과 보고서에 적었다. VLM인지는 알 수 없다</li>
+<li>Intel은 2026년 데모에서 합성 결함 생성, 검사 모델 학습, RAG를 붙인 VLM의 원인 분석을 GPU 3장에 나눠 보여 줬다. 팹 적용은 아니다</li>
+</ul>
+<p>없다는 것이 하지 않는다는 뜻은 아니다. 논문이 직접 썼듯 SEM 이미지는 회로와 공정이 드러나 공개할 수 없고, 기존 연구는 모두 비공개 사내 데이터를 썼다.</p>
+<h2 id="10-sem-visual-instruction-tuning--how-사내-과제에-옮길-때">How: 사내 과제에 옮길 때</h2>
+<h3 id="10-sem-visual-instruction-tuning--사례들에서-반복되는-것">사례들에서 반복되는 것</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>반복되는 관찰</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학습하지 않은 공개 소형 VLM은 SEM을 읽지 못한다</td>
+<td>OASIS 표 2와 보충자료 표 11 (학습 전 F1이 4.7, 18.1, 6.1)</td>
+</tr>
+<tr>
+<td>실제 결함이 없어도 정상 이미지에 결함을 합성해 시작할 수 있다</td>
+<td>OASIS, AnomalyGPT</td>
+</tr>
+<tr>
+<td>합성은 실제에 섞을 때 효과가 있고, 합성만으로는 부족하다</td>
+<td>OASIS 표 10</td>
+</tr>
+<tr>
+<td>질문과 답은 큰 모델이 쓰게 하되, 유형과 위치는 사람이 정한 값으로 묶는다</td>
+<td>OASIS, Anomaly-OV, MVaEMa, ATOMIC</td>
+</tr>
+<tr>
+<td>일반 질문 데이터를 섞지 않으면 다른 질문에 답하는 능력이 망가진다</td>
+<td>FabGPT (12.00 대 98.00), OASIS와 Anomaly-OV의 1:1 혼합</td>
+</tr>
+<tr>
+<td>탐지 수치만 보면 인코더와 작은 분류기가 VLM의 글 답보다 높다</td>
+<td>OASIS 표 5, SEM-CLIP</td>
+</tr>
+<tr>
+<td>설명의 정확도는 제대로 잰 사례가 거의 없다</td>
+<td>대부분 문장 유사도나 LLM 채점</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-sem-visual-instruction-tuning--정렬-실패-분류-같은-과제에-대입하면">정렬 실패 분류 같은 과제에 대입하면</h3>
+<ol>
+<li><strong>판정은 인코더와 작은 분류기로 먼저 만든다.</strong> OASIS 표 5가 직접적인 근거다. <a href="#07-usecase-evaluation">07 문서</a>의 판정(유형 분류만이면 고정한 비전 인코더와 작은 분류기가 기준선)과 같다</li>
+<li><strong>VLM 지시 학습은 설명이 필요할 때 그 위에 얹는다.</strong> 엔지니어에게 유형, 위치, 모양을 말로 넘겨야 하는 경우다. 이때도 판정은 분류기 값을 쓰고 VLM에는 설명만 맡기는 구성이 OASIS의 적응 방법(판정을 답의 첫 단어로 강제)과 같은 생각이다</li>
+<li><strong>합성은 유형별로 따로 설계한다.</strong> 회로 연결이 바뀌는 결함은 규칙으로, 모양이 다양한 결함은 생성 모델과 걸러내기로 만든다. 정렬 실패처럼 결함이 아니라 이미지 전체의 상태(초점, 위치 어긋남, 대전)가 문제인 과제는 OASIS의 합성 방법이 그대로 맞지 않는다. 저자도 장비 고유의 특성은 담지 못했다고 밝혔다. 이런 과제는 실제 실패 이미지와 조치 이력이 원천이 된다 (<a href="#08-dataset-guide">08 문서</a>)</li>
+<li><strong>사내 이미지를 외부 모델에 보낼 수 없다.</strong> OASIS는 GPT-5.1로 걸러내고 글을 썼다. 사내에서는 사내에서 쓸 수 있는 VLM이 그 자리를 맡아야 하고, 품질이 같을지는 해 봐야 안다. 유형과 위치를 틀에 끼워 넣는 방식(AnomalyGPT)은 큰 모델 없이도 된다</li>
+<li><strong>평가는 실제 이미지로만, 특이도와 재현율을 따로 본다.</strong> 정상 이미지가 1만 장이면 특이도 1%p가 오경보 100건이다. F1 하나로 보고하지 않는다</li>
+<li><strong>제품과 공정이 바뀔 때의 비용을 미리 계산한다.</strong> OASIS에서 새 도메인 적응은 라벨 없는 이미지 256장과 프로젝터 학습으로 됐다. 전체 재학습보다 훨씬 가볍다. 다만 탐지만 회복했다</li>
+</ol>
+<h3 id="10-sem-visual-instruction-tuning--이-조사로-고친-것">이 조사로 고친 것</h3>
+<ul>
+<li><a href="#05-semiconductor-vlm-automation">05 문서</a>의 OASIS 줄: 정상 이미지가 공개 데이터 MIIC에서 왔고 평가의 실제 결함이 116장뿐이라는 점, 삼성전자 팹 데이터가 아니라는 점을 더했다</li>
+<li><a href="#01-finetuning-vs-rag">01 문서</a>의 "이미지는 사내 이미지로 학습해야 한다"는 처방은 그대로 유지된다. OASIS와 FabGPT가 근거다. 큰 범용 모델은 학습 없이도 읽는다는 반례(LogicQA의 GPT-4o)가 있지만 사내에서 쓸 수 없는 모델이다</li>
+</ul>
+<h2 id="10-sem-visual-instruction-tuning--한계">한계</h2>
+<ul>
+<li>OASIS는 0.5B에서 2B 모델의 결과다. 사내에서 쓸 4B에서 30B급 VLM은 학습 전 기준선이 더 높을 수 있고, 향상 폭은 다시 재야 한다</li>
+<li>OASIS의 평가는 공개 데이터 두 종이고 실제 결함이 116장이다. 수치의 오차 범위가 넓다</li>
+<li>OASIS 표 2의 평가 표본수는 이 문서가 역산한 값이다</li>
+<li>보충자료의 학습 설정과 표는 Codex만 확인했다. 비슷한 사례 중 "Codex"로 표시한 것은 Claude가 다시 대조하지 않았다</li>
+<li>프리프린트가 많다 (MVaEMa, 리소그래피 결함 VLM, WaferSAGE, IADGPT, LogicQA)</li>
+<li>회사 사례는 공개 자료만 봤다. 공개하지 않은 사내 적용은 알 수 없다</li>
+</ul>
+<h2 id="10-sem-visual-instruction-tuning--references">References</h2>
+<p>OASIS</p>
+<ul>
+<li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf">OASIS 논문, BMVC 2026</a></li>
+<li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/supplemental/01086.zip">OASIS 보충자료</a></li>
+<li><a href="https://bmvc2026.bmva.org/proceedings/papers/paper_01086/">BMVC 2026 논문 페이지</a></li>
+<li><a href="https://cse.postech.ac.kr/csepostech/research/latest-research.do?articleNo=49087&amp;mode=view">POSTECH 컴퓨터공학과 연구 소개</a></li>
+<li><a href="http://ai.postech.ac.kr/research/view/id/922">POSTECH 인공지능대학원 연구 소개</a></li>
+</ul>
+<p>반도체, 전자현미경 사례</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2407.10810">FabGPT, arXiv 2407.10810</a></li>
+<li><a href="https://arxiv.org/abs/2409.07463">MVaEMa, arXiv 2409.07463</a></li>
+<li><a href="https://github.com/SemiMIRTLab/ATOMIC">ATOMIC 저장소</a></li>
+<li><a href="https://arxiv.org/abs/2606.08908">리소그래피 결함 VLM, arXiv 2606.08908</a></li>
+<li><a href="https://arxiv.org/abs/2604.27629">WaferSAGE, arXiv 2604.27629</a></li>
+<li><a href="https://nvidia-cosmos.github.io/cosmos-cookbook/recipes/post_training/reason1/wafermap_classification/post_training.html">NVIDIA Cosmos Reason 1 웨이퍼 맵 분류</a></li>
+<li><a href="https://arxiv.org/abs/2503.20252">LogicQA, arXiv 2503.20252</a></li>
+<li><a href="https://arxiv.org/abs/2502.14884">SEM-CLIP, arXiv 2502.14884</a></li>
+<li><a href="https://www.light-am.com/en/article/doi/10.37188/lam.2025.032">MT-former</a></li>
+</ul>
+<p>산업 이상 탐지 사례</p>
+<ul>
+<li><a href="https://ojs.aaai.org/index.php/AAAI/article/download/27963/27945">AnomalyGPT, AAAI 2024</a></li>
+<li><a href="https://arxiv.org/abs/2502.07601">Anomaly-OV, arXiv 2502.07601</a></li>
+<li><a href="https://arxiv.org/abs/2508.10681">IADGPT, arXiv 2508.10681</a></li>
+</ul>
+<p>회사 자료</p>
+<ul>
+<li><a href="https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-accelerates-chip-defect-review-next-gen-ebeam">Applied Materials SEMVision H20 발표</a></li>
+<li><a href="https://download.intel.com/newsroom/2026/ClientComputing/intel-pro-day-fact-sheet.pdf#page=5">Intel 2026 자료 5쪽</a></li>
+</ul>
+<h2 id="10-sem-visual-instruction-tuning--관련-문서">관련 문서</h2>
+<ul>
+<li><a href="#05-semiconductor-vlm-automation">05. 반도체 이미지 인식과 장비 자동화</a></li>
+<li><a href="#07-usecase-evaluation">07. 파인튜닝한 소형 모델의 효용: 세 가지 사용처 평가</a></li>
+<li><a href="#08-dataset-guide">08. 파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></li>
+<li><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></li>
 <li><a href="#readme">목차</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 </main>

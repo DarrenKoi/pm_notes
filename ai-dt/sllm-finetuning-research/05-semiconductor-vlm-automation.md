@@ -1,7 +1,7 @@
 ---
 tags: [vlm, semiconductor, defect-inspection, gui-agent, automation, lora]
 level: intermediate
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 ---
 
 # 반도체 이미지 인식과 장비 자동화
@@ -26,7 +26,7 @@ last_updated: 2026-12-09
 | 결함 유형 분류만 | 낮음 | 2026년 8월 ViT-Tiny 논문 표 5에서 WM-38K의 macro F1 0.984 ± 0.003, 정확도 0.984 ± 0.002 (5회). 전용 분류 기준선 |
 | 결함 분류 + 자연어 설명 + 원인 후보 | 높음 | WaferSAGE(2026년 4월)의 Qwen3-VL-4B는 웨이퍼 맵 질의응답에서 LLM 채점 6.484(지도 파인튜닝, SFT), 6.493(후속 강화학습). Gemini-3-Flash는 7.149 |
 | 소량 샘플로 새 결함 유형 대응 | 중간에서 높음 | SEM-CLIP은 BSL 데이터 1-shot에서 이미지 AUROC 98.0%, 픽셀 AUROC 96.7%, F1-max 69.6%. 생성형 설명과 별도로 비교할 탐지 기준선 |
-| 실제 SEM 결함 탐지와 설명 | 중간에서 높음 | POSTECH과 삼성전자 OASIS(BMVC 2026). 실제 정상 1만 장, 합성 결함 6천 장과 지시 데이터로 추가 학습. 실제 MIIC 이미지의 탐지 F1은 LLaVA-OV-0.5B 18.1에서 75.2, Anomaly-OV-0.5B 4.7에서 60.9 (표 2) |
+| 실제 SEM 결함 탐지와 설명 | 중간에서 높음 | POSTECH과 삼성전자 OASIS(BMVC 2026). 공개 데이터 MIIC의 정상 1만 장, 합성 결함 6천 장과 지시 데이터로 추가 학습 (삼성전자 팹 데이터가 아니다). 실제 MIIC 이미지의 탐지 F1은 LLaVA-OV-0.5B 18.1에서 75.2, Anomaly-OV-0.5B 4.7에서 60.9 (표 2). MIIC의 실제 결함은 116장뿐이고, 같은 논문에서 탐지만 보면 시각 인코더에 작은 분류기를 붙인 쪽이 VLM의 답보다 높았다 ([10 문서](./10-sem-visual-instruction-tuning.md)) |
 | 결함 위치 표시 (bounding box) | 중간 | 리소그래피 결함 Qwen3-VL LoRA(2026년 6월). 단순 패턴에서 2단계 교정으로 mAP@0.5 0.554에서 0.597, pinch AP 0.670에서 0.661. 노광 후 인쇄 배선 기판(PWB) 이미지는 정성 예시 |
 | 복합 결함의 연쇄 진단 | 중간 | Nanya와 국립칭화대 SEMICON West 발표(2026년 10월). 7B의 이상 여부, 유형, 위치 동시 정답률 0.7%(제로샷)에서 30.3%(학습 후). 구조화 단계에서 CNN과 답변 조회 기준선이 VLM보다 우세 (발표 초록) |
 | 계측값 산출 (CD 등 수치) | 낮음 | Hitachi High-Tech와 Fractilia가 CD-SEM과 전용 계측 소프트웨어 결합을 발표(2026년 12월). NIST는 물리 기반 SEM 계측과 검출 한계 검증 과제를 공개(2026년 9월) |
