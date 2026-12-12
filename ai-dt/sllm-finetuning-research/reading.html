@@ -112,7 +112,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>Qwen3.8-27B는 언제 검토하는가</td>
-<td>여러 영상과 로그를 읽고 근거를 설명해야 할 때 후보로 둔다. 24GB QLoRA 사례의 메모리 수치를 다중 영상 학습에 그대로 적용할 수 없다</td>
+<td>여러 영상과 로그를 읽고 근거를 설명해야 할 때 후보로 둔다. H200 1장에서 16bit LoRA로 시작해 영상 수와 해상도별 최대 메모리를 잰다</td>
 </tr>
 <tr>
 <td>파인튜닝한 소형 모델은 어디에서 효용이 있는가</td>
@@ -120,7 +120,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>자원은 얼마나 드는가</td>
-<td>학습은 적게 든다. LoRA는 GPU 한두 장으로 몇 시간이다. 자원 규모를 정하는 것은 추론 서빙 작업량이다</td>
+<td>현재 사내에서 사용할 수 있는 H200 2장 중 1장은 학습에, 다른 1장은 원본 모델 평가에 쓴다. 운영에 필요한 장수는 실제 요청량과 응답 시간으로 정한다</td>
 </tr>
 <tr>
 <td>데이터는 어떤 형태로 얼마나 모으는가</td>
@@ -246,7 +246,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tbody>
 </table></div>
 <p>검토 과정에서 기존 문서의 틀린 표현도 고쳤다. 12월 9일에는 도메인 이미지에서 VLM 파인튜닝이 유일한 길이라는 표현, ChipNeMo 수치의 논문 판 표기, 화면 조작 권장 모델을 고쳤다. 12월 11일에는 FAB-Bench가 검색과 답을 따로 잰다는 01과 05의 설명을 고쳤다 (09의 질문 6).</p>
-<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 01~06의 요약과 11~12의 CD-SEM 학습·진단 예시를 담았다.</p>
+<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 01~06의 요약, 07과 08의 사용처 평가와 데이터 필요량, 09와 10의 전용 모델 비교와 OASIS, 지표 읽는 법, 11~12의 CD-SEM 학습과 진단 예시를 담았다.</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
 <li>05에서 자동화할 단계를 고르고 12에서 해당 단계의 레시피, 로그, 영상 출처를 확인한다.</li>
@@ -498,7 +498,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="02-qwen38-27b-feasibility"><p class="file"><span class="num">02</span>02-qwen38-27b-feasibility.md</p><h1>Qwen3.8-27B 파인튜닝 가능성</h1>
 <blockquote>
-<p>Qwen3.8-27B는 라이선스와 기술 양쪽에서 파인튜닝에 문제가 없다. 24GB GPU 한 장에서 QLoRA가 돈다. 다만 과제가 좁으면 더 작은 모델이 낫다.</p>
+<p>Qwen3.8-27B는 Apache 2.0으로 공개된 파인튜닝 후보다. 사내 H200 2장 중 1장에서 16bit LoRA를 먼저 시험하고, 다른 1장에서 원본 모델을 평가한다. 다만 과제가 좁으면 더 작은 모델이 낫다.</p>
 </blockquote>
 <h2 id="02-qwen38-27b-feasibility--why-확인이-필요한-이유">Why: 확인이 필요한 이유</h2>
 <p>사내에서 모델을 고쳐 쓰려면 세 가지가 맞아야 한다. 라이선스가 수정과 사내 사용을 허용하는지, 가진 GPU로 학습이 되는지, 폐쇄망에서 운영할 수 있는지다.</p>
@@ -536,48 +536,31 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <p>27B는 "작은 모델"의 위쪽 끝이다. GPU 한 장에서 돌아간다는 뜻에서 작지만, 과제 하나를 위한 모델로는 크다.</p>
 <h3 id="02-qwen38-27b-feasibility--라이선스">라이선스</h3>
 <p>Apache 2.0은 파인튜닝한 결과물을 사내에서 쓰는 데 제약이 없다. 가중치를 외부에 배포하지 않는 한 고지 의무도 사내 사용에는 걸리지 않는다. 사내 반입 전에 모델 카드의 LICENSE 파일을 직접 확인한다 (이번 조사는 기사와 요약 기준).</p>
-<h3 id="02-qwen38-27b-feasibility--필요한-gpu">필요한 GPU</h3>
+<h3 id="02-qwen38-27b-feasibility--h200-2장으로-27b를-검증하는-방법">H200 2장으로 27B를 검증하는 방법</h3>
+<p>현재 사내에서 H200 2장을 쓸 수 있다. <a href="https://www.nvidia.com/en-us/data-center/h200/">NVIDIA 사양</a>에 따르면 한 장에 HBM3e 141GB가 있다. 아래처럼 작업을 나누면 각 작업은 한 장의 메모리 안에 들어가야 한다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th>방식</th>
-<th>VRAM</th>
-<th>출처</th>
+<th>배치</th>
+<th>첫 실험</th>
+<th>확인할 값</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>QLoRA (4bit)</td>
-<td>24GB</td>
-<td>Unsloth 공식 Qwen3.8 가이드</td>
+<td>H200 1장에 학습 작업 배정</td>
+<td>기반 모델을 BF16으로 불러오고 LoRA 어댑터만 학습한다. 한 번에 예제 1개로 시작한다</td>
+<td>최대 GPU 메모리, 초당 학습 토큰 수, 한 에폭 소요 시간</td>
 </tr>
 <tr>
-<td>LoRA (16bit)</td>
-<td>36GB 초과</td>
-<td>같은 가이드</td>
-</tr>
-<tr>
-<td>전체 파인튜닝</td>
-<td>LoRA의 약 4배</td>
-<td>같은 가이드</td>
-</tr>
-<tr>
-<td>실측 사례: RTX 4090 한 장 QLoRA</td>
-<td>최대 21.5GiB</td>
-<td>개인 블로그 (shimin.io)</td>
-</tr>
-<tr>
-<td>실측 사례: 4bit 가중치만</td>
-<td>24GiB 중 16GiB</td>
-<td>Towards Data Science 글</td>
+<td>다른 H200 1장에 평가 작업 배정</td>
+<td>학습 중에 원본 모델로 평가셋의 답을 미리 만든다. 학습 뒤 같은 입력과 생성 설정으로 어댑터 적용 결과와 비교한다</td>
+<td>과제별 정확도, 응답 시간</td>
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li>24GB에서는 여유가 거의 없다. 4bit 가중치만 16GiB라 gradient checkpointing과 loss chunking을 써야 들어간다 (학습 시간 약 22% 증가)</li>
-<li>이미지 학습은 이미지 토큰만큼 메모리가 더 든다. 공식 문서에 이미지 학습 전용 수치는 없다. 고해상도 이미지를 쓰려면 48GB 이상을 잡는 편이 안전하다. 한 공개 레시피는 회로도 이미지 학습에 96GB GPU 한 장과 16bit LoRA를 썼다</li>
-<li>학습 시간 감각: 예제 2,000개 QLoRA가 RTX 4090에서 하룻밤</li>
-</ul>
+<p>27B 가중치를 BF16으로 저장하면 약 540억 바이트(270억 개 × 2바이트), 즉 약 54GB다. 학습 중에는 중간 계산값, 어댑터의 기울기와 옵티마이저 상태, 연산용 임시 공간도 필요하다. 전체 파인튜닝은 기반 모델의 기울기와 옵티마이저 상태까지 저장하므로 이 계산만으로 가능 여부를 판단할 수 없다.</p>
+<p>이미지 학습은 실제로 쓸 최대 해상도와 영상 수로 역전파와 첫 가중치 갱신까지 실행해 본다. 메모리가 부족하면 중간 계산값 일부를 다시 계산하는 gradient checkpointing을 적용하고, 그래도 부족하면 기반 가중치를 4bit로 줄이는 QLoRA를 시험한다. 학습 시간은 같은 입력 구성으로 여러 스텝을 잰 뒤 평균 스텝 시간에 전체 스텝 수를 곱해 추정한다.</p>
 <h3 id="02-qwen38-27b-feasibility--도구">도구</h3>
 <p>Unsloth가 Qwen3.8 전용 학습 가이드와 4bit 체크포인트(<code>Qwen3.8-27B-unsloth-bnb-4bit</code>)를 제공한다. 이미지 학습은 vision layer를 켜고 <code>UnslothVisionDataCollator</code>와 대화형 이미지 데이터셋을 쓴다. 텍스트만 학습할 때는 <code>finetune_vision_layers=False</code>.</p>
 <h2 id="02-qwen38-27b-feasibility--how-문제가-없는지-따져-보는-항목">How: 문제가 없는지 따져 보는 항목</h2>
@@ -597,8 +580,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>학습 가능성</td>
-<td>문제 없음</td>
-<td>24GB QLoRA부터 가능. 공개 어댑터가 이미 여러 개</td>
+<td>실측 필요</td>
+<td>H200 1장에서 16bit LoRA로 가장 긴 입력까지 학습해 본다</td>
 </tr>
 <tr>
 <td>성능 손상</td>
@@ -623,7 +606,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>추론 비용</td>
 <td>검토 필요</td>
-<td>27B는 추론도 GPU 한 장을 거의 다 쓴다. 호출이 많은 과제면 작은 모델이 유리</td>
+<td>H200 1장에서 입력 길이와 동시 요청 수를 늘리며 27B와 작은 모델의 처리량과 지연을 비교한다</td>
 </tr>
 </tbody>
 </table></div>
@@ -667,9 +650,6 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://en.wikipedia.org/wiki/Qwen">Qwen (Wikipedia)</a></li>
 <li><a href="https://unsloth.ai/docs/models/qwen3.8/train">Unsloth Qwen3.8 Fine-tuning Guide</a></li>
 <li><a href="https://unsloth.ai/docs/new/changelog">Unsloth changelog</a></li>
-<li><a href="https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/">QLoRA Fine-Tuning on One RTX 4090 (Towards Data Science)</a></li>
-<li><a href="https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/">Fine-Tuning Local Models for the GPU Poor</a></li>
-<li><a href="https://github.com/tkarcheski/talk-to-schematic-unsloth">talk-to-schematic: Qwen3.8-27B vision 학습 레시피</a></li>
 <li><a href="https://huggingface.co/blog/bytkim/qwen36-27b-reasoning">QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)</a></li>
 </ul>
 <h2 id="02-qwen38-27b-feasibility--관련-문서">관련 문서</h2>
@@ -942,7 +922,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>GPU</td>
-<td>24GB 한 장은 LNG 사례의 512×512 QLoRA 조건이다. 후보 모델별로 해상도, 컨텍스트 길이, 배치 크기를 정해 최대 VRAM을 실측한다</td>
+<td>사내 H200 1장에서 후보 모델별로 해상도, 컨텍스트 길이, 배치 크기를 정해 최대 VRAM을 실측한다</td>
 </tr>
 <tr>
 <td>평가</td>
@@ -1661,14 +1641,14 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>사내 문서로 임베딩, 리랭커 학습</td>
 <td>환각 감소에 직접 연결</td>
 <td>낮음</td>
-<td>문서, teacher LLM, GPU 12GB 이상</td>
+<td>문서, teacher LLM, H200 1장</td>
 </tr>
 <tr>
 <td>B. 이미지 VLM</td>
 <td>결함, 계측 이미지 분류와 설명</td>
 <td>관심 영역과 직접 맞음. 공개 모델로 대체 불가</td>
 <td>중간. 데이터 정리와 평가 설계</td>
-<td>라벨 이미지, GPU 24GB 이상</td>
+<td>라벨 이미지, H200 1장</td>
 </tr>
 <tr>
 <td>C. 화면 읽기</td>
@@ -1682,7 +1662,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>RAG 생성기가 문서를 인용하고 근거 없으면 거절</td>
 <td>A 이후 남은 환각 감소</td>
 <td>중간. 합성 데이터 품질</td>
-<td>A의 결과, GPU 24GB에서 48GB</td>
+<td>A의 결과, H200 1장</td>
 </tr>
 </tbody>
 </table></div>
@@ -1800,8 +1780,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tbody>
 <tr>
 <td>GPU</td>
-<td>24GB 1장 (작은 VLM QLoRA, 27B QLoRA 빠듯)</td>
-<td>48GB 이상 1장에서 2장 (이미지 고해상도, 27B LoRA, 학습 중 추론 병행)</td>
+<td>H200 1장으로 학습과 평가를 순서대로 진행</td>
+<td>현재 사용 가능한 H200 2장으로 LoRA 학습과 원본 모델 평가를 병행</td>
 </tr>
 <tr>
 <td>teacher 모델</td>
@@ -1836,7 +1816,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li>레시피 생성과 센서 기반 FDC에 LLM을 파인튜닝해 양산 효과를 공개한 사례</li>
 <li>한국어 제조, 반도체 문서에서의 임베딩 파인튜닝 향상 폭. 한국어 공개 사례는 법률과 특허에서 찾았고 (nDCG@10 0.70에서 0.78), 제조 문서 사례는 찾지 못함</li>
 <li>제조사가 양산에 적용해 얻은 효과 수치. 연구 사례(POSTECH과 삼성전자의 OASIS)와 도입 보도는 있으나 양산 효과를 공개한 사례는 찾지 못함</li>
-<li>사내 GPU, 반입 절차, 데이터 접근 조건 (사내에서 확인)</li>
+<li>H200 장기 예약 가능 시간, 반입 절차, 데이터 접근 조건 (사내에서 확인)</li>
 </ul>
 <h2 id="06-project-plan--references">References</h2>
 <p>근거 자료는 각 문서의 References 절에 있다.</p>
@@ -2492,7 +2472,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tbody>
 </table></div>
 <h3 id="07-usecase-evaluation--90일-검증">90일 검증</h3>
-<p>기존 사내 GPU로 한다.</p>
+<p>현재 사용할 수 있는 사내 H200 2장으로 시작한다.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -2537,7 +2517,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <p>계속과 중단의 기준도 미리 적는다. 어떤 결과면 다음 단계로 가고 어떤 결과면 멈추는지를 정하지 않으면 검증이 결정으로 이어지지 않는다 (Codex 검토의 지적).</p>
 <p>데이터를 어떤 형태로 얼마나 모으는지는 <a href="#08-dataset-guide">08 문서</a>.</p>
 <h2 id="07-usecase-evaluation--참고-학습과-서빙에-드는-자원">참고: 학습과 서빙에 드는 자원</h2>
-<p>효용을 판단한 뒤에 보는 절이다. 결론은 학습에는 자원이 많이 들지 않고, 자원 규모는 서빙 작업량이 정한다는 것이다.</p>
+<p>현재 사용할 수 있는 H200 2장을 기준으로 검증한다. <a href="#02-qwen38-27b-feasibility">02 문서</a>처럼 한 장에서 LoRA를 학습하는 동안 다른 한 장에서 원본 모델의 응답을 측정한다. 학습이 끝나면 같은 요청을 학습본에 보내 비교한다. 운영에 필요한 장수는 요청이 가장 몰리는 시간의 초당 요청 수를 H200 한 장이 목표 응답 시간 안에 처리한 초당 요청 수로 나누고 올림해 추정한다.</p>
 <h3 id="07-usecase-evaluation--학습에-드는-연산">학습에 드는 연산</h3>
 <div class="tbl"><table>
 <thead>
@@ -2655,7 +2635,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li>DRM 문서 캡처의 일괄 추출은 아직 없는 수요다. 쪽수와 쪽당 처리 시간으로 추정해야 한다</li>
 <li>외부 API가 사내에 들어오면 일반 문서 작업은 사내 GPU에서 빠진다. 끝까지 남는 것은 밖으로 못 나가는 데이터(계측 이미지, 장비 로그, 장비 화면, DRM 문서)를 다루는 작업이다</li>
 </ul>
-<p>필요한 장수는 "밖으로 못 나가는 작업의 건수 × 건당 호출 수"에서 계산한다. 위 표의 값을 넣어 본 산술 예시다 (작성자 계산. 측정한 처리 속도가 24시간 유지된다는 가정이고 요청이 몰리는 시간대, 응답 시간 목표, 긴 입력을 읽는 부하는 빠져 있다).</p>
+<p>필요한 장수는 "밖으로 못 나가는 작업의 건수 × 건당 호출 수"에서 계산한다. 아래는 다른 GPU의 공개 측정값으로 계산한 예시다. H200 처리량은 별도로 측정해야 한다 (작성자 계산. 측정한 처리 속도가 24시간 유지된다는 가정이고 요청이 몰리는 시간대, 응답 시간 목표, 긴 입력을 읽는 부하는 빠져 있다).</p>
 <ul>
 <li>문서 추출: 8B 모델이 초당 약 3쪽이면 GPU 한 장이 하루 약 25만 쪽을 읽는다. 문서 100만 쪽은 한 장으로 나흘이다</li>
 <li>Agent: 작업 하나가 누적 10만 토큰을 쓰고 그중 생성이 1만 토큰이라고 하면, 초당 약 400 토큰을 내는 GPU 한 장이 하루 약 3,500건을 처리한다 (입력 9만 토큰을 읽는 부하는 계산에 없어 실제는 이보다 적다)</li>
@@ -4070,7 +4050,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><strong>논문이 빠뜨린 것 보완.</strong> 여러 문서 문항은 근거 문서가 실제로 2개 이상인지 확인하고, 답할 수 없는 질문을 넣고, 채점 모델의 점수를 사람 채점 표본과 대조한다. 채점 모델은 사내 모델로 바꿔야 한다 (논문은 외부 API를 썼다)</li>
 </ol>
 <h3 id="09-reader-questions--질문-7-사내망에서-소형-모델을-운영하려면-무엇이-필요한가">질문 7. 사내망에서 소형 모델을 운영하려면 무엇이 필요한가</h3>
-<p><strong>짧은 답</strong>: 사내망에서 소형 모델을 운영할 수 있다는 전제에서, 방법은 모델의 종류에 따라 세 갈래다. 소형 LLM과 VLM의 LoRA는 이미 떠 있는 기반 모델 위에 어댑터로 얹는 것이 가장 가볍다. 따로 띄운다면 8B는 공개 측정 기준으로 24GB GPU 한 장에 들어갈 크기다 (동시 요청과 긴 입력을 넣은 실제 메모리는 따로 잰다). 분류기와 임베딩 같은 전용 모델은 CPU나 작은 GPU로 충분하다. 손이 가는 곳은 GPU가 아니라 반입, 버전 맞추기, 배포 전 평가다.</p>
+<p><strong>짧은 답</strong>: 사내망에서 소형 모델을 운영할 수 있다는 전제에서, 방법은 모델의 종류에 따라 세 갈래다. 소형 LLM과 VLM의 LoRA는 이미 떠 있는 기반 모델 위에 어댑터로 얹는 것이 가장 가볍다. 따로 띄운다면 사내 H200 2장 중 한 장에 8B 모델을 올리고 다른 한 장은 학습에 쓴다. 분류기와 임베딩 같은 전용 모델은 CPU나 작은 GPU로 충분하다. 손이 가는 곳은 GPU가 아니라 반입, 버전 맞추기, 배포 전 평가다.</p>
 <blockquote class="callout callout-info"><p class="callout-label">INFO</p><p>확인 범위
 명령 옵션은 2026-12-11에 vLLM 개발판 문서(<code>latest</code>)에서 확인했다. 버전에 따라 옵션과 기본값이 다르므로 사내에 설치된 버전의 문서로 다시 대조한다. 사내에서 실행해 본 결과는 없다.</p>
 </blockquote>
@@ -4094,7 +4074,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>소형 모델을 따로 띄운다</td>
 <td>건수가 꾸준히 많거나 응답이 빨라야 할 때. 큰 모델의 대기가 문제일 때</td>
-<td>8B 기준 24GB GPU 1장, vLLM (Linux)</td>
+<td>8B 기준 H200 1장, vLLM (Linux)</td>
 <td>요청이 적으면 GPU가 논다</td>
 </tr>
 <tr>
@@ -4192,9 +4172,9 @@ vllm serve /models/base-model \
 </tr>
 </tbody>
 </table></div>
-<p>위 수치는 한 번에 한 건, 출력 2,048토큰 조건의 측정이다. 동시 요청을 받는 서버의 메모리 예산으로 그대로 쓸 수 없다.</p>
+<p>위 수치는 한 번에 한 건, 출력 2,048토큰 조건의 측정이다. 사내에서는 H200 1장에 8B 모델을 16bit로 올리고 실제 입력 길이로 동시 요청을 늘린다. 최대 메모리와 첫 토큰까지 걸리는 시간을 기록하고, 응답 시간 목표를 지키는 범위에서 초당 몇 건을 처리하는지 확인한다.</p>
 <ul>
-<li>24GB GPU 1장의 측정 (RTX 4090, vLLM, 16bit, 공개 저장소의 벤치마크): 8B 모델이 초당 1건을 보내는 설정에서 424 토큰/초(첫 토큰까지 평균 49ms), 초당 32건을 보내는 설정에서 3,325 토큰/초였다. 뒤의 설정에서 실제로 처리한 요청은 초당 8.16건, 첫 토큰까지 평균 161ms다. 같은 GPU가 요청이 몰릴 때 약 8배 일한다. 따로 띄운 GPU는 요청이 많아야 값을 한다</li>
+<li>부하에 따른 처리량 변화의 외부 사례 (RTX 4090, vLLM, 16bit, 공개 저장소의 벤치마크): 8B 모델이 초당 1건을 보내는 설정에서 424 토큰/초(첫 토큰까지 평균 49ms), 초당 32건을 보내는 설정에서 3,325 토큰/초였다. 뒤의 설정에서 실제로 처리한 요청은 초당 8.16건, 첫 토큰까지 평균 161ms다. 같은 GPU가 요청이 몰릴 때 약 8배 일한다. 따로 띄운 GPU는 요청이 많아야 값을 한다</li>
 <li>한 GPU에 여러 모델을 올릴 수 있다. vLLM은 인스턴스마다 <code>--gpu-memory-utilization</code>으로 한도를 준다. 기본값이 GPU 대부분을 차지하므로 한 GPU에 여러 개를 올릴 때는 낮춰 준다</li>
 <li>CPU만으로도 돈다. 서버용 CPU(24스레드)에서 4bit 8B가 약 28 토큰/초였다. 첫 토큰까지는 같은 측정의 7B에서 20B 모델들에서 3.6초에서 4.8초였다 (호스팅 업체 측정, 참고용). 하루 몇십 건의 일괄 처리에는 쓸 만하고 대화형에는 느리다</li>
 <li>vLLM은 Windows를 직접 지원하지 않고 WSL을 안내한다 (공식 문서). Windows PC에서 돌려야 하면 llama.cpp(GGUF 양자화, OpenAI 호환 서버 포함)나 ONNX Runtime 쪽이다</li>

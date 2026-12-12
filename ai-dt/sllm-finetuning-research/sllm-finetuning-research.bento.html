@@ -748,7 +748,7 @@
      "y": 218.0,
      "w": 452,
      "h": 30,
-     "html": "Hugging Face, 논문, 효과 순위",
+     "html": "사례, 효과 순위, 사용처 평가, 데이터 양",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -818,7 +818,7 @@
      "y": 346.0,
      "w": 452,
      "h": 30,
-     "html": "CD-SEM 진단, 합성 영상과 분류기",
+     "html": "CD-SEM 진단, 분류기, OASIS, 지표",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -1003,7 +1003,7 @@
          "bold": true
         },
         {
-         "html": "24GB QLoRA는 텍스트 사례. 다중 영상은 해상도와 장수별 메모리 실측 필요"
+         "html": "H200 1장에서 16bit LoRA 시험. 다른 1장에서 원본 모델 평가"
         }
        ]
       },
@@ -2236,7 +2236,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "\u003cu>Apache 2.0\u003c/u>, 텍스트 QLoRA 사례는 \u003cu>24GB GPU 1장\u003c/u>",
+     "html": "\u003cu>Apache 2.0\u003c/u>, 사내 \u003cu>H200 2장\u003c/u>으로 학습과 원본 평가 병행",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -2351,7 +2351,7 @@
      "y": 170,
      "w": 336,
      "h": 31,
-     "html": "필요한 GPU",
+     "html": "H200 2장 활용안",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -2369,7 +2369,7 @@
      "y": 219,
      "w": 336,
      "h": 233,
-     "html": "QLoRA (4bit): 24GB\u003cbr>LoRA (16bit): 36GB 초과\u003cbr>전체 학습: LoRA의 약 4배\u003cbr>실측 RTX 4090 최대 21.5GiB\u003cbr>예제 2,000개에 하룻밤",
+     "html": "한 장당 메모리 141GB\u003cbr>27B 가중치만 BF16 약 54GB\u003cbr>1장으로 LoRA 학습\u003cbr>다른 1장으로 원본 평가\u003cbr>메모리 부족 시 4bit QLoRA 검토",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -2637,7 +2637,7 @@
      "y": 570,
      "w": 1152,
      "h": 60,
-     "html": "27B는 추론에도 GPU 1장을 거의 다 사용. 호출이 많은 과제는 작은 모델이 유리",
+     "html": "H200 1장에서 같은 요청을 보내 27B와 소형 모델의 처리량과 응답 시간 비교",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -3393,6 +3393,369 @@
       "cellPadX": 14,
       "cellPadY": 9,
       "fontSize": 17,
+      "color": "#262626",
+      "radius": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "s-usecase",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "07 문서의 세 가지 사용처 평가입니다. 셋 다 파인튜닝이 첫 수단은 아닙니다. 정렬 실패 분류는 언어 모델이 아니라 비전 인코더와 작은 분류기를 학습하는 일이고, 보고서는 용어집과 검색, 템플릿이 먼저입니다. 버튼 찾기는 특정 화면으로 학습하면 정확도가 오르지만 더 빠르다는 근거는 찾지 못했습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "세 가지 사용처 평가",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "셋 다 파인튜닝이 \u003cu>첫 수단은 아님\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-usecase-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 330,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.1
+      },
+      {
+       "w": 2.3
+      },
+      {
+       "w": 1.8
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "사용처"
+        },
+        {
+         "html": "판단"
+        },
+        {
+         "html": "먼저 할 것"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "정렬 실패 이미지 분류",
+         "bold": true
+        },
+        {
+         "html": "언어 모델이 아니라 비전 인코더와 작은 분류기를 학습하는 일"
+        },
+        {
+         "html": "실제 사건으로 로그 규칙과 영상 분류기 비교"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "용어를 아는 보고서 작성",
+         "bold": true
+        },
+        {
+         "html": "용어집, 검색, 템플릿이 먼저"
+        },
+        {
+         "html": "문체와 양식 오류가 남을 때만 LoRA"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "버튼 찾아 클릭",
+         "bold": true
+        },
+        {
+         "html": "특정 화면으로 학습하면 정확도 상승. 더 빠르다는 근거는 없음"
+        },
+        {
+         "html": "사내 화면 평가셋 200건에서 400건"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 16,
+      "fontSize": 18,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-usecase-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 520,
+     "w": 1152,
+     "h": 110,
+     "fill": "#F2F2F2",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-usecase-3",
+     "type": "text",
+     "x": 88,
+     "y": 520,
+     "w": 1104,
+     "h": 110,
+     "html": "\u003cb>소형 모델의 속도\u003c/b>: 같은 GPU에서 1B에서 4B는 27B보다 토큰 생성이 빠르지만 정비례하지 않음\u003cbr>이미지와 긴 문서는 입력 처리 시간이 지배. 사건 한 건당 걸린 시간으로 직접 측정",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-data",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "08 문서의 데이터 필요량입니다. 한 건은 입력, 기대 출력, 묶음 정보 세 가지로 만듭니다. 시작할 수 있는 양에는 추정이 섞여 있고, 오른쪽 열이 공개 결과에서 효과가 보인 양입니다. 정확한 양은 학습 곡선을 그려 직접 정합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "데이터셋: 형태와 필요한 양",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "한 건은 \u003cu>입력, 기대 출력, 묶음 정보\u003c/u>. 양은 과제마다 다름",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-data-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 500,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.5
+      },
+      {
+       "w": 1.4
+      },
+      {
+       "w": 1.9
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "과제"
+        },
+        {
+         "html": "시작할 수 있는 양"
+        },
+        {
+         "html": "공개 결과에서 효과가 뚜렷한 양"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "이미지 분류 (고정 인코더 + 분류기)",
+         "bold": true
+        },
+        {
+         "html": "유형당 10장에서 16장 (설계안)"
+        },
+        {
+         "html": "유형당 50장에서 100장"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "이미지 판독과 설명 (VLM)",
+         "bold": true
+        },
+        {
+         "html": "분류와 같은 양으로 비교 (추정)"
+        },
+        {
+         "html": "800장 (웨이퍼 맵 8종), 16,000장 (OASIS, 합성 포함)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "보고서 문체와 형식",
+         "bold": true
+        },
+        {
+         "html": "50건에서 100건"
+        },
+        {
+         "html": "1,000건 안팎. 과제마다 다름"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "검색 모델",
+         "bold": true
+        },
+        {
+         "html": "1,000쌍에서 3,000쌍 (추정)"
+        },
+        {
+         "html": "3,000쌍에서 6,300쌍"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "화면 요소 찾기",
+         "bold": true
+        },
+        {
+         "html": "평가셋 200건에서 400건 (추정)"
+        },
+        {
+         "html": "20,000쌍 (특정 앱에 맞춘 양)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "글 분류, 정형 추출",
+         "bold": true
+        },
+        {
+         "html": "200건"
+        },
+        {
+         "html": "글 분류 200건에서 500건"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "평가셋",
+         "bold": true
+        },
+        {
+         "html": "139건 (±5%p, 정확도 90% 근처)"
+        },
+        {
+         "html": "385건 (±5%p), 1,068건 (±3%p)"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 9,
+      "fontSize": 16,
       "color": "#262626",
       "radius": 6
      }
@@ -4356,6 +4719,751 @@
      "align": "center",
      "valign": "middle",
      "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-versus",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "전용 모델과 파인튜닝한 소형 VLM의 비교입니다. 둘 다 딥러닝 모델이고 차이는 출력입니다. 전용 모델은 정해진 선택지의 점수를 내고 VLM은 문장을 만듭니다. 정확도 줄만 OASIS 논문에서 확인한 값이고 나머지는 일반적인 경향이므로 사내 사건으로 직접 비교해야 합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "전용 모델과 파인튜닝한 소형 VLM",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "판정은 \u003cu>전용 모델\u003c/u>, 설명과 여러 입력 결합은 \u003cu>VLM\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-versus-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 420,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.0
+      },
+      {
+       "w": 2.2
+      },
+      {
+       "w": 2.0
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "항목"
+        },
+        {
+         "html": "전용 모델 (인코더 + 분류기, 탐지기)"
+        },
+        {
+         "html": "파인튜닝한 소형 VLM"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "출력",
+         "bold": true
+        },
+        {
+         "html": "정해진 클래스, 점수, 좌표, 마스크"
+        },
+        {
+         "html": "판정과 근거를 담은 문장"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "좁은 과제 정확도",
+         "bold": true
+        },
+        {
+         "html": "대체로 높음 (OASIS Carinthia-Hard F1 83.0)"
+        },
+        {
+         "html": "같은 과제에서 낮음 (64.7)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "속도와 비용",
+         "bold": true
+        },
+        {
+         "html": "한 번의 추론, 작은 GPU로 가능"
+        },
+        {
+         "html": "토큰 생성이라 느리고 GPU 필요"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "임계값 조정",
+         "bold": true
+        },
+        {
+         "html": "점수로 놓침과 오경보 균형 조절"
+        },
+        {
+         "html": "문장 답이라 조절이 어려움"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "데이터",
+         "bold": true
+        },
+        {
+         "html": "라벨만 필요"
+        },
+        {
+         "html": "질문과 답 쌍 제작 필요"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "과제가 바뀔 때",
+         "bold": true
+        },
+        {
+         "html": "다시 학습, 과제마다 모델"
+        },
+        {
+         "html": "지시문과 예시로 한 모델이 여러 과제"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 10,
+      "fontSize": 17,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-versus-2",
+     "type": "text",
+     "x": 64,
+     "y": 600,
+     "w": 1152,
+     "h": 60,
+     "html": "함께 쓰는 구성: 전용 모델이 전부 판정하고 검토로 분류된 소수 건만 VLM이 설명",
+     "fontSize": 20,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-oasis",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "10 문서의 OASIS 상세입니다. 삼성전자 팹 데이터가 아니라 공개 MIIC 이미지를 썼고 결함은 합성했습니다. 지시 문장은 사람이 쓰지 않고 합성할 때 이미 아는 결함 유형과 위치에서 GPT-5.1로 만들었습니다. 위치는 좌표가 아니라 위쪽 가운데 근처 같은 상대 표현입니다. 데이터와 코드의 공개 경로는 찾지 못했습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "OASIS: SEM 시각 지시 학습",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "공개 SEM 정상 이미지에 \u003cu>결함을 합성\u003c/u>하고 \u003cu>대화를 자동 생성\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-oasis-1",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 160,
+     "w": 368,
+     "h": 300,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 160,
+     "w": 368,
+     "h": 47,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-3",
+     "type": "text",
+     "x": 80,
+     "y": 170,
+     "w": 336,
+     "h": 31,
+     "html": "데이터",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-4",
+     "type": "text",
+     "x": 80,
+     "y": 219,
+     "w": 336,
+     "h": 233,
+     "html": "공개 MIIC 정상 10,000장\u003cbr>합성 결함 6,000장\u003cbr>이물, 단선, 브리지 3종\u003cbr>실제 결함은 116장뿐\u003cbr>삼성전자 팹 데이터 아님",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-5",
+     "type": "shape",
+     "shape": "rect",
+     "x": 456,
+     "y": 160,
+     "w": 368,
+     "h": 300,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-6",
+     "type": "shape",
+     "shape": "rect",
+     "x": 456,
+     "y": 160,
+     "w": 368,
+     "h": 47,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-7",
+     "type": "text",
+     "x": 472,
+     "y": 170,
+     "w": 336,
+     "h": 31,
+     "html": "지시 대화",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#FFFFFF",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-8",
+     "type": "text",
+     "x": 472,
+     "y": 219,
+     "w": 336,
+     "h": 233,
+     "html": "이미지마다 여러 턴 대화\u003cbr>결함 유무, 유형, 위치, 겉모습\u003cbr>위치는 상대 표현\u003cbr>유형과 위치는 합성 때 확정\u003cbr>문장은 GPT-5.1이 생성",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-9",
+     "type": "shape",
+     "shape": "rect",
+     "x": 848,
+     "y": 160,
+     "w": 368,
+     "h": 300,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-10",
+     "type": "shape",
+     "shape": "rect",
+     "x": 848,
+     "y": 160,
+     "w": 368,
+     "h": 47,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-11",
+     "type": "text",
+     "x": 864,
+     "y": 170,
+     "w": 336,
+     "h": 31,
+     "html": "학습과 결과",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-12",
+     "type": "text",
+     "x": 864,
+     "y": 219,
+     "w": 336,
+     "h": 233,
+     "html": "0.5B에서 2B VLM\u003cbr>OASIS 약 8,000건 + 일반 8,000건\u003cbr>2 에폭\u003cbr>MIIC F1 18.1에서 75.2\u003cbr>인코더 + 분류기가 더 높음",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-13",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 490,
+     "w": 1152,
+     "h": 130,
+     "fill": "#F2F2F2",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-oasis-14",
+     "type": "text",
+     "x": 88,
+     "y": 490,
+     "w": 1104,
+     "h": 130,
+     "html": "\u003cb>사내에 옮길 때\u003c/b>: 문장보다 유형과 위치가 확실한 이미지 수천 장이 먼저\u003cbr>사내에서는 GPT-5.1 대신 사내 VLM이나 템플릿 문장으로 생성하고 품질을 따로 확인",
+     "fontSize": 20,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-metric",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "지표 읽는 법입니다. 재현율과 정밀도는 분자가 같고 분모가 다릅니다. 재현율은 실제 결함 중 잡은 비율이고 정밀도는 결함이라고 한 것 중 진짜인 비율입니다. 장수는 논문 표 2의 비율을 정상 5,000장과 결함 116장으로 역산한 값입니다. 결함이 드물면 전부 정상이라고 답해도 정확도가 97.7%이므로 정확도는 기준이 되지 못합니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "지표 읽는 법",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "재현율과 정밀도는 \u003cu>분자가 같고 분모가 다름\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-metric-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 560,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 0.8
+      },
+      {
+       "w": 2.2
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "지표"
+        },
+        {
+         "html": "묻는 것"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "특이도",
+         "bold": true
+        },
+        {
+         "html": "정상을 정상이라 했는가"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "재현율",
+         "bold": true
+        },
+        {
+         "html": "실제 결함 중 몇 개를 잡았는가"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "정밀도",
+         "bold": true
+        },
+        {
+         "html": "결함이라 한 것 중 진짜는 몇 개인가"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "F1",
+         "bold": true
+        },
+        {
+         "html": "재현율과 정밀도의 조화 평균"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 13,
+      "fontSize": 18,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-metric-2",
+     "type": "table",
+     "x": 656,
+     "y": 160,
+     "w": 560,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.8
+      },
+      {
+       "w": 1
+      },
+      {
+       "w": 1
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "OASIS (LLaVA-OV)"
+        },
+        {
+         "html": "학습 전"
+        },
+        {
+         "html": "학습 후"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "잡은 결함 (116장 중)",
+         "bold": true
+        },
+        {
+         "html": "75"
+        },
+        {
+         "html": "85"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "오경보 (정상 5,000장 중)",
+         "bold": true
+        },
+        {
+         "html": "640"
+        },
+        {
+         "html": "25"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "재현율",
+         "bold": true
+        },
+        {
+         "html": "64.7%"
+        },
+        {
+         "html": "73.3%"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "정밀도",
+         "bold": true
+        },
+        {
+         "html": "10.5%"
+        },
+        {
+         "html": "77.3%"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 13,
+      "fontSize": 18,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-metric-3",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 490,
+     "w": 1152,
+     "h": 130,
+     "fill": "#E8F0FA",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-metric-4",
+     "type": "text",
+     "x": 88,
+     "y": 490,
+     "w": 1104,
+     "h": 130,
+     "html": "재현율이 낮으면 불량이 다음 공정으로 넘어가고, 정밀도가 낮으면 사람이 볼 검토량이 늘어남\u003cbr>전부 정상이라고 답해도 정확도 97.7%. 결함이 드물면 정확도는 기준이 되지 못함",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     }
@@ -5445,7 +6553,7 @@
      "y": 628,
      "w": 1152,
      "h": 40,
-     "html": "GPU: 최소 24GB 1장, 권장 48GB 이상. 사람: 데이터와 학습 1명, 도메인 검수 1명",
+     "html": "H200 2장으로 학습과 원본 평가 병행. 사람: 데이터와 학습 1명, 도메인 검수 1명",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -5623,7 +6731,7 @@
      "y": 221,
      "w": 528,
      "h": 261,
-     "html": "반도체 장비 화면에서의 GUI 모델 성능\u003cbr>CD-SEM 측정 실패 분류에 VLM을 쓴 사례\u003cbr>한국어 제조 문서의 임베딩 학습 향상 폭\u003cbr>사내 GPU, 반입 절차, 데이터 접근 조건",
+     "html": "반도체 장비 화면에서의 GUI 모델 성능\u003cbr>CD-SEM 측정 실패 분류에 VLM을 쓴 사례\u003cbr>한국어 제조 문서의 임베딩 학습 향상 폭\u003cbr>H200 예약 시간, 반입 절차, 데이터 접근 조건",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,

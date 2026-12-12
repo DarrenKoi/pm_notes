@@ -6,7 +6,7 @@ last_updated: 2026-12-13
 
 # Qwen3.8-27B 파인튜닝 가능성
 
-> Qwen3.8-27B는 라이선스와 기술 양쪽에서 파인튜닝에 문제가 없다. 24GB GPU 한 장에서 QLoRA가 돈다. 다만 과제가 좁으면 더 작은 모델이 낫다.
+> Qwen3.8-27B는 Apache 2.0으로 공개된 파인튜닝 후보다. 사내 H200 2장 중 1장에서 16bit LoRA를 먼저 시험하고, 다른 1장에서 원본 모델을 평가한다. 다만 과제가 좁으면 더 작은 모델이 낫다.
 
 ## Why: 확인이 필요한 이유
 
@@ -28,19 +28,18 @@ last_updated: 2026-12-13
 
 Apache 2.0은 파인튜닝한 결과물을 사내에서 쓰는 데 제약이 없다. 가중치를 외부에 배포하지 않는 한 고지 의무도 사내 사용에는 걸리지 않는다. 사내 반입 전에 모델 카드의 LICENSE 파일을 직접 확인한다 (이번 조사는 기사와 요약 기준).
 
-### 필요한 GPU
+### H200 2장으로 27B를 검증하는 방법
 
-| 방식 | VRAM | 출처 |
+현재 사내에서 H200 2장을 쓸 수 있다. [NVIDIA 사양](https://www.nvidia.com/en-us/data-center/h200/)에 따르면 한 장에 HBM3e 141GB가 있다. 아래처럼 작업을 나누면 각 작업은 한 장의 메모리 안에 들어가야 한다.
+
+| 배치 | 첫 실험 | 확인할 값 |
 |---|---|---|
-| QLoRA (4bit) | 24GB | Unsloth 공식 Qwen3.8 가이드 |
-| LoRA (16bit) | 36GB 초과 | 같은 가이드 |
-| 전체 파인튜닝 | LoRA의 약 4배 | 같은 가이드 |
-| 실측 사례: RTX 4090 한 장 QLoRA | 최대 21.5GiB | 개인 블로그 (shimin.io) |
-| 실측 사례: 4bit 가중치만 | 24GiB 중 16GiB | Towards Data Science 글 |
+| H200 1장에 학습 작업 배정 | 기반 모델을 BF16으로 불러오고 LoRA 어댑터만 학습한다. 한 번에 예제 1개로 시작한다 | 최대 GPU 메모리, 초당 학습 토큰 수, 한 에폭 소요 시간 |
+| 다른 H200 1장에 평가 작업 배정 | 학습 중에 원본 모델로 평가셋의 답을 미리 만든다. 학습 뒤 같은 입력과 생성 설정으로 어댑터 적용 결과와 비교한다 | 과제별 정확도, 응답 시간 |
 
-- 24GB에서는 여유가 거의 없다. 4bit 가중치만 16GiB라 gradient checkpointing과 loss chunking을 써야 들어간다 (학습 시간 약 22% 증가)
-- 이미지 학습은 이미지 토큰만큼 메모리가 더 든다. 공식 문서에 이미지 학습 전용 수치는 없다. 고해상도 이미지를 쓰려면 48GB 이상을 잡는 편이 안전하다. 한 공개 레시피는 회로도 이미지 학습에 96GB GPU 한 장과 16bit LoRA를 썼다
-- 학습 시간 감각: 예제 2,000개 QLoRA가 RTX 4090에서 하룻밤
+27B 가중치를 BF16으로 저장하면 약 540억 바이트(270억 개 × 2바이트), 즉 약 54GB다. 학습 중에는 중간 계산값, 어댑터의 기울기와 옵티마이저 상태, 연산용 임시 공간도 필요하다. 전체 파인튜닝은 기반 모델의 기울기와 옵티마이저 상태까지 저장하므로 이 계산만으로 가능 여부를 판단할 수 없다.
+
+이미지 학습은 실제로 쓸 최대 해상도와 영상 수로 역전파와 첫 가중치 갱신까지 실행해 본다. 메모리가 부족하면 중간 계산값 일부를 다시 계산하는 gradient checkpointing을 적용하고, 그래도 부족하면 기반 가중치를 4bit로 줄이는 QLoRA를 시험한다. 학습 시간은 같은 입력 구성으로 여러 스텝을 잰 뒤 평균 스텝 시간에 전체 스텝 수를 곱해 추정한다.
 
 ### 도구
 
@@ -51,12 +50,12 @@ Unsloth가 Qwen3.8 전용 학습 가이드와 4bit 체크포인트(`Qwen3.8-27B-
 | 항목 | 판단 | 설명 |
 |---|---|---|
 | 라이선스 | 문제 없음 | Apache 2.0 |
-| 학습 가능성 | 문제 없음 | 24GB QLoRA부터 가능. 공개 어댑터가 이미 여러 개 |
+| 학습 가능성 | 실측 필요 | H200 1장에서 16bit LoRA로 가장 긴 입력까지 학습해 본다 |
 | 성능 손상 | 관리 필요 | LoRA는 원본 가중치를 건드리지 않으므로 어댑터만 떼면 원래대로 돌아온다. 과적합하면 일반 능력이 떨어지므로 원본과 같은 평가셋으로 비교. 같은 계열 Qwen3.6-27B QLoRA 공개 실험에서 학습본이 기반 모델보다 낮게 나온 사례가 있다 ([01 문서](./01-finetuning-vs-rag.md)의 한계 절) |
 | 환각 | 관리 필요 | 새 사실을 외우게 하는 데이터는 환각을 늘린다. [01 문서](./01-finetuning-vs-rag.md) 참고 |
 | 기밀 | 관리 필요 | 학습 데이터가 어댑터 가중치에 남는다. 어댑터 파일은 학습 데이터와 같은 등급으로 관리. 접근 권한이 다른 문서를 한 어댑터에 섞지 않는다 |
 | 폐쇄망 반입 | 절차 필요 | 가중치(수십 GB), 4bit 체크포인트, 학습 라이브러리와 의존 패키지를 사내 절차로 반입. 버전 조합을 고정해 기록 |
-| 추론 비용 | 검토 필요 | 27B는 추론도 GPU 한 장을 거의 다 쓴다. 호출이 많은 과제면 작은 모델이 유리 |
+| 추론 비용 | 검토 필요 | H200 1장에서 입력 길이와 동시 요청 수를 늘리며 27B와 작은 모델의 처리량과 지연을 비교한다 |
 
 ### 27B가 맞는 경우와 아닌 경우
 
@@ -76,9 +75,6 @@ Unsloth가 Qwen3.8 전용 학습 가이드와 4bit 체크포인트(`Qwen3.8-27B-
 - [Qwen (Wikipedia)](https://en.wikipedia.org/wiki/Qwen)
 - [Unsloth Qwen3.8 Fine-tuning Guide](https://unsloth.ai/docs/models/qwen3.8/train)
 - [Unsloth changelog](https://unsloth.ai/docs/new/changelog)
-- [QLoRA Fine-Tuning on One RTX 4090 (Towards Data Science)](https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/)
-- [Fine-Tuning Local Models for the GPU Poor](https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/)
-- [talk-to-schematic: Qwen3.8-27B vision 학습 레시피](https://github.com/tkarcheski/talk-to-schematic-unsloth)
 - [QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)](https://huggingface.co/blog/bytkim/qwen36-27b-reasoning)
 
 ## 관련 문서
