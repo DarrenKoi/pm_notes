@@ -1,10 +1,12 @@
 ---
 tags: [finetuning, dataset, evaluation, vlm, gui-grounding, embedding]
 level: intermediate
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # 파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양
+
+> [11의 학습 예시](./11-sem-classifier.md)에서 영상과 정답을 묶는 방법을, [12의 특허 분석](./12-cd-sem-patents.md)에서 로그 생성 시점과 조인 기준을 확인할 수 있다.
 
 > 한 건은 "입력, 기대 출력, 묶음 정보" 세 가지로 만든다. 양은 과제마다 다르며, 분류는 유형당 수십 장, 문체와 형식은 수백에서 천 건, 화면 요소 찾기는 수천에서 수만 건이 공개 근거가 있는 구간이다. 정확한 양은 학습 곡선을 그려 직접 정한다.
 

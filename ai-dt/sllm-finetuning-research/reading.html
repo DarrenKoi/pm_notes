@@ -72,12 +72,14 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#08-dataset-guide"><span class="num">08</span>파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</a></li>
 <li><a href="#09-reader-questions"><span class="num">09</span>읽다가 생긴 질문과 답</a></li>
 <li><a href="#10-sem-visual-instruction-tuning"><span class="num">10</span>SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</a></li>
+<li><a href="#11-sem-classifier"><span class="num">11</span>SEM 이미지 두 장으로 정합 상태를 판정하는 작은 분류기</a></li>
+<li><a href="#12-cd-sem-patents"><span class="num">12</span>CD-SEM은 왜 실패했나, 다음 레시피에서 무엇을 바꿀까</a></li>
 </ol></nav>
 <section class="doc" id="readme"><p class="file"><span class="num">00</span>README.md</p><h1>sLLM, VLM 파인튜닝 실효성 조사</h1>
 <blockquote>
-<p>작은 LLM(sLLM)과 VLM을 파인튜닝하면 사내 지식 활용과 업무에 실제로 도움이 되는지, 2026년 12월 기준 공개 자료로 조사한 묶음이다.</p>
+<p>CD-SEM에서 측정이 실패했을 때 어떤 데이터를 모으고, 이미지가 진단에 얼마나 도움이 되는지 평가하는 방법을 중심으로 정리했다. 장비 자동화는 판독, 원인 검토, 보정안 검증으로 나눠 본다.</p>
 <p>[!info] 조사 범위 (2026-12-09)
-웹 검색으로 찾은 논문, 공식 문서, 기사, Hugging Face 모델 소개를 근거로 썼다. 03과 05 문서, 그리고 12월 9일에 01, 02, 04, 06에 추가한 사례는 모델 카드, 논문 본문, 공식 발표를 열어 수치를 대조했다. 그 전에 쓴 01, 02, 04의 항목은 검색 결과에 나온 요약과 인용 기준인 것이 섞여 있다. 수치는 대부분 저자나 배포자가 직접 보고한 값이다. 학습과 추론은 실행하지 않았다. 프로젝트에 쓰기 전에 원문과 사내 평가로 다시 확인한다.</p>
+웹 검색으로 찾은 논문, 공식 문서, 기사, Hugging Face 모델 소개를 근거로 썼다. 03과 05 문서, 그리고 12월 9일에 01, 02, 04, 06에 추가한 사례는 모델 카드, 논문 본문, 공식 발표를 열어 수치를 대조했다. 그 전에 쓴 01, 02, 04의 항목은 검색 결과에 나온 요약과 인용 기준인 것이 섞여 있다. 수치는 대부분 저자나 배포자가 직접 보고한 값이다. 공개 사례의 학습과 추론은 재현하지 않았다. 프로젝트에 쓰기 전에 원문과 사내 평가로 다시 확인한다.</p>
 </blockquote>
 <h2 id="readme--결론-먼저">결론 먼저</h2>
 <div class="tbl"><table>
@@ -89,6 +91,18 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </thead>
 <tbody>
 <tr>
+<td>반도체 이미지와 장비 자동화에서 무엇을 맡길까</td>
+<td>위치 정합과 결함 유무는 전용 모델로 판정하고, VLM은 검토가 필요한 영상에서 근거를 설명하도록 평가한다. CD 수치는 보정된 계측 알고리즘으로 검증한다</td>
+</tr>
+<tr>
+<td>무엇부터 해야 하는가</td>
+<td>실제 실패와 정상 사건을 모아 로그 규칙으로 놓치는 건을 찾는다. 같은 사건에 영상 분류기를 추가해 미검출과 검토량이 어떻게 변하는지 본다</td>
+</tr>
+<tr>
+<td>정렬 실패 이미지 분류, 용어를 아는 보고서 작성, 버튼 찾아 클릭에 파인튜닝이 도움이 되는가</td>
+<td>셋 다 파인튜닝이 첫 수단은 아니다. 정렬 실패 분류는 언어 모델이 아니라 비전 인코더와 작은 분류기를 학습하는 일이다. 보고서는 용어집, 검색, 템플릿이 먼저이고 문체와 양식 오류가 남을 때만 LoRA다. 버튼 찾기는 특정 화면으로 학습하면 정확도가 오르지만 "더 빨리"를 뒷받침하는 근거는 없다</td>
+</tr>
+<tr>
 <td>파인튜닝으로 사내 지식을 외우게 하면 환각이 줄어드는가</td>
 <td>아니다. 새 사실을 가중치에 넣는 방식은 느리게 배우고, 오히려 환각을 늘린다는 연구가 있다. 사내 지식은 RAG로 넣는 쪽이 정확하고 갱신도 쉽다</td>
 </tr>
@@ -97,20 +111,8 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>쓸모가 있다. 지식이 아니라 행동을 가르칠 때 효과가 크다. 검색 문서 읽는 법, 모르면 모른다고 답하기, 정해진 출력 형식, 사내 용어 이해, 도구 호출, 도메인 이미지 판독</td>
 </tr>
 <tr>
-<td>Qwen3.8-27B를 파인튜닝해도 문제가 없는가</td>
-<td>없다. Apache 2.0 라이선스라 수정과 상업적 사용이 허용되고, QLoRA는 24GB GPU 한 장에서 돈다. 다만 27B는 좁은 과제에는 크다. 4B에서 8B급으로도 충분한 사례가 많다. 12월 4일에 후속 Qwen4-35B-A3B가 같은 라이선스로 공개됐고 파인튜닝 효과는 아직 엇갈린다</td>
-</tr>
-<tr>
-<td>반도체, 이미지, 장비 자동화에서 실효성이 있는가</td>
-<td>있다. 웨이퍼 맵과 리소 결함 VLM, 실제 SEM 결함 탐지, 산업 결함 검사, 화면 조작 에이전트 모두 8B 이하 LoRA 사례가 공개되어 있다. 단순 분류와 수치 계측은 전용 모델이 여전히 더 싸고 정확하다. 반도체 장비 화면과 CD-SEM 계측 실패 분류는 공개 사례가 없다</td>
-</tr>
-<tr>
-<td>무엇부터 해야 하는가</td>
-<td>평가셋을 먼저 만든다. 그다음 RAG 검색 품질(임베딩, 리랭커)과 거절 행동을 고치고, 이미지 과제는 작은 VLM LoRA로 개념 검증을 한다</td>
-</tr>
-<tr>
-<td>정렬 실패 이미지 분류, 용어를 아는 보고서 작성, 버튼 찾아 클릭에 파인튜닝이 도움이 되는가</td>
-<td>셋 다 파인튜닝이 첫 수단은 아니다. 정렬 실패 분류는 언어 모델이 아니라 비전 인코더와 작은 분류기를 학습하는 일이다. 보고서는 용어집, 검색, 템플릿이 먼저이고 문체와 양식 오류가 남을 때만 LoRA다. 버튼 찾기는 특정 화면으로 학습하면 정확도가 오르지만 "더 빨리"를 뒷받침하는 근거는 없다</td>
+<td>Qwen3.8-27B는 언제 검토하는가</td>
+<td>여러 영상과 로그를 읽고 근거를 설명해야 할 때 후보로 둔다. 24GB QLoRA 사례의 메모리 수치를 다중 영상 학습에 그대로 적용할 수 없다</td>
 </tr>
 <tr>
 <td>파인튜닝한 소형 모델은 어디에서 효용이 있는가</td>
@@ -130,7 +132,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>어댑터는 한 번 만들면 계속 쓰는가</td>
-<td>아니다. 기반 모델이 바뀌면 효과를 다시 잰다. 같은 방식의 LoRA가 Qwen3.8-27B에서는 통과율을 올렸고 Qwen4-35B-A3B 프리뷰에서는 올리지 못했다. 남는 자산은 데이터와 평가셋이다</td>
+<td>기반 모델이나 입력 형식이 바뀌면 호환성과 효과를 다시 잰다. 같은 실제 사건으로 어댑터 적용 전후를 비교한다</td>
 </tr>
 <tr>
 <td>합성 데이터는 어떻게 쓰는가</td>
@@ -157,11 +159,11 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td><a href="#02-qwen38-27b-feasibility">02. Qwen3.8-27B 파인튜닝 가능성</a></td>
-<td>모델 사양, 라이선스, 필요한 GPU, 폐쇄망에서 주의할 점, 후속 Qwen 4 현황</td>
+<td>모델 사양, 라이선스, 필요한 GPU, 폐쇄망에서 주의할 점</td>
 </tr>
 <tr>
 <td><a href="#03-public-cases">03. Hugging Face와 논문 공개 사례</a></td>
-<td>2026년 하반기 중심. Qwen3.8과 Qwen4 어댑터, 반도체, 결함 검사, OCR, GUI 에이전트 사례</td>
+<td>2026년 하반기 중심. Qwen3.8 어댑터, 반도체, 결함 검사, OCR, GUI 에이전트 사례</td>
 </tr>
 <tr>
 <td><a href="#04-high-value-areas">04. 업무에 도움이 되는 파인튜닝 영역</a></td>
@@ -190,6 +192,14 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td><a href="#10-sem-visual-instruction-tuning">10. SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</a></td>
 <td>OASIS(POSTECH과 삼성전자)의 데이터 합성 방법, 학습 방식, 표별 수치와 한계, 삼성전자의 역할. FabGPT, LogicQA, Anomaly-OV 등 비슷한 사례와 사내 과제에 옮길 때의 기준</td>
+</tr>
+<tr>
+<td><a href="#11-sem-classifier">11. SEM 비전 인코더와 작은 분류기</a></td>
+<td>전용 모델과 어댑터, 합성 이미지 쌍, 학습 코드와 VLM 입력</td>
+</tr>
+<tr>
+<td><a href="#12-cd-sem-patents">12. CD-SEM 오류 진단과 레시피 보정 특허</a></td>
+<td>두 특허의 도면별 데이터 흐름, 파라미터 출처, SHAP과 재계측</td>
 </tr>
 </tbody>
 </table></div>
@@ -228,19 +238,20 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>여러 문서에 되풀이되던 사례 설명을 한 문서로 모으고 나머지는 그 문서로 연결. 이 목차의 날짜별 요약은 위 "결론 먼저" 표로 합침</td>
 <td>새 조사 없음</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td>CD-SEM 정합 분류 실습과 특허 분석 추가</td>
+<td>공유 대화와 두 미국 등록 명세서 대조. 가상 영상 두 쌍으로 분류기 학습 1회 확인. 실제 장비 성능 미평가</td>
+</tr>
 </tbody>
 </table></div>
 <p>검토 과정에서 기존 문서의 틀린 표현도 고쳤다. 12월 9일에는 도메인 이미지에서 VLM 파인튜닝이 유일한 길이라는 표현, ChipNeMo 수치의 논문 판 표기, 화면 조작 권장 모델을 고쳤다. 12월 11일에는 FAB-Bench가 검색과 답을 따로 잰다는 01과 05의 설명을 고쳤다 (09의 질문 6).</p>
-<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 01에서 06까지의 요약이며 07 이후는 아직 반영하지 않았다.</p>
+<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 01~06의 요약과 11~12의 CD-SEM 학습·진단 예시를 담았다.</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
-<li>01에서 파인튜닝이 맞는 문제와 아닌 문제를 구분한다</li>
-<li>04와 05에서 관심 영역의 실효성을 본다</li>
-<li>06에서 첫 과제를 고른다</li>
-<li>구체적인 사용처에서 효용이 있는지 따질 때는 07, 데이터를 모으기 시작할 때는 08을 본다</li>
-<li>02와 03은 모델과 사례를 확인할 때 찾아본다</li>
-<li>용어나 수치의 뜻이 걸리면 09의 질문과 답을 본다</li>
-<li>SEM 이미지에 VLM을 학습시키는 과제를 검토할 때는 10을 본다</li>
+<li>05에서 자동화할 단계를 고르고 12에서 해당 단계의 레시피, 로그, 영상 출처를 확인한다.</li>
+<li>08에서 사건 단위로 데이터를 묶고 11에서 분류 실험을 설계한다. 설명까지 필요할 때 10의 SEM 지시 학습 사례를 본다.</li>
+<li>07과 06으로 평가 기준과 일정을 잡는다. 용어는 09, 공개 사례와 적용 범위는 03과 04, RAG와 모델 사양은 01과 02에서 찾아본다.</li>
 </ol>
 <h2 id="readme--휴대폰-태블릿에서-읽기">휴대폰, 태블릿에서 읽기</h2>
 <p>문서 전체를 한 페이지로 묶은 읽기용 페이지: <a href="https://claude.ai/artifact/NUyHDkuQbTm1NJXGSunYsg">sLLM, VLM 파인튜닝 실효성 조사 (claude.ai)</a></p>
@@ -445,7 +456,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <h2 id="01-finetuning-vs-rag--한계">한계</h2>
 <ul>
 <li>초기 연구는 2023년에서 2024년의 작은 모델이나 구형 모델로 실험했다. 최신 27B급 모델에서 수치는 다를 수 있다. 2025년에서 2026년 연구도 방향은 같다 (위 후속 연구 절)</li>
-<li>어댑터 효과는 기반 모델과 설정마다 다시 재야 한다. 같은 방식의 어댑터가 Qwen3.8-27B에서는 통과율을 올렸지만 Qwen4-35B-A3B 프리뷰에서는 올리지 못하고 토큰만 줄였다 (<a href="#03-public-cases">03 문서</a>의 1절)</li>
+<li>어댑터 효과는 기반 모델과 설정마다 다시 재야 한다. <a href="#03-public-cases">03 문서</a>의 실행 환경별 평가를 참고한다.</li>
 <li>파인튜닝이 항상 올리는 것도 아니다. Qwen3.6-27B에 상위 모델의 실행 기록을 QLoRA로 학습시킨 공개 실험(Hugging Face 커뮤니티 글, 2026-06)에서는 Terminal-Bench 2.0 통과율이 기반 모델 42.70%, 1차 학습본(추론 기록 없는 실행 기록 위주) 28.09%, 2차 학습본(추론 기록 포함) 40.45%로 기반 모델이 가장 높았다 (89문제, 1회 실행). 실행마다 시간 제한이 달라(기반 모델 3시간, 2차 학습본 1시간) 엄밀한 비교는 아니다. 기반 모델과 같은 평가셋, 같은 조건으로 비교하지 않으면 나빠진 것을 모른다</li>
 <li>거절 학습에는 부작용이 있다. RAG를 붙인 모델은 답할 수 있는 질문까지 거절하는 과잉 거절을 보이고, 거절 학습 방식에 따라 이것이 더 커진다 (arXiv 2509.01476). 거절률과 정답률을 같이 본다</li>
 <li>"RAG가 항상 이긴다"는 뜻은 아니다. 검색이 나쁘면 RAG도 환각을 낸다. 검색 품질 평가가 먼저다</li>
@@ -520,53 +531,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>같은 계열</td>
 <td>Qwen3.5-27B (2026-02), Qwen3.6-27B (2026-04) 모두 Apache 2.0</td>
 </tr>
-<tr>
-<td>후속</td>
-<td>Qwen4-Max (2026-11-16)는 가중치 비공개. 공개 가중치는 Qwen4-35B-A3B (2026-12-04, Apache 2.0)가 처음. Qwen 4의 27B dense 모델은 확인되지 않음. 아래 "후속 모델" 절 참고</td>
-</tr>
 </tbody>
 </table></div>
 <p>27B는 "작은 모델"의 위쪽 끝이다. GPU 한 장에서 돌아간다는 뜻에서 작지만, 과제 하나를 위한 모델로는 크다.</p>
-<h3 id="02-qwen38-27b-feasibility--후속-모델-qwen-4-2026-12-09-기준">후속 모델: Qwen 4 (2026-12-09 기준)</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>공개</th>
-<th>가중치</th>
-<th>비고</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Qwen4-Max</td>
-<td>2026-11-16</td>
-<td>비공개. QwenCloud API와 자사 제품(QwenWork, QwenStudio)으로 제공</td>
-<td>Qwen3.8-Max는 가중치를 공개했으나 Qwen4-Max에서 다시 비공개로 돌아감</td>
-</tr>
-<tr>
-<td>Qwen4-35B-A3B</td>
-<td>2026-12-04</td>
-<td>공개, Apache 2.0</td>
-<td>MoE 구조. 모델 카드 기준 언어부 35B, 토큰당 활성 3B. 그 외 n-gram 임베딩 20B와 다중 토큰 예측(MTP) 2B를 따로 표기 (BF16 저장소는 57B로 표시). 글자, 이미지, 영상 입력, 컨텍스트 1M. BF16, FP8, GGUF 제공. vLLM, SGLang, llama.cpp 지원</td>
-</tr>
-<tr>
-<td>그 외 크기</td>
-<td>미정</td>
-<td></td>
-<td>Alibaba는 작은 공개 모델을 "곧" 낸다고만 밝힘. 27B, Plus, Flash 같은 이름은 일부 자료에만 있고 공식 확인 안 됨</td>
-</tr>
-</tbody>
-</table></div>
-<p>프로젝트에 주는 의미:</p>
-<ul>
-<li>Qwen4-35B-A3B는 공개 직후부터 파인튜닝 자료가 나왔다 (Hugging Face의 공개 당일 실험 글, Unsloth 2026.12로 학습한 커뮤니티 LoRA)</li>
-<li>다만 효과는 아직 엇갈린다. Hugging Face의 Pi 환경 프리뷰 어댑터는 성공률이 79.4%에서 74.6%로 오르지 않고 출력 토큰만 줄었고, 보안 알림 분류 실험은 12과제라 판단하기 이르다. Qwen3.8-27B 어댑터(39.5%에서 55.8%)와는 추론 설정과 집계 방식이 달라 직접 비교할 수 없다. 사례별 수치는 <a href="#03-public-cases">03 문서</a>의 1절. 새 기반 모델에서는 어댑터 효과를 처음부터 다시 잰다</li>
-<li>메모리는 다시 재야 한다. 활성 3B는 토큰당 계산량이고 메모리는 전체 가중치가 차지한다. n-gram 임베딩과 MTP 가중치까지 올리면 27B dense보다 크다. Qwen3.8-27B의 24GB QLoRA 수치를 그대로 옮기지 않는다</li>
-<li>권장: 사례와 가이드가 쌓인 Qwen3.8-27B로 시작한다. 평가셋이 준비되면 Qwen4-35B-A3B를 파인튜닝 없이 같은 평가셋에 돌려 비교하고, 그 결과로 기반 모델을 정한다</li>
-<li>기반 모델은 2개월에서 4개월 간격으로 바뀐다 (3.5는 2월, 3.6은 4월, 3.8은 8월, 4는 12월). 어댑터는 기반 모델에 묶이므로 모델이 바뀌면 다시 학습한다. 학습 데이터와 평가셋을 모델과 무관하게 관리하면 재학습은 며칠 일이다</li>
-<li>가중치 공개 정책도 바뀔 수 있다. 최상위 모델은 공개와 비공개를 오갔다. 사내에 반입한 가중치와 라이선스 사본은 버전별로 보관한다</li>
-</ul>
 <h3 id="02-qwen38-27b-feasibility--라이선스">라이선스</h3>
 <p>Apache 2.0은 파인튜닝한 결과물을 사내에서 쓰는 데 제약이 없다. 가중치를 외부에 배포하지 않는 한 고지 의무도 사내 사용에는 걸리지 않는다. 사내 반입 전에 모델 카드의 LICENSE 파일을 직접 확인한다 (이번 조사는 기사와 요약 기준).</p>
 <h3 id="02-qwen38-27b-feasibility--필요한-gpu">필요한 GPU</h3>
@@ -703,11 +670,6 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/">QLoRA Fine-Tuning on One RTX 4090 (Towards Data Science)</a></li>
 <li><a href="https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/">Fine-Tuning Local Models for the GPU Poor</a></li>
 <li><a href="https://github.com/tkarcheski/talk-to-schematic-unsloth">talk-to-schematic: Qwen3.8-27B vision 학습 레시피</a></li>
-<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 공식 모델 카드</a>, <a href="https://huggingface.co/blog/qwen4">Hugging Face 공개 및 파인튜닝 실험 글</a>, <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview">Qwen4 Pi 프리뷰 어댑터</a>, <a href="https://huggingface.co/rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled">Unsloth로 학습한 커뮤니티 LoRA</a></li>
-<li><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/">Alibaba opens Qwen4-35B-A3B (TechNode)</a></li>
-<li><a href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/">Alibaba Qwen4-35B-A3B open-weight MoE (MarkTechPost)</a></li>
-<li><a href="https://thenextweb.com/news/alibaba-launches-qwen4-max-flagship-ai-model-without-open-weights">Alibaba launches Qwen4-Max without open weights (The Next Web)</a></li>
-<li><a href="https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max">Alibaba Unveils Qwen4-Max (Alibaba Cloud)</a></li>
 <li><a href="https://huggingface.co/blog/bytkim/qwen36-27b-reasoning">QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)</a></li>
 </ul>
 <h2 id="02-qwen38-27b-feasibility--관련-문서">관련 문서</h2>
@@ -725,7 +687,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <h2 id="03-public-cases--why-사례를-보는-이유">Why: 사례를 보는 이유</h2>
 <p>과제를 정할 때는 모델 크기와 함께 어떤 데이터를 쓰고 어떤 오류를 줄였는지 봐야 한다. 같은 모델도 입력 이미지, 출력 형식, 실행 환경이 바뀌면 학습 효과가 달라질 수 있다.</p>
 <h2 id="03-public-cases--what-영역별-사례">What: 영역별 사례</h2>
-<h3 id="03-public-cases--1-qwen38-27b와-qwen4-직접-파인튜닝">1. Qwen3.8-27B와 Qwen4 직접 파인튜닝</h3>
+<h3 id="03-public-cases--1-qwen38-27b-직접-파인튜닝">1. Qwen3.8-27B 직접 파인튜닝</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -760,30 +722,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <td>RTX 4090 한 장으로 Qwen3.8-27B를 QLoRA 학습. 상위 모델이 생성한 Blender 스크립트 2,000개 사용</td>
 <td>별도 테스트 100개에서 오류 없이 실행한 스크립트 42개에서 85개. 실행 여부를 센 결과</td>
 </tr>
-<tr>
-<td>Qwen4-35B-A3B Pi 프리뷰 (Hugging Face, 2026-12) [5]</td>
-<td>Pi 실행 환경과 <code>xhigh</code> 추론 설정에 맞춘 강화학습 LoRA</td>
-<td>Terminal-Bench 2.1 공통 84과제의 3회 시도 평균 성공률 79.4%에서 74.6%(차이의 95% 신뢰구간 -12.9에서 +3.6%p). 양쪽이 성공한 70과제의 평균 출력 토큰은 38,300개에서 22,100개</td>
-</tr>
-<tr>
-<td>Hugging Face Qwen4 알림 분류 실험 (2026-12-04) [5]</td>
-<td>보안 알림 분류와 근거 인용으로 LoRA 강화학습</td>
-<td>별도 방어 벤치마크 12과제에서 기반 모델 4개, 50회 업데이트 모델 6개, 100회 업데이트 모델 3개 통과</td>
-</tr>
-<tr>
-<td><code>rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled</code> (2026-12) [5]</td>
-<td>커뮤니티 텍스트 LoRA. 추론 예제 12,392개, RTX PRO 6000 96GB 한 장으로 학습</td>
-<td>배포자 기록상 학습 약 1.2시간. 기반 모델과 성능 비교, 이미지 평가 미실시</td>
-</tr>
-<tr>
-<td><code>LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA</code> (2026-12) [5]</td>
-<td>릿지 회귀(Ridge Regression)로 출력층 저랭크 가중치를 계산해 외국어 문자 혼입을 완화한 어댑터</td>
-<td>배포자 자체 한국어 45문항에서 의도하지 않은 한자 혼입 31건에서 0건. 경사하강법으로 학습한 LoRA와는 별개</td>
-</tr>
 </tbody>
 </table></div>
-<p>Qwen4-35B-A3B의 공개 경과, 구조, 학습 메모리에 관한 주의는 <a href="#02-qwen38-27b-feasibility">02 문서</a>의 후속 모델 절에 있다. [5]</p>
-<p>읽을 점: 27B급 파인튜닝 사례는 지식 주입이 아니라 실행 환경에 맞춘 행동 학습과 특정 출력 생성에 집중되어 있다. 효과는 기반 모델과 설정마다 다르다. Qwen4 프리뷰 어댑터는 통과율이 오르지 않았고 토큰 절감만 남았다 (Qwen3.8 사례와는 추론 설정과 집계 방식이 다름).</p>
+<p>읽을 점: 27B급 파인튜닝 사례는 지식 주입이 아니라 실행 환경에 맞춘 행동 학습과 특정 출력 생성에 집중되어 있다. 효과는 기반 모델과 설정마다 다르다. SEM 분류에서는 먼저 인코더를 고정한 기준선 [5]과 비교한다.</p>
 <p>코딩 환경에서 얻은 향상은 실행 환경이 바뀌면 작아질 수 있다. 다른 실행 루프를 쓰는 AutomationBench에서 Pi, OpenCode, Hermes 전용 LoRA의 pass@1은 각각 27.0%, 25.3%, 17.7%였고 기반 모델은 23.0%였다. [1]</p>
 <h3 id="03-public-cases--2-반도체">2. 반도체</h3>
 <div class="tbl"><table>
@@ -1019,7 +960,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://arxiv.org/html/2612.04657v1">PixelProof 논문 v1</a>, <a href="https://huggingface.co/PixelProof/qwen3.8-27b-pixelproof-lora-adapters">Qwen3.8-27B 어댑터 모델 카드</a></li>
 <li><a href="https://github.com/tkarcheski/talk-to-schematic-mono">Talk to Schematic 공개 레시피</a></li>
 <li><a href="https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/">Shimin Zhang의 Blender QLoRA 실험</a></li>
-<li><a href="https://qwen.ai/blog?id=qwen4-max">Qwen4-Max 공식 발표</a>, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 공식 모델 카드</a>, <a href="https://huggingface.co/blog/qwen4">Hugging Face 공개 및 파인튜닝 실험</a>, <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview">Qwen4 Pi 프리뷰</a>, <a href="https://huggingface.co/rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled">텍스트 LoRA 사례</a>, <a href="https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA">Multilingual Fix 모델 카드</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html">PyTorch 고정 특징 추출기 예제</a></li>
 <li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf">OASIS BMVC 논문 PDF</a>, <a href="https://ai.postech.ac.kr/research/view/id/922">POSTECH 연구 소개</a></li>
 <li><a href="https://ieeexplore.ieee.org/abstract/document/11551195">WaferMapVQA IEEE 초록</a></li>
 <li><a href="https://arxiv.org/html/2604.27629v4">WaferSAGE 논문 v4</a>, <a href="https://huggingface.co/youknowho/qwen3vl-wafer-defect-lora">별도 SFT 모델 카드</a>, <a href="https://huggingface.co/datasets/Niraya666/WaferSAGE-Wafermap-VQA-Dataset">WaferSAGE 학습 데이터</a></li>
@@ -1209,7 +1150,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td>Hugging Face harness adapter (2026-11)</td>
 <td>Qwen3.8-27B 고정, 에이전트 실행 환경별 LoRA(rank 32)를 강화학습으로 학습</td>
-<td>Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 중앙값 약 절반. 실행 방식이 다른 평가와 새 기반 모델(Qwen4-35B-A3B 프리뷰)에서는 기반 모델보다 높기도 낮기도 했다 (<a href="#03-public-cases">03 문서</a>의 1절)</td>
+<td>Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 중앙값 약 절반. 실행 방식이 다른 평가에서는 기반 모델보다 높기도 낮기도 했다 (<a href="#03-public-cases">03 문서</a>의 1절)</td>
 </tr>
 <tr>
 <td>OpenPipe ART (공개 도구)</td>
@@ -1240,7 +1181,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </table></div>
 <p>읽을 점:</p>
 <ul>
-<li>어댑터 효과는 실행 환경과 기반 모델에 따라 달라진다. 다른 환경에서는 기반 모델보다 높기도 낮기도 했고, 새 기반 모델의 프리뷰에서는 통과율이 오르지 않고 토큰만 줄었다. 사내 에이전트 플랫폼에서 직접 학습하고 직접 평가해야 한다</li>
+<li>어댑터 효과는 실행 환경과 기반 모델에 따라 달라진다. 사내 에이전트 플랫폼에서 직접 평가한다.</li>
 <li>호출할 도구가 정해진 좁은 과제(분류 후 호출, 인자 채우기)는 1B 이하 모델로 내려갈 수 있다. 여러 단계를 스스로 계획하는 에이전트는 27B급이 필요하다</li>
 <li>잘된 기록을 따라 하게 하는 지도 학습만으로는 오르지 않을 수 있다. 마지막 사례처럼 오히려 떨어지기도 한다. 성과가 뚜렷한 harness adapter는 실행 환경 안에서 과제 성공 여부를 보상으로 주는 강화학습을 썼다</li>
 <li>사내 적용은 좁은 호출부터 한다. 성공 여부를 자동으로 판정할 수 있는 과제여야 평가와 학습이 모두 된다</li>
@@ -1314,7 +1255,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="https://arxiv.org/abs/2512.15943">Small Language Models for Efficient Agentic Tool Calling (AWS)</a></li>
 <li><a href="https://huggingface.co/blog/bytkim/qwen36-27b-reasoning">QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)</a></li>
 <li><a href="https://www.marktechpost.com/2026/11/18/hugging-face-qwen3-8-27b-pi-adapted-lora/">Hugging Face harness adapter 해설 (MarkTechPost)</a></li>
-<li><a href="https://huggingface.co/blog/harness-adapters-at-scale">Hugging Face Harness Adapters 공식 발표</a>, <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview">Qwen4 Pi 프리뷰 어댑터</a></li>
+<li><a href="https://huggingface.co/blog/harness-adapters-at-scale">Hugging Face Harness Adapters 공식 발표</a></li>
 <li><a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf">OASIS (BMVC 2026)</a>, <a href="https://arxiv.org/html/2611.36377v1">Harness Tax for GUI Agents</a>, <a href="https://huggingface.co/ONTHEIT/BizOnAI-OCR">BizOnAI-OCR 모델 카드</a></li>
 <li><a href="https://github.com/openpipe/art">OpenPipe ART</a>, <a href="https://openpipe.ai/blog/art-e-mail-agent">이메일 에이전트 발표</a>, <a href="https://openpipe.ai/blog/ruler">RULER 결과</a></li>
 <li><a href="https://arxiv.org/pdf/2606.00683">OCC-RAG</a>, <a href="https://aclanthology.org/2026.aacl-long.153.pdf">GRAB-RAG (AACL 2026)</a></li>
@@ -1329,7 +1270,46 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <section class="doc" id="05-semiconductor-vlm-automation"><p class="file"><span class="num">05</span>05-semiconductor-vlm-automation.md</p><h1>반도체 이미지 인식과 장비 자동화</h1>
 <blockquote>
 <p>작은 비전 언어 모델(VLM)의 결함 판독과 설명은 공개 실험에서 개선됐다. 정밀 계측은 전용 알고리즘을 기준으로 삼고, 장비 화면은 읽기 전용 과제부터 검증한다.</p>
-<p>[!info] 확인 수준 (2026-12-09)
+</blockquote>
+<h2 id="05-semiconductor-vlm-automation--cd-sem에서-판단을-나누는-기준">CD-SEM에서 판단을 나누는 기준</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>시점</th>
+<th>사용할 증거</th>
+<th>자동화할 출력</th>
+<th>사람이 확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>레시피 등록 전</td>
+<td>새 조건, 대상 장비의 과거 정지 편차</td>
+<td>유사 정상 이력과 다른 항목 표시</td>
+<td>패턴과 배율이 비교 가능한가</td>
+</tr>
+<tr>
+<td>Addressing 직후</td>
+<td>저배율 원본, 템플릿, 검출 좌표와 점수</td>
+<td>기준 패턴 누락, 중복 후보를 검토함으로 분류</td>
+<td>잘못된 위치를 정상으로 통과시켰는가</td>
+</tr>
+<tr>
+<td>자동 초점(AF) 직후</td>
+<td>순서가 있는 프레임, 소요 시간</td>
+<td>프레임 간 이동과 선명도 변화 표시</td>
+<td>초점 저하와 영상 이동이 함께 발생했는가</td>
+</tr>
+<tr>
+<td>복구 후</td>
+<td>변경 전후 조건과 재계측 결과</td>
+<td>사건별 근거와 조치 이력 연결</td>
+<td>같은 지점을 의도대로 측정했는가</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#12-cd-sem-patents">특허의 데이터 출처</a>를 확인한 뒤 <a href="#11-sem-classifier">분류 실험</a>에서 로그만 쓸 때 놓친 사건을 이미지로 구제할 수 있는지 센다. 예컨대 반복 패턴에서는 점수가 높아도 옆 셀을 찾을 수 있다. 이때는 검출 위치와 설계 좌표를 함께 대조한다.</p>
+<blockquote class="callout callout-info"><p class="callout-label">INFO</p><p>확인 수준 (2026-12-09)
 2026년 하반기 사례를 중심으로 논문 본문, 학회 발표 초록, 모델 카드, 기업 발표를 직접 확인했다. 검색 결과에서만 읽을 수 있었던 자료와 2차 보도는 표에 표시했다. 실험 수치는 저자 또는 배포자 보고값이다. 학습, 추론, 실제 설비 동작은 검증하지 않았다.</p>
 </blockquote>
 <h2 id="05-semiconductor-vlm-automation--why-이-영역에서-파인튜닝이-맞는-이유">Why: 이 영역에서 파인튜닝이 맞는 이유</h2>
@@ -1659,8 +1639,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="06-project-plan"><p class="file"><span class="num">06</span>06-project-plan.md</p><h1>프로젝트 후보와 진행 순서</h1>
 <blockquote>
-<p>첫 과제는 평가셋 구축이다. 그다음 위험이 낮은 검색 모델 파인튜닝과 이미지 VLM 개념 검증을 나란히 진행하고, 결과를 보고 범위를 넓힌다.</p>
+<p>반도체 장비 과제는 CD-SEM의 위치 찾기 실패부터 검토한다. 같은 실제 사건에서 로그 규칙, 영상 분류기, 두 입력의 결합을 비교하고 설명이 필요한 건에 VLM을 평가한다.</p>
 </blockquote>
+<p><a href="#11-sem-classifier">11의 실험</a>을 후보 B의 첫 단계로 둔다. <a href="#12-cd-sem-patents">12의 사전 예측</a>은 별도 과제다. 기존 레시피의 실패 진단 결과로 새 레시피의 성공률을 추정할 수 없다.</p>
 <h2 id="06-project-plan--why-순서가-중요한-이유">Why: 순서가 중요한 이유</h2>
 <p>파인튜닝 프로젝트가 실패하는 흔한 경로는 모델 학습부터 시작하는 것이다. 평가셋 없이 학습하면 좋아졌는지 알 수 없고, 기준선 없이 학습하면 프롬프트만 고쳐도 됐을 일을 몇 주 동안 하게 된다.</p>
 <h2 id="06-project-plan--what-후보-과제">What: 후보 과제</h2>
@@ -1843,7 +1824,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <h2 id="06-project-plan--운영에서-미리-정할-것">운영에서 미리 정할 것</h2>
 <ul>
 <li>어댑터 보안 등급. 학습 데이터와 같은 등급으로 관리</li>
-<li>재학습 주기. 기반 모델이 바뀌면 어댑터는 다시 학습해야 한다 (Qwen 계열은 2026년에만 3.5, 3.6, 3.8이 나왔고 12월 4일에 Qwen4-35B-A3B가 공개됐다). 학습 데이터와 평가셋이 자산이고 어댑터는 소모품이다. 새 모델이 나오면 어댑터 없이 평가셋부터 돌려 본다. 기반 모델이 좋아져 어댑터가 필요 없어질 수 있다</li>
+<li>기반 모델이 바뀌면 어댑터 호환성과 성능을 다시 평가한다.</li>
 <li>원본 모델과의 비교 기록. 어댑터를 붙인 뒤 일반 능력이 떨어지지 않았는지 같은 평가셋으로 확인</li>
 <li>실패 시 복귀. LoRA는 어댑터를 떼면 원본으로 돌아온다. 병합(merge) 배포는 복귀 경로를 확보한 뒤에</li>
 </ul>
@@ -1854,7 +1835,6 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li>CD-SEM 측정 실패 원인 분류에 VLM을 쓴 공개 사례 (결함 SEM 판독 사례는 있으나 계측 실패 분류는 없음)</li>
 <li>레시피 생성과 센서 기반 FDC에 LLM을 파인튜닝해 양산 효과를 공개한 사례</li>
 <li>한국어 제조, 반도체 문서에서의 임베딩 파인튜닝 향상 폭. 한국어 공개 사례는 법률과 특허에서 찾았고 (nDCG@10 0.70에서 0.78), 제조 문서 사례는 찾지 못함</li>
-<li>Qwen4-35B-A3B 파인튜닝의 효과. 가이드와 어댑터는 나왔으나 결과가 엇갈리고 표본이 작음</li>
 <li>제조사가 양산에 적용해 얻은 효과 수치. 연구 사례(POSTECH과 삼성전자의 OASIS)와 도입 보도는 있으나 양산 효과를 공개한 사례는 찾지 못함</li>
 <li>사내 GPU, 반입 절차, 데이터 접근 조건 (사내에서 확인)</li>
 </ul>
@@ -2435,9 +2415,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td>어댑터 수명</td>
-<td>같은 Qwen4-35B-A3B에서 어댑터를 붙인 쪽이 붙이지 않은 쪽보다 높지 않았다 (79.4% 대 74.6%, <a href="#03-public-cases">03 문서</a>의 1절). 기반 모델이 강해지면 어댑터가 더하는 것이 없을 수 있음을 보여 주며, 기반 모델을 바꿨을 때의 이식성을 잰 실험은 아님</td>
-<td>기반 모델을 바꾸면 효과를 처음부터 다시 잰다. 데이터와 평가셋이 있는 과제만 유지된다</td>
-<td>높음 (재검증 필요성), 낮음 (몇 달 쓸 수 있는지)</td>
+<td>기반 모델이 바뀌면 고정한 사건 목록에서 성능과 지연 시간을 다시 비교한다</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>공개 가중치와 최상위 모델의 격차</td>
@@ -2866,6 +2846,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="08-dataset-guide"><p class="file"><span class="num">08</span>08-dataset-guide.md</p><h1>파인튜닝 데이터셋: 형태, 모으는 법, 필요한 양</h1>
 <blockquote>
+<p><a href="#11-sem-classifier">11의 학습 예시</a>에서 영상과 정답을 묶는 방법을, <a href="#12-cd-sem-patents">12의 특허 분석</a>에서 로그 생성 시점과 조인 기준을 확인할 수 있다.</p>
 <p>한 건은 "입력, 기대 출력, 묶음 정보" 세 가지로 만든다. 양은 과제마다 다르며, 분류는 유형당 수십 장, 문체와 형식은 수백에서 천 건, 화면 요소 찾기는 수천에서 수만 건이 공개 근거가 있는 구간이다. 정확한 양은 학습 곡선을 그려 직접 정한다.</p>
 <p>[!info] 근거 수준 (2026-12-09)
 건수는 논문, 공식 문서, 모델 카드에서 가져왔고 대부분 저자나 배포자가 스스로 보고한 값이다. 사내 데이터로 실험한 결과는 없다. 정렬 실패 이미지나 사내 장비 화면처럼 질문과 꼭 같은 조건의 공개 수치는 찾지 못했다. 가까운 분야의 결과를 옮긴 값은 "추정"으로 표시했다.</p>
@@ -5292,4 +5273,327 @@ Claude와 Codex가 따로 조사한 뒤 합쳤다. OASIS 본문(표 1에서 6, �
 <li><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></li>
 <li><a href="#readme">목차</a></li>
 </ul><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="11-sem-classifier"><p class="file"><span class="num">11</span>11-sem-classifier.md</p><h1>SEM 이미지 두 장으로 정합 상태를 판정하는 작은 분류기</h1>
+<p>같은 패턴의 기준 영상과 위치 보정 후 영상을 나란히 본다고 하자. 두 영상에서 같은 모서리가 같은 자리에 놓였는지가 질문이다. 먼저 상관 기반 정합으로 잔여 이동량을 구해 허용오차와 비교한다. 반복 패턴이나 낮은 대비 때문에 이 방법이 자주 틀리는 사건을 모으면 학습 모델이 필요한지 판단할 수 있다.</p>
+<h2 id="11-sem-classifier--1-무엇을-만들어-무엇을-학습하는가">1. 무엇을 만들어 무엇을 학습하는가</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>용어</th>
+<th>이 예제의 역할</th>
+<th>학습할 때 달라지는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전용 모델</td>
+<td>정합 통과 또는 검토라는 한 과제에 맞춘 전체 모델</td>
+<td>이 예에서는 인코더와 분류기를 묶어 배포한다. 다른 전용 모델은 좌표나 마스크를 출력할 수도 있다</td>
+</tr>
+<tr>
+<td>비전 인코더</td>
+<td>픽셀 배열을 비교 가능한 숫자 배열인 특징으로 바꾼다. 같은 인코더에 기준 영상과 검사 영상을 차례로 넣는다</td>
+<td>기존 학습 가중치를 고정하면 두 영상에 같은 변환이 적용된다. 새 영상마다 출력 특징은 달라진다</td>
+</tr>
+<tr>
+<td>분류기 또는 분류 헤드</td>
+<td>두 특징의 차이를 받아 클래스별 점수를 계산한다</td>
+<td>특징마다 얼마의 가중치를 줄지와 클래스별 기본 점수인 편향을 학습한다</td>
+</tr>
+<tr>
+<td>어댑터</td>
+<td>이미 학습된 모델 안에 과제별로 추가하는 학습 가능한 부분</td>
+<td>예컨대 LoRA는 기존 선형층 W를 고정하고 두 작은 행렬 A와 B를 학습해 출력에 s·B(Ax)를 더한다. s는 배율이다</td>
+</tr>
+<tr>
+<td>VLM</td>
+<td>영상을 보고 지시에 맞춰 판정과 근거를 문장으로 생성한다</td>
+<td>필요한 경우 언어부 등에 LoRA를 붙여 답변 형식을 학습한다. 어떤 층을 갱신했는지 기록한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>'전용'은 용도, '분류기'는 출력 기능, '어댑터'는 모델을 조정하는 수단을 가리킨다. 한 전용 분류기에 어댑터가 들어갈 수도 있다. 아래에서는 마지막 분류기만 학습한다. <a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html">PyTorch 전이 학습 예제</a>와 <a href="https://arxiv.org/abs/2106.09685">LoRA 논문</a>을 참고한다.</p>
+<h2 id="11-sem-classifier--2-합성-데이터-한-건의-구조">2. 합성 데이터 한 건의 구조</h2>
+<p><a href="https://patents.google.com/patent/US11022566B1/en">정합 쌍을 만드는 특허 사례</a>를 참고해 단순화한 설계다. 아래 그림과 숫자는 설명용이다. 두 영상의 시야, 픽셀 크기, 방향과 원점을 먼저 맞춘다. 실무에서는 엔지니어가 정합을 확인한 넓은 원본에서 같은 크기의 창을 두 번 잘라낸다.</p>
+<pre><code class="language-text">기준 ref           통과 ok           검토 shifted
+..##......         ..##......        ....##....
+..##......         ..##......        ....##....
+..######..         ..######..        ....######
+..........         ..........        ..........
+같은 모서리         잔차 0             모서리가 오른쪽으로 이동
+</code></pre>
+<p>원본에서 왼쪽으로 8 px 옮긴 창을 자르면 같은 패턴이 창 안에서 오른쪽으로 8 px 이동한다. 아래 예제는 가로 잔차의 절댓값이 2 px 이하면 통과로 정한다. 실제 기준은 공정 허용오차와 픽셀 보정값에서 정한다. 예를 들어 2 nm/px라면 8 px는 16 nm다. 원래 정합 오차가 알려져 있으면 합성 이동을 더한 <strong>최종 잔차</strong>로 라벨을 다시 계산한다.</p>
+<p>파일은 따로 두고 JSONL 한 줄에 한 쌍을 기록한다. 같은 원본에서 파생된 두 줄은 같은 그룹이다.</p>
+<pre><code class="language-jsonl">{&quot;id&quot;:&quot;e17-a&quot;,&quot;group&quot;:&quot;wafer07-site17&quot;,&quot;split&quot;:&quot;train&quot;,&quot;images&quot;:[&quot;ref.png&quot;,&quot;ok.png&quot;],&quot;label&quot;:0,&quot;audit&quot;:{&quot;synthetic&quot;:true,&quot;dx_px&quot;:0,&quot;dy_px&quot;:0}}
+{&quot;id&quot;:&quot;e17-b&quot;,&quot;group&quot;:&quot;wafer07-site17&quot;,&quot;split&quot;:&quot;train&quot;,&quot;images&quot;:[&quot;ref.png&quot;,&quot;shifted.png&quot;],&quot;label&quot;:1,&quot;audit&quot;:{&quot;synthetic&quot;:true,&quot;dx_px&quot;:8,&quot;dy_px&quot;:0}}
+</code></pre>
+<ul>
+<li><strong>입력</strong>은 images 순서대로 읽은 두 장의 픽셀이다. 경로 문자열, 합성 여부, 변환량과 정답은 모델에 넣지 않는다. 이동량 자체가 입력이면 답이 노출된다.</li>
+<li><strong>정답</strong>은 0(통과), 1(검토)이다. 합성 이동으로 대전이나 장비 고장을 정답으로 붙일 수는 없다.</li>
+<li><strong>관리 정보</strong>는 분할과 추적에 쓴다. 원본 웨이퍼와 재시도 묶음을 먼저 나눈 뒤 학습 묶음에서만 합성한다. 새 패턴 일반화가 목표라면 같은 템플릿 계열도 함께 격리한다.</li>
+</ul>
+<h2 id="11-sem-classifier--3-실행-예제">3. 실행 예제</h2>
+<p>Python 3.12와 PyTorch, torchvision, Pillow를 사용한다. 첫 실행에는 <a href="https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html">ResNet-18 가중치</a>가 필요하다. 폐쇄망에서는 승인된 파일을 미리 준비한다. 아래 코드는 메모리에서 가상 패턴을 만들고 위 두 줄과 같은 영상 쌍으로 한 번 학습한다. 실제 SEM 파일을 읽을 때는 사전에 정한 명암 변환을 양쪽에 동일하게 적용한다.</p>
+<pre><code class="language-python">import torch
+from torch import nn
+from torchvision.models import resnet18, ResNet18_Weights
+from torchvision.transforms.functional import normalize
+
+torch.manual_seed(7)
+# 기준 창보다 넓게 그려서 이동 뒤에도 검은 패딩이 생기지 않게 한다.
+field = torch.full((1, 224, 256), 0.2)
+field[:, 48:168, 80:96] = 0.8
+field[:, 152:168, 80:176] = 0.8
+ref = field[:, :, 16:240]
+ok = field[:, :, 16:240]
+shifted = field[:, :, 8:232]
+images = torch.stack([ref, ok, ref, shifted]).repeat(1, 3, 1, 1)
+x = normalize(images, [0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+y = torch.tensor([0, 1])
+
+encoder = resnet18(weights=ResNet18_Weights.DEFAULT)
+width = encoder.fc.in_features
+encoder.fc = nn.Identity()
+encoder.requires_grad_(False).eval()
+with torch.no_grad():
+    z = encoder(x).reshape(2, 2, width)
+    diff = (z[:, 0] - z[:, 1]).abs()
+
+head = nn.Linear(width, 2)
+optimizer = torch.optim.AdamW(head.parameters(), lr=0.001)
+before = head.weight.detach().clone()
+optimizer.zero_grad()
+loss = nn.functional.cross_entropy(head(diff), y)
+loss.backward()
+optimizer.step()
+assert diff.shape == (2, 512) and diff[0].max() == 0 and diff[1].max() &gt; 0
+assert torch.isfinite(loss) and not torch.equal(before, head.weight)
+assert all(p.grad is None for p in encoder.parameters())
+</code></pre>
+<p>4장의 회색조 영상을 3채널로 복제해 넣는다. 인코더의 기존 분류층을 제거하면 영상마다 512개 숫자가 나온다. 두 장씩 묶어 원소별 절대 차이를 구하면 두 사건에 대해 512개씩 남는다. 분류기는 각 사건에서 점수 두 개를 출력한다. 학습 파라미터는 가중치 512 × 2와 편향 2를 합쳐 <strong>1,026개</strong>다. 인코더 추론 비용은 별도로 든다.</p>
+<p>교차 엔트로피는 정답 클래스에 낮은 확률을 준 경우 손실을 키운다. 학습 때는 정규화 전 점수를 손실 함수에 전달한다. 추론 때는 <code>head(diff).softmax(dim=1)[:, 1]</code>로 검토 점수를 얻는다. 임계값은 실제 검증셋에서 정한다.</p>
+<p>이 예제에서는 통과 쌍이 완전히 같아 픽셀 차이만으로도 풀린다. 실제로는 <strong>잘 맞은 서로 다른 촬영본</strong>도 통과에 넣고 양쪽 클래스에 같은 범위의 잡음·명암 변화를 준다. 경계 안팎의 작은 잔차와 반복 패턴도 포함한다. 전역 평균 특징은 미세 이동에 둔감할 수 있고 절대 차이는 이동 방향을 잃는다. 방향이나 보정량이 필요하면 공간 특징 맵의 상관 피크와 좌표를 보존한다.</p>
+<h2 id="11-sem-classifier--4-같은-쌍으로-설명을-학습하면">4. 같은 쌍으로 설명을 학습하면</h2>
+<p>아래는 두 번째 사건을 다중 영상 VLM용으로 바꾼 한 레코드다. <a href="https://huggingface.co/docs/transformers/chat_templating_multimodal">멀티모달 메시지 형식</a>에 맞춰 로더가 path를 실제 영상으로 읽는다. 두 장을 지원하는 모델의 processor로 영상과 텍스트를 함께 변환한다.</p>
+<pre><code class="language-json">{
+  &quot;messages&quot;: [
+    {&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:[
+      {&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;첫째는 기준, 둘째는 정합 후 영상이다. 통과 또는 검토를 고르고 보이는 근거만 한 문장으로 써라.&quot;},
+      {&quot;type&quot;:&quot;image&quot;,&quot;path&quot;:&quot;ref.png&quot;},
+      {&quot;type&quot;:&quot;image&quot;,&quot;path&quot;:&quot;shifted.png&quot;}
+    ]},
+    {&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:[
+      {&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;검토. 두 번째 영상에서 L자 모서리가 기준보다 오른쪽에 있다.&quot;}
+    ]}
+  ]
+}
+</code></pre>
+<p>학습 배치에는 텍스트 토큰, 영상 텐서, 주의 마스크와 정답 토큰을 담는다. 모델별 템플릿을 적용한 뒤 사용자 질문, 영상 자리, 패딩은 손실에서 제외하고 답변에만 손실을 준다. 추론할 때는 마지막 assistant 정답을 뺀다. 프롬프트에 없는 정확한 이동량이나 물리적 원인을 생성하게 하지 않는다.</p>
+<h2 id="11-sem-classifier--5-실제-데이터에서-무엇을-비교할까">5. 실제 데이터에서 무엇을 비교할까</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>실험</th>
+<th>입력</th>
+<th>확인할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기존 규칙</td>
+<td>매칭 점수, 후보 수, 좌표 잔차</td>
+<td>반복 패턴에서 높은 점수로 잘못 통과한 건수</td>
+</tr>
+<tr>
+<td>영상만</td>
+<td>기준·검사 영상 특징 차이</td>
+<td>규칙이 놓친 건 중 새로 찾은 수와 새로 생긴 오경보</td>
+</tr>
+<tr>
+<td>영상과 로그</td>
+<td>512개 특징에 학습셋 기준으로 표준화한 점수와 X/Y 잔차 추가</td>
+<td>515개 입력의 선형층이 같은 검토량에서 오통과를 더 줄이는지</td>
+</tr>
+<tr>
+<td>합성 효과</td>
+<td>실제 학습 건만 사용한 경우와 합성을 추가한 경우</td>
+<td>같은 실제 시험셋에서 장비·패턴별 미검출 변화</td>
+</tr>
+</tbody>
+</table></div>
+<p>판정 기준은 기존 장비 코드와 독립적으로 검토한 실제 정합 여부다. 예를 들어 실제 불량 40건 중 2건을 통과시키면 미검출률은 5%다. 전체 1,000건 중 80건을 검토로 보내면 검토율은 8%다. 두 비율을 함께 본다. 로그 누락이나 미등록 배율은 검토 대상으로 분리한다. 이 단계의 출력은 검토 순서에만 쓰고 <a href="#12-cd-sem-patents">레시피 보정</a>은 별도로 검증한다.</p><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="12-cd-sem-patents"><p class="file"><span class="num">12</span>12-cd-sem-patents.md</p><h1>CD-SEM은 왜 실패했나, 다음 레시피에서 무엇을 바꿀까</h1>
+<p><a href="https://chatgpt.com/share/6b1da0ff-eb2c-83e8-8a0e-fe042c084ca0">공유 대화 「CD-SEM 계측 기술 조사」</a>의 계측 기술, Hitachi High-Tech 특허 두 건, SHAP과 파라미터 출처를 정리했다. 아래 번호는 각 미국 등록 명세서의 도면과 구성요소 번호다. 실시예에 등장하는 값이 상용 장비에서 모두 외부로 제공되는지는 확인되지 않았다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th><a href="https://patents.google.com/patent/US11899437B2/en">US11899437B2</a></th>
+<th><a href="https://patents.google.com/patent/US12174245B2/en">US12174245B2</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대표 판단 시점</td>
+<td>계측이 실패한 직후</td>
+<td>새 레시피를 대상 장비에서 실행하기 전</td>
+</tr>
+<tr>
+<td>학습 한 건</td>
+<td>조건 변경과 그때의 실제 오류 유무·유형</td>
+<td>장비 상태와 실행 레시피에 대응하는 과거 계측 결과</td>
+</tr>
+<tr>
+<td>추론 결과</td>
+<td>원인 후보와 점수, 복구에 참고할 조건</td>
+<td>오류 예상 여부, 수정 우선순위, 보정 후보</td>
+</tr>
+<tr>
+<td>확인 단계</td>
+<td>조치 후 다시 측정해 오류 해소 여부 확인</td>
+<td>수정 조건으로 모델을 다시 호출해 오류 예측 변화 확인</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 번째의 <a href="https://patents.google.com/patent/US20220334172A1/en">공개공보 US20220334172A1</a>은 2024년 12월 24일 등록된 오른쪽 특허와 같은 출원이다. 첫 문헌에도 전조 탐지, 두 번째에도 원인 추정 실시예가 있다. 아래에서는 각 문헌의 대표 경로부터 따라간다.</p>
+<h2 id="12-cd-sem-patents--1-장비-안에서-생기는-데이터">1. 장비 안에서 생기는 데이터</h2>
+<p>웨이퍼 좌표를 장비 좌표에 맞춘 뒤 저배율 시야에서 기준 패턴을 찾는다(addressing). 찾은 위치를 기준으로 목표 위치로 이동해 고배율로 폭을 잰다. <a href="https://patents.google.com/patent/US11899437B2/en#description">첫 특허 Fig. 3</a>에서 저배율 영상 1501 안의 패턴 1504를 템플릿 1503으로 찾는다. 목표 1502까지 거리가 빔 편향 범위 안이면 스테이지를 다시 움직이지 않고 계측 시야 1506으로 갈 수 있다.</p>
+<h3 id="12-cd-sem-patents--데이터-출처와-생성-시점">데이터 출처와 생성 시점</h3>
+<p>첫 특허의 Fig. 1, 3, 4, 21과 두 번째의 Fig. 3A를 기준으로 묶었다. 영문 필드명과 계산 규칙은 구현 예다. AP는 위치 기준점, EP는 평가 지점을 뜻한다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>원천</th>
+<th>확보할 원본</th>
+<th>해석과 쓰임</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실행 레시피 105</td>
+<td>촬영별 좌표, 촬영 순서, FOV, 가속전압, 프로브 전류, 렌즈 조건, 누적 프레임 수</td>
+<td>AP의 저배율 시야와 EP의 측정 시야를 분리한다. 화면 확대율만으로 실물 길이를 정하지 않는다</td>
+</tr>
+<tr>
+<td>레시피 좌표·설계 정보</td>
+<td>AP와 EP의 좌표, 좌표계, 회전, 단위</td>
+<td>축과 단위를 통일한 뒤 목표 이동 벡터를 계산한다. 점 사이 거리는 파생값이다</td>
+</tr>
+<tr>
+<td>스테이지 추적 이력</td>
+<td>이동 목표와 위치 검출기가 기록한 정지 좌표, 축, 시각</td>
+<td>Fig. 21의 포인트별 X/Y 잔차. 반복 이력으로 축별 편향과 산포를 구한다</td>
+</tr>
+<tr>
+<td>저배율 매칭 기록</td>
+<td>예정·검출 AP 좌표, 매칭 점수, 판정 임계값, 복수 후보 여부</td>
+<td>점수 미달과 반복 패턴의 모호성을 구별한다. 영상에서 찾은 위치 오차에는 매칭 오차도 섞인다</td>
+</tr>
+<tr>
+<td>장비 로그 113</td>
+<td>자동 초점(AF) 시간과 실제 취득 장수, 자동 밝기·대비 조정(ABCC)의 검출기 gain/bias, 패턴 치수와 피크 높이</td>
+<td>AF가 길어졌는지, 신호 보정이 평소와 달랐는지 확인한다. AF 취득 장수와 레시피의 누적 설정은 별개다</td>
+</tr>
+<tr>
+<td>센서·제어 기록</td>
+<td>전극, 코일, 검출기의 전압·전류·DAC 값, 센서 출력</td>
+<td>촬영 구간에 맞춰 설정값과 관측값을 대조한다. 제어 명령만으로 실제 응답을 단정하지 않는다</td>
+</tr>
+<tr>
+<td>시료 정보</td>
+<td>노광량, 노광 초점, 레지스트 재료·두께</td>
+<td>같은 레시피로도 형상이 달라지는 시료 조건을 분리한다. 노광 초점과 SEM 자동 초점을 구별한다</td>
+</tr>
+<tr>
+<td>영상·계측 결과</td>
+<td>저배율 원본, 템플릿, AF 연속 프레임, 측장 영상, CD, 오류 단계·코드</td>
+<td>프레임 순서와 촬영 조건을 보존한다. 실패로 CD가 없으면 결측으로 남긴다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-cd-sem-patents--세-가지-값을-실제로-구하는-예">세 가지 값을 실제로 구하는 예</h3>
+<p>다음 수치는 계산을 설명하기 위해 지어낸 값이다.</p>
+<ul>
+<li><strong>Addressing FOV</strong>는 실행 버전의 AP 촬영 노드에서 읽는다. 가로 시야 4 µm, 원본 폭 1,000 px라면 가로 4 nm/px다. 잘라낸 영상의 폭을 분모로 쓰면 배율이 틀어진다.</li>
+<li><strong>AP–EP 이동</strong>은 같은 좌표계에서 AP가 (10, 20), EP가 (13, 24) µm라면 (3, 4) µm, 거리 5 µm다. 빔 이동 가능 여부에는 해당 장비의 허용 범위가 추가로 필요하다.</li>
+<li><strong>정지 편차</strong>는 여기서 실제 위치에서 목표를 뺀다. 목표 X가 10.00 µm, 정지 X가 10.06 µm면 +60 nm다. 매칭 잔차 +20 px를 위 배율로 환산하면 +80 nm다. 축 방향과 정렬 변환을 확인하기 전에 두 잔차를 빼서 원인을 추정하면 안 된다.</li>
+</ul>
+<h2 id="12-cd-sem-patents--2-us11899437b2의-학습과-오류-복구">2. US11899437B2의 학습과 오류 복구</h2>
+<p><a href="https://patents.google.com/patent/US11899437B2/en#claims">명세서 Fig. 4~10 및 청구항 7</a>을 함께 보면 조건을 바꿔 학습 자료를 만드는 과정과 실제 오류를 진단하는 과정이 구분된다.</p>
+<ol>
+<li><strong>학습 자료 생성(Fig. 5, S301~S305)</strong>. 정상 조건을 기준으로 하나 이상의 장비·측정 파라미터를 단계적으로 바꾸고 실제로 계측한다. 변경 항목, 변화량, 다른 조건과의 조합을 입력에 남긴다. 관찰한 오류 유무와 유형이 정답이다. 조건을 바꿔도 성공한 건이 경계를 알려준다. 이는 실제 계측을 수반하는 실험이다. <a href="#11-sem-classifier">11의 픽셀 합성</a>은 별도 방법이다.</li>
+<li><strong>오류가 생기는 경로</strong>. 저배율 FOV를 줄이면 스테이지 정지 편차 때문에 패턴이 화면 밖에 놓일 수 있다. 반대로 지나치게 넓히면 인접 패턴 조사로 생긴 대전이 빔을 휘게 해 측정 위치가 밀릴 수 있다. 빔 에너지 변화도 영상 대비와 대전 상태에 영향을 준다. 따라서 매칭 점수 미달만으로 FOV 확대를 권하기 어렵다.</li>
+<li><strong>입력별 추정(Fig. 4)</strong>. 입력 인터페이스 404에서 받은 정보를 학습 자료 생성부 405가 구성한다. 추정기 409는 레시피, 410은 로그, 411은 시료를 각각 본다. 412는 세 추정 결과를 받아 주원인과 관련 원인을 추정한다. 단순 다수결이나 세 점수의 산술평균으로 고정한 구조로 해석할 근거는 없다.</li>
+<li><strong>영상으로 보완</strong>. 오류 시점의 정지 영상이나 같은 시야에서 연속 취득한 AF 영상을 학습에 쓸 수 있다. 반복 주사 중 전하 축적으로 패턴이 밀리면 한 장에서는 흐림처럼 보인다. 구현할 때는 첫 프레임 대비 이동량과 프레임별 선명도를 나란히 표시하면 두 현상을 검토하기 쉽다. 이 계산법은 구현 제안이다.</li>
+<li><strong>복구와 재학습(Fig. 10)</strong>. 보고서에서 발생한 오류와 추정 원인별 점수를 대조한다. 레시피 수정이나 장비 조정 후 다시 실행한다(S1405). 정상으로 돌아왔을 때 조치와 결과를 학습 자료에 반영한다. 여러 값을 동시에 고쳤다면 어느 하나가 원인이었다고 라벨을 붙이기 어렵다.</li>
+</ol>
+<p>오류가 드문 경우에는 정상 조건 조합을 군집화하고 새 사건이 정상 군집에서 얼마나 벗어나는지 본다(Fig. 15). 별도의 예지진단 경로는 오류 이전으로 거슬러 올라가 AF 시간이나 위치 이동량의 추세를 본다. 이탈은 점검 신호다. 원인별 정답을 얻으려면 조치 기록과 재계측 결과가 필요하다.</p>
+<h2 id="12-cd-sem-patents--3-us12174245b2의-예측과-보정">3. US12174245B2의 예측과 보정</h2>
+<p><a href="https://patents.google.com/patent/US12174245B2/en#description">명세서 Fig. 3A~6B</a>에서 데이터베이스 110에 모으는 항목과 학습기 121을 호출할 때 넘기는 항목이 다르다. 두 특허의 번호 113은 서로 다른 구성요소다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>저장 단위</th>
+<th>내용</th>
+<th>학습에서의 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장비 데이터 111</td>
+<td>사양대로 동작하도록 하는 장비 고유 보정값, 장비 간 차이 보정값, 가속전압 등 관찰 조건</td>
+<td>입력 X의 장비 쪽</td>
+</tr>
+<tr>
+<td>레시피 112</td>
+<td>웨이퍼 맵의 패턴 좌표, 정렬 보정, 위치 찾기 조건, 측장 조건</td>
+<td>입력 X의 레시피 쪽</td>
+</tr>
+<tr>
+<td>계측 결과 113</td>
+<td>측장값, 관찰 영상, 단계별 오류 정보, 부품 동작 전압과 관찰 시야 좌표 등 동작 로그</td>
+<td>Fig. 3B에서 오류 정보가 예측 대상 y다. 저장된 영상 전체가 필수 입력이라는 뜻은 아니다</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>이력 구성</strong>. 여러 장비의 데이터를 수주 또는 수개월 누적한다. 실행 당시의 111과 112에 같은 실행의 113을 붙여 학습한다. 새 레시피 501과 대상 장비 데이터 502로 오류 발생 여부를 추론한다.</li>
+<li><strong>기여도 계산</strong>. 오류가 예상되면 분석기 122가 이번 예측에 대한 레시피 항목별 기여도를 계산한다. Fig. 6A는 수정 후보를 순위로 나타낸다. SHAP은 명세서가 제시한 한 방법이다.</li>
+<li><strong>변경량 산출</strong>. 분석기 122가 과거 오류 없는 레시피에서 해당 값의 분포, 평균, 중앙값 또는 상·하한을 구한다. Fig. 6B의 A는 분포 밖이라 보정량 계산부 123이 통계값과의 차이를 줄인다. B는 분포 안이라 유지할 수 있다. 한 항목씩 또는 여러 항목을 함께 시험한다.</li>
+<li><strong>재예측</strong>. 보정값을 반영한 레시피를 같은 학습기에 넣는다. 오류가 계속 예상되면 다시 보정한다. 정상으로 예측한 후보를 작업자에게 제시한다. 모델 재평가만으로 실제 CD 편향이나 반복 정밀도까지 검증되지는 않는다.</li>
+</ol>
+<h3 id="12-cd-sem-patents--shap으로-무엇을-알-수-있나">SHAP으로 무엇을 알 수 있나</h3>
+<p><a href="https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html">SHAP</a>은 여러 특성 조합에서 한 특성이 추가될 때의 예측 변화를 가중 평균해, 기준 출력과 이번 출력의 차이를 나눠 설명한다. 다음은 확률 척도로 설명하도록 구성했다고 가정한 예다. 로그 오즈로 계산된 기여도라면 아래처럼 확률에 더할 수 없다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>기준 오류 확률</th>
+<th>AP 시야</th>
+<th>AP–EP 거리</th>
+<th>과거 정지 산포</th>
+<th>이번 예측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.10</td>
+<td>+0.22</td>
+<td>+0.09</td>
+<td>−0.03</td>
+<td>0.38</td>
+</tr>
+</tbody>
+</table></div>
+<p>시야를 먼저 검토하되 +0.22는 시야를 22% 늘리라는 뜻이 아니다. 새 시야가 3.6 µm이고 비교 가능한 정상군 중앙값이 4.0 µm라면 차이는 +0.4 µm다. 그 값을 반영한 후보를 재평가해야 위험이 내려가는지 알 수 있다. 정지 산포는 장비 상태이므로 레시피 편집 대상에서 뺀다. 이 세 변수, 단위와 수치는 설명용이며 도면의 A·B·C에 실제 이름을 대응시킨 결과가 아니다.</p>
+<p><a href="https://patents.google.com/patent/US12174245B2/en#description">후반 실시예</a>는 같거나 유사한 레시피를 비교한다. 한 장비에서만 실패하면 장비, 특정 기간에 몰리면 웨이퍼, 모든 장비에서 반복되면 레시피를 의심한다. 기간 중 장비 정비나 공정 변경도 있었는지 확인해야 한다.</p>
+<h2 id="12-cd-sem-patents--4-현장-데이터로-옮길-때의-설계-제안">4. 현장 데이터로 옮길 때의 설계 제안</h2>
+<ul>
+<li><strong>연결 키</strong>. 장비 ID(MCID), 실행 ID, 레시피 버전, 웨이퍼, 포인트, 단계, 시도 번호를 묶는다. 영상은 이 키 아래 프레임 순번과 시각으로 연결한다. 재시도 성공으로 최초 실패를 덮어쓰지 않는다.</li>
+<li><strong>예측 시점</strong>. 사전 검토 표에는 실행 직전 확정된 조건과 그 이전 이력만 둔다. 이번 매칭 점수, AF 장수, 실패 영상은 사후 표에 둔다. 재측정 성공과 엔지니어 확인 결과는 조치 평가 표에 둔다.</li>
+<li><strong>검증</strong>. 새 레시피 계열과 미래 기간을 따로 떼고 사전 예측은 놓친 실패와 불필요한 경고를 센다. 사후 진단은 확인된 원인이 상위 후보에 있는지 본다. 보정안은 승인된 시험에서 실제 복구율과 CD 변화, 반복성을 따로 기록한다. 유사 이력이 없거나 후보가 허용 범위를 벗어나면 검토로 돌린다.</li>
+<li><strong>확인 한계</strong>. 검토한 두 문헌에서 상용 로그 파일명, 외부 API 필드명, 현장 데이터 규모와 원인별 정확도, 보정 후 양산 성공률은 확인하지 못했다. 실제 추출 가능성은 장비 버전별 레시피 내보내기와 로그 표본으로 확인해야 한다.</li>
+</ul>
+<h2 id="12-cd-sem-patents--5-공유-대화의-계측-연구-두-사례">5. 공유 대화의 계측 연구 두 사례</h2>
+<p><a href="https://www.hitachi-hightech.com/global/en/news/nr20261203.html">Hitachi High-Tech와 Fractilia의 2026년 12월 발표</a>는 CD-SEM 레시피에서 영상을 취득하고 전용 소프트웨어로 선 가장자리 거칠기(LER), 선폭 거칠기(LWR), 국소 치수 균일도(LCDU)를 분석하는 협업 계획이다. 같은 패턴이라도 프레임 평균에 따라 영상 잡음과 관측 산포가 달라진다. 공정 변동과 측정 잡음을 분리하는 것이 관건이다. 발표 단계는 개념 검증 계획이다.</p>
+<p><a href="https://www.nist.gov/programs-projects/overlay-metrology-using-physics-and-ai-based-scanning-electron-microscopy">NIST의 overlay 연구</a>는 알려진 층 구조와 촬영 조건에서 전자 산란을 모사해 영상을 만들고, 영상에서 층간 상대 위치를 얼마나 잘 복원할 수 있는지 살핀다. <a href="https://www.nist.gov/publications/detection-limits-ai-based-sem-dimensional-metrology">선행 검출 한계 연구</a>는 모사한 콘택트홀 영상의 잡음과 대비를 바꾸며 분할 마스크의 Dice와 오검출·미검출을 비교했다. 마스크가 대부분 겹쳐도 한쪽 경계가 일관되게 밀리면 폭에 편향이 생긴다. 분할 합격선과 nm 단위 계측 오차를 따로 평가하는 이유다.</p><p class="back"><a href="#top">목차로</a></p></section>
 </main>

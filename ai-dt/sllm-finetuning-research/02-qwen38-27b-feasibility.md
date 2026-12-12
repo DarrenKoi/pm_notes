@@ -1,7 +1,7 @@
 ---
 tags: [qwen, finetuning, qlora, lora, gpu, license]
 level: intermediate
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # Qwen3.8-27B 파인튜닝 가능성
@@ -21,26 +21,8 @@ last_updated: 2026-12-12
 | 컨텍스트 | 기본 262,144 토큰, 1M까지 확장 가능 |
 | 라이선스 | Apache 2.0. 상업적 사용, 수정, 재배포 허용 |
 | 같은 계열 | Qwen3.5-27B (2026-02), Qwen3.6-27B (2026-04) 모두 Apache 2.0 |
-| 후속 | Qwen4-Max (2026-11-16)는 가중치 비공개. 공개 가중치는 Qwen4-35B-A3B (2026-12-04, Apache 2.0)가 처음. Qwen 4의 27B dense 모델은 확인되지 않음. 아래 "후속 모델" 절 참고 |
 
 27B는 "작은 모델"의 위쪽 끝이다. GPU 한 장에서 돌아간다는 뜻에서 작지만, 과제 하나를 위한 모델로는 크다.
-
-### 후속 모델: Qwen 4 (2026-12-09 기준)
-
-| 모델 | 공개 | 가중치 | 비고 |
-|---|---|---|---|
-| Qwen4-Max | 2026-11-16 | 비공개. QwenCloud API와 자사 제품(QwenWork, QwenStudio)으로 제공 | Qwen3.8-Max는 가중치를 공개했으나 Qwen4-Max에서 다시 비공개로 돌아감 |
-| Qwen4-35B-A3B | 2026-12-04 | 공개, Apache 2.0 | MoE 구조. 모델 카드 기준 언어부 35B, 토큰당 활성 3B. 그 외 n-gram 임베딩 20B와 다중 토큰 예측(MTP) 2B를 따로 표기 (BF16 저장소는 57B로 표시). 글자, 이미지, 영상 입력, 컨텍스트 1M. BF16, FP8, GGUF 제공. vLLM, SGLang, llama.cpp 지원 |
-| 그 외 크기 | 미정 | | Alibaba는 작은 공개 모델을 "곧" 낸다고만 밝힘. 27B, Plus, Flash 같은 이름은 일부 자료에만 있고 공식 확인 안 됨 |
-
-프로젝트에 주는 의미:
-
-- Qwen4-35B-A3B는 공개 직후부터 파인튜닝 자료가 나왔다 (Hugging Face의 공개 당일 실험 글, Unsloth 2026.12로 학습한 커뮤니티 LoRA)
-- 다만 효과는 아직 엇갈린다. Hugging Face의 Pi 환경 프리뷰 어댑터는 성공률이 79.4%에서 74.6%로 오르지 않고 출력 토큰만 줄었고, 보안 알림 분류 실험은 12과제라 판단하기 이르다. Qwen3.8-27B 어댑터(39.5%에서 55.8%)와는 추론 설정과 집계 방식이 달라 직접 비교할 수 없다. 사례별 수치는 [03 문서](./03-public-cases.md)의 1절. 새 기반 모델에서는 어댑터 효과를 처음부터 다시 잰다
-- 메모리는 다시 재야 한다. 활성 3B는 토큰당 계산량이고 메모리는 전체 가중치가 차지한다. n-gram 임베딩과 MTP 가중치까지 올리면 27B dense보다 크다. Qwen3.8-27B의 24GB QLoRA 수치를 그대로 옮기지 않는다
-- 권장: 사례와 가이드가 쌓인 Qwen3.8-27B로 시작한다. 평가셋이 준비되면 Qwen4-35B-A3B를 파인튜닝 없이 같은 평가셋에 돌려 비교하고, 그 결과로 기반 모델을 정한다
-- 기반 모델은 2개월에서 4개월 간격으로 바뀐다 (3.5는 2월, 3.6은 4월, 3.8은 8월, 4는 12월). 어댑터는 기반 모델에 묶이므로 모델이 바뀌면 다시 학습한다. 학습 데이터와 평가셋을 모델과 무관하게 관리하면 재학습은 며칠 일이다
-- 가중치 공개 정책도 바뀔 수 있다. 최상위 모델은 공개와 비공개를 오갔다. 사내에 반입한 가중치와 라이선스 사본은 버전별로 보관한다
 
 ### 라이선스
 
@@ -97,11 +79,6 @@ Unsloth가 Qwen3.8 전용 학습 가이드와 4bit 체크포인트(`Qwen3.8-27B-
 - [QLoRA Fine-Tuning on One RTX 4090 (Towards Data Science)](https://towardsdatascience.com/qlora-fine-tuning-on-one-rtx-4090-doubled-qwens-working-blender-scripts/)
 - [Fine-Tuning Local Models for the GPU Poor](https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/)
 - [talk-to-schematic: Qwen3.8-27B vision 학습 레시피](https://github.com/tkarcheski/talk-to-schematic-unsloth)
-- [Qwen4-35B-A3B 공식 모델 카드](https://huggingface.co/Qwen/Qwen4-35B-A3B), [Hugging Face 공개 및 파인튜닝 실험 글](https://huggingface.co/blog/qwen4), [Qwen4 Pi 프리뷰 어댑터](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview), [Unsloth로 학습한 커뮤니티 LoRA](https://huggingface.co/rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled)
-- [Alibaba opens Qwen4-35B-A3B (TechNode)](https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/)
-- [Alibaba Qwen4-35B-A3B open-weight MoE (MarkTechPost)](https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/)
-- [Alibaba launches Qwen4-Max without open weights (The Next Web)](https://thenextweb.com/news/alibaba-launches-qwen4-max-flagship-ai-model-without-open-weights)
-- [Alibaba Unveils Qwen4-Max (Alibaba Cloud)](https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max)
 - [QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)](https://huggingface.co/blog/bytkim/qwen36-27b-reasoning)
 
 ## 관련 문서

@@ -1,7 +1,7 @@
 ---
 tags: [finetuning, sllm, vlm, embedding, use-case]
 level: intermediate
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # 업무에 도움이 되는 파인튜닝 영역
@@ -72,7 +72,7 @@ last_updated: 2026-12-12
 
 | 사례 | 내용 | 결과 (배포자, 저자 보고) |
 |---|---|---|
-| Hugging Face harness adapter (2026-11) | Qwen3.8-27B 고정, 에이전트 실행 환경별 LoRA(rank 32)를 강화학습으로 학습 | Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 중앙값 약 절반. 실행 방식이 다른 평가와 새 기반 모델(Qwen4-35B-A3B 프리뷰)에서는 기반 모델보다 높기도 낮기도 했다 ([03 문서](./03-public-cases.md)의 1절) |
+| Hugging Face harness adapter (2026-11) | Qwen3.8-27B 고정, 에이전트 실행 환경별 LoRA(rank 32)를 강화학습으로 학습 | Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 중앙값 약 절반. 실행 방식이 다른 평가에서는 기반 모델보다 높기도 낮기도 했다 ([03 문서](./03-public-cases.md)의 1절) |
 | OpenPipe ART (공개 도구) | 강화학습(GRPO)으로 LoRA 학습. 보상은 직접 설계하거나 LLM 채점(RULER)으로 대체. 이메일 검색 에이전트 과제 | Qwen2.5-14B 최종 학습 한 번에 H100 한 장, 약 80달러. 같은 이메일 평가에서 직접 설계 보상 96%, RULER 95%, OpenAI o3 90%. 도구 제작사 보고 |
 | NVIDIA Data Flywheel Blueprint | 70B 모델의 운영 로그로 Llama-3.2-1B를 LoRA 학습 | 사내 HR 챗봇의 단순 도구 라우팅에서 70B 정확도의 약 98%, 추론 비용 최대 98.6% 절감 |
 | FunctionGemma 270M (Google, 2025-12) | 함수 호출 전용 0.27B 모델. 파인튜닝해서 쓰는 것을 전제로 배포 | Mobile Actions 평가 58%에서 85% |
@@ -81,7 +81,7 @@ last_updated: 2026-12-12
 
 읽을 점:
 
-- 어댑터 효과는 실행 환경과 기반 모델에 따라 달라진다. 다른 환경에서는 기반 모델보다 높기도 낮기도 했고, 새 기반 모델의 프리뷰에서는 통과율이 오르지 않고 토큰만 줄었다. 사내 에이전트 플랫폼에서 직접 학습하고 직접 평가해야 한다
+- 어댑터 효과는 실행 환경과 기반 모델에 따라 달라진다. 사내 에이전트 플랫폼에서 직접 평가한다.
 - 호출할 도구가 정해진 좁은 과제(분류 후 호출, 인자 채우기)는 1B 이하 모델로 내려갈 수 있다. 여러 단계를 스스로 계획하는 에이전트는 27B급이 필요하다
 - 잘된 기록을 따라 하게 하는 지도 학습만으로는 오르지 않을 수 있다. 마지막 사례처럼 오히려 떨어지기도 한다. 성과가 뚜렷한 harness adapter는 실행 환경 안에서 과제 성공 여부를 보상으로 주는 강화학습을 썼다
 - 사내 적용은 좁은 호출부터 한다. 성공 여부를 자동으로 판정할 수 있는 과제여야 평가와 학습이 모두 된다
@@ -144,7 +144,7 @@ RAG를 붙였는데도 환각이 남을 때 쓴다. 학습 데이터에 "정답 
 - [Small Language Models for Efficient Agentic Tool Calling (AWS)](https://arxiv.org/abs/2512.15943)
 - [QLoRA SFT Distillation Effects on Qwen3.6 27B (Hugging Face 커뮤니티 글)](https://huggingface.co/blog/bytkim/qwen36-27b-reasoning)
 - [Hugging Face harness adapter 해설 (MarkTechPost)](https://www.marktechpost.com/2026/11/18/hugging-face-qwen3-8-27b-pi-adapted-lora/)
-- [Hugging Face Harness Adapters 공식 발표](https://huggingface.co/blog/harness-adapters-at-scale), [Qwen4 Pi 프리뷰 어댑터](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview)
+- [Hugging Face Harness Adapters 공식 발표](https://huggingface.co/blog/harness-adapters-at-scale)
 - [OASIS (BMVC 2026)](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf), [Harness Tax for GUI Agents](https://arxiv.org/html/2611.36377v1), [BizOnAI-OCR 모델 카드](https://huggingface.co/ONTHEIT/BizOnAI-OCR)
 - [OpenPipe ART](https://github.com/openpipe/art), [이메일 에이전트 발표](https://openpipe.ai/blog/art-e-mail-agent), [RULER 결과](https://openpipe.ai/blog/ruler)
 - [OCC-RAG](https://arxiv.org/pdf/2606.00683), [GRAB-RAG (AACL 2026)](https://aclanthology.org/2026.aacl-long.153.pdf)

@@ -1,7 +1,7 @@
 ---
 tags: [huggingface, lora, vlm, qwen, case-study, semiconductor]
 level: intermediate
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # Hugging Face와 논문 공개 사례
@@ -17,7 +17,7 @@ last_updated: 2026-12-12
 
 ## What: 영역별 사례
 
-### 1. Qwen3.8-27B와 Qwen4 직접 파인튜닝
+### 1. Qwen3.8-27B 직접 파인튜닝
 
 | 모델, 저장소 | 무엇을 했나 | 결과 |
 |---|---|---|
@@ -26,14 +26,8 @@ last_updated: 2026-12-12
 | PixelProof (2026-12-02 논문) [2] | 장면 명세에서 계산한 답을 렌더링된 이미지에서 독립적으로 복원해 합성 정답을 검증. Qwen3.8-27B의 언어 층에만 지도 미세조정(SFT) LoRA 적용 | 생성 규칙 단위로 분리한 합성 평가에서 Qwen3.8-27B 정확도 59.8%에서 70.2%(4개 분할 평균). 논문 v1의 외부 15개 벤치마크는 세 모델 평균 +1.3%p |
 | `tkarcheski/talk-to-schematic-mono` [3] | Qwen3.8-27B가 회로도 이미지를 읽고 검토하도록 학습하는 Unsloth 레시피 | 저장소의 학습 절차 확인. 기반 모델과 비교할 정량 평가 미확인 |
 | Shimin Zhang의 Blender 실험 (2026-11) [4] | RTX 4090 한 장으로 Qwen3.8-27B를 QLoRA 학습. 상위 모델이 생성한 Blender 스크립트 2,000개 사용 | 별도 테스트 100개에서 오류 없이 실행한 스크립트 42개에서 85개. 실행 여부를 센 결과 |
-| Qwen4-35B-A3B Pi 프리뷰 (Hugging Face, 2026-12) [5] | Pi 실행 환경과 `xhigh` 추론 설정에 맞춘 강화학습 LoRA | Terminal-Bench 2.1 공통 84과제의 3회 시도 평균 성공률 79.4%에서 74.6%(차이의 95% 신뢰구간 -12.9에서 +3.6%p). 양쪽이 성공한 70과제의 평균 출력 토큰은 38,300개에서 22,100개 |
-| Hugging Face Qwen4 알림 분류 실험 (2026-12-04) [5] | 보안 알림 분류와 근거 인용으로 LoRA 강화학습 | 별도 방어 벤치마크 12과제에서 기반 모델 4개, 50회 업데이트 모델 6개, 100회 업데이트 모델 3개 통과 |
-| `rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled` (2026-12) [5] | 커뮤니티 텍스트 LoRA. 추론 예제 12,392개, RTX PRO 6000 96GB 한 장으로 학습 | 배포자 기록상 학습 약 1.2시간. 기반 모델과 성능 비교, 이미지 평가 미실시 |
-| `LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` (2026-12) [5] | 릿지 회귀(Ridge Regression)로 출력층 저랭크 가중치를 계산해 외국어 문자 혼입을 완화한 어댑터 | 배포자 자체 한국어 45문항에서 의도하지 않은 한자 혼입 31건에서 0건. 경사하강법으로 학습한 LoRA와는 별개 |
 
-Qwen4-35B-A3B의 공개 경과, 구조, 학습 메모리에 관한 주의는 [02 문서](./02-qwen38-27b-feasibility.md)의 후속 모델 절에 있다. [5]
-
-읽을 점: 27B급 파인튜닝 사례는 지식 주입이 아니라 실행 환경에 맞춘 행동 학습과 특정 출력 생성에 집중되어 있다. 효과는 기반 모델과 설정마다 다르다. Qwen4 프리뷰 어댑터는 통과율이 오르지 않았고 토큰 절감만 남았다 (Qwen3.8 사례와는 추론 설정과 집계 방식이 다름).
+읽을 점: 27B급 파인튜닝 사례는 지식 주입이 아니라 실행 환경에 맞춘 행동 학습과 특정 출력 생성에 집중되어 있다. 효과는 기반 모델과 설정마다 다르다. SEM 분류에서는 먼저 인코더를 고정한 기준선 [5]과 비교한다.
 
 코딩 환경에서 얻은 향상은 실행 환경이 바뀌면 작아질 수 있다. 다른 실행 루프를 쓰는 AutomationBench에서 Pi, OpenCode, Hermes 전용 LoRA의 pass@1은 각각 27.0%, 25.3%, 17.7%였고 기반 모델은 23.0%였다. [1]
 
@@ -112,7 +106,7 @@ Qwen4-35B-A3B의 공개 경과, 구조, 학습 메모리에 관한 주의는 [02
 2. [PixelProof 논문 v1](https://arxiv.org/html/2612.04657v1), [Qwen3.8-27B 어댑터 모델 카드](https://huggingface.co/PixelProof/qwen3.8-27b-pixelproof-lora-adapters)
 3. [Talk to Schematic 공개 레시피](https://github.com/tkarcheski/talk-to-schematic-mono)
 4. [Shimin Zhang의 Blender QLoRA 실험](https://shimin.io/journal/fine-tuning-local-models-for-the-gpu-poor/)
-5. [Qwen4-Max 공식 발표](https://qwen.ai/blog?id=qwen4-max), [Qwen4-35B-A3B 공식 모델 카드](https://huggingface.co/Qwen/Qwen4-35B-A3B), [Hugging Face 공개 및 파인튜닝 실험](https://huggingface.co/blog/qwen4), [Qwen4 Pi 프리뷰](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-xhigh-preview), [텍스트 LoRA 사례](https://huggingface.co/rico03/Qwen4-35B-A3B-Claude-Opus-Reasoning-Distilled), [Multilingual Fix 모델 카드](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA)
+5. [PyTorch 고정 특징 추출기 예제](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html)
 6. [OASIS BMVC 논문 PDF](https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01086.pdf), [POSTECH 연구 소개](https://ai.postech.ac.kr/research/view/id/922)
 7. [WaferMapVQA IEEE 초록](https://ieeexplore.ieee.org/abstract/document/11551195)
 8. [WaferSAGE 논문 v4](https://arxiv.org/html/2604.27629v4), [별도 SFT 모델 카드](https://huggingface.co/youknowho/qwen3vl-wafer-defect-lora), [WaferSAGE 학습 데이터](https://huggingface.co/datasets/Niraya666/WaferSAGE-Wafermap-VQA-Dataset)
