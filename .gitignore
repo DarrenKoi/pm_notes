@@ -23,3 +23,7 @@ _workspace/
 
 # Codex attachments (photos of vendor material, keep local)
 .codex-attachments/
+
+# Skills are global (~/.agents/skills), never shared via this repo
+.agents/
+.claude/skills/
