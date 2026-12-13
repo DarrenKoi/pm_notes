@@ -121,14 +121,18 @@ def text(slide, x, y, w, h, paras, size=16, color=INK, bold=False, align=PP_ALIG
         if i:
             p.space_before = Pt(size * gap)
         for t, opt in (runs_of(para) if isinstance(para, str) else para):
-            r = p.add_run()
-            r.text = t
-            f = r.font
-            f.name = FONT
-            f.size = Pt(opt.get("size", size))
-            f.bold = opt.get("bold", bold)
-            f.underline = opt.get("underline", False)
-            f.color.rgb = opt.get("color", TBD if "<" in t else color)
+            # 밑줄은 단어에만 긋는다: 띄어쓰기 자리까지 그으면 한글, 영문 경계에서 밑줄이 끊기거나 빈칸에 토막이 남는다 (2026-12-10 사용자)
+            for piece in (re.split(r"( +)", t) if opt.get("underline") else [t]):
+                if not piece:
+                    continue
+                r = p.add_run()
+                r.text = piece
+                f = r.font
+                f.name = FONT
+                f.size = Pt(opt.get("size", size))
+                f.bold = opt.get("bold", bold)
+                f.underline = opt.get("underline", False) and not piece.isspace()
+                f.color.rgb = opt.get("color", TBD if "<" in t else color)
     return box
 
 
@@ -259,30 +263,65 @@ def fig_title(s, x, y, w, t):
     text(s, x, y, w, Inches(0.2), [[(t, {"bold": True, "color": BLUE})]], size=NOTE)
 
 
-JOBS = ("화면 조작 엔진", "AI 모델 평가, 운영", "Workflow 작성")
+LANE_H, LANE_G = Inches(0.4), Inches(0.1)  # As-is, To-be 그림의 장비군 레인 높이와 간격
+LANES_H = LANE_H * 3 + LANE_G * 2
+
+
+def chevrons(s, x, y, w, h, steps, fill=MIST, line=LINE, size=NOTE, bold=False):
+    """왼쪽에서 오른쪽으로 이어지는 개발 과정 띠. steps = [(제목, 설명)], '\n' 자리에서 줄을 바꾼다"""
+    d, g = Inches(0.14), Inches(0.04)  # 꺾쇠 깊이, 조각 사이 틈
+    sw = (w + (len(steps) - 1) * (d - g)) / len(steps)
+    for k, (title, note) in enumerate(steps):
+        sx = x + k * (sw - d + g)
+        sh = box(s, sx, y, sw, h, fill=fill, line=line, shape=MSO_SHAPE.CHEVRON if k else MSO_SHAPE.PENTAGON)
+        sh.adjustments[0] = d / min(sw, h * STRETCH)  # build 가 높이를 STRETCH 배로 늘린 뒤에도 깊이가 d 가 되게
+        paras = [[(t, {"bold": bold, "size": size})] for t in title.split("\n")]
+        paras += [[(t, {"size": NOTE, "color": SUB})] for t in note.split("\n") if t]
+        lead = d if k else 0
+        text(s, sx + lead, y, sw - d - lead, h, paras, size=size, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
+             spacing=1.0, gap=0.05)
+
+
+def brace(s, x, y, h):
+    """레인 여러 줄을 하나로 묶는 오른쪽 중괄호"""
+    b = s.shapes.add_shape(MSO_SHAPE.RIGHT_BRACE, x, y, Inches(0.16), h)
+    b.fill.background()
+    b.line.color.rgb, b.line.width = INK, Pt(1)
+    b.shadow.inherit = False
+
+
+def lanes(s, x, y, lw):
+    """장비군 이름 3칸 (검정). 레인마다 윗변 y 를 돌려준다"""
+    ys = [y + Inches(0.3) + i * (LANE_H + LANE_G) for i in range(len(EQUIP))]
+    for ly, eq in zip(ys, EQUIP):
+        mini(s, x, ly, lw, LANE_H, [eq], fill=INK, fc=WHITE, size=LV3)
+    return ys
 
 
 def fig_silos(s, x, y, w):
-    """As-is: 장비군마다 같은 개발을 따로 (3 x 3 조각)"""
-    fig_title(s, x, y, w, "As-is: 같은 개발을 장비군마다 반복")
-    g, ch = Inches(0.1), Inches(0.24)
-    cw = (w - 2 * g) / 3
-    for i, eq in enumerate(EQUIP):
-        cx = x + i * (cw + g)
-        mini(s, cx, y + Inches(0.26), cw, ch, [eq], fill=INK, fc=WHITE)
-        for k, job in enumerate(JOBS):
-            mini(s, cx, y + Inches(0.56 + 0.3 * k), cw, ch, [job], bold_first=False)
+    """As-is: 장비군 레인마다 같은 개발 과정 띠가 되풀이된다 (2026-12-10 사용자: 표는 임팩트가 없음, 반복되는 느낌의 그림으로)"""
+    fig_title(s, x, y, w, "As-is: 같은 개발 과정을 장비군마다 되풀이")
+    lw, nw = Inches(1.05), Inches(0.9)
+    fx = x + lw + Inches(0.08)
+    fw = w - lw - nw - Inches(0.4)
+    ys = lanes(s, x, y, lw)
+    for ly in ys:
+        chevrons(s, fx, ly, fw, LANE_H, [("화면 조작\n엔진", ""), ("AI 모델\n평가, 운영", ""), ("Workflow\n작성 및 구현", "")])
+    brace(s, fx + fw + Inches(0.08), ys[0], LANES_H)
+    text(s, x + w - nw, ys[0], nw, LANES_H, [[("같은 개발", {"bold": True})], [("3회 반복", {"bold": True})]], size=LV3,
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0, gap=0.1)
 
 
 def fig_shared(s, x, y, w):
-    """To-be: 같은 개발은 공통 플랫폼 한 줄씩 (3 조각)"""
+    """To-be: 장비군 세 레인이 공통 플랫폼의 개발 과정 띠 하나로 모인다"""
     fig_title(s, x, y, w, "To-be: 공통 플랫폼 하나로 공동 대응")
-    g, ch = Inches(0.1), Inches(0.24)
-    cw = (w - 2 * g) / 3
-    for i, eq in enumerate(EQUIP):
-        mini(s, x + i * (cw + g), y + Inches(0.26), cw, ch, [eq], fill=INK, fc=WHITE)
-    for k, job in enumerate(("화면 조작 엔진 (공통)", "AI 모델 평가, 운영 (공통)", "Workflow DB: 셋업 노하우 지식 자산화")):
-        mini(s, x, y + Inches(0.56 + 0.3 * k), w, ch, [job], fill=SILVER)
+    lw = Inches(1.05)
+    ys = lanes(s, x, y, lw)
+    brace(s, x + lw + Inches(0.08), ys[0], LANES_H)
+    fx = x + lw + Inches(0.32)
+    chevrons(s, fx, ys[0], x + w - fx, LANES_H,
+             [("화면 조작 엔진", "공통"), ("AI 모델\n평가, 운영", "공통"), ("Workflow DB", "셋업 노하우\n지식 자산화")],
+             fill=SILVER, line=SILVER, size=LV3, bold=True)
 
 
 def fig_bars(s, x, y, w, title, rows, unit):
@@ -391,16 +430,17 @@ def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세
               "장비군별 ARC 진행 중, **ARC 고도화**를 위해 **하이브리드 방식** 필요")
     gap = Inches(0.3)
     cw = (W - 2 * M - 2 * gap) / 3
-    ch = Inches(2.62) if cu else Inches(3.2)  # cu: Inspection 칸 세 항목이 박스 아래로 넘치지 않는 높이 (2026-12-08)
+    ch = Inches(2.2) if cu else Inches(2.6)  # cu 2.2: Lesson Learned 박스가 rev2 와 같은 위치 (2026-12-11).  2.6: 구현 방식 비교 세 줄을 글 바로 아래로 올림 (2026-12-11 사용자).  cu: Inspection 칸 세 항목이 박스 아래로 넘치지 않는 높이 (2026-12-08)
+    star = "" if cu else "*"  # cu 는 설명 띠가 있어 각주 표시가 필요 없음
     cols = [("CD 추진 현황", [
-                "**Align Fail 자동 대응 Agent** 개발 진행 (Recipe Tuning 연계), 현재 __Offline 테스트 중__",
-                "**소형 VLM**(Vision Language Model) 기반 장비 컨트롤 (Computer-use) 기능 구현"]),
+                "**Align Fail 자동 대응 Agent** 개발 진행 (Recipe Tuning 연계), 현재 Offline 테스트 중",
+                "**소형 VLM**(Vision Language Model) 기반 장비 컨트롤 (Computer-use" + star + ") 기능 구현"]),
             ("Thickness 추진 현황", [
                 "**MI 장비군 중 자동화 완성도 가장 높음**: 의뢰부터 Recipe 생성까지 __ARC Pipeline__ 진행",
-                "DL 기반 Align Fail 대응 __Offline 테스트 중__"]),
+                "DL 기반 Align Fail 대응 Offline 테스트 중"]),
             ("Inspection 추진 현황", [
-                "**DRB(Design Recipe Builder)**를 __Tuning하는 방식__으로 ARC 진행 중 (NAND Tech 1개 대상)",
-                "DRB Tuning에 **Rule 기반 Computer-use** 사용",
+                "**DRB(Design Recipe Builder)**를 Tuning하는 방식으로 ARC 진행 중 (NAND Tech 1개 대상)",
+                "DRB Tuning에 **Rule 기반 Computer-use**" + star + " 사용",
                 "Recipe Setup AI 활용 __DB 구축 완료__ (RAG, 마이다스)"])]
     # 컬럼 아래쪽: 같은 단계를 장비군마다 다른 방식으로 구현했음을 보여 주는 비교 (값은 KPI 추진 방향 장의 그림과 같음)
     impl = [("화면 조작", ("소형 VLM", "Rule (PyAutoGUI)", "Rule (PyAutoGUI)")),
@@ -432,12 +472,18 @@ def s_status(cu=False):  # 2026 추진 현황과 Lesson Learned. cu=True 는 세
             runs_of("**VLM 기반** (CD): 화면을 보고 판단, __유연함__   |   **Rule 기반** (Thickness, Inspection): 정해진 좌표와 순서, __정밀함__")],
             size=NOTE, gap=0.12, anchor=MSO_ANCHOR.MIDDLE)
         ly += bh + vg
-    section(s, M, ly, W - 2 * M, "Lesson Learned")
-    text(s, M + Inches(0.08), ly + HEAD_H + Inches(0.1), W - 2 * M - Inches(0.16), Inches(1.0), [
+    else:  # Computer-use 부연 설명: 추진 방식 비교 장에서 이 장으로 옮김 (2026-12-10 사용자). 용어가 처음 나오는 장
+        text(s, M, ly - Inches(0.04), W - 2 * M, Inches(0.2), "* Computer-use: AI가 직접 마우스와 키보드, OS 프로세스를 컨트롤",
+             size=NOTE, color=SUB, align=PP_ALIGN.RIGHT)
+        ly += Inches(0.22)
+    # Lesson Learned 는 컬럼 형태(【머리】 + 구분선)가 아니라 연회색 박스 (2026-12-10 사용자: 예전 박스 형태로)
+    box(s, M, ly, W - 2 * M, SRC_BOTTOM - ly, fill=MIST)
+    text(s, M + Inches(0.3), ly, W - 2 * M - Inches(0.6), SRC_BOTTOM - ly, [
+        [("Lesson Learned", {"bold": True, "color": BLUE, "size": LV1})],
         runs_of("1. **단일 기술만으로 ARC 구현 어려움** (정밀 좌표 클릭, 셋업 절차, 결과 판단, 화면 조작마다 적합한 기술 상이)"),
         runs_of("2. Rule 기반 자동화, CV, ML/DL과 생성형 AI의 **역할 분담**(하이브리드 방식)으로 __단계별 자동화 연결__"),
         runs_of("3. 엔지니어의 노하우인 **Recipe 작업 방식을 지식 자산화 (DB)**해야 __생성형 AI 모델이 활용 가능__")],
-        size=LV2, gap=0.3)
+        size=LV2, gap=0.3, anchor=MSO_ANCHOR.MIDDLE)
 
 
 def s_assets():  # 업무 전략 1: Agent의 Recipe 작업 방식과 공통 과제
@@ -655,7 +701,7 @@ def s_decision():  # 결정 필요 사항
                 "2027-01 전: 공통 프로젝트를 위한 **HCP 환경 및 자원** (현 H200 2장, 2027 하반기 4장 이상 확보)",
                 "2027-01 전: **RCS 녹화 스토리지 접근** 여부 확인, 영상 적재를 위한 **별도 스토리지 DB** 확보"],
             h=Inches(3.4))
-    fy = Inches(4.45)  # 글 아래, rev2 메모 줄(5.65~) 위
+    fy = Inches(4.05)  # 글 바로 아래, rev2 메모 줄(5.3~) 위. 아래쪽 전체를 0.35~0.4 올림 (2026-12-11 사용자: 확정 예정 줄이 너무 아래)
     x, w = col_x(0)
     fig_units(s, x, fy, w, "TF 인력 구성: 1차 9명 (개발 3명 + 장비군 담당 6명)", [
         ("개발 3명 (AX 파트)", [("백엔드 2", 2, SILVER, INK, None), ("프론트 1", 1, SILVER, INK, None)]),
@@ -664,9 +710,9 @@ def s_decision():  # 결정 필요 사항
     x, w = col_x(1)
     fig_bars(s, x, fy, w, "HCP GPU 자원 (H200)", [("현재", 2, "2장", False), ("2027 하반기", 4, "4장 이상", True)], Inches(0.7))
     if REV2:  # 점검 시점은 승인의 위험을 줄이는 장치, R&D DMI 합의는 조직도 승인의 전제
-        note_line(s, Inches(5.65), "단계 점검", "**2027-06, 09, 12**에 성공 기준으로 점검, 미달 시 __보완, 축소, 중단__ 가운데 하나를 월간 보고에서 승인")
-        note_line(s, Inches(6.0), "승인 전 확인", "장비군 담당 **멤버 확정** 및 **개인 과제화 합의** 명시")
-        note_line(s, Inches(6.35), "확정 예정", "2차 장비군명, 성공 기준 목표값, RCS 업체 협업 범위 등은 별첨(확정 예정 사항)")
+        note_line(s, Inches(5.3), "단계 점검", "**2027-06, 09, 12**에 성공 기준으로 점검, 미달 시 __보완, 축소, 중단__ 가운데 하나를 월간 보고에서 승인")
+        note_line(s, Inches(5.65), "승인 전 확인", "장비군 담당 **멤버 확정** 및 **개인 과제화 합의** 명시")
+        note_line(s, Inches(6.0), "확정 예정", "2차 장비군명, 성공 기준 목표값, RCS 업체 협업 범위 등은 별첨(확정 예정 사항)")
 
 # ---------- 공통 플랫폼 구조 (07 기술 설계 요약) ----------
 def flow(s, items, y, h=Inches(1.1), fills=None, head_size=15, body_size=11):
@@ -845,18 +891,19 @@ def s_why():  # 왜 해야 하는가 (01 1장: 문제, 이 과제를 해야 하�
               "장비군별로 독자 진행하던 ARC를 **공통 플랫폼으로 통합**해 **Recipe 셋업 작업 시간** 단축" if REV2 else
               "각자 추진 중인 ARC의 **중복을 없애고 노하우를 합쳐** **Recipe 업무 시간**을 줄여야 함")
     two_col(s, "현재 상황", [
-                "**Recipe 셋업과 Tuning 매뉴얼 작업**: 숙련 엔지니어가 원격 화면에서 __측정, 실패, 재조정 반복__",
-                "**암묵지 개인화**: 담당자 교체 시 소실, 사람마다 다른 Recipe Setup 품질",
+                # 2026-12-10 사용자 수정: 문구 교체. 밑줄은 문장마다 긋지 않고 컬럼의 핵심 한 곳에만
+                "**Recipe Setup**: 엔지니어가 RCS / Radmin을 통해 장비 매뉴얼 조정, 최적화를 위한 재조정 작업 수반",
+                "**암묵지 개인화**: 담당자 교체 시 특정 Step에 대한 Recipe Setup 노하우 소실, 작업자마다 다른 Recipe Setup 품질",
                 "**장비군별 각자 ARC 추진**: 화면 조작, AI 모델 평가 및 운영, Workflow 작성을 __장비군마다 반복__",
-                "**업무 부담 증대**: Data 분석, 장비 관리 고도화에 __쓸 시간 부족__"],
+                "**업무 환경 개선**: Data 분석, 장비 관리 고도화에 쓸 시간 부족"],
             "대응 방안 (ARC TF)", [
-                "**지식 자산화**: 엔지니어의 Recipe 셋업 노하우를 __DB로 저장__",
+                "**지식 자산화**: 엔지니어의 Recipe 셋업 노하우를 DB로 저장",
                 "**중복 개발 제거**: 공통 플랫폼 하나로 장비군 공동 대응",
-                "**지금 시작 필요**: 지식 자산화가 선행되어야 __AI Agent의 Recipe 생성 가능__",
+                "**지금 시작 필요**: 지식 자산화가 선행되어야 AI Agent의 Recipe 생성 가능",
                 # 2026-12-02 사용자 수정: 최종 목표이므로 맨 아래에 두고 줄 전체를 굵게
                 "**Recipe 셋업 업무 간소화: Recipe 반복 작업을 AI Agent가 대신해 업무 생산성 개선, 셋업 투입 시간을** **__Data 분석과 장비 관리 고도화로 전환__**"],
-            h=Inches(3.95))
-    fy = Inches(4.6)  # 글(최대 8줄) 아래. 피드백 deck 의 '논의' 줄 자리(6.2 아래)는 비움
+            h=Inches(2.4))
+    fy = Inches(4.5)  # 글(왼쪽 7줄) 바로 아래로 붙임 (2026-12-10 사용자: 글과 그림 사이 빈 공간 축소). 그림 아래 끝 6.2, 피드백 deck 의 '논의' 줄 자리는 비움
     for i, fig in enumerate((fig_silos, fig_shared)):
         x, w = col_x(i)
         fig(s, x, fy, w)
@@ -868,13 +915,14 @@ def s_why_tf():  # 추진 방식 비교 (01 5장: 추진 방식 비교, BP사 �
     rows = [("추진 방식", "장점", "한계"),
             ("장비군별 각자 추진 (현재)", "승인 절차 불필요", "화면 조작, AI 모델 평가 및 운영, Workflow 작성을 장비군마다 반복 개발. 노하우 공유 안 됨. 개발 가능한 담당자가 있는 장비군만 진행"),
             ("AX 파트 과제 + 현업 협조 요청", "조직 변경 없음", "현업이 투자한 시간을 인정받지 못함. 본인 과제에 없어 참여 동력 없음"),
-            ("BP사 위탁", "장비 API 활용 가능, 내부 인력 부담 감소", "BP사 일정, 계약, 협의만큼 개발 속도 저하. 합류는 장비군별 선택, 그 밖의 장비군은 Computer-use* 기반으로 진행"),
+            ("BP사 협업", "장비 API 활용 가능, 내부 인력 부담 감소", "BP사 일정, 계약, 협의만큼 개발 속도 저하. 합류는 장비군별 선택, 그 밖의 장비군은 Computer-use" + ("" if REV2 else "*") + " 기반으로 진행"),
             ("ARC TF (제안)", "추진 동력, 현업 과제 인정, 두 조직 보고 라인", "공통 플랫폼의 효용성 미입증 시 지속 추진 어려움. 2027-12에 2028 운영 형태 판단")]
     table(s, rows, M, COL_Y, [Inches(3.1), Inches(3.3), Emu(W - 2 * M - Inches(6.4))], size=13, row_h=Inches(0.62 if REV2 else 0.52),
           bold_col0=True, shade=lambda r: r[0].startswith("ARC TF"), border=True)
-    # 부연 설명은 표 아래 오른쪽 구석에 작은 글자로 (2026-12-01 사용자 지시)
-    text(s, M, COL_Y + Inches((0.62 if REV2 else 0.52) * 5 + 0.04), W - 2 * M, Inches(0.22),
-         "* Computer-use: AI가 직접 마우스와 키보드, OS 프로세스를 컨트롤", size=NOTE, color=SUB, align=PP_ALIGN.RIGHT)
+    # 부연 설명은 표 아래 오른쪽 구석에 작은 글자로 (2026-12-01 사용자 지시). rev2 는 앞 장(2026 ARC 추진 현황)으로 옮김 (2026-12-10 사용자)
+    if not REV2:
+        text(s, M, COL_Y + Inches(0.52 * 5 + 0.04), W - 2 * M, Inches(0.22),
+             "* Computer-use: AI가 직접 마우스와 키보드, OS 프로세스를 컨트롤", size=NOTE, color=SUB, align=PP_ALIGN.RIGHT)
     if REV2:  # BP 협업은 다음 장(BP사 협업 검토)에서 답함. R&D DMI 합의 줄은 뺌 (2026-12-01 사용자 지시, 결정 필요 사항 장에만 둠)
         note_line(s, Inches(5.6), "TF 운영", "2027-01~12 운영, 참여 시간은 탄력적으로 운영, 현업 엔지니어의 TF 참여를 __본인 과제로 인정__")
         return
@@ -884,7 +932,7 @@ def s_why_tf():  # 추진 방식 비교 (01 5장: 추진 방식 비교, BP사 �
 
 def s_bp():  # BP사 협업 검토 상세 (team)
     s = slide("BP사 협업 검토",
-              "BP사 합류는 **장비군별 선택**, 합류 시 **개발 속도 저하** 고려")
+              "BP사 협업은 **장비군별 선택**, 협업 시 **개발 속도 저하** 고려")
     # 2026-12-07: BP사와 개발하는 장비군이 있음을 확인. "BP사가 움직일 인센티브 없음" 단정을 빼고 장비군별 선택으로 바꿈
     rows = [("방법", "BP사가 하는 일", "판단"),
             ("장비 API* 제어", "장비를 외부에서 조작할 수 있는 API 개발과 제공", "BP사가 합류하는 장비군은 API 활용 가능. 그 밖의 장비군은 Computer-use로 진행"),
@@ -897,7 +945,7 @@ def s_bp():  # BP사 협업 검토 상세 (team)
     text(s, M, COL_Y + Inches(0.48 * 5 + 0.02), W - 2 * M, Inches(0.2),
          "* API (Application Programming Interface): 장비의 기능과 데이터를 외부 프로그램이 호출할 수 있게 열어 둔 연결 통로", size=NOTE, color=SUB, align=PP_ALIGN.RIGHT)
     ly = Inches(4.7)
-    section(s, M, ly, W - 2 * M, "BP사 합류 시 고려 사항")
+    section(s, M, ly, W - 2 * M, "BP사 협업 시 고려 사항")
     text(s, M + Inches(0.08), ly + HEAD_H + Inches(0.1), W - 2 * M - Inches(0.16), Inches(1.0), [
         runs_of("1. **개발 속도 저하**: BP사 일정, 계약, 요구사항 협의만큼 __개발 주기 증가__"),
         runs_of("2. **요구사항을 미리 명세하기 어려움**: 무엇을 자동화할지는 현업 엔지니어와 반복하며 정해짐. BP사를 거치면 반복이 느려짐"),
@@ -1047,7 +1095,7 @@ def s_feedback():
     s = slide("피드백 내용",
               "피드백 **8건**을 질문별로 검토해 **답변**과 **더 논의할 사항**을 정리")
     rows = [("#", "피드백", "답변 요지"),
-            ("1", "BP사가 하면 안 되는가, 함께 할 수 없는가", "BP사 합류는 장비군별 선택, 합류 시 개발 속도 저하 고려. RCS 녹화 영상 다운로드는 구현 완료"),
+            ("1", "BP사가 하면 안 되는가, 함께 할 수 없는가", "BP사 협업은 장비군별 선택, 협업 시 개발 속도 저하 고려. RCS 녹화 영상 다운로드는 구현 완료"),
             ("2", "왜 TF인가, 다른 구성 방법은 없는가", "추진 동력, 현업 과제 인정, 두 조직을 잇는 보고 라인을 위해 TF 필요 (다른 방식 3가지와 비교)"),
             ("3", "전문 지식이 없는 구성원도 참여할 수 있는가", "개발, AI 지식 없이 평소 작업과 판단으로 참여. 초안은 AI가 쓰고 엔지니어는 확인과 수정"),
             ("4", "무엇이 문제이고 성공하면 무엇을 얻는가, 과정별 목표", "과정마다 푸는 문제, 산출물, 성공 기준을 정하고 2027-06, 09, 12에 점검"),

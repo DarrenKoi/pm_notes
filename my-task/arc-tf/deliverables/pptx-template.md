@@ -58,7 +58,7 @@ last_updated: 2026-12-10
 | Lv1 | 굵은 `【머리】` (렌티큘러 브래킷)를 구분선 가운데 위에 두고, 그 아래 컬럼 폭 전체를 덮는 검정 1pt 실선 | 14pt 볼드 | 섹션 구분. 2 컬럼이면 선 2개, 3 컬럼이면 3개. 머리와 선이 각 열의 상단 틀이 되어 시선이 좌에서 우로 이동 |
 | Lv2 | 글머리 `○` | 12pt | 요점 나열 |
 | Lv3 | 글머리 `-` (○ 아래 항목) | 11pt | 요점의 세부 |
-| 강조 | 문장 안 검정 밑줄 (`__밑줄__`) 또는 색 | 그 줄 크기 | 중요 문장, 핵심 결론, 키워드 |
+| 강조 | 문장 안 검정 밑줄 (`__밑줄__`) 또는 색 | 그 줄 크기 | 중요 문장, 핵심 결론, 키워드. 문장마다 긋지 않고 컬럼에 한두 곳만, 밑줄은 단어에만 긋고 띄어쓰기 자리는 비움 |
 | 도움말 | 약자 설명, 보충 설명, 각주 | 9pt | 작은 글자로 구석에 둠 |
 
 - 머리 문구는 `【추진 전략】`, `【일정 및 계획】`, `【As-is】`, `【To-be】`, `【문제점】`, `【해결 방안】` 처럼 그 열이 무엇인지 그대로 적는다
@@ -158,13 +158,17 @@ def text(s, x, y, w, h, paras, size=16, color=INK, bold=False, align=PP_ALIGN.LE
         if i:
             p.space_before = Pt(size * gap)
         for t, opt in (runs_of(para) if isinstance(para, str) else para):
-            r = p.add_run()
-            r.text = t
-            f = r.font
-            f.name, f.size = FONT, Pt(opt.get("size", size))
-            f.bold = opt.get("bold", bold)
-            f.underline = opt.get("underline", False)
-            f.color.rgb = opt.get("color", ORANGE if "⟨" in t else color)
+            # 밑줄은 단어에만 긋는다 (띄어쓰기 자리는 비움)
+            for piece in (re.split(r"( +)", t) if opt.get("underline") else [t]):
+                if not piece:
+                    continue
+                r = p.add_run()
+                r.text = piece
+                f = r.font
+                f.name, f.size = FONT, Pt(opt.get("size", size))
+                f.bold = opt.get("bold", bold)
+                f.underline = opt.get("underline", False) and not piece.isspace()
+                f.color.rgb = opt.get("color", ORANGE if "⟨" in t else color)
     return tb
 
 

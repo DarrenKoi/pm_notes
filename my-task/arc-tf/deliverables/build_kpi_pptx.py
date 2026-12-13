@@ -69,7 +69,7 @@ def s_review():
             ("3. MI Recipe 생성 업무 환경 개선", "단계별 자동화, Data 이상 유무 판정 지능화",
              "장비군별 개별 자동화 (CD Align Fail, Thickness Pipeline, Inspection DRB Tuning). Data 이상 판정 <확인: 진행 여부>", "과제 1, 2"),
             ("4. MI ARC 진척 점검과 진척률 관리", "주요 BP사 TRA*로 자동화 적용, 진척률 관리",
-             "BP사 합류는 장비군별 선택으로 정리 (합류 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현", "과제 아님. 현재 자동화 수준 측정과 진척률은 KPI 보조 지표로 관리")]
+             "BP사 협업은 장비군별 선택으로 정리 (협업 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현", "과제 아님. 현재 자동화 수준 측정과 진척률은 KPI 보조 지표로 관리")]
     table(s, rows, M, COL_Y, [Inches(2.9), Inches(2.9), Inches(4.2), W - 2 * M - Inches(10.0)],
           size=14, row_h=Inches(0.85), bold_col0=True, border=True, col0_color=INK)
     text(s, M, COL_Y + Inches(0.85 * 5 + 0.04), W - 2 * M, Inches(0.2),  # 용어 부연은 표 아래 오른쪽 작은 글자 (style-guide)
