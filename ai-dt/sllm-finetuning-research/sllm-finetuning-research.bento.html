@@ -748,7 +748,7 @@
      "y": 346.0,
      "w": 452,
      "h": 30,
-     "html": "H200 1장에서 2장, 데이터 양, 후보 과제",
+     "html": "H200 1장에서 2장, 데이터 양, 후보 과제, 산업 전망",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -765,7 +765,7 @@
    "id": "s-concl",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "결론입니다. 왼쪽은 언어 모델이나 VLM을 파인튜닝하지 않아도 되는 일이고 오른쪽은 파인튜닝이 효과를 내는 일입니다. 왼쪽의 분류와 정합 판정은 학습이 필요 없다는 뜻이 아니라, 언어 모델이 아닌 작은 전용 모델을 학습하는 일이라는 뜻입니다. 어느 쪽인지는 평가셋으로 기준선을 먼저 재서 정합니다.",
+   "notes": "결론입니다. 왼쪽은 언어 모델이나 VLM을 파인튜닝하지 않아도 되는 일이고 오른쪽은 파인튜닝이 효과를 내는 일입니다. 왼쪽의 분류와 정합 판정은 학습이 필요 없다는 뜻이 아니라, 언어 모델이 아닌 작은 전용 모델을 학습하는 일이라는 뜻입니다. 검색 모델은 RAG에서 문서를 찾는 임베딩 모델과 리랭커를 말합니다. 도구 호출은 스킬과 도구 설명으로 먼저 풀고, 호출량이 많아 작은 모델로 옮길 때만 학습합니다. 어느 쪽인지는 평가셋으로 기준선을 먼저 재서 정합니다.",
    "elements": [
     {
      "id": "title",
@@ -812,7 +812,7 @@
      "x": 64,
      "y": 160,
      "w": 560,
-     "h": 300,
+     "h": 330,
      "fill": "#FFFFFF",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -859,8 +859,8 @@
      "x": 80,
      "y": 222,
      "w": 528,
-     "h": 230,
-     "html": "\u003cb>사내 지식\u003c/b> (용어, 조건, 절차): RAG\u003cbr>\u003cb>보고서 용어와 양식\u003c/b>: 용어집, 검색, 템플릿\u003cbr>\u003cb>출력 형식\u003c/b>: 구조화 출력\u003cbr>\u003cb>결함 유형 분류, 정합 판정\u003c/b>: 작은 전용 모델\u003cbr>\u003cb>CD 수치 계측\u003c/b>: 기존 계측 알고리즘",
+     "h": 260,
+     "html": "\u003cb>사내 지식\u003c/b> (용어, 조건, 절차): RAG\u003cbr>\u003cb>보고서 용어와 양식\u003c/b>: 용어집, 검색, 템플릿\u003cbr>\u003cb>출력 형식\u003c/b>: 구조화 출력\u003cbr>\u003cb>결함 유형 분류, 정합 판정\u003c/b>: 작은 전용 모델\u003cbr>\u003cb>CD 수치 계측\u003c/b>: 기존 계측 알고리즘\u003cbr>\u003cb>사내 도구 호출\u003c/b>: 스킬과 도구 설명이 먼저",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -878,7 +878,7 @@
      "x": 656,
      "y": 160,
      "w": 560,
-     "h": 300,
+     "h": 330,
      "fill": "#FFFFFF",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -925,8 +925,8 @@
      "x": 672,
      "y": 222,
      "w": 528,
-     "h": 230,
-     "html": "\u003cb>검색 모델\u003c/b>: 사내 용어 질의가 엉뚱한 문서를 가져올 때\u003cbr>\u003cb>도메인 이미지 설명\u003c/b>: SEM, 웨이퍼 맵 (VLM 4B에서 8B)\u003cbr>\u003cb>문서 읽기\u003c/b>: 인용, 그럴듯한 오도 문서 앞에서 거절\u003cbr>\u003cb>도구 호출, 화면 요소 찾기\u003c/b>: 사내 도구와 화면\u003cbr>\u003cb>정형 추출과 분류\u003c/b>: 작은 모델로 빠르고 일관되게",
+     "h": 260,
+     "html": "\u003cb>RAG의 검색 모델\u003c/b> (임베딩, 리랭커): 사내 용어 검색\u003cbr>\u003cb>도메인 이미지 설명\u003c/b>: SEM, 웨이퍼 맵 (VLM 4B에서 8B)\u003cbr>\u003cb>문서 읽기\u003c/b>: 인용, 그럴듯한 오도 문서 앞에서 거절\u003cbr>\u003cb>화면 요소 찾기\u003c/b>: 반복해서 틀리는 장비 화면\u003cbr>\u003cb>정형 추출과 분류\u003c/b>: 작은 모델로 빠르고 일관되게\u003cbr>\u003cb>도구 호출 (조건부)\u003c/b>: 호출량이 많아 작은 모델로 옮길 때",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -942,9 +942,9 @@
      "type": "shape",
      "shape": "rect",
      "x": 64,
-     "y": 500,
+     "y": 520,
      "w": 1152,
-     "h": 100,
+     "h": 90,
      "fill": "#E8F0FA",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -956,9 +956,9 @@
      "id": "s-concl-10",
      "type": "text",
      "x": 88,
-     "y": 500,
+     "y": 520,
      "w": 1104,
-     "h": 100,
+     "h": 90,
      "html": "\u003cb>판단 순서\u003c/b>: 평가셋으로 기준선 측정, 프롬프트와 RAG와 전용 모델로 먼저 시도, 남는 오류만 파인튜닝",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
@@ -1654,7 +1654,7 @@
    "id": "s-rx",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "증상별 처방입니다. 환각이 난다고 바로 생성 모델을 파인튜닝하지 않습니다. 먼저 검색이 맞는 문서를 가져오는지 보고, 검색이 문제면 임베딩과 리랭커를 학습합니다. 위 한 줄은 파인튜닝이 필요 없고, 가운데 두 줄은 다른 수단을 먼저 쓰고, 아래 세 줄은 파인튜닝이 맞습니다.",
+   "notes": "증상별 처방입니다. 환각이 난다고 바로 생성 모델을 파인튜닝하지 않습니다. 먼저 검색이 맞는 문서를 가져오는지 보고, 검색이 문제면 임베딩과 리랭커를 학습합니다. 위 한 줄은 파인튜닝이 필요 없고, 가운데 세 줄은 다른 수단을 먼저 쓰고, 아래 세 줄은 파인튜닝이 맞습니다.",
    "elements": [
     {
      "id": "title",
@@ -1789,6 +1789,23 @@
       {
        "cells": [
         {
+         "html": "사내 도구를 틀리게 호출",
+         "bold": true
+        },
+        {
+         "html": "도구 사용법을 모름"
+        },
+        {
+         "html": "스킬, 도구 설명, 부족하면 학습"
+        },
+        {
+         "html": "나중"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
          "html": "문서를 넣어도 틀림",
          "bold": true
         },
@@ -1845,7 +1862,7 @@
       "borderColor": "#D0D0D0",
       "borderWidth": 1,
       "cellPadX": 14,
-      "cellPadY": 12,
+      "cellPadY": 9,
       "fontSize": 17,
       "color": "#262626",
       "radius": 6
@@ -2426,10 +2443,10 @@
          "bold": true
         },
         {
-         "html": "도구 호출"
+         "html": "도구 호출 (조건부)"
         },
         {
-         "html": "사내 도구를 적은 시도로 정확히 호출"
+         "html": "스킬이 먼저. 호출량이 많으면 작은 모델로 옮겨 비용 절감"
         },
         {
          "html": "1B에서 27B"
@@ -2696,6 +2713,268 @@
      "align": "left",
      "valign": "middle",
      "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-faq",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "공유 전에 나온 질문 세 가지입니다. 첫째, 검색 모델은 RAG에서 문서를 찾는 임베딩 모델과 리랭커입니다. 답을 쓰는 언어 모델과 별개라서 학습해도 언어 모델은 그대로이고, 지식은 여전히 문서에 있습니다. 둘째, 도구 호출은 대부분 스킬과 도구 설명으로 충분합니다. 학습은 호출량이 많아 작은 모델로 옮길 때, 스킬을 다듬어도 같은 실패가 남을 때로 좁습니다. 이 구분은 작성자 판단이고 스킬과 파인튜닝을 직접 비교한 근거는 찾지 못했습니다. 셋째, 임베딩과 언어 모델을 둘 다 학습한 사례가 있습니다. RA-DIT는 단계마다 오르고 둘 다 하면 더 오른다고 보고했습니다. 공개 벤치마크 결과이고 사내 문서에서 잰 값은 없습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "자주 나온 질문",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "검색 모델은 \u003cu>RAG의 임베딩과 리랭커\u003c/u>, 도구 호출은 \u003cu>스킬이 먼저\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-faq-1",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 160,
+     "w": 368,
+     "h": 300,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 160,
+     "w": 368,
+     "h": 47,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-3",
+     "type": "text",
+     "x": 80,
+     "y": 170,
+     "w": 336,
+     "h": 31,
+     "html": "검색 모델이란?",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-4",
+     "type": "text",
+     "x": 80,
+     "y": 219,
+     "w": 336,
+     "h": 233,
+     "html": "RAG에서 문서를 찾는 \u003cb>임베딩 모델과 리랭커\u003c/b>\u003cbr>\u003cbr>답을 쓰는 LLM과 별개. 학습해도 LLM은 그대로\u003cbr>\u003cbr>지식은 여전히 문서에 있고, 학습하는 것은 사내 용어의 검색 기준",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-5",
+     "type": "shape",
+     "shape": "rect",
+     "x": 456,
+     "y": 160,
+     "w": 368,
+     "h": 300,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-6",
+     "type": "shape",
+     "shape": "rect",
+     "x": 456,
+     "y": 160,
+     "w": 368,
+     "h": 47,
+     "fill": "#262626",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-7",
+     "type": "text",
+     "x": 472,
+     "y": 170,
+     "w": 336,
+     "h": 31,
+     "html": "도구 호출은 스킬로 되지 않나?",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#FFFFFF",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-8",
+     "type": "text",
+     "x": 472,
+     "y": 219,
+     "w": 336,
+     "h": 233,
+     "html": "대부분 \u003cb>스킬과 도구 설명으로 충분\u003c/b>. 먼저 적용\u003cbr>\u003cbr>학습은 조건부: 호출량이 많아 작은 모델로 옮길 때, 스킬을 다듬어도 같은 실패가 남을 때\u003cbr>\u003cbr>사례: 1B가 70B 정확도의 약 98%, 추론 비용 최대 98.6% 절감",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-9",
+     "type": "shape",
+     "shape": "rect",
+     "x": 848,
+     "y": 160,
+     "w": 368,
+     "h": 300,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-10",
+     "type": "shape",
+     "shape": "rect",
+     "x": 848,
+     "y": 160,
+     "w": 368,
+     "h": 47,
+     "fill": "#D9D9D9",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-11",
+     "type": "text",
+     "x": 864,
+     "y": 170,
+     "w": 336,
+     "h": 31,
+     "html": "임베딩과 LLM 둘 다 학습?",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-12",
+     "type": "text",
+     "x": 864,
+     "y": 219,
+     "w": 336,
+     "h": 233,
+     "html": "사례 있음: ChipNeMo, RA-DIT\u003cbr>\u003cbr>RA-DIT: 단계마다 오르고 \u003cb>둘 다 하면 더 오름\u003c/b>\u003cbr>\u003cbr>순서는 임베딩 먼저. 검색 실패와 읽기 실패를 따로 측정",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-faq-13",
+     "type": "text",
+     "x": 64,
+     "y": 490,
+     "w": 1152,
+     "h": 60,
+     "html": "도구 호출의 구분은 작성자 판단. 둘 다 학습한 결과는 공개 벤치마크 보고값이고 사내 측정값 없음",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     }
@@ -5385,6 +5664,190 @@
      "align": "center",
      "valign": "top",
      "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-outlook",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "소형 모델과 파인튜닝이 앞으로 더 쓰일지에 대한 공개 전망입니다. Gartner는 2027년까지 작업 특화 소형 AI 모델의 사용량이 범용 대형 언어 모델의 3배 이상이 될 것으로 예측했습니다. 언어 모델로 한정한 말이 아니고 사용량의 단위도 밝히지 않았습니다. NVIDIA 입장문의 40에서 70%는 저자가 공개 에이전트 세 개를 보고 추정한 값입니다. 반대로 Menlo Ventures 추정에서는 기업 토큰 중 최상위 모델 비중이 1년 사이 18%에서 42%로 늘었습니다. 설문에서는 파인튜닝을 하지 않는 쪽이 과반입니다. 의료에서는 범용 모델이 프롬프트만으로 특화 모델을 앞섰고, 칩 설계에서는 특화 모델이 범용 모델을 앞섰습니다. 그래서 소형 모델이 늘어나는 것과 기업이 직접 파인튜닝하는 것은 따로 봐야 합니다. 아래 시사점은 작성자 판단입니다. 상세와 출처는 13 문서에 있습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "산업 전망",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "소형 모델은 늘지만 \u003cu>직접 파인튜닝하는 기업은 소수\u003c/u>",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-outlook-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 380,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.1
+      },
+      {
+       "w": 3.3
+      },
+      {
+       "w": 1.2
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "관점"
+        },
+        {
+         "html": "근거"
+        },
+        {
+         "html": "읽을 때 주의"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "소형 모델이 늘어난다",
+         "bold": true
+        },
+        {
+         "html": "Gartner (2025): 2027년까지 작업 특화 소형 AI 사용량이 범용 LLM의 3배 이상\u003cbr>NVIDIA 입장문 (2025): 에이전트 질의의 40에서 70%를 SLM에 맡길 수 있음"
+        },
+        {
+         "html": "예측과 저자 추정. 측정값 아님"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "범용 모델이 가져간다",
+         "bold": true
+        },
+        {
+         "html": "Menlo (2026): 기업 토큰 중 최상위 모델 비중 18%에서 42%\u003cbr>Medprompt (2023): GPT-4가 프롬프트만으로 의료 특화 모델을 앞섬 (90.2% 대 86.5%)"
+        },
+        {
+         "html": "보고서 추정, 4지선다 시험"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "파인튜닝 채택은 낮다",
+         "bold": true
+        },
+        {
+         "html": "Menlo (2024): 운영 모델 중 파인튜닝한 모델 9%, RAG 채택 51%\u003cbr>LangChain (2026): 응답의 57%가 파인튜닝하지 않음"
+        },
+        {
+         "html": "설문마다 분모가 다름"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "특화가 이긴 사례도 있다",
+         "bold": true
+        },
+        {
+         "html": "ChipNeMo: 칩 설계 3개 과제 중 2개에서 70B 특화 모델이 GPT-4를 앞섬"
+        },
+        {
+         "html": "70B, 대규모 추가 학습"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 8,
+      "fontSize": 16,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-outlook-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 560,
+     "w": 1152,
+     "h": 100,
+     "fill": "#E8F0FA",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-outlook-3",
+     "type": "text",
+     "x": 88,
+     "y": 560,
+     "w": 1104,
+     "h": 100,
+     "html": "\u003cb>시사점\u003c/b>: 범용 모델로 먼저 검증하고, 반복되고 건수가 많은 업무부터 작은 모델로 옮기고, 그래도 남는 오류만 학습\u003cbr>새 범용 모델이 나와도 다시 쓸 수 있는 자산은 \u003cb>평가셋\u003c/b>",
+     "fontSize": 19,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     }

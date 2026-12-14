@@ -74,6 +74,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <li><a href="#10-sem-visual-instruction-tuning"><span class="num">10</span>SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</a></li>
 <li><a href="#11-sem-classifier"><span class="num">11</span>SEM 이미지 두 장으로 정합 상태를 판정하는 작은 분류기</a></li>
 <li><a href="#12-cd-sem-patents"><span class="num">12</span>CD-SEM은 왜 실패했나, 다음 레시피에서 무엇을 바꿀까</a></li>
+<li><a href="#13-small-model-outlook"><span class="num">13</span>소형 모델과 파인튜닝은 앞으로 더 많이 쓰일까</a></li>
 </ol></nav>
 <section class="doc" id="readme"><p class="file"><span class="num">00</span>README.md</p><h1>sLLM, VLM 파인튜닝 실효성 조사</h1>
 <blockquote>
@@ -187,7 +188,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tr>
 <tr>
 <td><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></td>
-<td>전용 모델과 생성형 모델의 차이, GPU시간의 뜻, 전용 모델 여러 개와 소형 모델 파인튜닝의 선택 기준, 합성 데이터를 만들고 쓰는 법, RAFT, FAB-Bench, 사내망 소형 모델 운영, Clef 같은 결정 모델, 화면 조작 모델의 파인튜닝 필요 여부와 방식, 거절이 프롬프트만으로 안 되는 경우 (검색 모델용 합성 질문 코드 예시 포함)</td>
+<td>전용 모델과 생성형 모델의 차이, GPU시간의 뜻, 전용 모델 여러 개와 소형 모델 파인튜닝의 선택 기준, 합성 데이터를 만들고 쓰는 법, RAFT, FAB-Bench, 사내망 소형 모델 운영, Clef 같은 결정 모델, 화면 조작 모델의 파인튜닝 필요 여부와 방식, 거절이 프롬프트만으로 안 되는 경우, 검색 모델의 뜻, 도구 호출에서 스킬과 파인튜닝의 구분, 임베딩과 LLM을 둘 다 학습한 사례 (검색 모델용 합성 질문 코드 예시 포함)</td>
 </tr>
 <tr>
 <td><a href="#10-sem-visual-instruction-tuning">10. SEM 이미지 시각 지시 학습: OASIS와 비슷한 사례</a></td>
@@ -200,6 +201,10 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 <tr>
 <td><a href="#12-cd-sem-patents">12. CD-SEM 오류 진단과 레시피 보정 특허</a></td>
 <td>두 특허의 도면별 데이터 흐름, 파라미터 출처, SHAP과 재계측</td>
+</tr>
+<tr>
+<td><a href="#13-small-model-outlook">13. 소형 모델과 파인튜닝은 앞으로 더 많이 쓰일까</a></td>
+<td>기관 예측과 기업 설문, 범용 모델이 특화 모델을 따라잡은 사례와 반대 사례, 폐쇄망 수요, 제조와 반도체에서 비교하는 순서</td>
 </tr>
 </tbody>
 </table></div>
@@ -246,7 +251,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tbody>
 </table></div>
 <p>검토 과정에서 기존 문서의 틀린 표현도 고쳤다. 12월 9일에는 도메인 이미지에서 VLM 파인튜닝이 유일한 길이라는 표현, ChipNeMo 수치의 논문 판 표기, 화면 조작 권장 모델을 고쳤다. 12월 11일에는 FAB-Bench가 검색과 답을 따로 잰다는 01과 05의 설명을 고쳤다 (09의 질문 6).</p>
-<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 01~06의 요약, 07과 08의 사용처 평가와 데이터 필요량, 09와 10의 전용 모델 비교와 OASIS, 지표 읽는 법, 11~12의 CD-SEM 학습과 진단 예시를 담았다.</p>
+<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 팀 공유용 22장이다. 파인튜닝이 필요한 곳과 필요 없는 곳의 구분, 연구 근거, 증상별 처방, 영역별 판단(검색 모델, 세 가지 사용처, 이미지, CD-SEM 진단과 예측 흐름), H200 1장에서 2장으로 가능한 범위, 데이터 필요량, 후보 과제, 자주 나온 질문 세 가지, 산업 전망을 담았다. OASIS 상세, 지표 읽는 법, 정합 분류 실습은 문서에만 있다.</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
 <li>05에서 자동화할 단계를 고르고 12에서 해당 단계의 레시피, 로그, 영상 출처를 확인한다.</li>
@@ -3255,9 +3260,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </ul><p class="back"><a href="#top">목차로</a></p></section>
 <section class="doc" id="09-reader-questions"><p class="file"><span class="num">09</span>09-reader-questions.md</p><h1>읽다가 생긴 질문과 답</h1>
 <blockquote>
-<p>01에서 08까지 읽으면서 나온 질문을 모아 답한다. 전용 모델은 가중치를 가진 딥러닝 모델이 맞고, 생성형과 다른 점은 구조가 아니라 출력이다. GPU시간은 GPU 장수에 시간을 곱한 단위다. 전용 모델 여러 개와 소형 생성형 모델 하나는 과제의 모양에 따라 갈린다. 합성 데이터는 만들고, 거르고, 실제 데이터에 섞고, 실제 데이터로만 평가한다. RAFT는 학습 데이터를 짜는 방법이고 거절은 가르치지 않는다. FAB-Bench에는 검색 지표가 없다. 사내망 운영은 떠 있는 모델에 어댑터를 얹는 것이 가장 가볍다. Clef 같은 결정 모델이 학습 없이 학습한 모델을 이긴다는 근거는 없다. 화면 조작은 요소 정보와 기성 모델을 먼저 쓰고, 반복해서 틀리는 화면만 캡처와 좌표, 설명을 묶어 학습한다. 거절은 무관한 문서만 들어올 때는 프롬프트로 되고, 그럴듯하게 오도하는 문서가 섞일 때는 프롬프트로 절반도 줄지 않는다.</p>
+<p>01에서 08까지 읽으면서 나온 질문을 모아 답한다. 전용 모델은 가중치를 가진 딥러닝 모델이 맞고, 생성형과 다른 점은 구조가 아니라 출력이다. GPU시간은 GPU 장수에 시간을 곱한 단위다. 전용 모델 여러 개와 소형 생성형 모델 하나는 과제의 모양에 따라 갈린다. 합성 데이터는 만들고, 거르고, 실제 데이터에 섞고, 실제 데이터로만 평가한다. RAFT는 학습 데이터를 짜는 방법이고 거절은 가르치지 않는다. FAB-Bench에는 검색 지표가 없다. 사내망 운영은 떠 있는 모델에 어댑터를 얹는 것이 가장 가볍다. Clef 같은 결정 모델이 학습 없이 학습한 모델을 이긴다는 근거는 없다. 화면 조작은 요소 정보와 기성 모델을 먼저 쓰고, 반복해서 틀리는 화면만 캡처와 좌표, 설명을 묶어 학습한다. 거절은 무관한 문서만 들어올 때는 프롬프트로 되고, 그럴듯하게 오도하는 문서가 섞일 때는 프롬프트로 절반도 줄지 않는다. 검색 모델은 RAG의 임베딩 모델과 리랭커다. 도구 호출은 스킬이 먼저이고 학습은 조건부다. 임베딩과 LLM을 둘 다 학습한 사례는 있고 순서는 임베딩이 먼저다.</p>
 <p>[!info] 조사 방법 (2026-12-11)
-질문 1과 2는 기존 문서의 근거와 ChipNeMo 논문 v5 원문을 다시 열어 답했다. 질문 3에서 8은 질문마다 조사 에이전트 하나가 웹에서 논문과 공식 문서를 찾아 원문과 대조했다. "원문 확인"은 본문이나 공식 문서에서 수치를 대조한 것, "초록 확인"은 초록 문장만 본 것이다. 초안을 쓴 뒤 OpenAI Codex가 질문 3에서 8을 원문과 대조해 28개 항목을 지적했고 반영했다. 수치는 대부분 저자나 배포자가 보고한 값이고, 사내 데이터로 실험한 결과는 없다. 질문 9에서 11(2026-12-13)은 새로 조사하지 않고 07과 08 문서에 이미 있는 근거로 답했다. 질문 12(2026-12-14)도 새로 조사하지 않고 01, 04, 06 문서의 근거로 답했고, 이유 설명은 작성자 해석이다. 질문이 더 나오면 이 문서에 이어 붙인다.</p>
+질문 1과 2는 기존 문서의 근거와 ChipNeMo 논문 v5 원문을 다시 열어 답했다. 질문 3에서 8은 질문마다 조사 에이전트 하나가 웹에서 논문과 공식 문서를 찾아 원문과 대조했다. "원문 확인"은 본문이나 공식 문서에서 수치를 대조한 것, "초록 확인"은 초록 문장만 본 것이다. 초안을 쓴 뒤 OpenAI Codex가 질문 3에서 8을 원문과 대조해 28개 항목을 지적했고 반영했다. 수치는 대부분 저자나 배포자가 보고한 값이고, 사내 데이터로 실험한 결과는 없다. 질문 9에서 11(2026-12-13)은 새로 조사하지 않고 07과 08 문서에 이미 있는 근거로 답했다. 질문 12(2026-12-14)도 새로 조사하지 않고 01, 04, 06 문서의 근거로 답했고, 이유 설명은 작성자 해석이다. 질문 13에서 15(2026-12-14)는 04 문서의 근거에 RA-DIT, REPLUG, ChipNeMo 초록을 다시 확인해 답했다. 질문이 더 나오면 이 문서에 이어 붙인다.</p>
 </blockquote>
 <h2 id="09-reader-questions--why-이-문서가-필요한-이유">Why: 이 문서가 필요한 이유</h2>
 <p>앞의 문서들은 "전용 모델", "GPU시간", "합성 데이터" 같은 말을 풀이 없이 썼다. 이 말들의 뜻이 분명하지 않으면 판정(어디에 파인튜닝을 쓰고 어디에 쓰지 않는가)을 읽어도 실제 과제에 옮기기 어렵다. 질문별로 뜻, 근거, 정렬 실패 분류 같은 실제 과제에 대입한 예를 적는다.</p>
@@ -4616,6 +4621,116 @@ vllm serve /models/base-model \
 <li>검색 점수가 낮으면 생성 전에 끊거나 리랭커로 거르는 방법은 학습 없이 된다. 다만 무관한 문서를 거르는 수단이고, 점수가 높게 나오는 오도 문서는 통과한다 (작성자 해석)</li>
 <li>RAFT 방식 데이터로 학습해도 거절은 배우지 않는다. 정답 문서를 뺀 건의 정답 글을 거절 문장으로 바꿔야 한다 (질문 5)</li>
 </ul>
+<h3 id="09-reader-questions--질문-13-검색-모델은-rag의-검색-모델인가">질문 13. "검색 모델"은 RAG의 검색 모델인가</h3>
+<p><strong>짧은 답</strong>: 맞다. RAG에서 문서를 찾아 오는 단계에 쓰는 임베딩(Embedding) 모델과 리랭커(Reranker)를 묶어 부른 말이다. 답을 쓰는 LLM과는 다른 모델이고, 이것을 학습해도 LLM은 그대로다.</p>
+<p>RAG는 모델 두 종류가 이어서 일한다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>쓰는 모델</th>
+<th>하는 일</th>
+<th>사내 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검색</td>
+<td>임베딩 모델</td>
+<td>질문과 문서 조각을 벡터로 바꿔 가까운 조각 수십 개를 고른다</td>
+<td>BGE-M3</td>
+</tr>
+<tr>
+<td>재정렬</td>
+<td>리랭커</td>
+<td>고른 조각을 질문과 한 쌍씩 다시 읽고 순서를 매긴다</td>
+<td>선택 사항</td>
+</tr>
+<tr>
+<td>생성</td>
+<td>LLM</td>
+<td>상위 조각을 컨텍스트로 받아 답을 쓴다</td>
+<td>Kimi-K2.5 등</td>
+</tr>
+</tbody>
+</table></div>
+<p>"지식은 RAG, 파인튜닝은 행동"이라는 결론과 "검색 모델은 파인튜닝한다"는 말은 부딪히지 않는다. 지식은 여전히 문서에 두고 검색으로 꺼낸다. 학습하는 것은 "사내 용어로 물었을 때 어느 문서가 가까운가"라는 검색 기준이고, 지식을 가중치에 외우게 하는 것이 아니다. 문서가 바뀌면 색인만 다시 만들면 된다.</p>
+<p>검색 단계가 틀리면 LLM이 아무리 좋아도 틀린 문서를 읽고 답한다. 그래서 <a href="#04-high-value-areas">04 문서</a>는 이 영역을 1순위로 뒀다. 사례와 수치는 같은 문서의 1절에 있다.</p>
+<h3 id="09-reader-questions--질문-14-사내-도구-호출은-스킬로-되는데-왜-파인튜닝하는가">질문 14. 사내 도구 호출은 스킬로 되는데 왜 파인튜닝하는가</h3>
+<p><strong>짧은 답</strong>: 대부분은 스킬과 도구 설명으로 충분하고, 그쪽을 먼저 한다. 파인튜닝이 의미 있는 경우는 세 가지로 좁다. 호출량이 많아 작은 모델로 옮기려 할 때, 도구가 많아 설명만으로 프롬프트가 길어지고 틀린 호출이 늘 때, 스킬을 다듬어도 같은 실패가 남을 때다. 이 구분은 작성자 판단이다. 스킬과 파인튜닝을 같은 과제에서 직접 비교한 근거는 찾지 못했다.</p>
+<p>스킬은 필요할 때만 읽히는 지시문과 절차 묶음이다. 프롬프트 쪽 수단이므로 "무엇을 어떤 순서로 부르는가"라는 지식을 준다. 모델이 그 지시를 따라갈 능력이 있으면 그것으로 끝난다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>맞는 수단</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>큰 모델, 도구 수십 개 이하, 호출량 보통</td>
+<td>스킬, 도구 설명, 예시</td>
+<td>학습 없이 바로 고칠 수 있다. 도구가 바뀌면 글만 고친다</td>
+</tr>
+<tr>
+<td>호출량이 많고 응답이 빨라야 함</td>
+<td>좁은 호출을 작은 모델로 옮겨 학습</td>
+<td>운영 로그로 학습한 1B가 단순 도구 라우팅에서 70B 정확도의 약 98%, 추론 비용 최대 98.6% 절감 (NVIDIA Data Flywheel, 배포자 보고)</td>
+</tr>
+<tr>
+<td>여러 단계 에이전트가 스킬을 줘도 시도 횟수가 많음</td>
+<td>실행 환경에 맞춘 어댑터</td>
+<td>Terminal-Bench 2.1 통과율 39.5%에서 55.8%, 생성 토큰 약 절반 (harness adapter, 배포자 보고). 환경이 바뀌면 효과가 엇갈림</td>
+</tr>
+</tbody>
+</table></div>
+<p>읽을 점:</p>
+<ul>
+<li>위 사례에서 학습으로 얻은 것은 "할 수 있게 됨"보다 "싸고 빠르게, 적은 시도로 함"이다. 큰 모델로 이미 되는 일이면 학습의 이득은 비용과 속도다</li>
+<li>도구가 자주 바뀌면 학습본을 다시 만들어야 한다. 스킬은 글만 고치면 된다. 도구 목록이 안정된 뒤에 학습을 검토한다</li>
+<li>순서는 스킬과 도구 설명을 먼저 쓰고, 실패한 호출을 기록하고, 남는 실패가 반복되고 호출량이 많을 때만 학습한다. 이때 쌓인 성공 기록이 그대로 학습 데이터가 된다</li>
+<li>그래서 deck의 결론 장표에서 도구 호출을 "필요한 곳"이 아니라 "조건부"로 옮겼다. <a href="#04-high-value-areas">04 문서</a>의 4절 사례와 수치는 그대로다</li>
+</ul>
+<h3 id="09-reader-questions--질문-15-임베딩-모델과-llm을-둘-다-파인튜닝한-사례가-있는가">질문 15. 임베딩 모델과 LLM을 둘 다 파인튜닝한 사례가 있는가</h3>
+<p><strong>짧은 답</strong>: 있다. 다만 둘은 따로 학습할 수 있는 별개의 일이고, 순서는 임베딩이 먼저다. 둘 다 학습했을 때 각각보다 더 오른다는 보고가 있지만 공개 벤치마크 결과이고, 사내 문서에서 잰 값은 없다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>검색 쪽</th>
+<th>생성 쪽</th>
+<th>결과 (저자 보고, 초록 확인)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChipNeMo (NVIDIA, arXiv 2311.00176)</td>
+<td>칩 설계 문서로 검색 모델 학습</td>
+<td>도메인 문서로 추가 사전학습과 지시 학습</td>
+<td>70B 모델이 엔지니어 보조 챗봇과 EDA 스크립트 생성에서 GPT-4보다 높음. 검색 모델 쪽 수치는 <a href="#08-dataset-guide">08 문서</a>에 있다</td>
+</tr>
+<tr>
+<td>RA-DIT (Meta, arXiv 2310.01352)</td>
+<td>LLM이 답을 맞히는 데 도움이 된 문서가 위로 오도록 학습</td>
+<td>검색된 문서를 잘 쓰도록 학습</td>
+<td>단계마다 오르고 둘 다 하면 더 오름. 학습 없이 문서만 붙이는 방식보다 0-shot 평균 최대 8.9%, 5-shot 1.4% 높음</td>
+</tr>
+<tr>
+<td>REPLUG (arXiv 2301.12652)</td>
+<td>LLM의 반응을 신호로 검색 모델만 학습</td>
+<td>고정</td>
+<td>5-shot MMLU에서 Codex 성능 5.1% 향상. LLM을 건드리지 않고도 검색 쪽만으로 오른다는 근거</td>
+</tr>
+</tbody>
+</table></div>
+<p>읽을 점:</p>
+<ul>
+<li>둘은 고치는 실패가 다르다. 임베딩 학습은 "맞는 문서를 못 가져옴"을 고치고, LLM 학습은 "맞는 문서를 가져왔는데 안 읽거나 잘못 답함"을 고친다 (질문 5의 RAFT, 질문 12의 거절). 평가셋에서 검색 적중률과 답변 정확도를 따로 재면 어느 쪽이 문제인지 갈린다</li>
+<li>임베딩이 먼저인 이유는 싸고 빠르고, 검색이 틀린 상태에서 LLM을 학습하면 틀린 문서를 읽는 연습을 시키게 되기 때문이다 (작성자 판단)</li>
+<li>임베딩 모델을 바꾸면 문서 전체를 다시 색인해야 한다. LLM 어댑터는 색인과 무관하다</li>
+<li>ChipNeMo의 LLM 학습은 A100 128장 규모의 추가 사전학습이 포함된 것이라 (질문 2) 그대로 따라 할 대상이 아니다. 사내에서 현실적인 조합은 임베딩 학습과 LLM의 읽기 행동 LoRA다</li>
+</ul>
 <h2 id="09-reader-questions--how-검색-모델용-합성-질문-만들기-예시">How: 검색 모델용 합성 질문 만들기 예시</h2>
 <p>질문 4의 방법 가운데 가장 먼저 해 볼 만한 것을 코드로 옮겼다. 문서 조각마다 사내 LLM으로 질문을 만들고, 임베딩 모델로 왕복 검사를 해서 통과한 쌍만 FlagEmbedding 학습 형식으로 저장한다.</p>
 <pre><code class="language-python">&quot;&quot;&quot;문서 조각에서 합성 질문을 만들고 왕복 검사로 거른다.
@@ -4810,6 +4925,12 @@ if __name__ == &quot;__main__&quot;:
 <li><a href="https://arxiv.org/html/2609.32036v1">ScreenHaystack, arXiv 2609.32036</a></li>
 <li><a href="https://tsingpig.github.io/files/ASE%202025%20papers/ASE%202025/pdfs/ASE2025-5DQL9ko9OwpjaORDC0qal7/573300d580/573300d580.pdf">RePEEK, ASE 2025</a></li>
 <li><a href="https://github.com/QwenLM/Qwen3-VL/blob/main/cookbooks/2d_grounding.ipynb">Qwen3-VL 2D grounding cookbook</a></li>
+</ul>
+<p>질문 15:</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2310.01352">RA-DIT, arXiv 2310.01352</a></li>
+<li><a href="https://arxiv.org/abs/2301.12652">REPLUG, arXiv 2301.12652</a></li>
+<li><a href="https://arxiv.org/abs/2311.00176">ChipNeMo, arXiv 2311.00176</a></li>
 </ul>
 <h2 id="09-reader-questions--관련-문서">관련 문서</h2>
 <ul>
@@ -5764,4 +5885,231 @@ assert all(p.grad is None for p in encoder.parameters())
 <h2 id="12-cd-sem-patents--5-공유-대화의-계측-연구-두-사례">5. 공유 대화의 계측 연구 두 사례</h2>
 <p><a href="https://www.hitachi-hightech.com/global/en/news/nr20261203.html">Hitachi High-Tech와 Fractilia의 2026년 12월 발표</a>는 CD-SEM 레시피에서 영상을 취득하고 전용 소프트웨어로 선 가장자리 거칠기(LER), 선폭 거칠기(LWR), 국소 치수 균일도(LCDU)를 분석하는 협업 계획이다. 같은 패턴이라도 프레임 평균에 따라 영상 잡음과 관측 산포가 달라진다. 공정 변동과 측정 잡음을 분리하는 것이 관건이다. 발표 단계는 개념 검증 계획이다.</p>
 <p><a href="https://www.nist.gov/programs-projects/overlay-metrology-using-physics-and-ai-based-scanning-electron-microscopy">NIST의 overlay 연구</a>는 알려진 층 구조와 촬영 조건에서 전자 산란을 모사해 영상을 만들고, 영상에서 층간 상대 위치를 얼마나 잘 복원할 수 있는지 살핀다. <a href="https://www.nist.gov/publications/detection-limits-ai-based-sem-dimensional-metrology">선행 검출 한계 연구</a>는 모사한 콘택트홀 영상의 잡음과 대비를 바꾸며 분할 마스크의 Dice와 오검출·미검출을 비교했다. 마스크가 대부분 겹쳐도 한쪽 경계가 일관되게 밀리면 폭에 편향이 생긴다. 분할 합격선과 nm 단위 계측 오차를 따로 평가하는 이유다.</p><p class="back"><a href="#top">목차로</a></p></section>
+<section class="doc" id="13-small-model-outlook"><p class="file"><span class="num">13</span>13-small-model-outlook.md</p><h1>소형 모델과 파인튜닝은 앞으로 더 많이 쓰일까</h1>
+<blockquote>
+<p>반복해서 처리하는 건수로 보면 소형 모델의 쓰임이 늘고, 새 업무를 시작할 때는 잘 만든 범용 모델을 그대로 쓰는 경우가 많을 것으로 본다. 소형 모델로 처리할 일이 늘어도 기업마다 직접 파인튜닝할 이유가 늘어나는 것은 아니다.</p>
+</blockquote>
+<h2 id="13-small-model-outlook--why-다음-모델이-나오면-지금-학습한-것이-쓸모없어지지-않을까">Why: 다음 모델이 나오면 지금 학습한 것이 쓸모없어지지 않을까</h2>
+<p>CD-SEM에서 측정이 실패했다. 실패 기록을 읽고 정해진 항목에 분류하는 일과, 처음 보는 실패가 왜 생겼는지 여러 문서와 이미지를 대조하는 일이 있다. 앞의 일은 같은 형식으로 계속 들어온다. 뒤의 일은 무엇을 확인해야 하는지부터 매번 달라진다.</p>
+<p>범용 모델이 좋아져 두 일 모두 할 수 있게 되면 어떻게 될까. 분류를 맡길 때는 같은 정답을 더 싸고 빠르게 내는 모델을 찾게 된다. 처음 보는 실패를 검토할 때는 사람이 놓친 단서 하나를 더 짚어 주는 쪽에 비용을 더 낼 수 있다. 두 업무에 쓰는 모델을 호출 건수로 세느냐, 지출액으로 세느냐에 따라 어느 쪽이 많이 쓰인다는 답이 바뀐다.</p>
+<blockquote class="callout callout-info"><p class="callout-label">INFO</p><p>조사 범위 (2026-12-14)
+기관 발표와 설문 보고서, 논문을 대조했다. [13]과 [15]의 성능은 논문 초록에서 확인했다. 설문은 응답자가 보고한 값이고 시장 추정치는 보고서 작성자가 계산한 값이다. 논문 실험을 재현하거나 사내 설비에서 검증하지 않았다. 아래의 업무별 전망과 평가 순서는 작성자 판단이다.</p>
+</blockquote>
+<h2 id="13-small-model-outlook--what-무엇이-늘어난다는-말인가">What: 무엇이 늘어난다는 말인가</h2>
+<p>소형 언어 모델(Small Language Model, SLM)도 여러 업무에 쓸 수 있는 기반 모델(Foundation Model)이다. 큰 모델을 특정 업무에 맞춰 파인튜닝(Fine-tuning)할 수도 있다. 모델을 고를 때는 다음 질문을 따로 묻는다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>질문</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>얼마나 작은 모델로 되는가</td>
+<td>같은 입력을 받아 목표 정확도와 응답 시간을 만족하는가</td>
+</tr>
+<tr>
+<td>학습이 필요한가</td>
+<td>기성 모델에 지시문과 예시를 줘도 같은 실수를 반복하는가</td>
+</tr>
+<tr>
+<td>가중치를 받아 쓸 수 있는가</td>
+<td>공개 가중치 모델의 사용 조건이 배포 목적에 맞는가</td>
+</tr>
+<tr>
+<td>어디서 실행하는가</td>
+<td>외부 연결 없이 추론과 업데이트가 가능한가</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-small-model-outlook--1-소형-모델이-많이-쓰일-것이라는-전망은-어디까지인가">1. 소형 모델이 많이 쓰일 것이라는 전망은 어디까지인가</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>근거</th>
+<th>수치와 뜻</th>
+<th>해석할 때 주의할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gartner (2025), 기관 예측 [1]</td>
+<td>2027년까지 조직에서 쓰는 작업 특화 소형 AI 모델의 사용량이 범용 대형 언어 모델의 최소 3배가 될 것으로 봤다</td>
+<td>발표의 표현은 소형 AI 모델이다. 언어 모델로 한정하지 않았고 사용량을 호출 수나 토큰 수로 명시하지 않았다</td>
+</tr>
+<tr>
+<td>NVIDIA Research와 Georgia Tech (2025), 입장문 [2]</td>
+<td>에이전트의 대형 모델 질의 중 특화한 SLM에 맡길 수 있다고 추정한 비율은 MetaGPT 약 60%, Open Operator 약 40%, Cradle 약 70%다</td>
+<td>저자가 공개 에이전트 3개의 처리 단계를 살펴본 추정이다. 교체 뒤 성공률과 비용을 측정한 값은 없다</td>
+</tr>
+</tbody>
+</table></div>
+<p>에이전트가 한 가지 요청을 처리하면서 모델을 여러 번 부른다는 점이 중요하다. 다음에 어떤 자료를 찾을지 정하는 일은 어려워도, 찾은 기록에서 날짜와 오류 코드를 뽑는 일은 반복된다. 저자들은 이렇게 입력과 출력이 좁혀지는 단계부터 작은 모델로 옮기자고 한다. 이 주장이 맞아도 전체 작업을 작은 모델 하나에 맡겨도 된다는 결론은 나오지 않는다.</p>
+<h3 id="13-small-model-outlook--2-실제-기업-지출과-사용량도-그-방향으로-가는가">2. 실제 기업 지출과 사용량도 그 방향으로 가는가</h3>
+<p>Menlo Ventures (2026)는 미국 기업 의사결정자 약 400명의 설문과 공개 자료 등을 이용해 기업의 모델 사용량과 지출을 추정했다. 같은 보고서 안에서 전년과 비교하면 다음과 같다. [3]</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델 구분</th>
+<th style="text-align: right;">2025년 3분기 토큰 비중</th>
+<th style="text-align: right;">2026년 3분기 토큰 비중</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>각 공급사의 최상위 모델(Frontier)</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">42%</td>
+</tr>
+<tr>
+<td>오픈 모델(Open-source)</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">19%</td>
+</tr>
+<tr>
+<td>소형 비공개 모델</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">13%</td>
+</tr>
+</tbody>
+</table></div>
+<p>최상위 모델의 지출 비중도 35%에서 63%로 올랐다. 오픈 모델은 2026년 3분기 토큰의 19%를 처리하지만 지출에서는 4%다. 어려운 일을 더 잘하는 모델에 돈을 더 쓰고, 다른 한편에서는 저렴한 오픈 모델 사용을 늘리는 모습과 맞는다.</p>
+<p>이 표는 일부 등급만 뽑았다. Menlo는 공급사의 제품군 안에서 등급을 나눴다. 오픈 모델 중 작은 모델이 얼마나 되는지는 이 표로 알 수 없다. 소형 비공개 모델의 비중이 줄었다고 SLM 전체의 사용 건수가 줄었다고 볼 수 없는 이유다. Gartner의 전망을 검증하려면 같은 범위에서 작업 특화 여부와 사용 단위까지 맞춰야 한다.</p>
+<h3 id="13-small-model-outlook--3-기업은-얼마나-직접-학습하는가">3. 기업은 얼마나 직접 학습하는가</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>출처와 조사 대상</th>
+<th>설문에서 확인한 값</th>
+<th>이 수치로 알 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menlo Ventures (2024), 미국 IT 의사결정자 600명 [4]</td>
+<td>운영 모델 중 파인튜닝한 모델은 9%. 검색 증강 생성(RAG) 채택률은 51%</td>
+<td>한 기업에서 모델을 여럿 쓸 수 있다. 기업의 9%가 파인튜닝한다는 뜻으로 읽으면 안 된다</td>
+</tr>
+<tr>
+<td>LangChain (2026), 2025년 말 에이전트 관련 공개 설문 1,340건 [5]</td>
+<td>57%가 모델을 파인튜닝하지 않는다고 답했다</td>
+<td>에이전트에 관심을 갖고 설문에 참여한 집단에서도 학습을 생략한 쪽이 과반이다</td>
+</tr>
+<tr>
+<td>McKinsey (2024), 전체 설문 1,363명 중 생성형 AI를 정기적으로 쓰는 조직의 응답 [6]</td>
+<td>업무별로 보고한 사용 사례 중 약 절반은 기성 도구나 모델을 거의 또는 전혀 수정하지 않고 썼다</td>
+<td>나머지에는 자체 데이터와 시스템을 연결한 경우도 들어간다. 전부 파인튜닝으로 셀 수 없다</td>
+</tr>
+<tr>
+<td>a16z (2025), 15개 산업의 최고정보책임자(CIO) 100명 [7]</td>
+<td>모델을 5개 이상 쓴다는 응답이 전년 29%에서 37%로 늘었다</td>
+<td>여러 모델을 골라 쓰는 일이 늘었다. 파인튜닝 투자 효과가 전년보다 작아졌다는 설명은 보고서의 정성 평가다</td>
+</tr>
+</tbody>
+</table></div>
+<p>운영 모델, 설문 응답, 사용 사례는 분모가 다르다. 이 수치를 연도순으로 이어 파인튜닝 채택률의 추세를 계산할 수 없다. 공급사가 이미 업무에 맞춰 학습한 모델을 기업이 그대로 쓰는 경우도 있다.</p>
+<h3 id="13-small-model-outlook--4-폐쇄망이면-작은-모델을-직접-학습해야-하는가">4. 폐쇄망이면 작은 모델을 직접 학습해야 하는가</h3>
+<ul>
+<li><strong>현재 사용과 도입 의향</strong>. IDC (2024, Broadcom 후원) 백서에 실린 4월 조사에서 응답자의 61%가 AI 업무에 온프레미스(On-premises) 프라이빗 클라우드를 쓴다고 답했다. 생성형 AI에 한정한 별도 조사에서는 절반이 향후 18개월 내 전용 환경을 우선 검토한다고 했다. 여기에는 외부 호스팅과 엣지도 들어간다. [8]</li>
+<li><strong>망 분리 운영 경험</strong>. Red Hat (2026)의 쿠버네티스 인프라 담당자 등 785명 조사에서 65%가 연결이 끊긴 환경이나 망이 분리된 환경의 클러스터를 관리한다고 답했다. 이 중 생성형 AI를 운영하는 비율은 확인되지 않는다. [9]</li>
+</ul>
+<p>온프레미스는 장비를 어디에 두는지, 폐쇄망은 무엇과 연결할 수 있는지에 관한 조건이다. 외부 연결이 제한되면 가중치, 검색 자료, 실행 환경을 내부에서 갱신할 수 있어야 한다. 그 조건에서 대형 모델이 메모리나 대기 시간 한도를 넘을 때 SLM을 검토한다. 학습 여부는 그래도 남는 오답을 보고 정한다.</p>
+<h3 id="13-small-model-outlook--5-범용-모델이-특화-모델을-따라잡으면-어떻게-되나">5. 범용 모델이 특화 모델을 따라잡으면 어떻게 되나</h3>
+<p>리처드 서턴은 2019년 글 <em>The Bitter Lesson</em>에서 연산량이 커질수록 사람이 지식을 세세하게 심어 놓은 방법보다 학습과 탐색처럼 더 많은 연산을 활용할 수 있는 일반적인 방법이 장기적으로 유리했다고 설명했다. [11] 이 관점에서 보면 지금 모델의 약점을 보완하느라 만든 학습 자료가 다음 모델에도 같은 가치를 낼지 따져야 한다. 이 글은 모델 크기별 시장 점유율을 예측한 연구는 아니다.</p>
+<ul>
+<li><strong>같은 성능을 사는 비용이 내려갔다.</strong> Stanford AI Index (2025)에 따르면 지식 평가 MMLU에서 GPT-3.5 수준(64.8점)을 내는 모델의 100만 토큰당 질의 가격이 2022년 11월 20달러에서 2024년 10월 0.07달러로 내려갔다. 280배 넘게 저렴해진 끝점의 모델은 Gemini 1.5 Flash-8B였다. 기성 모델을 기다릴 이유와 작은 모델을 쓸 이유가 같이 생긴 사례다. [10]</li>
+<li><strong>의료 특화 모델을 범용 모델이 앞섰다.</strong> Nori 외 (2023)의 미국 의사시험 형식 4지선다 문제(MedQA)에서 GPT-4 기본 점수는 86.1%, 의료 특화 Med-PaLM 2는 86.5%였다. GPT-4에 유사한 예시를 고르고 선택지 순서를 바꿔 여러 답을 종합하는 Medprompt를 쓰자 90.2%가 됐다. 추가 학습 없이도 순위가 바뀌었다. 여러 번 추론하는 비용이 들고 실제 환자 진료 성과는 측정하지 않았다. [12]</li>
+</ul>
+<h3 id="13-small-model-outlook--6-근거를-찾아-주거나-문서를-통째로-주면-파인튜닝이-필요-없나">6. 근거를 찾아 주거나 문서를 통째로 주면 파인튜닝이 필요 없나</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>연구</th>
+<th>저자가 측정한 결과</th>
+<th>업무에 옮길 때 볼 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balaguer 외 (2024), 농업 질의응답 [13]</td>
+<td>파인튜닝으로 정확도가 6%p 넘게 올랐고 RAG를 더하자 5%p가 추가로 올랐다</td>
+<td>지역에 따라 답이 달라지는 문제에서 학습과 검색의 이득이 겹치지 않고 더해진 사례다</td>
+</tr>
+<tr>
+<td>Li 외 (2024), RAG와 긴 컨텍스트(Long Context) 비교 [14]</td>
+<td>연산 여유가 있을 때 긴 문맥을 넣는 쪽이 평균 성능이 높았다. 질문의 60% 이상에서 두 방식의 예측이 같았다</td>
+<td>검색 결과로 답할 수 있는지 모델이 판단하고 필요할 때 긴 문맥을 쓰는 Self-Route는 긴 문맥만 쓸 때에 가까운 성능으로 입력 토큰 기준 비용을 Gemini 1.5 Pro에서 65%, GPT-4o에서 39% 줄였다</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 논문은 서로 다른 데이터로 두 방식씩 비교했다. 세 방법의 순위를 매길 수는 없다. 예를 들어 개정된 매뉴얼의 예외 조항을 빠뜨렸다면 해당 절 전체를 넣어 본다. 이때 답이 맞으면 검색에서 문맥이 잘렸는지 먼저 확인한다. 예외 조항이 눈앞에 있어도 적용 대상을 계속 바꿔 읽는다면 그때는 올바른 적용 예시를 모아 학습 효과를 비교할 만하다.</p>
+<h2 id="13-small-model-outlook--how-제조와-반도체에서-무엇부터-비교할까">How: 제조와 반도체에서 무엇부터 비교할까</h2>
+<h3 id="13-small-model-outlook--칩-설계에서-특화가-이긴-사례">칩 설계에서 특화가 이긴 사례</h3>
+<p>NVIDIA의 ChipNeMo (2023년 공개, 2024년 v5)는 칩 설계 업무 3가지를 비교했다. 저자 보고에서 ChipNeMo-70B가 GPT-4를 앞선 항목은 엔지니어 질의응답과 전자 설계 자동화(EDA) 스크립트 생성 2가지다. 버그 요약과 분석은 경쟁력 있는 수준으로 보고했다. [15]</p>
+<p>여기서 쓴 모델은 70B다. 토큰화, 도메인 추가 사전학습, 지시 학습, 검색 모델까지 함께 바꿨다. 칩 설계에서 특화의 가치가 있었어도 어느 한 단계가 얼마나 기여했는지, 소형 모델에 같은 효과가 날지, 웨이퍼 이미지 판독까지 잘할지는 따로 확인해야 한다.</p>
+<h3 id="13-small-model-outlook--cd-sem-측정-실패-기록으로-비교하는-순서">CD-SEM 측정 실패 기록으로 비교하는 순서</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>업무</th>
+<th>먼저 해 볼 것</th>
+<th>작은 모델이나 학습을 검토할 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실패 코드와 원문 추출</td>
+<td>형식이 일정하면 파서로 뽑고 원문과 대조한다</td>
+<td>표현이 자주 달라 파서가 놓치면 기성 SLM과 비교한다</td>
+</tr>
+<tr>
+<td>매뉴얼에서 조치 근거 찾기</td>
+<td>같은 범용 모델에 검색한 문단과 해당 장 전체를 각각 준다</td>
+<td>정답 문단을 줘도 예외 조건을 반복해서 틀리면 그 사례로 학습한다</td>
+</tr>
+<tr>
+<td>이미지에서 정렬 실패 판독</td>
+<td>같은 이미지에 대해 전용 분류기와 시각 언어 모델(VLM)을 비교한다</td>
+<td>특정 패턴을 계속 놓치면 판독자가 합의한 이미지와 라벨을 모은다. 텍스트 SLM만으로 판독하지 않는다</td>
+</tr>
+<tr>
+<td>처음 보는 실패의 원인 검토</td>
+<td>범용 모델이 근거와 미확인 사항을 나눠 쓰게 하고 담당자가 확인한다</td>
+<td>분류 기준이 안정된 유형만 따로 떼어 작은 모델로 넘긴다</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>같은 문제를 남겨 둔다.</strong> 같은 웨이퍼에서 나온 유사 이미지와 같은 실패의 재시도 기록은 한 묶음으로 둔다. 최근 기간의 묶음을 평가용으로 빼고 학습 예시에서는 제외한다. 답을 낼 수 없는 건도 넣는다.</li>
+<li><strong>한 번에 한 조건만 바꾼다.</strong> 문서 질문은 같은 모델에서 검색 문단, 긴 문맥, 사람이 고른 정답 문단을 비교한다. 이후 근거를 고정해 기성 대형 모델과 기성 SLM을 비교한다. 마지막으로 같은 SLM의 학습 전후를 비교한다.</li>
+<li><strong>전체 처리 결과로 계산한다.</strong> 놓친 실패 비율, 근거 없이 확답한 비율, 사람이 다시 본 비율과 응답 시간의 95백분위수를 기록한다. 품질 기준을 통과한 방식끼리 같은 기간의 라벨링, 학습, 추론, 유휴 GPU, 재검토 비용을 합쳐 최종 정답 건수로 나눈다. 대형 모델에 다시 보낸 건은 두 모델의 비용을 모두 넣는다.</li>
+<li><strong>새 범용 모델이 나오면 다시 푼다.</strong> 같은 평가 문제에서 학습 없이 품질과 시간 기준을 통과하고 정답 한 건당 비용도 더 낮으면 추가 학습을 멈춘다. 반대로 작은 모델이 같은 품질로 반복 업무의 비용을 계속 줄이면 그 업무부터 옮긴다.</li>
+</ol>
+<p>따라서 먼저 남길 자산은 실패 원문, 판독 결과, 근거 위치와 보류 사유가 짝지어진 평가 자료다. 범용 모델이 따라잡았는지 확인할 때도, 작은 모델에 넘길 수 있는 일의 범위를 정할 때도 같은 자료가 필요하다.</p>
+<h2 id="13-small-model-outlook--references">References</h2>
+<ol>
+<li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models">Gartner (2025), 작업 특화 소형 AI의 2027년 사용량 전망</a></li>
+<li><a href="https://arxiv.org/pdf/2506.02153#page=16">NVIDIA Research, Georgia Tech (2025), Small Language Models are the Future of Agentic AI, 부록 B</a></li>
+<li><a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures (2026), The State of Enterprise AI, 모델 등급과 추정 방법</a></li>
+<li><a href="https://menlovc.com/perspective/2024-the-state-of-generative-ai-in-the-enterprise/">Menlo Ventures (2024), The State of Generative AI in the Enterprise, 설계 방식</a></li>
+<li><a href="https://www.langchain.com/resources/state-of-agent-engineering">LangChain (2026), State of Agent Engineering, 모델 선택과 조사 방법</a></li>
+<li><a href="https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/2024/the-state-of-ai-in-early-2024-v3.pdf#page=15">McKinsey (2024), The State of AI in Early 2024, Exhibit 9</a></li>
+<li><a href="https://a16z.com/ai-enterprise-2025/">a16z (2025), How 100 Enterprise CIOs Are Building and Buying Gen AI</a></li>
+<li><a href="https://www.idc.com/wp-content/uploads/2025/09/US52535224-White-Paper-Standard-Sept-2025.pdf#page=5">IDC (2024), Essential Elements for Private Cloud Strategies, 5쪽</a></li>
+<li><a href="https://www.redhat.com/en/resources/state-of-kubernetes-fleet-management-ebook">Red Hat (2026), The State of Kubernetes Fleet Management</a></li>
+<li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development">Stanford HAI (2025), AI Index, Research and Development, 추론 가격</a></li>
+<li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Rich Sutton (2019), The Bitter Lesson</a> (저자 사이트 링크, 본문은 재게시본에서 확인)</li>
+<li><a href="https://arxiv.org/pdf/2311.16452#page=2">Nori 외 (2023), Can Generalist Foundation Models Outcompete Special-Purpose Tuning?, 그림 1</a></li>
+<li><a href="https://arxiv.org/abs/2401.08406">Balaguer 외 (2024), RAG vs Fine-tuning, 농업 질의응답</a></li>
+<li><a href="https://aclanthology.org/2024.emnlp-industry.66.pdf">Li 외 (2024), Retrieval Augmented Generation or Long-Context LLMs?, EMNLP</a></li>
+<li><a href="https://arxiv.org/abs/2311.00176v5">Liu 외 (2023, 2024년 v5), ChipNeMo: Domain-Adapted LLMs for Chip Design</a></li>
+</ol>
+<h2 id="13-small-model-outlook--관련-문서">관련 문서</h2>
+<ul>
+<li><a href="#01-finetuning-vs-rag">01. 파인튜닝과 RAG</a></li>
+<li><a href="#04-high-value-areas">04. 업무에 도움이 되는 파인튜닝 영역</a></li>
+<li><a href="#09-reader-questions">09. 읽다가 생긴 질문과 답</a></li>
+<li><a href="#readme">목차</a></li>
+</ul><p class="back"><a href="#top">목차로</a></p></section>
 </main>
