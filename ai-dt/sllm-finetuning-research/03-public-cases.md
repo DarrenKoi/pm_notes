@@ -64,7 +64,7 @@ last_updated: 2026-12-13
 
 | 모델 | 기반 | 특징 |
 |---|---|---|
-| PaddleOCR-VL-1.8 (2026-12-03) [13] | PP-DocLayoutV4 + 0.9B 인식 VLM | OmniDocBench v1.6 97.44%, MDPBench 91.02%. 페이지 기하 보정과 페이지를 넘는 표 복원 지원 |
+| PaddleOCR-VL-1.8 (2026-12-03) [13] | PP-DocLayoutV4 + 0.9B 인식 VLM | OmniDocBench v1.6 종합 점수 97.44, MDPBench 91.02 (맞힌 필드의 비율이 아님). 페이지 기하 보정과 페이지를 넘는 표 복원 지원 |
 | ONTHEIT BizOnAI-OCR (한국 기업) [14] | Qwen3-VL-8B를 한국어 산업 문서로 파인튜닝 | 한국어 산업 PDF 804개(KDoc-OCRBench) 전체 83.0, 표 68.0. 카드에서 비교한 초기 PaddleOCR-VL은 78.4와 57.6. 1.8과 동일 조건 비교 미확인 |
 | HyperCLOVA X KETI-HAECHI-32B (2026, 국내 파생 모델) [14] | NAVER HyperCLOVA X SEED Think 32B를 한국 문화유산 인식, 도구 호출 등에 맞춰 학습 | 한글 글꼴 OCR 완전 일치율(Exact Match) 18.36%에서 20.96%, 실외 OCR 33.59%에서 38.87%, 공공문서 OCR 2.47%에서 1.69% |
 | dots.ocr, dots.mocr (후속 논문 2026-03) [15] | dots.ocr의 언어부 1.7B, dots.mocr 전체 모델 3B | 원본은 레이아웃과 텍스트를 JSON으로 출력. 후속은 차트와 도해를 SVG로 변환. dots.mocr 카드의 자체 olmOCR-Bench 평가 83.9±0.9 |
