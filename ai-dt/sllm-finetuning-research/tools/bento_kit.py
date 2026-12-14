@@ -201,21 +201,19 @@ def cover(sid, kicker, title, sub, notes):
 
 
 def toc(sid, title, items, notes):
-    """목차. 카드를 누르면 해당 절 표지로 이동."""
+    """목차. 위에서 아래로 한 줄씩. 줄을 누르면 해당 절로 이동."""
     s = Slide(sid, notes)
-    s.page(title, "카드를 누르면 해당 절로 이동")
+    s.page(title)
     n = len(items)
-    rows = math.ceil(n / 2)
     gap = 16
-    ch = min(112, (BODY_B - BODY_Y - 8 - gap * (rows - 1)) // rows)
-    cw = (W - 32) // 2
+    top = BODY_Y - 24
+    ch = min(112, (BODY_B - top - gap * (n - 1)) // n)
     for i, (num, name, desc, target) in enumerate(items):
-        col, row = i // rows, i % rows
-        x, y = X0 + col * (cw + 32), BODY_Y + 8 + row * (ch + gap)
-        s.rect(x, y, cw, ch, MIST, LINE, 1, 8, link=target)
-        s.text(x + 20, y, 64, ch, num, 30, True, BLUE, valign="middle")
-        s.text(x + 88, y + ch / 2 - 34, cw - 108, 32, name, 22, True, lh=1.3)
-        s.text(x + 88, y + ch / 2 + 2, cw - 108, 30, desc, 17, color=SUB, lh=1.35)
+        y = top + i * (ch + gap)
+        s.rect(X0, y, W, ch, MIST, LINE, 1, 8, link=target)
+        s.text(X0 + 28, y, 72, ch, num, 32, True, BLUE, valign="middle")
+        s.text(X0 + 112, y, 340, ch, name, 24, True, valign="middle")
+        s.text(X0 + 460, y, W - 488, ch, desc, 19, color=SUB, valign="middle")
     return s
 
 
