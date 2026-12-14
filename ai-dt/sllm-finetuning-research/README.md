@@ -60,7 +60,7 @@ type: index
 
 검토 과정에서 기존 문서의 틀린 표현도 고쳤다. 12월 9일에는 도메인 이미지에서 VLM 파인튜닝이 유일한 길이라는 표현, ChipNeMo 수치의 논문 판 표기, 화면 조작 권장 모델을 고쳤다. 12월 11일에는 FAB-Bench가 검색과 답을 따로 잰다는 01과 05의 설명을 고쳤다 (09의 질문 6).
 
-발표용 요약은 [sllm-finetuning-research.bento.html](./sllm-finetuning-research.bento.html) (브라우저에서 열면 장표로 보인다. 원본은 `tools/build_deck.py`). 01~06의 요약, 07과 08의 사용처 평가와 데이터 필요량, 09와 10의 전용 모델 비교와 OASIS, 지표 읽는 법, 11~12의 CD-SEM 학습과 진단 예시를 담았다.
+발표용 요약은 [sllm-finetuning-research.bento.html](./sllm-finetuning-research.bento.html) (브라우저에서 열면 장표로 보인다. 원본은 `tools/build_deck.py`). 팀 공유용 20장이다. 파인튜닝이 필요한 곳과 필요 없는 곳의 구분, 연구 근거, 증상별 처방, 영역별 판단(검색 모델, 세 가지 사용처, 이미지, CD-SEM 진단과 예측 흐름), H200 1장에서 2장으로 가능한 범위, 데이터 필요량, 후보 과제를 담았다. OASIS 상세, 지표 읽는 법, 정합 분류 실습은 문서에만 있다.
 
 ## 추천 읽기 순서
 
