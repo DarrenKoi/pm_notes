@@ -35,7 +35,7 @@ last_updated: 2026-12-13
 
 | 사례 | 내용 | 결과와 한계 |
 |---|---|---|
-| OASIS (POSTECH, 삼성전자, BMVC 2026) [6] | 실제 정상 주사전자현미경(SEM) 이미지 10,000장과 합성 결함 6,000장으로 시각 지시 학습(Visual Instruction Tuning) | 실제 SEM 평가셋 MIIC의 결함 탐지 F1이 LLaVA-OV 18.1에서 75.2, Anomaly-OV 4.7에서 60.9. 제품과 공정이 다른 경우의 적응도 별도 평가. 자세한 내용은 [10 문서](./10-sem-visual-instruction-tuning.md) |
+| OASIS (POSTECH, 삼성전자, BMVC 2026) [6] | 실제 정상 주사전자현미경(SEM) 이미지 10,000장(절반은 평가용)과 합성 결함 6,000장을 만들어 시각 지시 학습(Visual Instruction Tuning) | 실제 SEM 평가셋 MIIC의 결함 탐지 F1이 LLaVA-OV 18.1에서 75.2, Anomaly-OV 4.7에서 60.9. 제품과 공정이 다른 경우의 적응도 별도 평가. 자세한 내용은 [10 문서](./10-sem-visual-instruction-tuning.md) |
 | WaferMapVQA (SEMI ASMC, 2026-05) [7] | WM811K에서 탐지, 분류, 위치, 외형, 원인 분석을 5단계 객관식 시각 질의응답으로 구성. SFT 후 단계별 보상으로 GRPO 학습 | IEEE 검색 결과에 표시된 초록 확인. 질문 정확도, 이미지 단위 정답, 결함 누락과 오경보를 평가. 상세 수치 미확인 |
 | WaferSAGE (2026-04, v4 2026-05) [8] | 공개 웨이퍼 맵에 합성 질문과 답 약 29,000개를 붙임. Qwen3-VL-4B의 시각 층과 언어 층에 LoRA(rank 16, alpha 16)를 적용하고, 채점 기준표 기반 강화학습(GSPO)을 추가 | 모델 채점(LLM-as-Judge, 10점 척도)에서 학습 전 약 4.0, SFT 6.484, GSPO 6.493, Gemini 3 Flash 7.149. v4 평가는 웨이퍼 맵 54장, 질의 324개 |
 | `youknowho/qwen3vl-wafer-defect-lora` [8] | WaferSAGE 공개 데이터 15,253건으로 별도 SFT. LoRA(rank 16, alpha 32)를 Qwen3-VL-4B에 병합 | 평가 질문 306개에서 결함 클래스 집합 F1(엄격 별칭)이 23.7에서 58.3. 평가 이미지가 질문과 불일치하면 38.6 |
