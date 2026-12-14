@@ -860,7 +860,7 @@
      "y": 222,
      "w": 528,
      "h": 260,
-     "html": "\u003cb>사내 지식\u003c/b> (용어, 조건, 절차): RAG\u003cbr>\u003cb>보고서 용어와 양식\u003c/b>: 용어집, 검색, 템플릿\u003cbr>\u003cb>출력 형식\u003c/b>: 구조화 출력\u003cbr>\u003cb>결함 유형 분류, 정합 판정\u003c/b>: 작은 전용 모델\u003cbr>\u003cb>CD 수치 계측\u003c/b>: 기존 계측 알고리즘\u003cbr>\u003cb>사내 도구 호출\u003c/b>: 스킬과 도구 설명이 먼저",
+     "html": "\u003cb>사내 지식\u003c/b> (용어, 조건, 절차): RAG\u003cbr>\u003cb>보고서 용어와 양식\u003c/b>: 용어집, 검색, 템플릿\u003cbr>\u003cb>출력 형식\u003c/b>: 구조화 출력\u003cbr>\u003cb>결함 유형 분류, 정합 판정\u003c/b>: 작은 전용 모델\u003cbr>\u003cb>CD 수치 계측\u003c/b>: 기존 계측 알고리즘\u003cbr>\u003cb>사내 도구 호출\u003c/b>: 스킬과 도구 설명이 먼저\u003cbr>\u003cb>근거 없으면 거절\u003c/b>: 프롬프트와 충분성 판정이 먼저",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -926,7 +926,7 @@
      "y": 222,
      "w": 528,
      "h": 260,
-     "html": "\u003cb>RAG의 검색 모델\u003c/b> (임베딩, 리랭커): 사내 용어 검색\u003cbr>\u003cb>도메인 이미지 설명\u003c/b>: SEM, 웨이퍼 맵 (VLM 4B에서 8B)\u003cbr>\u003cb>문서 읽기\u003c/b>: 인용, 그럴듯한 오도 문서 앞에서 거절\u003cbr>\u003cb>화면 요소 찾기\u003c/b>: 반복해서 틀리는 장비 화면\u003cbr>\u003cb>정형 추출과 분류\u003c/b>: 작은 모델로 빠르고 일관되게\u003cbr>\u003cb>도구 호출 (조건부)\u003c/b>: 호출량이 많아 작은 모델로 옮길 때",
+     "html": "\u003cb>RAG의 검색 모델\u003c/b> (임베딩, 리랭커): 사내 용어 검색\u003cbr>\u003cb>도메인 이미지 설명\u003c/b>: SEM, 웨이퍼 맵 (VLM 4B에서 8B)\u003cbr>\u003cb>문서 읽기\u003c/b>: 정답 문서를 넣어도 안 쓰고 답할 때\u003cbr>\u003cb>화면 요소 찾기\u003c/b>: 반복해서 틀리는 장비 화면\u003cbr>\u003cb>정형 추출과 분류\u003c/b>: 작은 모델로 빠르고 일관되게\u003cbr>\u003cb>도구 호출 (조건부)\u003c/b>: 호출량이 많아 작은 모델로 옮길 때",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -1284,7 +1284,7 @@
      "y": 222,
      "w": 528,
      "h": 180,
-     "html": "검색 문서 인용, 방해 문서 무시\u003cbr>근거 없으면 모른다고 답하기\u003cbr>출력 형식, 도구 호출\u003cbr>도메인 이미지 판독",
+     "html": "검색 문서 인용, 방해 문서 무시\u003cbr>출력 형식, 도구 호출\u003cbr>도메인 이미지 판독",
      "fontSize": 20,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -1759,10 +1759,10 @@
          "bold": true
         },
         {
-         "html": "거절 행동 부족"
+         "html": "문서가 근거가 되는지 판정 못 함"
         },
         {
-         "html": "프롬프트, 부족하면 거절 예제 학습"
+         "html": "거절 프롬프트, 충분성 판정"
         },
         {
          "html": "나중"
@@ -1874,7 +1874,7 @@
    "id": "s-refuse",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "프롬프트로 되는 곳과 학습이 필요한 곳의 경계를 보여 주는 예입니다. 무관한 문서만 들어오면 학습하지 않은 작은 모델도 잘 거절합니다. 무너지는 곳은 그럴듯하지만 답이 없거나 틀린 문서가 섞일 때입니다. GRAB-RAG에서 3.8B에서 8B 모델은 거절 지시가 없을 때 58.2%, 지시를 줘도 41.6%에 답했습니다. 이유는 작성자 해석입니다. 27B급 수치는 없으므로 프롬프트 기준선을 먼저 잽니다.",
+   "notes": "근거 없으면 모른다고 답하라는 프롬프트가 어디서 실패하는지를 검색된 문서의 상태로 나눠 본 것입니다. 첫째, 검색 상위에 올랐지만 답이 없는 문서만 들어오면 2026년 연구의 3.8B에서 8B 모델 세 종은 거절 지시만으로 99% 이상 거절했습니다. 둘째, 주제는 같은데 연도나 대상이 다른 문서가 들어오면 그 차이를 놓치고 답합니다. 2022년 동계올림픽 질문에 2018년 평창 기록 문서를 보고 독일이라고 답한 것이 실제 출력입니다. 다만 2023년 모델의 결과입니다. 셋째, 틀린 값이 적힌 문서가 들어오면 41.6%가 답했는데, 문서에 답이 적혀 있으니 거절로 막을 수 있는 실패가 아닙니다. 사내에서는 옛 개정판이 검색되는 경우에 해당하고 문서 관리로 풉니다. 사내 대입은 작성자 판단입니다. 거절 학습의 효과는 보고됐지만 꼭 필요하다는 근거는 없습니다. 이전 판은 둘째와 셋째를 묶어 파인튜닝이 필요하다고 썼고, 원문 대조 뒤 고쳤습니다.",
    "elements": [
     {
      "id": "title",
@@ -1883,7 +1883,7 @@
      "y": 32,
      "w": 1152,
      "h": 50,
-     "html": "경계의 예: 근거 없으면 거절",
+     "html": "근거 없으면 거절: 프롬프트가 실패하는 곳",
      "fontSize": 34,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -1902,7 +1902,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "무관한 문서는 프롬프트로 거르지만 \u003cu>그럴듯한 오도 문서\u003c/u>에는 속음",
+     "html": "답이 없는 문서는 \u003cu>프롬프트로 거절\u003c/u>, 틀린 문서는 \u003cu>문서 관리\u003c/u>의 문제",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -1916,206 +1916,93 @@
     },
     {
      "id": "s-refuse-1",
-     "type": "shape",
-     "shape": "rect",
-     "x": 64,
-     "y": 160,
-     "w": 564,
-     "h": 150,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-2",
-     "type": "shape",
-     "shape": "rect",
-     "x": 64,
-     "y": 160,
-     "w": 564,
-     "h": 49,
-     "fill": "#D9D9D9",
-     "stroke": "none",
-     "strokeWidth": 0,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-3",
-     "type": "text",
-     "x": 80,
-     "y": 170,
-     "w": 532,
-     "h": 33,
-     "html": "프롬프트로 충분: 무관한 문서만 들어옴",
-     "fontSize": 20,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#262626",
-     "align": "left",
-     "valign": "top",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-4",
-     "type": "text",
-     "x": 80,
-     "y": 221,
-     "w": 532,
-     "h": 81,
-     "html": "학습하지 않은 작은 모델도 거절 지시만으로 잘 거절",
-     "fontSize": 19,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "left",
-     "valign": "top",
-     "lineHeight": 1.45,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-5",
-     "type": "shape",
-     "shape": "rect",
-     "x": 652,
-     "y": 160,
-     "w": 564,
-     "h": 150,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-6",
-     "type": "shape",
-     "shape": "rect",
-     "x": 652,
-     "y": 160,
-     "w": 564,
-     "h": 49,
-     "fill": "#262626",
-     "stroke": "none",
-     "strokeWidth": 0,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-7",
-     "type": "text",
-     "x": 668,
-     "y": 170,
-     "w": 532,
-     "h": 33,
-     "html": "학습 필요: 그럴듯하지만 답이 없거나 틀린 문서",
-     "fontSize": 20,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#FFFFFF",
-     "align": "left",
-     "valign": "top",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-8",
-     "type": "text",
-     "x": 668,
-     "y": 221,
-     "w": 532,
-     "h": 81,
-     "html": "지시를 줘도 속음. GRAB-RAG 3.8B에서 8B: 답한 비율 지시 없음 58.2%, 거절 지시 41.6%",
-     "fontSize": 19,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "left",
-     "valign": "top",
-     "lineHeight": 1.45,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-refuse-9",
      "type": "table",
      "x": 64,
-     "y": 330,
+     "y": 160,
      "w": 1152,
-     "h": 250,
+     "h": 330,
      "rotation": 0,
      "opacity": 1,
      "header": true,
      "columns": [
       {
-       "w": 1.3
+       "w": 1.2
       },
       {
-       "w": 3.0
+       "w": 2.0
+      },
+      {
+       "w": 1.8
+      },
+      {
+       "w": 1.4
       }
      ],
      "rows": [
       {
        "cells": [
         {
-         "html": "이유 (작성자 해석)"
+         "html": "들어온 문서"
         },
         {
-         "html": "내용"
+         "html": "실제 예"
+        },
+        {
+         "html": "거절 지시의 결과"
+        },
+        {
+         "html": "대응"
         }
        ]
       },
       {
        "cells": [
         {
-         "html": "지시는 따르지만 판정을 못 함",
+         "html": "답이 없는 문서\u003cbr>(검색 상위)",
          "bold": true
         },
         {
-         "html": "주제와 용어가 겹치면 작은 모델은 근거가 있다고 봄"
+         "html": "비슷한 문서는 나왔는데 답은 없음"
+        },
+        {
+         "html": "3.8B에서 8B 모델이 답한 비율 1% 이하 (GRAB-RAG, 2026)"
+        },
+        {
+         "html": "프롬프트로 충분"
         }
        ]
       },
       {
        "cells": [
         {
-         "html": "기본 성향이 답하기",
+         "html": "주제는 같고 연도나\u003cbr>대상이 다른 문서",
          "bold": true
         },
         {
-         "html": "관련 있어 보이는 글이 있으면 답을 만드는 쪽으로 기움"
+         "html": "2022년 올림픽 최다 메달 질문에 2018년 문서를 보고 독일이라고 답함 (정답 노르웨이)"
+        },
+        {
+         "html": "거절 비율 6B 41%, GPT-3.5 45% (RGB, 2023년 모델)"
+        },
+        {
+         "html": "메타데이터로 거르기, 충분성 판정"
         }
        ]
       },
       {
        "cells": [
         {
-         "html": "RAG가 이 상황을 만듦",
+         "html": "틀린 값이 적힌 문서",
          "bold": true
         },
         {
-         "html": "검색기는 답이 없는 질문에도 상위 k개를 돌려줌"
-        }
-       ]
-      },
-      {
-       "cells": [
-        {
-         "html": "학습은 경계를 예제로 보여 줌",
-         "bold": true
+         "html": "분화 날짜 2017년을 1997년으로 바꾼 문서"
         },
         {
-         "html": "OCC-RAG 거절 4.3만 건, SIGIR 2026 거절 정확도 상대 43.3% 향상"
+         "html": "41.6%가 답함. 지시 없으면 58.2% (GRAB-RAG)"
+        },
+        {
+         "html": "거절로 못 막음. 문서 개정 관리"
         }
        ]
       }
@@ -2128,26 +2015,41 @@
       "borderWidth": 1,
       "cellPadX": 14,
       "cellPadY": 9,
-      "fontSize": 17,
+      "fontSize": 16,
       "color": "#262626",
       "radius": 6
      }
     },
     {
-     "id": "s-refuse-10",
-     "type": "text",
+     "id": "s-refuse-2",
+     "type": "shape",
+     "shape": "rect",
      "x": 64,
-     "y": 600,
+     "y": 510,
      "w": 1152,
-     "h": 60,
-     "html": "순서: 방해 문서 섞인 질문으로 프롬프트 기준선 측정, 남는 부분만 거절 예제 학습. 과잉 거절도 같이 측정",
-     "fontSize": 19,
+     "h": 140,
+     "fill": "#E8F0FA",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-refuse-3",
+     "type": "text",
+     "x": 88,
+     "y": 510,
+     "w": 1104,
+     "h": 140,
+     "html": "\u003cb>사내 대입\u003c/b> (작성자 판단): A 장비를 물었는데 B 장비 문서나 옛 개정판이 검색되는 경우. 장비명과 개정 번호로 먼저 거름\u003cbr>\u003cb>파인튜닝\u003c/b>: 방해 문서 조건의 점수 0.627에서 0.903 (3B, SIGIR 2026). 필수라는 근거는 없고 과잉 거절이 늘 수 있음",
+     "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
-     "color": "#595959",
-     "align": "center",
-     "valign": "top",
-     "lineHeight": 1.45,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     }
@@ -2463,7 +2365,7 @@
          "html": "문서 읽기 행동"
         },
         {
-         "html": "문서 인용, 근거 없으면 거절"
+         "html": "문서 인용, 방해 문서 무시. 거절은 프롬프트가 먼저"
         },
         {
          "html": "8B에서 27B"
@@ -5395,7 +5297,7 @@
          "bold": true
         },
         {
-         "html": "문서 인용, 근거 없으면 거절"
+         "html": "문서 인용, 방해 문서 무시"
         },
         {
          "html": "A 이후 남은 환각 감소"
