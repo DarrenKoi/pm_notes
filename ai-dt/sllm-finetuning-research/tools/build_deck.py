@@ -36,37 +36,40 @@ def build():
 
     # ---------- 01 결론 ----------
     s = Slide("s-concl", "결론입니다. 판단 순서는 세 단계입니다. 먼저 평가셋으로 지금 모델의 기준선을 재고, 프롬프트와 RAG와 전용 모델 같은 학습 없는 수단을 먼저 쓰고, 그래도 남는 오류만 파인튜닝합니다. 아래 숫자는 조사한 영역을 이 순서로 나눈 영역 수이고 원문 대조를 거친 결과입니다. 조건 없이 파인튜닝이 필요한 곳은 남지 않았고, 조건부로 검토할 곳이 여섯, 언어 모델이나 VLM을 파인튜닝하지 않아도 되는 곳이 일곱입니다. 도구 호출은 스킬과 도구 설명으로 먼저 풀고 호출량이 많을 때만 학습을 검토하므로 양쪽에 다 들어 있습니다. 다음 두 장에서 하나씩 봅니다.")
-    s.page("결론", "<u>기준선</u>을 재고, 학습 없는 수단을 먼저 쓰고, <u>남는 오류만</u> 파인튜닝")
+    s.page("결론", "<u>기준선</u>을 재고, 학습 없는 수단을 먼저 쓰고, <u>남는 오류만</u> fine-tuning")
     bw, gap = 336, 72
-    steps = [("1", "기준선 측정", "평가셋 100건으로<br>지금 모델의 오류를 잼"),
+    steps = [("1", "기준선 측정", "평가셋(예: 100건)으로<br>지금 모델의 오류를 잼"),
              ("2", "학습 없는 수단 먼저", "프롬프트, RAG, 구조화 출력,<br>작은 전용 모델"),
-             ("3", "남는 오류만 파인튜닝", "같은 오류가 반복될 때<br>학습 전후를 비교")]
+             ("3", "남는 오류만 fine-tuning", "같은 오류가 반복될 때<br>학습 전후를 비교")]
     for i, (num, name, desc) in enumerate(steps):
         x = X0 + i * (bw + gap)
         last = i == 2
         s.rect(x, Y, bw, 150, BLUE if last else MIST, LINE, 1, 8)
         s.text(x + 24, Y + 12, 50, 56, num, 44, True, WHITE if last else BLUE, lh=1.2)
-        s.text(x + 76, Y + 22, bw - 92, 40, name, 24, True, WHITE if last else INK, lh=1.3)
+        s.text(x + 76, Y + 22, bw - 84, 40, name, 20, True, WHITE if last else INK, lh=1.3)
         s.text(x + 24, Y + 78, bw - 48, 60, desc, 17, color=WHITE if last else SUB, lh=1.5)
         if i < 2:
             s.line(x + bw + 10, Y + 75, x + bw + gap - 10, Y + 75, DARK, 3)
     s.text(X0, Y + 162, W, 26, "조사한 영역을 이 순서로 나눈 결과 (숫자는 영역 수)", 17, True, SUB, align="center")
-    stats = [("0", "곳: 조건 없이<br>파인튜닝이 필요",
-              "없음<br><br>근거가 가장 강한 검색 모델과<br>도메인 이미지 설명도 원문 대조 뒤<br>조건부로 내림"),
+    stats = [("0", "곳: 조건 없이<br>fine-tuning이 필요",
+              "근거가 가장 강한 검색 모델과<br>도메인 이미지 설명도 원문 대조 뒤<br>조건부로 내림"),
              ("6", "곳: 학습 없는 수단으로도<br>오류가 남을 때만 검토",
               "RAG의 검색 모델<br>도메인 이미지 설명<br>정형 추출과 분류<br>도구 호출 (호출량이 많을 때)<br>문서 읽기<br>화면 요소 찾기"),
-             ("7", "곳: LLM, VLM 파인튜닝<br>없이 풀림",
+             ("7", "곳: LLM, VLM<br>fine-tuning 없이 풀림",
               "사내 지식 (용어, 조건, 절차)<br>보고서 용어와 양식<br>출력 형식<br>결함 유형 분류, 정합 판정<br>CD 수치 계측<br>사내 도구 호출<br>근거 없으면 거절")]
     for i, (num, label, items) in enumerate(stats):
         x = X0 + i * (bw + gap)
         s.rect(x, Y + 196, bw, 308, WHITE, LINE, 1, 8)
         s.text(x + 24, Y + 204, 60, 80, num, 64, True, BLUE, lh=1.2)
         s.text(x + 84, Y + 212, bw - 100, 64, label, 18, True, valign="middle", lh=1.35)
-        s.text(x + 24, Y + 296, bw - 48, 200, items, 17, color=SUB, lh=1.6)
+        if i == 0:
+            s.rect(x + 24, Y + 296, bw - 48, 64, BLUE, LINE, 1, 8)
+            s.text(x + 24, Y + 296, bw - 48, 64, "없음", 32, True, WHITE, align="center", valign="middle")
+        s.text(x + 24, Y + (380 if i == 0 else 296), bw - 48, 200, items, 17, color=SUB, lh=1.6)
     S.append(s)
 
     s = Slide("s-concl-no", "언어 모델이나 VLM을 파인튜닝하지 않아도 되는 일곱 가지입니다. 왼쪽이 하려는 일이고 오른쪽이 대신 쓰는 수단입니다. 분류와 정합 판정을 여기 둔 것은 학습이 필요 없어서가 아니라, 언어 모델이 아닌 작은 전용 모델을 학습하는 일이기 때문입니다. 도구 호출은 스킬과 도구 설명으로 먼저 풀고, 거절은 프롬프트와 충분성 판정으로 먼저 풉니다.")
-    s.page("파인튜닝이 필요 없는 곳", "일곱 가지는 <u>다른 수단이 먼저</u>")
+    s.page("fine-tuning이 필요 없는 곳", "일곱 가지는 <u>다른 수단이 먼저</u>")
     s.text(X0, Y, 400, 26, "하려는 일", 17, True, SUB, align="center")
     s.text(X0 + 472, Y, 680, 26, "쓰는 수단", 17, True, SUB, align="center")
     rows = [("사내 지식 (용어, 조건, 절차)", "RAG"),
@@ -84,7 +87,7 @@ def build():
     S.append(s)
 
     s = Slide("s-concl-yes", "파인튜닝을 검토할 여섯 가지입니다. 모두 조건부입니다. 가운데 칸의 수단을 먼저 쓰고, 그래도 오른쪽 칸의 상황이 남을 때 학습을 검토합니다. 파란 칸인 검색 모델과 도메인 이미지 설명이 공개 근거가 가장 강합니다. 검색 모델은 RAG에서 문서를 찾는 임베딩 모델과 리랭커를 말합니다. 어느 쪽인지는 평가셋으로 기준선을 먼저 재서 정합니다.")
-    s.page("파인튜닝을 검토할 곳", "여섯 가지 <u>모두 조건부</u>. 먼저 쓸 수단으로도 오류가 남을 때만 학습")
+    s.page("fine-tuning을 검토할 곳", "여섯 가지 <u>모두 조건부</u>. 먼저 쓸 수단으로도 오류가 남을 때만 학습")
     s.text(X0, Y, 300, 26, "영역", 17, True, SUB, align="center")
     s.text(X0 + 356, Y, 340, 26, "먼저 쓸 수단", 17, True, SUB, align="center")
     s.text(X0 + 752, Y, 400, 26, "이럴 때 학습을 검토", 17, True, SUB, align="center")
@@ -516,7 +519,7 @@ def build():
            "반도체 장비 화면에서의 GUI 모델 성능<br>CD-SEM 측정 실패 분류에 VLM을 쓴 사례<br>한국어 제조 문서의 임베딩 학습 향상 폭<br>H200 예약 시간, 반입 절차, 데이터 접근 조건", 19, dark=True)
     s.rect(X0, Y + 360, W, 110, BLUE_PALE, LINE, 1, 8)
     s.text(X0 + 24, Y + 360, W - 48, 110,
-           "<b>다음 행동</b>: 가장 아픈 문제 하나를 골라 평가셋 100건부터 작성<br>OASIS와 지표 읽는 법은 10, 정합 분류 실습은 11, CD-SEM 데이터 흐름은 12 문서",
+           "<b>다음 행동</b>: 가장 아픈 문제 하나를 골라 평가셋(예: 100건)부터 작성<br>OASIS와 지표 읽는 법은 10, 정합 분류 실습은 11, CD-SEM 데이터 흐름은 12 문서",
            20, valign="middle", lh=1.6)
     S.append(s)
 
