@@ -251,7 +251,7 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid var(--li
 </tbody>
 </table></div>
 <p>검토 과정에서 기존 문서의 틀린 표현도 고쳤다. 12월 9일에는 도메인 이미지에서 VLM 파인튜닝이 유일한 길이라는 표현, ChipNeMo 수치의 논문 판 표기, 화면 조작 권장 모델을 고쳤다. 12월 11일에는 FAB-Bench가 검색과 답을 따로 잰다는 01과 05의 설명을 고쳤다 (09의 질문 6).</p>
-<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 팀 공유용 30장이다. 앞쪽이 본문이다: 결론(판단 순서, 파인튜닝이 필요 없는 곳, 검토할 곳), 증상별 대응과 원문 대조 요약, 영역별 판단(세 가지 사용처, GUI 화면 조작, 이미지, CD-SEM 진단과 예측 흐름), H200 1장에서 2장으로 가능한 범위, 데이터 필요량, 후보 과제, 산업 전망. 뒤쪽 05는 참고 자료다: 연구 근거, RAFT 설명, 검색 모델 사례, 자주 나온 질문 세 가지, 공개 사례, 영역별 원문 대조 상세 표. OASIS 상세, 지표 읽는 법, 정합 분류 실습은 문서에만 있다.</p>
+<p>발표용 요약은 <a href="./sllm-finetuning-research.bento.html">sllm-finetuning-research.bento.html</a> (브라우저에서 열면 장표로 보인다. 원본은 <code>tools/build_deck.py</code>). 팀 공유용 33장이다. 발표는 04까지 하고 E.O.D 장표 뒤의 05는 보충자료다. 앞쪽이 본문이다: 결론(판단 순서, 파인튜닝이 필요 없는 곳, 검토할 곳), 증상별 대응과 원문 대조 요약, 효과가 큰 영역(순위, 학습 데이터와 공개 결과), 영역별 판단(세 가지 사용처, GUI 화면 조작, Holo3와 Holo4 파인튜닝 사례, 이미지, CD-SEM 실패 이력 학습과 실행 전 예측), H200 1장에서 2장으로 가능한 범위, 데이터 필요량, 후보 과제, 산업 전망. 뒤쪽 05는 보충자료다: 연구 근거, RAFT 설명, 검색 모델 사례, 자주 나온 질문 세 가지, 공개 사례, 영역별 원문 대조 상세 표. OASIS 상세, 지표 읽는 법, 정합 분류 실습은 문서에만 있다.</p>
 <h2 id="readme--추천-읽기-순서">추천 읽기 순서</h2>
 <ol>
 <li>05에서 자동화할 단계를 고르고 12에서 해당 단계의 레시피, 로그, 영상 출처를 확인한다.</li>
@@ -5002,6 +5002,143 @@ vllm serve /models/base-model \
 </tr>
 </tbody>
 </table></div>
+<h3 id="09-reader-questions--질문-18-qwen을-파인튜닝한-holo3-holo4는-벤치마크에서-무엇이-좋아졌는가-장비-ui도-학습시킬-수-있는가">질문 18. Qwen을 파인튜닝한 Holo3, Holo4는 벤치마크에서 무엇이 좋아졌는가, 장비 UI도 학습시킬 수 있는가</h3>
+<p><strong>짧은 답</strong>: 여러 단계를 이어서 하는 작업에서 향상 폭이 컸고, Holo3의 화면 요소 찾기는 향상 폭이 작았다. 화면을 보고 조작하는 VLM을 파인튜닝한 공개 사례로 쓸 수 있다. 다만 Holo4는 모델 학습과 함께 에이전트 실행 환경도 고쳐서 파인튜닝만의 효과를 분리할 수 없고, 학습 규모가 LoRA 한 번이 아니며, 장비 화면으로 잰 결과는 없다. 2026-12-15에 H Company 발표문과 Hugging Face 모델 카드를 열어 확인했다. 수치는 모두 배포자 보고값이다.</p>
+<p>Holo는 프랑스 H Company가 공개하는 화면 조작(Computer Use) 모델이다. Holo3-35B-A3B는 Qwen3.5-35B-A3B를, Holo4-27B는 Qwen3.8-27B를, Holo4-35B-A3B는 Qwen3.6-35B-A3B를 파인튜닝했다 (모델 카드의 <code>base_model</code> 표기).</p>
+<h4 id="09-reader-questions--기반-모델과-나란히-놓은-수치">기반 모델과 나란히 놓은 수치</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>모델 (기반 모델)</th>
+<th>평가</th>
+<th>재는 것</th>
+<th>기반 모델</th>
+<th>파인튜닝 뒤</th>
+<th>차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holo3-35B (Qwen3.5-35B)</td>
+<td>OSWorld-Verified</td>
+<td>데스크톱 여러 단계 작업</td>
+<td>54.2%</td>
+<td>77.8%</td>
+<td>+23.6</td>
+</tr>
+<tr>
+<td></td>
+<td>WebArena</td>
+<td>웹 여러 단계 작업</td>
+<td>51.4%</td>
+<td>64.8%</td>
+<td>+13.4</td>
+</tr>
+<tr>
+<td></td>
+<td>H Corporate, 업무 프로그램</td>
+<td>업무 프로그램 여러 단계 작업 (H 자체 평가)</td>
+<td>69.7%</td>
+<td>86.3%</td>
+<td>+16.6</td>
+</tr>
+<tr>
+<td></td>
+<td>ScreenSpot-Pro</td>
+<td>전문 프로그램 화면 요소 찾기</td>
+<td>64.5%</td>
+<td>67.6%</td>
+<td>+3.1</td>
+</tr>
+<tr>
+<td></td>
+<td>OSWorld-G</td>
+<td>화면 요소 찾기</td>
+<td>76.9%</td>
+<td>77.3%</td>
+<td>+0.4</td>
+</tr>
+<tr>
+<td>Holo4-27B (Qwen3.8-27B)</td>
+<td>OSWorld</td>
+<td>데스크톱 작업, 과제당 추정 비용</td>
+<td>84.3%, 과제당 $0.22</td>
+<td>85.2%, 과제당 $0.08</td>
+<td>+0.9, 비용 약 1/3</td>
+</tr>
+<tr>
+<td></td>
+<td>OSWorld 2.0</td>
+<td>긴 작업 (부분 점수 평균, 끝까지 성공한 비율)</td>
+<td>48.0%, 19.4%</td>
+<td>61.7%, 41.5%</td>
+<td>+13.7, +22.1</td>
+</tr>
+<tr>
+<td></td>
+<td>AndroidWorld</td>
+<td>휴대폰 앱</td>
+<td>81.9%</td>
+<td>85.1%</td>
+<td>+3.2</td>
+</tr>
+<tr>
+<td></td>
+<td>AutomationBench 미학습 120건</td>
+<td>업무 자동화</td>
+<td>40.3%</td>
+<td>49.3%</td>
+<td>+9.0</td>
+</tr>
+<tr>
+<td></td>
+<td>Agentic Task Factory, MCP</td>
+<td>도구 서버 14종 호출 (H 자체 평가)</td>
+<td>74.2%</td>
+<td>89.4%</td>
+<td>+15.2</td>
+</tr>
+<tr>
+<td></td>
+<td>Agentic Task Factory, 데스크톱</td>
+<td>데스크톱 앱 17종 (H 자체 평가)</td>
+<td>68.9%</td>
+<td>72.0%</td>
+<td>+3.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>읽는 법은 세 가지다.</p>
+<ul>
+<li><strong>향상 폭은 여러 단계 작업에서 컸다.</strong> 여러 단계 작업, 긴 작업, 도구 호출이 13점에서 24점 올랐다. Holo3의 화면 요소 찾기는 0.4점에서 3.1점 올랐다. Holo4의 요소 찾기 수치는 발표문에 없다.</li>
+<li><strong>파인튜닝만의 효과는 분리되지 않는다.</strong> Holo4 발표문은 학습과 함께 에이전트 실행 환경(메모리 관리, 데스크톱 셸, 시스템 프롬프트, 최대 단계 수와 시간)도 고쳤다고 적었다. OSWorld 2.0의 48.0%와 61.7%는 같은 실행 조건에서 가중치만 바꾼 비교가 아니다.</li>
+<li><strong>기반 모델이 이미 높은 평가는 점수 대신 비용이 내렸다.</strong> Holo4-27B는 OSWorld에서 0.9점 올랐고 과제당 추정 비용은 0.22달러에서 0.08달러로 약 64% 줄었다. Holo4에는 H Models API 요금을, Qwen에는 Alibaba Cloud 공개 요금을 적용한 값이라 토큰 수나 실행 단계가 얼마나 줄었는지는 이 수치만으로 알 수 없다.</li>
+<li><strong>긴 작업은 여전히 어렵다.</strong> OSWorld 2.0에서 Holo4-27B가 과제를 끝까지 성공한 비율은 41.5%다 (부분 점수 평균은 61.7%). 발표문도 긴 작업에서는 가장 강한 비공개 모델에 뒤진다고 적었다.</li>
+</ul>
+<h4 id="09-reader-questions--어떻게-학습했나">어떻게 학습했나</h4>
+<p>Holo4는 두 단계다. 먼저 1,270억 토큰을 지도 학습했다. 약 74%가 자체 환경(Agentic Task Factory)에서 성공한 작업 궤적이다 (데스크톱 45%, 웹 14%, MCP와 API 12%, 모바일 3%). 나머지 26%는 이미지 추론, 화면 요소 찾기, 글자만 쓰는 도구 호출과 코딩이다. 그 뒤 긴 작업에서 강화학습으로 LoRA 두 개(데스크톱과 웹, 터미널과 도구)를 학습해 같은 비중으로 합쳤다. 자체 환경에는 검증기가 붙은 과제를 약 1만 개 만들었고, 학습에 넣지 않은 평가용 과제를 따로 둔다. 지도 학습 단계가 전체 가중치 학습인지 LoRA인지, GPU를 얼마나 썼는지는 적혀 있지 않다.</p>
+<p>입력은 화면 캡처와 도구 실행 결과다. 코드 실행과 애플리케이션 도구(MCP, API)도 쓸 수 있다. 접근성 정보나 화면 구조 정보를 쓴다는 설명은 없다.</p>
+<h4 id="09-reader-questions--조건과-한계">조건과 한계</h4>
+<ul>
+<li>기반 모델 수치의 출처가 섞여 있다. Holo3 표의 기반 모델 수치는 H Company가 직접 쟀다. Holo4 표의 Qwen3.8-27B 수치 가운데 OSWorld, OSWorld 2.0, AndroidWorld는 공개값이고, AutomationBench와 Agentic Task Factory는 H Company가 자체 환경에서 잰 값이다.</li>
+<li>Holo4의 OSWorld 2.0은 1회 실행이고 나머지는 2회에서 4회 평균이다. 분산은 적혀 있지 않다.</li>
+<li>AutomationBench 공개 600건 가운데 480건은 학습 자료를 모은 분할에 속한다. 위 표는 따로 남겨 둔 120건의 값이다.</li>
+<li>Holo4-27B는 CC BY-NC 4.0이라 상업적 업무에 쓰려면 별도 이용 허락이 필요하다. Holo3-35B-A3B와 Holo4-35B-A3B는 Apache 2.0이다. 기반 모델인 Qwen3.8-27B는 Apache 2.0이다.</li>
+<li>Holo4-35B-A3B는 OSWorld 2.0 부분 점수 평균이 30.9%로 27B의 절반이고, 끝까지 성공한 비율은 12.3%다. 크기가 비슷해도 기반 모델에 따라 결과가 크게 갈린다.</li>
+</ul>
+<h4 id="09-reader-questions--장비-ui를-학습시키면">장비 UI를 학습시키면</h4>
+<p>Holo는 화면을 보고 조작하는 VLM을 파인튜닝한 사례다. 이번 대상 장비는 원격 화면만 전달되는 환경이라 로컬 PC처럼 프로그램이 내주는 버튼 이름과 좌표 목록(요소 정보)을 받을 수 없고 입력이 화면 캡처뿐이다. 참고할 수 있으나 그대로 옮길 수 없는 점이 넷 있다.</p>
+<ol>
+<li>
+<p><strong>평가 조건이 다르다.</strong> Holo4는 화면 캡처 말고 도구 실행 결과도 받고, 공개 평가는 도구와 코드 실행까지 허용했다. 화면만 전달되는 장비 UI에 그 점수를 그대로 적용할 수 없다.</p>
+</li>
+<li>
+<p><strong>기준선이 다를 수 있다.</strong> Holo3의 요소 찾기 향상 폭이 작은 평가는 일반 화면과 공개 전문 프로그램 화면이다. 장비 화면은 공개 모델이 본 적 없는 화면이라 요소 찾기부터 낮을 수 있다 (질문 10). 그러면 <a href="#09-reader-questions--질문-11-화면-조작을-파인튜닝한다면-어떤-방식인가">질문 11</a>의 좌표 학습이 먼저다.</p>
+</li>
+<li><strong>궤적 학습에는 환경이 필요하다.</strong> Holo4의 학습 자료는 검증기가 성공 여부를 자동으로 판정하는 자체 환경의 성공 궤적이 중심이다. 실장비에서는 강화학습을 돌릴 수 없으므로 엔지니어가 조작한 기록(화면 캡처와 동작의 순서)을 모으는 지도 학습이 현실적이다.</li>
+<li><strong>규모가 다르다.</strong> 1,270억 토큰은 H200 1장에서 2장으로 따라갈 규모가 아니다. 사내에서 할 수 있는 것은 Holo나 Qwen을 기반으로 장비 화면 몇 종에 LoRA를 얹는 것이다.</li>
+</ol>
+<p>순서는 이렇게 잡는다. 장비 화면 평가셋 200건에서 400건으로 Qwen3.8-27B와 Apache 2.0인 Holo 모델의 기준선을 먼저 잰다. 요소 찾기가 낮으면 좌표 학습을, 요소는 찾는데 순서를 틀리면 조작 기록 학습을 검토한다.</p>
 <h2 id="09-reader-questions--how-검색-모델용-합성-질문-만들기-예시">How: 검색 모델용 합성 질문 만들기 예시</h2>
 <p>질문 4의 방법 가운데 가장 먼저 해 볼 만한 것을 코드로 옮겼다. 문서 조각마다 사내 LLM으로 질문을 만들고, 임베딩 모델로 왕복 검사를 해서 통과한 쌍만 FlagEmbedding 학습 형식으로 저장한다.</p>
 <pre><code class="language-python">&quot;&quot;&quot;문서 조각에서 합성 질문을 만들고 왕복 검사로 거른다.
@@ -5239,6 +5376,13 @@ if __name__ == &quot;__main__&quot;:
 <li><a href="https://semiconwest2026.eventscribe.net/fsPopup.asp?PresentationID=1878472&amp;mode=presInfo">SEMICON West 2026 발표 초록</a></li>
 <li><a href="https://arxiv.org/pdf/2503.20252">LogicQA, arXiv 2503.20252</a></li>
 <li><a href="https://arxiv.org/pdf/2610.35080">웨이퍼 맵 무학습 분류, arXiv 2610.35080</a>: 표 2, 4</li>
+</ul>
+<p>질문 18:</p>
+<ul>
+<li><a href="https://hcompany.ai/newsroom/holo4">H Company, Holo4 발표문</a>: 벤치마크 표, 학습 방법, 각주</li>
+<li><a href="https://huggingface.co/Hcompany/Holo4-27B">Hcompany/Holo4-27B 모델 카드</a>, <a href="https://huggingface.co/Hcompany/Holo4-35B-A3B">Hcompany/Holo4-35B-A3B 모델 카드</a></li>
+<li><a href="https://hcompany.ai/blog/holo3">H Company, Holo3 발표문</a>: 비교 표 (기반 모델 수치는 H Company 측정)</li>
+<li><a href="https://huggingface.co/Hcompany/Holo3-35B-A3B">Hcompany/Holo3-35B-A3B 모델 카드</a></li>
 </ul>
 <h2 id="09-reader-questions--관련-문서">관련 문서</h2>
 <ul>

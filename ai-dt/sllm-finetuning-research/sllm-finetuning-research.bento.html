@@ -439,7 +439,7 @@
    "id": "toc",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "다섯 부분입니다. 앞의 네 부분이 본문이고 마지막은 근거와 질문을 모은 참고 자료입니다.",
+   "notes": "다섯 부분입니다. 발표는 04까지 진행합니다. 05는 근거와 질문을 모은 보충자료이고 질문이 나올 때 엽니다.",
    "elements": [
     {
      "id": "title",
@@ -589,7 +589,7 @@
      "y": 240,
      "w": 664,
      "h": 96,
-     "html": "증상에 따른 대응 방법, 원문 대조 요약, 효과 순위",
+     "html": "증상에 따른 대응 방법, 원문 대조 요약, 효과가 큰 영역",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -659,7 +659,7 @@
      "y": 352,
      "w": 664,
      "h": 96,
-     "html": "사용처, 화면 조작, 이미지, CD-SEM",
+     "html": "사용처, 화면 조작, Holo 사례, 이미지, CD-SEM",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -781,7 +781,7 @@
      "y": 576,
      "w": 340,
      "h": 96,
-     "html": "근거와 질문",
+     "html": "보충자료: 근거와 질문",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -816,7 +816,7 @@
    "id": "s-concl",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "결론입니다. 판단 순서는 세 단계입니다. 먼저 평가셋으로 지금 모델의 기준선을 재고, 프롬프트와 RAG와 전용 모델 같은 학습 없는 수단을 먼저 쓰고, 그래도 남는 오류만 파인튜닝합니다. 아래 숫자는 원문 대조를 거친 결과입니다. 조건 없이 파인튜닝이 필요한 곳은 남지 않았고, 조건부로 검토할 곳이 여섯, 언어 모델이나 VLM을 파인튜닝하지 않아도 되는 곳이 일곱입니다. 다음 두 장에서 하나씩 봅니다.",
+   "notes": "결론입니다. 판단 순서는 세 단계입니다. 먼저 평가셋으로 지금 모델의 기준선을 재고, 프롬프트와 RAG와 전용 모델 같은 학습 없는 수단을 먼저 쓰고, 그래도 남는 오류만 파인튜닝합니다. 아래 숫자는 조사한 영역을 이 순서로 나눈 영역 수이고 원문 대조를 거친 결과입니다. 조건 없이 파인튜닝이 필요한 곳은 남지 않았고, 조건부로 검토할 곳이 여섯, 언어 모델이나 VLM을 파인튜닝하지 않아도 되는 곳이 일곱입니다. 도구 호출은 스킬과 도구 설명으로 먼저 풀고 호출량이 많을 때만 학습을 검토하므로 양쪽에 다 들어 있습니다. 다음 두 장에서 하나씩 봅니다.",
    "elements": [
     {
      "id": "title",
@@ -863,7 +863,7 @@
      "x": 64,
      "y": 160,
      "w": 336,
-     "h": 200,
+     "h": 150,
      "fill": "#F2F2F2",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -875,9 +875,9 @@
      "id": "s-concl-2",
      "type": "text",
      "x": 88,
-     "y": 176,
-     "w": 60,
-     "h": 60,
+     "y": 172,
+     "w": 50,
+     "h": 56,
      "html": "1",
      "fontSize": 44,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
@@ -892,9 +892,9 @@
     {
      "id": "s-concl-3",
      "type": "text",
-     "x": 88,
-     "y": 240,
-     "w": 288,
+     "x": 140,
+     "y": 182,
+     "w": 244,
      "h": 40,
      "html": "기준선 측정",
      "fontSize": 24,
@@ -911,7 +911,7 @@
      "id": "s-concl-4",
      "type": "text",
      "x": 88,
-     "y": 282,
+     "y": 238,
      "w": 288,
      "h": 60,
      "html": "평가셋 100건으로\u003cbr>지금 모델의 오류를 잼",
@@ -930,7 +930,7 @@
      "type": "shape",
      "shape": "line",
      "x": 410.0,
-     "y": 257.0,
+     "y": 232.0,
      "w": 52.0,
      "h": 6,
      "fill": "#404040",
@@ -948,7 +948,7 @@
      "x": 472,
      "y": 160,
      "w": 336,
-     "h": 200,
+     "h": 150,
      "fill": "#F2F2F2",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -960,9 +960,9 @@
      "id": "s-concl-7",
      "type": "text",
      "x": 496,
-     "y": 176,
-     "w": 60,
-     "h": 60,
+     "y": 172,
+     "w": 50,
+     "h": 56,
      "html": "2",
      "fontSize": 44,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
@@ -977,9 +977,9 @@
     {
      "id": "s-concl-8",
      "type": "text",
-     "x": 496,
-     "y": 240,
-     "w": 288,
+     "x": 548,
+     "y": 182,
+     "w": 244,
      "h": 40,
      "html": "학습 없는 수단 먼저",
      "fontSize": 24,
@@ -996,7 +996,7 @@
      "id": "s-concl-9",
      "type": "text",
      "x": 496,
-     "y": 282,
+     "y": 238,
      "w": 288,
      "h": 60,
      "html": "프롬프트, RAG, 구조화 출력,\u003cbr>작은 전용 모델",
@@ -1015,7 +1015,7 @@
      "type": "shape",
      "shape": "line",
      "x": 818.0,
-     "y": 257.0,
+     "y": 232.0,
      "w": 52.0,
      "h": 6,
      "fill": "#404040",
@@ -1033,7 +1033,7 @@
      "x": 880,
      "y": 160,
      "w": 336,
-     "h": 200,
+     "h": 150,
      "fill": "#0B3C8F",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -1045,9 +1045,9 @@
      "id": "s-concl-12",
      "type": "text",
      "x": 904,
-     "y": 176,
-     "w": 60,
-     "h": 60,
+     "y": 172,
+     "w": 50,
+     "h": 56,
      "html": "3",
      "fontSize": 44,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
@@ -1062,9 +1062,9 @@
     {
      "id": "s-concl-13",
      "type": "text",
-     "x": 904,
-     "y": 240,
-     "w": 288,
+     "x": 956,
+     "y": 182,
+     "w": 244,
      "h": 40,
      "html": "남는 오류만 파인튜닝",
      "fontSize": 24,
@@ -1081,7 +1081,7 @@
      "id": "s-concl-14",
      "type": "text",
      "x": 904,
-     "y": 282,
+     "y": 238,
      "w": 288,
      "h": 60,
      "html": "같은 오류가 반복될 때\u003cbr>학습 전후를 비교",
@@ -1097,114 +1097,99 @@
     },
     {
      "id": "s-concl-15",
-     "type": "shape",
-     "shape": "rect",
+     "type": "text",
      "x": 64,
-     "y": 400,
-     "w": 336,
-     "h": 200,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
+     "y": 322,
+     "w": 1152,
+     "h": 27,
+     "html": "조사한 영역을 이 순서로 나눈 결과 (숫자는 영역 수)",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-concl-16",
-     "type": "text",
+     "type": "shape",
+     "shape": "rect",
      "x": 64,
-     "y": 416,
+     "y": 356,
      "w": 336,
-     "h": 110,
-     "html": "0",
-     "fontSize": 84,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#0B3C8F",
-     "align": "center",
-     "valign": "top",
-     "lineHeight": 1.2,
+     "h": 308,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-concl-17",
      "type": "text",
-     "x": 80,
-     "y": 536,
-     "w": 304,
-     "h": 50,
-     "html": "조건 없이 파인튜닝이 필요한 곳",
-     "fontSize": 19,
+     "x": 88,
+     "y": 364,
+     "w": 60,
+     "h": 80,
+     "html": "0",
+     "fontSize": 64,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
+     "color": "#0B3C8F",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.2,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-concl-18",
-     "type": "shape",
-     "shape": "rect",
-     "x": 472,
-     "y": 400,
-     "w": 336,
-     "h": 200,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
+     "type": "text",
+     "x": 148,
+     "y": 372,
+     "w": 236,
+     "h": 64,
+     "html": "곳: 조건 없이\u003cbr>파인튜닝이 필요",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.35,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-concl-19",
      "type": "text",
-     "x": 472,
-     "y": 416,
-     "w": 336,
-     "h": 110,
-     "html": "6",
-     "fontSize": 84,
+     "x": 88,
+     "y": 456,
+     "w": 288,
+     "h": 200,
+     "html": "없음\u003cbr>\u003cbr>근거가 가장 강한 검색 모델과\u003cbr>도메인 이미지 설명도 원문 대조 뒤\u003cbr>조건부로 내림",
+     "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#0B3C8F",
-     "align": "center",
+     "fontWeight": 400,
+     "color": "#595959",
+     "align": "left",
      "valign": "top",
-     "lineHeight": 1.2,
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-concl-20",
-     "type": "text",
-     "x": 488,
-     "y": 536,
-     "w": 304,
-     "h": 50,
-     "html": "조건부로 검토할 곳",
-     "fontSize": 19,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-concl-21",
      "type": "shape",
      "shape": "rect",
-     "x": 880,
-     "y": 400,
+     "x": 472,
+     "y": 356,
      "w": 336,
-     "h": 200,
+     "h": 308,
      "fill": "#FFFFFF",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -1213,56 +1198,125 @@
      "opacity": 1
     },
     {
-     "id": "s-concl-22",
+     "id": "s-concl-21",
      "type": "text",
-     "x": 880,
-     "y": 416,
-     "w": 336,
-     "h": 110,
-     "html": "7",
-     "fontSize": 84,
+     "x": 496,
+     "y": 364,
+     "w": 60,
+     "h": 80,
+     "html": "6",
+     "fontSize": 64,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
      "color": "#0B3C8F",
-     "align": "center",
+     "align": "left",
      "valign": "top",
      "lineHeight": 1.2,
      "rotation": 0,
      "opacity": 1
     },
     {
-     "id": "s-concl-23",
+     "id": "s-concl-22",
      "type": "text",
-     "x": 896,
-     "y": 536,
-     "w": 304,
-     "h": 50,
-     "html": "LLM, VLM 파인튜닝 없이 풀리는 곳",
-     "fontSize": 19,
+     "x": 556,
+     "y": 372,
+     "w": 236,
+     "h": 64,
+     "html": "곳: 학습 없는 수단으로도\u003cbr>오류가 남을 때만 검토",
+     "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
      "color": "#262626",
-     "align": "center",
+     "align": "left",
      "valign": "middle",
      "lineHeight": 1.35,
      "rotation": 0,
      "opacity": 1
     },
     {
-     "id": "s-concl-24",
+     "id": "s-concl-23",
      "type": "text",
-     "x": 64,
-     "y": 620,
-     "w": 1152,
-     "h": 30,
-     "html": "원문 대조를 거친 분류. 근거가 가장 강한 곳은 검색 모델과 도메인 이미지 설명",
+     "x": 496,
+     "y": 456,
+     "w": 288,
+     "h": 200,
+     "html": "RAG의 검색 모델\u003cbr>도메인 이미지 설명\u003cbr>정형 추출과 분류\u003cbr>도구 호출 (호출량이 많을 때)\u003cbr>문서 읽기\u003cbr>화면 요소 찾기",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#595959",
-     "align": "center",
+     "align": "left",
      "valign": "top",
-     "lineHeight": 1.45,
+     "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-concl-24",
+     "type": "shape",
+     "shape": "rect",
+     "x": 880,
+     "y": 356,
+     "w": 336,
+     "h": 308,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-concl-25",
+     "type": "text",
+     "x": 904,
+     "y": 364,
+     "w": 60,
+     "h": 80,
+     "html": "7",
+     "fontSize": 64,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#0B3C8F",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.2,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-concl-26",
+     "type": "text",
+     "x": 964,
+     "y": 372,
+     "w": 236,
+     "h": 64,
+     "html": "곳: LLM, VLM 파인튜닝\u003cbr>없이 풀림",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-concl-27",
+     "type": "text",
+     "x": 904,
+     "y": 456,
+     "w": 288,
+     "h": 200,
+     "html": "사내 지식 (용어, 조건, 절차)\u003cbr>보고서 용어와 양식\u003cbr>출력 형식\u003cbr>결함 유형 분류, 정합 판정\u003cbr>CD 수치 계측\u003cbr>사내 도구 호출\u003cbr>근거 없으면 거절",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#595959",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     }
@@ -2748,7 +2802,7 @@
      "y": 554,
      "w": 324,
      "h": 62,
-     "html": "요소 정보, 기성 모델",
+     "html": "템플릿 매칭, 기성 GUI 모델",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -3324,7 +3378,7 @@
          "html": "Excel 화면에서 일반 7B 26.8%에서 79.2%로"
         },
         {
-         "html": "요소 정보가 나오는 화면은 모델 불필요"
+         "html": "로컬 PC 화면은 버튼 목록을 받아 모델 불필요. 원격 장비 화면은 해당 없음"
         },
         {
          "html": "조건부"
@@ -3596,7 +3650,7 @@
          "html": "화면 조작"
         },
         {
-         "html": "요소 정보, 기성 모델로도 반복해서 놓치는 화면"
+         "html": "템플릿 매칭, 기성 모델로도 반복해서 놓치는 화면"
         },
         {
          "html": "GUI VLM 4B에서 8B"
@@ -3633,6 +3687,227 @@
       "color": "#262626",
       "radius": 6
      }
+    }
+   ]
+  },
+  {
+   "id": "s-areas-detail",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "앞 장의 여섯 영역을 구체적으로 본 것입니다. 영역마다 사내에서 해당하는 일, 학습에 쓰는 데이터, 공개된 결과를 적었습니다. 검색 모델은 사내 문서에서 만든 합성 질문과 문서 쌍 수천 건으로 학습하고 향상 폭은 데이터에 따라 2점에서 26점까지 다릅니다. 도메인 이미지는 라벨 이미지 수백에서 수천 장이 필요하고 실제 SEM 결함 탐지 F1이 18.1에서 75.2로 올랐습니다. 정형 추출과 분류는 운영 기록 약 411건으로 8B가 70B와 같은 96%를 냈습니다. 도구 호출은 27B에 어댑터를 붙여 통과율이 39.5%에서 55.8%로 올랐고 생성 토큰이 절반가량 줄었습니다. 문서 읽기와 화면 조작은 효과가 과제에 따라 갈리거나 폭이 작습니다. 수치는 모두 배포자와 저자 보고값이라 목표로 삼을 수 없고 사내 기준선을 먼저 잽니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "효과가 큰 영역: 학습 데이터와 공개 결과",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "영역마다 \u003cu>필요한 데이터\u003c/u>와 \u003cu>공개된 향상 폭\u003c/u>이 다름",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-areas-detail-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 450,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.0
+      },
+      {
+       "w": 1.7
+      },
+      {
+       "w": 1.7
+      },
+      {
+       "w": 2.0
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "영역"
+        },
+        {
+         "html": "사내에서 해당하는 일"
+        },
+        {
+         "html": "학습 데이터"
+        },
+        {
+         "html": "공개 결과"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "1 검색 모델",
+         "bold": true
+        },
+        {
+         "html": "사내 약어, 장비명이 들어간 질문에서 관련 문서 찾기"
+        },
+        {
+         "html": "문서에서 만든 합성 질문과 문서 쌍 수천 건"
+        },
+        {
+         "html": "Recall@10 향상 2점에서 26점. 금융 공시 0.293에서 0.552로 (Databricks)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "2 도메인 이미지",
+         "bold": true
+        },
+        {
+         "html": "SEM, 웨이퍼 맵의 결함 설명"
+        },
+        {
+         "html": "라벨 이미지 수백에서 수천 장. 정상 이미지와 합성 결함도 사용"
+        },
+        {
+         "html": "실제 SEM 결함 탐지 F1 18.1에서 75.2로 (OASIS)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "3 정형 추출과 분류",
+         "bold": true
+        },
+        {
+         "html": "알람 문장의 원인 유형 분류, 작업 이력에서 조치 항목 추출"
+        },
+        {
+         "html": "입력과 정답 쌍 수백에서 수천 건"
+        },
+        {
+         "html": "운영 기록 약 411건 학습으로 8B가 70B와 같은 96% (NVIDIA)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "4 도구 호출",
+         "bold": true
+        },
+        {
+         "html": "사내 도구를 적은 시도로 정확히 호출"
+        },
+        {
+         "html": "성공한 실행 기록 수백에서 수천 건"
+        },
+        {
+         "html": "27B 통과율 39.5%에서 55.8%로, 생성 토큰 약 절반 (Hugging Face)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "5 문서 읽기",
+         "bold": true
+        },
+        {
+         "html": "정답 문서를 받고도 틀리는 오류 줄이기"
+        },
+        {
+         "html": "질문, 문서(정답과 방해), 인용 답 4천에서 2.7만 건"
+        },
+        {
+         "html": "8B 이득이 과제마다 -5.6에서 +18.3"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "6 화면 조작",
+         "bold": true
+        },
+        {
+         "html": "장비, 사내 시스템 화면에서 요소 찾기"
+        },
+        {
+         "html": "화면 캡처와 동작 기록"
+        },
+        {
+         "html": "일반 데스크톱에서 27B 평균 63.19에서 68.30으로"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 9,
+      "fontSize": 16,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-areas-detail-2",
+     "type": "text",
+     "x": 64,
+     "y": 628,
+     "w": 1152,
+     "h": 30,
+     "html": "수치는 배포자와 저자 보고값. 공개 수치로 목표를 정할 수 없으므로 사내 기준선을 먼저 측정",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
     }
    ]
   },
@@ -3957,7 +4232,7 @@
    "id": "s-gui",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "GUI 화면을 대상으로 VLM을 파인튜닝하면 효과가 있는지를 따로 본 장표입니다. 효과는 있습니다. Office 화면 약 7만 9천 단계를 학습한 7B 모델은 Excel 화면의 요소 찍기 정확도가 26.8%에서 79.2%로 올랐습니다. 다만 세 가지 한계가 있습니다. 작고 빽빽한 전문 프로그램 화면은 10만 건을 학습해도 59%에 머물렀고, 분야가 다른 화면으로 학습하면 오히려 떨어진 결과가 있습니다. 그리고 이 학습은 어디를 누를지만 올립니다. 다음에 무엇을 할지를 정하는 계획은 별개여서 속도와 여러 단계 성공률은 풀리지 않습니다. 과학 장비 화면 시뮬레이터에서 처음부터 끝까지 맡긴 평가는 SEM, TEM, FIB에서 성공한 시행이 없었습니다. 그래서 요소 정보, 템플릿 매칭, 기성 모델을 차례로 써 보고 그래도 반복해서 틀리는 화면만 학습합니다. 반도체 장비 화면으로 잰 공개 결과는 없습니다.",
+   "notes": "GUI 화면을 대상으로 VLM을 파인튜닝하면 효과가 있는지를 따로 본 장표입니다. 효과는 있습니다. Office 화면 약 7만 9천 단계를 학습한 7B 모델은 Excel 화면의 요소 찍기 정확도가 26.8%에서 79.2%로 올랐습니다. 다만 세 가지 한계가 있습니다. 작고 빽빽한 전문 프로그램 화면은 10만 건을 학습해도 59%에 머물렀고, 분야가 다른 화면으로 학습하면 오히려 떨어진 결과가 있습니다. 그리고 이 학습은 어디를 누를지만 올립니다. 다음에 무엇을 할지를 정하는 계획은 별개여서 속도와 여러 단계 성공률은 풀리지 않습니다. 과학 장비 화면 시뮬레이터에서 처음부터 끝까지 맡긴 평가는 SEM, TEM, FIB에서 성공한 시행이 없었습니다. 이번 대상 장비는 원격 화면만 전달되는 환경이라 로컬 PC처럼 프로그램이 내주는 버튼 이름과 좌표 목록을 받을 수 없고, 입력은 화면 캡처뿐입니다. 그래서 템플릿 매칭과 기성 GUI 모델을 차례로 써 보고 그래도 반복해서 틀리는 화면만 학습합니다. LabOSBench는 학습 전후 비교가 아니라 GPT-5.5로 잰 결과입니다. 여러 단계 작업 점수가 작업 궤적 학습 뒤에 오른 사례는 다음 장에서 봅니다. 반도체 장비 화면으로 잰 공개 결과는 없습니다.",
    "elements": [
     {
      "id": "title",
@@ -3985,7 +4260,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "\u003cu>요소 찾기 정확도\u003c/u>는 오르지만 \u003cu>속도와 여러 단계 성공률\u003c/u>은 그대로",
+     "html": "\u003cu>요소 찾기 정확도\u003c/u>는 오르지만 \u003cu>속도와 여러 단계 성공률\u003c/u>까지 오른다는 근거는 부족",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -4081,10 +4356,10 @@
          "bold": true
         },
         {
-         "html": "과학 장비 화면 전 과정 성공률 평균 26.3%. SEM, TEM, FIB는 성공 없음 (LabOSBench, 시뮬레이터)"
+         "html": "과학 장비 화면 전 과정 성공률 평균 26.3%. SEM, TEM, FIB는 성공 없음 (LabOSBench, 시뮬레이터, 학습 전후 비교가 아닌 GPT-5.5 평가)"
         },
         {
-         "html": "클릭이 정확해져도 수십 단계를 맡기기 어려움"
+         "html": "좌표가 맞아도 수십 단계는 어려움. 궤적 학습 사례는 다음 장"
         }
        ]
       },
@@ -4121,9 +4396,9 @@
      "type": "shape",
      "shape": "rect",
      "x": 64,
-     "y": 530,
+     "y": 526,
      "w": 1152,
-     "h": 130,
+     "h": 140,
      "fill": "#E8F0FA",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -4135,11 +4410,318 @@
      "id": "s-gui-3",
      "type": "text",
      "x": 88,
-     "y": 530,
+     "y": 526,
      "w": 1104,
-     "h": 130,
-     "html": "\u003cb>학습 전에 볼 것\u003c/b>: 요소 정보(UI Automation)가 나오는가, 화면이 고정인가(템플릿 매칭), 기성 모델이 되는가\u003cbr>\u003cb>학습한다면\u003c/b>: 요소 정보가 안 나오는 화면만. 화면 캡처, 지시문, 좌표를 한 묶음으로 8B 안팎 VLM에 LoRA\u003cbr>\u003cb>한계\u003c/b>: 반도체 장비 화면으로 잰 공개 결과 없음. 사내 화면 평가셋 200건에서 400건으로 먼저 측정",
+     "h": 140,
+     "html": "\u003cb>전제\u003c/b>: 대상 장비는 원격 화면만 전달되어 프로그램이 내주는 버튼 이름과 좌표 목록(요소 정보)을 받을 수 없음. 입력은 화면 캡처뿐\u003cbr>\u003cb>학습 전에 볼 것\u003c/b>: 화면이 고정인가(템플릿 매칭), 기성 GUI 모델이 되는가\u003cbr>\u003cb>학습한다면\u003c/b>: 그래도 반복해서 틀리는 화면만. 화면 캡처, 지시문, 좌표를 한 묶음으로 8B 안팎 VLM에 LoRA\u003cbr>\u003cb>한계\u003c/b>: 반도체 장비 화면으로 잰 공개 결과 없음. 사내 화면 평가셋 200건에서 400건으로 먼저 측정",
      "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-holo",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "VLM을 화면 조작용으로 파인튜닝한 공개 사례입니다. H Company의 Holo3는 Qwen3.5-35B를, Holo4는 Qwen3.8-27B를 파인튜닝한 모델입니다. 표는 기반 모델과 파인튜닝 뒤를 같은 평가에서 나란히 놓은 것입니다. 크게 오른 것은 여러 단계를 이어서 하는 작업입니다. Holo3는 데스크톱 작업 성공률이 54.2%에서 77.8%로, Holo4는 긴 작업 평가가 48.0%에서 61.7%로, 도구 호출이 74.2%에서 89.4%로 올랐습니다. 반대로 Holo3의 화면 요소 찾기는 64.5%에서 67.6%, 76.9%에서 77.3%로 향상 폭이 작습니다. Holo4는 짧은 데스크톱 작업 점수는 0.9점만 올랐고 과제당 추정 비용은 0.22달러에서 0.08달러입니다. 두 모델의 API 요금이 달라 단계나 토큰이 얼마나 줄었는지는 이 수치로 알 수 없습니다. OSWorld 2.0의 48.0%와 61.7%는 부분 점수 평균이고 끝까지 성공한 비율은 19.4%에서 41.5%입니다. 주의할 점은 Holo4가 모델 학습과 함께 에이전트 실행 환경도 고쳤다는 것입니다. 메모리 관리, 시스템 프롬프트, 최대 단계 수가 바뀌어서 파인튜닝만의 효과를 따로 떼어 볼 수는 없습니다. 학습 규모는 LoRA 한 번이 아닙니다. 검증기가 붙은 과제 약 1만 개를 만들었고, 지도 학습 1,270억 토큰의 약 74%가 그 환경에서 성공한 작업 궤적입니다. 그 뒤 강화학습을 했습니다. 장비 UI에 주는 뜻은 화면을 보고 조작하는 VLM을 파인튜닝해 여러 단계 작업 점수를 올린 공개 사례가 있다는 것입니다. 다만 Holo4는 화면 캡처 말고 도구 실행 결과도 받고 코드 실행까지 허용한 평가라서, 화면만 전달되는 장비 UI에 그대로 옮길 수는 없습니다. 장비 화면은 기성 모델이 본 적 없는 화면이라 요소 찾기부터 낮을 수 있으므로 기성 모델의 기준선을 먼저 잽니다. Holo4-27B는 CC BY-NC 4.0이어서 상업적 업무에 쓰려면 별도 이용 허락이 필요합니다. 기반 모델 수치 일부는 H Company가 직접 잰 값입니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "VLM 파인튜닝 사례: Holo3, Holo4",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "\u003cu>여러 단계 작업\u003c/u>에서 큰 향상. Holo3의 \u003cu>요소 찾기\u003c/u> 향상 폭은 작음",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-holo-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 330,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.3
+      },
+      {
+       "w": 1.9
+      },
+      {
+       "w": 2.0
+      },
+      {
+       "w": 1.0
+      },
+      {
+       "w": 1.0
+      },
+      {
+       "w": 1.2
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "모델 (기반 모델)"
+        },
+        {
+         "html": "평가"
+        },
+        {
+         "html": "재는 것"
+        },
+        {
+         "html": "기반 모델"
+        },
+        {
+         "html": "파인튜닝 뒤"
+        },
+        {
+         "html": "차이"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "Holo3-35B\u003cbr>(Qwen3.5-35B)",
+         "bold": true
+        },
+        {
+         "html": "OSWorld-Verified"
+        },
+        {
+         "html": "데스크톱 여러 단계 작업"
+        },
+        {
+         "html": "54.2%"
+        },
+        {
+         "html": "77.8%"
+        },
+        {
+         "html": "+23.6"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "H Corporate 업무 프로그램"
+        },
+        {
+         "html": "업무 프로그램 여러 단계 작업"
+        },
+        {
+         "html": "69.7%"
+        },
+        {
+         "html": "86.3%"
+        },
+        {
+         "html": "+16.6"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "ScreenSpot-Pro"
+        },
+        {
+         "html": "전문 프로그램 화면 요소 찾기"
+        },
+        {
+         "html": "64.5%"
+        },
+        {
+         "html": "67.6%"
+        },
+        {
+         "html": "+3.1"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "OSWorld-G"
+        },
+        {
+         "html": "화면 요소 찾기"
+        },
+        {
+         "html": "76.9%"
+        },
+        {
+         "html": "77.3%"
+        },
+        {
+         "html": "+0.4"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "Holo4-27B\u003cbr>(Qwen3.8-27B)",
+         "bold": true
+        },
+        {
+         "html": "OSWorld 2.0"
+        },
+        {
+         "html": "긴 작업, 부분 점수 평균\u003cbr>(끝까지 성공한 비율)"
+        },
+        {
+         "html": "48.0%\u003cbr>(19.4%)"
+        },
+        {
+         "html": "61.7%\u003cbr>(41.5%)"
+        },
+        {
+         "html": "+13.7\u003cbr>(+22.1)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "MCP 도구 호출 (H 자체 평가)"
+        },
+        {
+         "html": "도구 서버 14종 호출"
+        },
+        {
+         "html": "74.2%"
+        },
+        {
+         "html": "89.4%"
+        },
+        {
+         "html": "+15.2"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "OSWorld"
+        },
+        {
+         "html": "데스크톱 작업, 과제당 추정 비용"
+        },
+        {
+         "html": "84.3%, $0.22"
+        },
+        {
+         "html": "85.2%, $0.08"
+        },
+        {
+         "html": "+0.9, 비용 약 1/3"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 6,
+      "fontSize": 15,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-holo-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 510,
+     "w": 1152,
+     "h": 156,
+     "fill": "#E8F0FA",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-holo-3",
+     "type": "text",
+     "x": 88,
+     "y": 510,
+     "w": 1104,
+     "h": 156,
+     "html": "\u003cb>학습 방법 (Holo4)\u003c/b>: 검증기가 붙은 과제 약 1만 개를 만들고, 지도 학습 1,270억 토큰의 약 74%를 그 환경의 성공 궤적으로 채움. 그 뒤 강화학습\u003cbr>\u003cb>해석의 한계\u003c/b>: Holo4는 학습과 함께 실행 환경(프롬프트, 최대 단계 수)도 고쳐 파인튜닝만의 효과는 분리 안 됨. 도구 결과도 입력으로 받음\u003cbr>\u003cb>장비 UI 학습을 한다면\u003c/b>: 엔지니어 조작을 화면 캡처와 동작의 궤적으로 기록. 먼저 Holo와 Qwen의 기준선을 장비 화면에서 측정\u003cbr>\u003cb>제약\u003c/b>: Holo4-27B는 CC BY-NC 4.0 (상업적 업무는 별도 허락 필요), Holo3-35B와 Holo4-35B는 Apache 2.0. 기반 모델 수치 일부는 H 자체 측정",
+     "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
@@ -4512,7 +5094,7 @@
    "id": "s-cdsem",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "CD-SEM 장비사가 공개한 특허 두 건의 방식을 그림으로 옮겼습니다. 위는 측정이 실패한 뒤의 진단입니다. 레시피, 장비 로그, 시료 정보를 입력마다 다른 모델이 따로 추정하고 결합 모델이 원인 후보를 냅니다. 조치 후 다시 측정한 결과가 학습 자료로 돌아갑니다. 아래는 새 레시피를 실행하기 전의 예측입니다. 오류가 예상되면 어느 항목이 예측에 크게 기여했는지 계산하고, 과거 정상 레시피의 분포를 기준으로 얼마나 바꿀지 정한 뒤 같은 모델로 다시 예측합니다. 둘 다 언어 모델이 아니라 표 형태 데이터를 읽는 전용 모델입니다. 상세는 12 문서에 있습니다.",
+   "notes": "앞 장에서 이미지는 전용 모델과 VLM이 나눠 맡는다고 했습니다. 측정 실패는 성격이 다릅니다. 이미지를 보여 주고 묻는 문제가 아니라 과거 실행 이력을 학습하는 문제입니다. CD-SEM 장비사가 공개한 특허 두 건의 방식을 한 흐름으로 옮겼습니다. 왼쪽이 실행할 때마다 쌓이는 데이터입니다. 레시피, 장비 상태와 로그, 시료 정보, 그리고 그 실행이 정상이었는지 실패였는지입니다. 가운데에서 전용 모델이 어떤 조건에서 실패하는지를 배웁니다. 학습 자료는 두 특허가 다릅니다. 실행 전 예측은 여러 장비에 쌓인 실행 이력을 쓰고, 실패 후 진단은 조건을 일부러 바꿔 가며 실제로 계측한 실험 결과를 쓰며 필요하면 계측 영상도 씁니다. 오른쪽이 쓰는 시점 두 가지입니다. 첫째는 실행 전 예측입니다. 새 레시피를 돌리기 전에 실패가 예상되면 어느 항목이 예측에 크게 기여했는지 계산하고, 과거 정상 레시피의 분포 쪽으로 값을 고친 뒤 같은 모델로 다시 예측합니다. 둘째는 실패 후 진단입니다. 레시피, 로그, 시료를 각각 추정한 결과를 종합해 원인 후보를 냅니다. 조치 후 정상으로 돌아온 것이 확인된 결과는 학습 데이터로 돌아갑니다. 두 모델은 따로 학습하고, 둘 다 언어 모델이 아닌 전용 모델입니다. 상세는 12 문서에 있습니다.",
    "elements": [
     {
      "id": "title",
@@ -4521,7 +5103,7 @@
      "y": 32,
      "w": 1152,
      "h": 50,
-     "html": "CD-SEM 측정 실패: 공개된 두 방식",
+     "html": "CD-SEM 측정 실패: 실패 이력을 학습해 실행 전에 예측",
      "fontSize": 34,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -4540,7 +5122,7 @@
      "y": 92,
      "w": 1152,
      "h": 40,
-     "html": "실패 후에는 \u003cu>원인 후보\u003c/u>, 실행 전에는 \u003cu>보정 후보\u003c/u>. 둘 다 언어 모델이 아닌 전용 모델",
+     "html": "\u003cu>과거 실행 이력\u003c/u>을 전용 모델이 학습. 실행 전 \u003cu>실패 예측\u003c/u>, 실패 후 원인 진단",
      "fontSize": 24,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -4554,78 +5136,66 @@
     },
     {
      "id": "s-cdsem-1",
-     "type": "shape",
-     "shape": "rect",
+     "type": "text",
      "x": 64,
      "y": 160,
-     "w": 150,
-     "h": 190,
-     "fill": "#0B3C8F",
-     "stroke": "none",
-     "strokeWidth": 0,
-     "radius": 8,
+     "w": 300,
+     "h": 27,
+     "html": "1. 실행마다 쌓이는 데이터",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-cdsem-2",
      "type": "text",
-     "x": 72,
+     "x": 420,
      "y": 160,
-     "w": 134,
-     "h": 190,
-     "html": "실패한 뒤\u003cbr>진단",
-     "fontSize": 20,
+     "w": 300,
+     "h": 27,
+     "html": "2. 전용 모델 학습",
+     "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
-     "color": "#FFFFFF",
+     "color": "#595959",
      "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.4,
+     "valign": "top",
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-cdsem-3",
-     "type": "shape",
-     "shape": "rect",
-     "x": 64,
-     "y": 375,
-     "w": 150,
-     "h": 190,
-     "fill": "#0B3C8F",
-     "stroke": "none",
-     "strokeWidth": 0,
-     "radius": 8,
+     "type": "text",
+     "x": 776,
+     "y": 160,
+     "w": 440,
+     "h": 27,
+     "html": "3. 쓰는 시점",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-cdsem-4",
-     "type": "text",
-     "x": 72,
-     "y": 375,
-     "w": 134,
-     "h": 190,
-     "html": "실행 전\u003cbr>예측",
-     "fontSize": 20,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#FFFFFF",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.4,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-5",
      "type": "shape",
      "shape": "rect",
-     "x": 234,
-     "y": 160,
-     "w": 200,
-     "h": 54,
+     "x": 64,
+     "y": 196,
+     "w": 300,
+     "h": 68,
      "fill": "#FFFFFF",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -4634,13 +5204,13 @@
      "opacity": 1
     },
     {
-     "id": "s-cdsem-6",
+     "id": "s-cdsem-5",
      "type": "text",
-     "x": 242,
-     "y": 160,
-     "w": 184,
-     "h": 54,
-     "html": "레시피 시야와 좌표",
+     "x": 72,
+     "y": 196,
+     "w": 284,
+     "h": 68,
+     "html": "레시피\u003cbr>시야, 좌표, 측장 조건",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -4652,29 +5222,46 @@
      "opacity": 1
     },
     {
-     "id": "s-cdsem-7",
+     "id": "s-cdsem-6",
      "type": "shape",
-     "shape": "line",
-     "x": 437.0,
-     "y": 185.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
+     "shape": "rect",
+     "x": 64,
+     "y": 276,
+     "w": 300,
+     "h": 68,
+     "fill": "#FFFFFF",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-cdsem-7",
+     "type": "text",
+     "x": 72,
+     "y": 276,
+     "w": 284,
+     "h": 68,
+     "html": "장비 상태와 로그",
+     "fontSize": 17,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "center",
+     "valign": "middle",
+     "lineHeight": 1.35,
+     "rotation": 0,
+     "opacity": 1
     },
     {
      "id": "s-cdsem-8",
      "type": "shape",
      "shape": "rect",
-     "x": 234,
-     "y": 228,
-     "w": 200,
-     "h": 54,
+     "x": 64,
+     "y": 356,
+     "w": 300,
+     "h": 68,
      "fill": "#FFFFFF",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -4685,11 +5272,11 @@
     {
      "id": "s-cdsem-9",
      "type": "text",
-     "x": 242,
-     "y": 228,
-     "w": 184,
-     "h": 54,
-     "html": "장비 로그",
+     "x": 72,
+     "y": 356,
+     "w": 284,
+     "h": 68,
+     "html": "시료 정보",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -4703,76 +5290,11 @@
     {
      "id": "s-cdsem-10",
      "type": "shape",
-     "shape": "line",
-     "x": 437.0,
-     "y": 253.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-11",
-     "type": "shape",
      "shape": "rect",
-     "x": 234,
-     "y": 296,
-     "w": 200,
-     "h": 54,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-12",
-     "type": "text",
-     "x": 242,
-     "y": 296,
-     "w": 184,
-     "h": 54,
-     "html": "시료 정보",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-13",
-     "type": "shape",
-     "shape": "line",
-     "x": 437.0,
-     "y": 321.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-14",
-     "type": "shape",
-     "shape": "rect",
-     "x": 457,
-     "y": 160,
-     "w": 170,
-     "h": 190,
+     "x": 64,
+     "y": 436,
+     "w": 300,
+     "h": 68,
      "fill": "#E8F0FA",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -4781,13 +5303,13 @@
      "opacity": 1
     },
     {
-     "id": "s-cdsem-15",
+     "id": "s-cdsem-11",
      "type": "text",
-     "x": 465,
-     "y": 160,
-     "w": 154,
-     "h": 190,
-     "html": "입력마다\u003cbr>추정 모델\u003cbr>하나씩",
+     "x": 72,
+     "y": 436,
+     "w": 284,
+     "h": 68,
+     "html": "결과: 정상인지 실패인지,\u003cbr>실패 유형",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -4799,13 +5321,78 @@
      "opacity": 1
     },
     {
+     "id": "s-cdsem-12",
+     "type": "shape",
+     "shape": "line",
+     "x": 370.0,
+     "y": 347.0,
+     "w": 44.0,
+     "h": 6,
+     "fill": "#404040",
+     "stroke": "#404040",
+     "strokeWidth": 3,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
+    },
+    {
+     "id": "s-cdsem-13",
+     "type": "shape",
+     "shape": "rect",
+     "x": 420,
+     "y": 196,
+     "w": 300,
+     "h": 308,
+     "fill": "#0B3C8F",
+     "stroke": "none",
+     "strokeWidth": 0,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-cdsem-14",
+     "type": "text",
+     "x": 436,
+     "y": 196,
+     "w": 268,
+     "h": 308,
+     "html": "\u003cb>어떤 조건에서 실패하는지를 학습\u003c/b>\u003cbr>\u003cbr>예측 모델: 쌓인 실행 이력\u003cbr>진단 모델: 조건을 바꿔 계측한\u003cbr>실험 결과 (필요하면 영상도)\u003cbr>\u003cbr>언어 모델, VLM이 아닌 전용 모델",
+     "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#FFFFFF",
+     "align": "center",
+     "valign": "middle",
+     "lineHeight": 1.5,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-cdsem-15",
+     "type": "shape",
+     "shape": "line",
+     "x": 726.0,
+     "y": 267.0,
+     "w": 44.0,
+     "h": 6,
+     "fill": "#404040",
+     "stroke": "#404040",
+     "strokeWidth": 3,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
+    },
+    {
      "id": "s-cdsem-16",
      "type": "shape",
      "shape": "rect",
-     "x": 650,
-     "y": 210,
-     "w": 170,
-     "h": 90,
+     "x": 776,
+     "y": 196,
+     "w": 440,
+     "h": 148,
      "fill": "#E8F0FA",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -4816,241 +5403,45 @@
     {
      "id": "s-cdsem-17",
      "type": "text",
-     "x": 658,
-     "y": 210,
-     "w": 154,
-     "h": 90,
-     "html": "결합 모델\u003cbr>세 추정을 종합",
+     "x": 796,
+     "y": 196,
+     "w": 400,
+     "h": 148,
+     "html": "\u003cb>실행 전 예측\u003c/b>\u003cbr>새 레시피와 장비 상태로 실패를 미리 예측\u003cbr>실패에 크게 기여한 항목을 정상 분포 쪽으로 보정\u003cbr>수정한 레시피를 같은 모델로 다시 예측",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
+     "fontWeight": 400,
      "color": "#262626",
-     "align": "center",
+     "align": "left",
      "valign": "middle",
-     "lineHeight": 1.35,
+     "lineHeight": 1.55,
      "rotation": 0,
      "opacity": 1
     },
     {
      "id": "s-cdsem-18",
      "type": "shape",
-     "shape": "rect",
-     "x": 843,
-     "y": 210,
-     "w": 170,
-     "h": 90,
-     "fill": "#F2F2F2",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
+     "shape": "line",
+     "x": 726.0,
+     "y": 427.0,
+     "w": 44.0,
+     "h": 6,
+     "fill": "#404040",
+     "stroke": "#404040",
+     "strokeWidth": 3,
+     "radius": 0,
+     "rotation": 0.0,
+     "opacity": 1,
+     "lineEnd": "arrow"
     },
     {
      "id": "s-cdsem-19",
-     "type": "text",
-     "x": 851,
-     "y": 210,
-     "w": 154,
-     "h": 90,
-     "html": "원인 후보와\u003cbr>점수",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-20",
      "type": "shape",
      "shape": "rect",
-     "x": 1036,
-     "y": 210,
-     "w": 180,
-     "h": 90,
-     "fill": "#F2F2F2",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-21",
-     "type": "text",
-     "x": 1044,
-     "y": 210,
-     "w": 164,
-     "h": 90,
-     "html": "조치 후 재계측\u003cbr>결과를 학습에 반영",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-22",
-     "type": "shape",
-     "shape": "line",
-     "x": 630.0,
-     "y": 253.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-23",
-     "type": "shape",
-     "shape": "line",
-     "x": 823.0,
-     "y": 253.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-24",
-     "type": "shape",
-     "shape": "line",
-     "x": 1016.0,
-     "y": 253.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-25",
-     "type": "shape",
-     "shape": "rect",
-     "x": 234,
-     "y": 383,
-     "w": 200,
-     "h": 54,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-26",
-     "type": "text",
-     "x": 242,
-     "y": 383,
-     "w": 184,
-     "h": 54,
-     "html": "대상 장비 상태",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-27",
-     "type": "shape",
-     "shape": "line",
-     "x": 434.2,
-     "y": 415.5,
-     "w": 22.7,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 41.42,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-28",
-     "type": "shape",
-     "shape": "rect",
-     "x": 234,
-     "y": 445,
-     "w": 200,
-     "h": 54,
-     "fill": "#FFFFFF",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-29",
-     "type": "text",
-     "x": 242,
-     "y": 445,
-     "w": 184,
-     "h": 54,
-     "html": "새 레시피",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-30",
-     "type": "shape",
-     "shape": "line",
-     "x": 433.5,
-     "y": 461.5,
-     "w": 24.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": -45.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-31",
-     "type": "shape",
-     "shape": "rect",
-     "x": 457,
-     "y": 395,
-     "w": 170,
-     "h": 90,
+     "x": 776,
+     "y": 356,
+     "w": 440,
+     "h": 148,
      "fill": "#E8F0FA",
      "stroke": "#D0D0D0",
      "strokeWidth": 1,
@@ -5059,177 +5450,30 @@
      "opacity": 1
     },
     {
-     "id": "s-cdsem-32",
+     "id": "s-cdsem-20",
      "type": "text",
-     "x": 465,
-     "y": 395,
-     "w": 154,
-     "h": 90,
-     "html": "오류 예측 모델\u003cbr>과거 실행 이력 학습",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 700,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-33",
-     "type": "shape",
-     "shape": "rect",
-     "x": 650,
-     "y": 395,
-     "w": 170,
-     "h": 90,
-     "fill": "#F2F2F2",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-34",
-     "type": "text",
-     "x": 658,
-     "y": 395,
-     "w": 154,
-     "h": 90,
-     "html": "기여도 계산\u003cbr>바꿀 항목 순위",
+     "x": 796,
+     "y": 356,
+     "w": 400,
+     "h": 148,
+     "html": "\u003cb>실패 후 진단\u003c/b>\u003cbr>레시피, 로그, 시료를 각각 추정해 종합\u003cbr>원인 후보와 점수를 제시\u003cbr>조치 후 다시 측정",
      "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
-     "align": "center",
+     "align": "left",
      "valign": "middle",
-     "lineHeight": 1.35,
+     "lineHeight": 1.55,
      "rotation": 0,
      "opacity": 1
     },
     {
-     "id": "s-cdsem-35",
-     "type": "shape",
-     "shape": "rect",
-     "x": 843,
-     "y": 395,
-     "w": 170,
-     "h": 90,
-     "fill": "#F2F2F2",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-36",
-     "type": "text",
-     "x": 851,
-     "y": 395,
-     "w": 154,
-     "h": 90,
-     "html": "과거 정상 분포로\u003cbr>변경량 계산",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-37",
-     "type": "shape",
-     "shape": "rect",
-     "x": 1036,
-     "y": 395,
-     "w": 180,
-     "h": 90,
-     "fill": "#F2F2F2",
-     "stroke": "#D0D0D0",
-     "strokeWidth": 1,
-     "radius": 8,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-38",
-     "type": "text",
-     "x": 1044,
-     "y": 395,
-     "w": 164,
-     "h": 90,
-     "html": "수정한 레시피",
-     "fontSize": 17,
-     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
-     "fontWeight": 400,
-     "color": "#262626",
-     "align": "center",
-     "valign": "middle",
-     "lineHeight": 1.35,
-     "rotation": 0,
-     "opacity": 1
-    },
-    {
-     "id": "s-cdsem-39",
+     "id": "s-cdsem-21",
      "type": "shape",
      "shape": "line",
-     "x": 630.0,
-     "y": 438.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-40",
-     "type": "shape",
-     "shape": "line",
-     "x": 823.0,
-     "y": 438.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-41",
-     "type": "shape",
-     "shape": "line",
-     "x": 1016.0,
-     "y": 438.0,
-     "w": 17.0,
-     "h": 4,
-     "fill": "#404040",
-     "stroke": "#404040",
-     "strokeWidth": 2,
-     "radius": 0,
-     "rotation": 0.0,
-     "opacity": 1,
-     "lineEnd": "arrow"
-    },
-    {
-     "id": "s-cdsem-42",
-     "type": "shape",
-     "shape": "line",
-     "x": 1107.5,
-     "y": 504.5,
-     "w": 37.0,
+     "x": 985.5,
+     "y": 515.5,
+     "w": 21.0,
      "h": 4,
      "fill": "#404040",
      "stroke": "#404040",
@@ -5240,12 +5484,12 @@
      "strokeStyle": "dashed"
     },
     {
-     "id": "s-cdsem-43",
+     "id": "s-cdsem-22",
      "type": "shape",
      "shape": "line",
-     "x": 542.0,
-     "y": 523.0,
-     "w": 584.0,
+     "x": 214.0,
+     "y": 526.0,
+     "w": 782.0,
      "h": 4,
      "fill": "#404040",
      "stroke": "#404040",
@@ -5256,12 +5500,12 @@
      "strokeStyle": "dashed"
     },
     {
-     "id": "s-cdsem-44",
+     "id": "s-cdsem-23",
      "type": "shape",
      "shape": "line",
-     "x": 523.5,
-     "y": 504.5,
-     "w": 37.0,
+     "x": 203.5,
+     "y": 515.5,
+     "w": 21.0,
      "h": 4,
      "fill": "#404040",
      "stroke": "#404040",
@@ -5273,13 +5517,13 @@
      "strokeStyle": "dashed"
     },
     {
-     "id": "s-cdsem-45",
+     "id": "s-cdsem-24",
      "type": "text",
-     "x": 557,
-     "y": 529,
-     "w": 559,
-     "h": 30,
-     "html": "수정안을 같은 모델로 다시 예측",
+     "x": 224,
+     "y": 532,
+     "w": 762,
+     "h": 26,
+     "html": "조치 후 정상 복구가 확인된 결과는 다시 학습 데이터로",
      "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -5291,20 +5535,35 @@
      "opacity": 1
     },
     {
-     "id": "s-cdsem-46",
-     "type": "text",
+     "id": "s-cdsem-25",
+     "type": "shape",
+     "shape": "rect",
      "x": 64,
-     "y": 590,
+     "y": 570,
      "w": 1152,
-     "h": 70,
-     "html": "주 입력은 영상이 아니라 레시피, 로그, 실행 이력\u003cbr>모델이 정상으로 예측한 후보도 실제 복구율과 CD 변화를 따로 확인",
-     "fontSize": 19,
+     "h": 94,
+     "fill": "#F2F2F2",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-cdsem-26",
+     "type": "text",
+     "x": 88,
+     "y": 570,
+     "w": 1104,
+     "h": 94,
+     "html": "\u003cb>앞 장과 다른 점\u003c/b>: 측정 실패는 이미지를 VLM에 묻는 일이 아님. 주 입력은 레시피, 로그, 실행 이력이고 영상은 보조\u003cbr>\u003cb>주의\u003c/b>: 실패 여부를 가르는 학습에는 정상 사례도 필요. 정상으로 예측한 후보도 실제 복구율과 CD 변화를 따로 확인",
+     "fontSize": 17,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
-     "color": "#595959",
-     "align": "center",
-     "valign": "top",
-     "lineHeight": 1.5,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
      "rotation": 0,
      "opacity": 1
     }
@@ -6863,10 +7122,72 @@
    ]
   },
   {
+   "id": "s-eod",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "발표는 여기까지입니다. 이 뒤는 보충자료이고 질문이 나올 때 엽니다.",
+   "elements": [
+    {
+     "id": "s-eod-1",
+     "type": "text",
+     "x": 64,
+     "y": 230,
+     "w": 1152,
+     "h": 150,
+     "html": "E.O.D",
+     "fontSize": 120,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#0B3C8F",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.1,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-eod-2",
+     "type": "text",
+     "x": 64,
+     "y": 392,
+     "w": 1152,
+     "h": 46,
+     "html": "End of Document",
+     "fontSize": 30,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-eod-3",
+     "type": "text",
+     "x": 64,
+     "y": 452,
+     "w": 1152,
+     "h": 36,
+     "html": "발표는 여기까지. 다음 장부터는 보충자료 (근거와 질문)",
+     "fontSize": 22,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#595959",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.45,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
    "id": "sec5",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "여기부터는 참고 자료입니다. 본문의 근거와 자주 나온 질문, 영역별 원문 대조 표를 모았습니다.",
+   "notes": "여기부터는 보충자료입니다. 발표에서는 다루지 않고 질문이 나올 때 엽니다. 본문의 근거와 자주 나온 질문, 영역별 원문 대조 표를 모았습니다.",
    "elements": [
     {
      "id": "sec-num",
@@ -6893,7 +7214,7 @@
      "y": 360,
      "w": 1000,
      "h": 70,
-     "html": "근거와 질문",
+     "html": "보충자료: 근거와 질문",
      "fontSize": 46,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 700,
@@ -8534,7 +8855,7 @@
          "html": "79.2%, 79.8%"
         },
         {
-         "html": "확대 영역 고르기로 7B 27.6%에서 41.0%로 (다른 평가). 요소 정보가 나오면 모델 불필요"
+         "html": "확대 영역 고르기로 7B 27.6%에서 41.0%로 (다른 평가). 로컬 PC는 프로그램이 버튼 목록을 내주면 모델 불필요 (원격 장비 화면은 해당 없음)"
         }
        ]
       },
@@ -8625,7 +8946,7 @@
      "y": 510,
      "w": 1104,
      "h": 140,
-     "html": "\u003cb>조건\u003c/b>: 파서, 구조화 출력, 전용 분류기, 요소 정보, 기성 모델로도 의미 오류가 남을 때. 또는 같은 품질을 더 싸고 빠르게 내야 할 때\u003cbr>\u003cb>한계\u003c/b>: 모두 저자 보고값. 반도체 장비 화면과 사내 로그로 잰 공개 결과 없음",
+     "html": "\u003cb>조건\u003c/b>: 파서, 구조화 출력, 전용 분류기, 기성 모델로도 의미 오류가 남을 때. 또는 같은 품질을 더 싸고 빠르게 내야 할 때\u003cbr>\u003cb>한계\u003c/b>: 모두 저자 보고값. 반도체 장비 화면과 사내 로그로 잰 공개 결과 없음",
      "fontSize": 18,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
