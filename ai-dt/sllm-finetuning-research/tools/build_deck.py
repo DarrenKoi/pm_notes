@@ -31,7 +31,7 @@ def build():
         ("02", "증상별 대응", "증상에 따른 대응 방법, 원문 대조 요약, 효과가 큰 영역", "sec2"),
         ("03", "영역별 판단", "사용처, 화면 조작, Holo 사례, 이미지, CD-SEM", "sec3"),
         ("04", "자원, 데이터, 순서", "H200 1장에서 2장, 데이터 양, 후보 과제, 산업 전망", "sec4"),
-        ("05", "보충자료: 근거와 질문", "연구 근거, RAFT, 사례, 자주 나온 질문, 영역별 상세 표", "sec5"),
+        ("05", "보충자료: 근거와 질문", "연구 근거, RAFT, 사례, 자주 나온 질문, 영역별 상세 표, 화면 조작 소형 모델", "sec5"),
     ], "다섯 부분입니다. 발표는 04까지 진행합니다. 05는 근거와 질문을 모은 보충자료이고 질문이 나올 때 엽니다."))
 
     # ---------- 01 결론 ----------
@@ -520,6 +520,27 @@ def build():
            20, valign="middle", lh=1.6)
     S.append(s)
 
+    s = Slide("s-cu-small", "화면 조작에 특화된 소형 모델을 두 부류로 나눈 것입니다. 첫째는 좌표를 찍는 모델입니다. 화면 캡처를 보고 누를 위치를 한 번 내며, 다음에 할 일을 정하는 큰 모델과 짝지어 씁니다. MAI-UI, GUI-Owl, Holo3.1, UI-TARS, Ferret-UI Lite가 여기에 들어갑니다. 클릭과 시작점, 끝점이 정해진 드래그는 되지만 끄는 도중에는 화면을 보지 못합니다. 둘째는 마우스를 직접 움직이는 모델입니다. Steelman Labs의 Dexter-1 0.8B는 Holo3.1 0.8B를 파인튜닝한 모델로, 약 133밀리초마다 최신 화면과 커서 주변 확대 영역을 보고 다음 마우스 움직임을 냅니다. 드래그를 누르기, 누른 채 이동, 놓기로 처리하고 끄는 동안에도 화면을 보므로 커서를 패턴에 맞추는 식의 정밀 조작에 구조가 맞습니다. 다만 배포사가 제품 수준이 아닌 미리보기라고 적었고, 키보드 입력이 없으며, 왕복 700밀리초 이상의 지연에서는 일부 동작이 실패한다고 합니다. 원격 화면은 지연이 있으므로 이 점을 가장 먼저 확인해야 합니다. 표의 점수는 평가 조건이 서로 달라 순위로 읽으면 안 되고, 미확인으로 적은 값은 2차 자료에서 온 것입니다. 장비 화면으로 잰 공개 결과는 어느 쪽도 없습니다.")
+    s.page("Computer Use 특화 소형 모델", "<u>좌표를 찍는 모델</u>이 검증된 구성. 정밀 드래그는 <u>마우스를 직접 움직이는 모델</u>이 맞는 방향")
+    s.table(X0, Y, W, 300, [
+        ["부류", "모델", "크기", "특징 (ScreenSpot-Pro는 전문 프로그램 화면 요소 찾기)"],
+        ["좌표를 찍는 모델", "MAI-UI (Alibaba)", "2B, 8B", "ScreenSpot-Pro 2B 57.4%, 8B 65.7% (2차 자료, 미확인)"],
+        ["", "GUI-Owl-1.5 (Alibaba)", "2B, 4B, 8B", "Qwen3-VL 기반, 여러 플랫폼 대상"],
+        ["", "Holo3.1 (H Company)", "0.8B, 4B", "4B의 ScreenSpot-Pro 66.5% (제3자 인용, 미확인)"],
+        ["", "UI-TARS-1.5 (ByteDance)", "7B", "ScreenSpot-Pro가 자체 표 49.6%, 커뮤니티 평가 61.6%로 엇갈림"],
+        ["", "Ferret-UI Lite (Apple)", "3B", "ScreenSpot-Pro 53.3% (논문 표)"],
+        ["마우스를 직접<br>움직이는 모델", "Dexter-1 (Steelman Labs)", "0.8B", "Holo3.1 0.8B를 파인튜닝. 약 133ms마다 화면을 보고 다음 움직임을 냄. Apache 2.0"],
+    ], [1.2, 1.7, 0.9, 3.6], 15, pad_y=6)
+    s.rect(X0, Y + 322, W, 184, BLUE_PALE, LINE, 1, 8)
+    s.text(X0 + 24, Y + 322, W - 48, 184,
+           "<b>좌표형의 한계</b>: 동작 사이의 화면 캡처만 봄. 시작점과 끝점이 정해진 드래그는 되지만 끄는 도중에 맞추는 조작(슬라이더, 측정 커서)은 어려움<br>"
+           "<b>Dexter-1이 다른 점</b>: 드래그를 누르기, 누른 채 이동, 놓기로 처리하고 끄는 동안에도 화면과 커서 주변 확대 영역을 봄<br>"
+           "<b>Dexter-1의 제약</b>: 배포사 표현으로 미리보기 단계. 키보드 입력 없음. 왕복 700ms 이상 지연에서 일부 동작 실패. 드래그만 잰 수치 없음<br>"
+           "<b>보고된 결과</b>: gpt-6.2-sol과 짝지어 HardBench 92.1%, ComponentBench 98.9% (배포사 보고, 단독 성능은 없음)<br>"
+           "<b>판단</b>: 클릭과 단순 드래그는 좌표형 + 계획 모델. 정밀 드래그가 필요하면 원격 지연 조건에서 Dexter류를 직접 측정",
+           16, valign="middle", lh=1.6)
+    S.append(s)
+
     s = Slide("s-eod", "발표는 여기까지입니다. 이 뒤는 보충자료이고 질문이 나올 때 엽니다.")
     s.text(X0, 230, W, 150, "E.O.D", 120, True, BLUE, align="center", lh=1.1)
     s.text(X0, 392, W, 44, "End of Document", 30, True, align="center")
@@ -535,7 +556,7 @@ def build():
              "sec3", "s-usecase", "s-gui", "s-holo", "s-img", "s-cdsem",
              "sec4", "s-gpu", "s-data", "s-plan", "s-outlook", "s-open", "s-eod",
              "sec5", "s-evid", "s-raft", "s-embed", "s-faq", "s-cases",
-             "s-refuse", "s-read", "s-gui-extract", "s-ret-img"]
+             "s-refuse", "s-read", "s-gui-extract", "s-cu-small", "s-ret-img"]
     by_id = {s.sid: s for s in S}
     assert set(order) == set(by_id) and len(order) == len(S), set(order) ^ set(by_id)
     S = [by_id[i] for i in order]

@@ -799,7 +799,7 @@
      "y": 576,
      "w": 664,
      "h": 96,
-     "html": "연구 근거, RAFT, 사례, 자주 나온 질문, 영역별 상세 표",
+     "html": "연구 근거, RAFT, 사례, 자주 나온 질문, 영역별 상세 표, 화면 조작 소형 모델",
      "fontSize": 19,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
@@ -8948,6 +8948,242 @@
      "h": 140,
      "html": "\u003cb>조건\u003c/b>: 파서, 구조화 출력, 전용 분류기, 기성 모델로도 의미 오류가 남을 때. 또는 같은 품질을 더 싸고 빠르게 내야 할 때\u003cbr>\u003cb>한계\u003c/b>: 모두 저자 보고값. 반도체 장비 화면과 사내 로그로 잰 공개 결과 없음",
      "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-cu-small",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "화면 조작에 특화된 소형 모델을 두 부류로 나눈 것입니다. 첫째는 좌표를 찍는 모델입니다. 화면 캡처를 보고 누를 위치를 한 번 내며, 다음에 할 일을 정하는 큰 모델과 짝지어 씁니다. MAI-UI, GUI-Owl, Holo3.1, UI-TARS, Ferret-UI Lite가 여기에 들어갑니다. 클릭과 시작점, 끝점이 정해진 드래그는 되지만 끄는 도중에는 화면을 보지 못합니다. 둘째는 마우스를 직접 움직이는 모델입니다. Steelman Labs의 Dexter-1 0.8B는 Holo3.1 0.8B를 파인튜닝한 모델로, 약 133밀리초마다 최신 화면과 커서 주변 확대 영역을 보고 다음 마우스 움직임을 냅니다. 드래그를 누르기, 누른 채 이동, 놓기로 처리하고 끄는 동안에도 화면을 보므로 커서를 패턴에 맞추는 식의 정밀 조작에 구조가 맞습니다. 다만 배포사가 제품 수준이 아닌 미리보기라고 적었고, 키보드 입력이 없으며, 왕복 700밀리초 이상의 지연에서는 일부 동작이 실패한다고 합니다. 원격 화면은 지연이 있으므로 이 점을 가장 먼저 확인해야 합니다. 표의 점수는 평가 조건이 서로 달라 순위로 읽으면 안 되고, 미확인으로 적은 값은 2차 자료에서 온 것입니다. 장비 화면으로 잰 공개 결과는 어느 쪽도 없습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "Computer Use 특화 소형 모델",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "\u003cu>좌표를 찍는 모델\u003c/u>이 검증된 구성. 정밀 드래그는 \u003cu>마우스를 직접 움직이는 모델\u003c/u>이 맞는 방향",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-cu-small-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 300,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 1.2
+      },
+      {
+       "w": 1.7
+      },
+      {
+       "w": 0.9
+      },
+      {
+       "w": 3.6
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": "부류"
+        },
+        {
+         "html": "모델"
+        },
+        {
+         "html": "크기"
+        },
+        {
+         "html": "특징 (ScreenSpot-Pro는 전문 프로그램 화면 요소 찾기)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "좌표를 찍는 모델",
+         "bold": true
+        },
+        {
+         "html": "MAI-UI (Alibaba)"
+        },
+        {
+         "html": "2B, 8B"
+        },
+        {
+         "html": "ScreenSpot-Pro 2B 57.4%, 8B 65.7% (2차 자료, 미확인)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "GUI-Owl-1.5 (Alibaba)"
+        },
+        {
+         "html": "2B, 4B, 8B"
+        },
+        {
+         "html": "Qwen3-VL 기반, 여러 플랫폼 대상"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "Holo3.1 (H Company)"
+        },
+        {
+         "html": "0.8B, 4B"
+        },
+        {
+         "html": "4B의 ScreenSpot-Pro 66.5% (제3자 인용, 미확인)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "UI-TARS-1.5 (ByteDance)"
+        },
+        {
+         "html": "7B"
+        },
+        {
+         "html": "ScreenSpot-Pro가 자체 표 49.6%, 커뮤니티 평가 61.6%로 엇갈림"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "Ferret-UI Lite (Apple)"
+        },
+        {
+         "html": "3B"
+        },
+        {
+         "html": "ScreenSpot-Pro 53.3% (논문 표)"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "마우스를 직접\u003cbr>움직이는 모델",
+         "bold": true
+        },
+        {
+         "html": "Dexter-1 (Steelman Labs)"
+        },
+        {
+         "html": "0.8B"
+        },
+        {
+         "html": "Holo3.1 0.8B를 파인튜닝. 약 133ms마다 화면을 보고 다음 움직임을 냄. Apache 2.0"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 6,
+      "fontSize": 15,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-cu-small-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 482,
+     "w": 1152,
+     "h": 184,
+     "fill": "#E8F0FA",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-cu-small-3",
+     "type": "text",
+     "x": 88,
+     "y": 482,
+     "w": 1104,
+     "h": 184,
+     "html": "\u003cb>좌표형의 한계\u003c/b>: 동작 사이의 화면 캡처만 봄. 시작점과 끝점이 정해진 드래그는 되지만 끄는 도중에 맞추는 조작(슬라이더, 측정 커서)은 어려움\u003cbr>\u003cb>Dexter-1이 다른 점\u003c/b>: 드래그를 누르기, 누른 채 이동, 놓기로 처리하고 끄는 동안에도 화면과 커서 주변 확대 영역을 봄\u003cbr>\u003cb>Dexter-1의 제약\u003c/b>: 배포사 표현으로 미리보기 단계. 키보드 입력 없음. 왕복 700ms 이상 지연에서 일부 동작 실패. 드래그만 잰 수치 없음\u003cbr>\u003cb>보고된 결과\u003c/b>: gpt-6.2-sol과 짝지어 HardBench 92.1%, ComponentBench 98.9% (배포사 보고, 단독 성능은 없음)\u003cbr>\u003cb>판단\u003c/b>: 클릭과 단순 드래그는 좌표형 + 계획 모델. 정밀 드래그가 필요하면 원격 지연 조건에서 Dexter류를 직접 측정",
+     "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
