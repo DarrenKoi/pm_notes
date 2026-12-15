@@ -1,7 +1,7 @@
 ---
 tags: [sllm, foundation-model, finetuning, rag, agent, semiconductor]
 level: intermediate
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 ---
 
 # 소형 모델과 파인튜닝은 앞으로 더 많이 쓰일까
@@ -89,9 +89,46 @@ Menlo Ventures (2026)는 미국 기업 의사결정자 약 400명의 설문과 �
 
 ### 칩 설계에서 특화가 이긴 사례
 
-NVIDIA의 ChipNeMo (2023년 공개, 2024년 v5)는 칩 설계 업무 3가지를 비교했다. 저자 보고에서 ChipNeMo-70B가 GPT-4를 앞선 항목은 엔지니어 질의응답과 전자 설계 자동화(EDA) 스크립트 생성 2가지다. 버그 요약과 분석은 경쟁력 있는 수준으로 보고했다. [15]
+NVIDIA의 ChipNeMo (2023년 공개, 2024년 v5)는 Llama 2 70B에 사내 칩 설계 문서를 추가로 학습시켜 업무 3가지를 GPT-4와 비교했다. 평가는 모두 저자가 사내에서 했다. [15]
 
-여기서 쓴 모델은 70B다. 토큰화, 도메인 추가 사전학습, 지시 학습, 검색 모델까지 함께 바꿨다. 칩 설계에서 특화의 가치가 있었어도 어느 한 단계가 얼마나 기여했는지, 소형 모델에 같은 효과가 날지, 웨이퍼 이미지 판독까지 잘할지는 따로 확인해야 한다.
+| 업무 | 재는 방법 | ChipNeMo-70B | GPT-4 | 앞선 쪽 |
+|---|---|---|---|---|
+| 엔지니어 질의응답 (검색 없음) | 사람 평가 7점, 88문항 | 4.80 | 2.84 | 특화 |
+| 엔지니어 질의응답 (검색 붙임) | 같음 | 5.26 | 4.52 | 특화 |
+| 사내 Python 도구 스크립트 | 쉬움, 중간은 5회 중 통과율. 어려움은 사람 평가 10점 | 49%, 32%, 3.6 | 0%, 0%, 0.0 | 특화 |
+| Tcl 도구 스크립트 | 같음 | 45%, 56%, 2.9 | 20%, 52%, 1.1 | 특화 |
+| 버그 요약 (기술 요약, 관리자 요약, 담당 배정) | 사람 평가 7점 | 5.05, 5.25, 4.27 | 6.30, 6.25, 6.00 | 범용 |
+
+읽을 때 볼 점은 네 가지다.
+
+- **차이가 가장 큰 곳은 범용 모델이 본 적 없는 사내 도구다.** 사내 Python 도구 스크립트에서 GPT-4는 0%였다. 공개된 지식으로 풀 수 없는 문법이기 때문이다. 반대로 도메인 지식이 덜 필요한 버그 요약은 세 항목 모두 GPT-4가 앞섰다.
+- **이긴 항목도 절대 점수는 낮다.** 어려운 스크립트는 10점 만점에 3.6점과 2.9점이다. 논문도 실제 운영 적용은 이후 과제로 남겼다.
+- **비용이 크다.** 70B 추가 사전학습에 A100 GPU 20,500시간이 들었다. 작은 어댑터만 학습하는 방식(LoRA)은 전체 가중치를 학습한 것보다 정확도가 뚜렷하게 낮았다고 적었다.
+- **작은 모델로 대신할 수 있다는 근거는 아니다.** 초기 판 초록에 있던 "모델 크기를 5분의 1로 줄여도 비슷하다"는 문장은 v5 초록에 없다. 업무 평가도 70B만 했다. 비교 대상도 2023년의 GPT-4다.
+
+NVIDIA는 후속 연구 ChipAlign (2024)에서 ChipNeMo가 지시를 따르는 능력이 약하다고 적고, 추가 학습 없이 두 모델의 가중치를 합치는 방법을 냈다. [16]
+
+### 다른 분야에서 특화가 이긴 사례
+
+아래 수치는 모두 저자나 제공사가 직접 잰 값이다. 사내 평가로 다시 확인하기 전에는 참고값으로만 본다.
+
+| 사례 | 특화 모델 | 업무 | 특화 대 범용 | 주의 |
+|---|---|---|---|---|
+| TcadGPT (2026) [17] | Llama 3.1 8B 전체 학습 | 반도체 소자 시뮬레이션(TCAD) 질의응답 264문항 | 85.6% 대 GPT-4o 46.6% | 평가 문제를 저자가 만듦. 스크립트는 20건의 문법 통과만 확인 (3회 중 16건 대 DeepSeek V3 0건) |
+| ChatEDA (2023) [18] | Llama 2 계열 QLoRA | 칩 설계 흐름 스크립트 50과제 | 최고 등급 82% 대 GPT-4 62% | 작은 모델이 아님. 2023년의 GPT-4 |
+| ServiceNow (2025) [19] | Mistral-Nemo 12B | 업무 흐름을 JSON으로 생성 | 유사도 77.5 대 GPT-4o 70.5 | 반복, 병렬 같은 구조가 들어간 흐름은 작은 모델이 짐 |
+| Olava Extract (2026) [20] | 법률 특화 모델 (크기 비공개) | 계약서 26개 항목 추출 | F1 0.842 대 Gemini 3.1 Pro 0.820 | 계약서 24건, 제공사 자체 평가, 차이가 작음 |
+| TinyAgent (2024) [21] | 1.1B, 7B | 기기 안에서 함수 호출 | 성공률 80.06, 84.95 대 GPT-4 Turbo 79.08 | 호출할 함수가 적고 고정된 경우 |
+| LoRA Land (2024) [22] | 7B 이하 모델의 LoRA 310개 | 분류 위주 31개 과제 | 310개 중 224개가 GPT-4보다 높음 | GPT-4는 단순 프롬프트만 씀. 코딩 등 6개 과제는 GPT-4 우위 |
+
+이긴 사례에는 공통 조건이 두 가지 보인다. 범용 모델이 본 적 없는 사내 도구나 문법이거나, 출력 형식이 좁고 고정된 업무다. 반도체 제조 현장에서 학습한 소형 모델이 최신 범용 모델을 앞섰다는 공개 사례는 이번 조사에서 찾지 못했다. 가장 가까운 것이 설계 쪽인 TcadGPT와 ChipNeMo다.
+
+### 우위가 사라진 사례
+
+- **Verilog 코드 생성**: RTLCoder (2023, 약 7B)는 저자 평가에서 GPT-4와 비슷했다 (한 평가셋 61.2에서 62.5% 대 60.0%, 다른 평가셋 41.6% 대 43.5%). [23] 이듬해 NVIDIA가 새 판 평가(VerilogEval v2)로 다시 재자 코드 완성에서 GPT-4o 56.1%, RTL-Coder 31.5%로 벌어졌다. [24]
+- **금융**: 금융 문서로 처음부터 학습한 BloombergGPT (50B)를 GPT-4가 대부분의 과제에서 앞섰다 (감성 분류 F1 0.51 대 0.86). 개체명 인식만 BloombergGPT가 높았다. BloombergGPT 값은 원 논문에서 가져온 것이라 평가 조건이 다를 수 있다. [25]
+
+따라서 특화 모델의 우위는 다음 범용 모델이 나올 때마다 같은 평가셋으로 다시 확인해야 한다.
 
 ### CD-SEM 측정 실패 기록으로 비교하는 순서
 
@@ -126,6 +163,16 @@ NVIDIA의 ChipNeMo (2023년 공개, 2024년 v5)는 칩 설계 업무 3가지를 
 13. [Balaguer 외 (2024), RAG vs Fine-tuning, 농업 질의응답](https://arxiv.org/abs/2401.08406)
 14. [Li 외 (2024), Retrieval Augmented Generation or Long-Context LLMs?, EMNLP](https://aclanthology.org/2024.emnlp-industry.66.pdf)
 15. [Liu 외 (2023, 2024년 v5), ChipNeMo: Domain-Adapted LLMs for Chip Design](https://arxiv.org/abs/2311.00176v5)
+16. [Deng 외 (2024), ChipAlign: Instruction Alignment in LLMs for Chip Design](https://arxiv.org/abs/2412.19819)
+17. [Wang 외 (2026), TcadGPT](https://arxiv.org/abs/2601.10128)
+18. [He 외 (2023), ChatEDA](https://arxiv.org/abs/2308.10204)
+19. [ServiceNow (2025), 작은 모델로 업무 흐름 생성](https://arxiv.org/abs/2505.24189)
+20. [Onit (2026), Olava Extract](https://arxiv.org/abs/2605.05532)
+21. [Erdogan 외 (2024), TinyAgent: Function Calling at the Edge](https://arxiv.org/abs/2409.00608)
+22. [Zhao 외 (2024), LoRA Land: 310 Fine-tuned LLMs that Rival GPT-4](https://arxiv.org/abs/2405.00732)
+23. [Liu 외 (2023), RTLCoder](https://arxiv.org/abs/2312.08617)
+24. [Pinckney 외 (2024), Revisiting VerilogEval](https://arxiv.org/abs/2408.11053)
+25. [Li 외 (2023), Are ChatGPT and GPT-4 General-Purpose Solvers for Financial Text Analytics?](https://arxiv.org/abs/2305.05862)
 
 ## 관련 문서
 

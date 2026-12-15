@@ -6589,7 +6589,7 @@
    "id": "s-outlook",
    "background": "#FFFFFF",
    "transition": "none",
-   "notes": "소형 모델과 fine-tuning이 앞으로 더 쓰일지에 대한 공개 전망입니다. Gartner는 2027년까지 작업 특화 소형 AI 모델의 사용량이 범용 대형 언어 모델의 3배 이상이 될 것으로 예측했습니다. 언어 모델로 한정한 말이 아니고 사용량의 단위도 밝히지 않았습니다. NVIDIA 입장문의 40에서 70%는 저자가 공개 에이전트 세 개를 보고 추정한 값입니다. 반대로 Menlo Ventures 추정에서는 기업 토큰 중 최상위 모델 비중이 1년 사이 18%에서 42%로 늘었습니다. 설문에서는 fine-tuning을 하지 않는 쪽이 과반입니다. 의료에서는 범용 모델이 프롬프트만으로 특화 모델을 앞섰고, 칩 설계에서는 특화 모델이 범용 모델을 앞섰습니다. 그래서 소형 모델이 늘어나는 것과 기업이 직접 fine-tuning하는 것은 따로 봐야 합니다. 아래 시사점은 작성자 판단입니다. 상세와 출처는 13 문서에 있습니다.",
+   "notes": "소형 모델과 fine-tuning이 앞으로 더 쓰일지에 대한 공개 전망입니다. Gartner는 2027년까지 작업 특화 소형 AI 모델의 사용량이 범용 대형 언어 모델의 3배 이상이 될 것으로 예측했습니다. 언어 모델로 한정한 말이 아니고 사용량의 단위도 밝히지 않았습니다. NVIDIA 입장문의 40에서 70%는 저자가 공개 에이전트 세 개를 보고 추정한 값입니다. 반대로 Menlo Ventures 추정에서는 기업 토큰 중 최상위 모델 비중이 1년 사이 18%에서 42%로 늘었습니다. 설문에서는 fine-tuning을 하지 않는 쪽이 과반입니다. 의료에서는 범용 모델이 프롬프트만으로 특화 모델을 앞섰고, 칩 설계에서는 범용 모델이 본 적 없는 사내 도구 스크립트에서 특화 모델이 앞섰고, 버그 요약은 범용 모델이 앞섰습니다. 그래서 소형 모델이 늘어나는 것과 기업이 직접 fine-tuning하는 것은 따로 봐야 합니다. 아래 시사점은 작성자 판단입니다. 상세와 출처는 13 문서에 있습니다.",
    "elements": [
     {
      "id": "title",
@@ -6713,10 +6713,10 @@
          "bold": true
         },
         {
-         "html": "ChipNeMo: 칩 설계 3개 과제 중 2개에서 70B 특화 모델이 GPT-4를 앞섬"
+         "html": "ChipNeMo 70B (2024): 사내 도구 스크립트 통과율 49% 대 GPT-4 0%. 버그 요약은 GPT-4 우위\u003cbr>TcadGPT 8B (2026): 반도체 소자 시뮬레이션 질의응답 85.6% 대 GPT-4o 46.6%"
         },
         {
-         "html": "70B, 대규모 추가 학습"
+         "html": "저자 자체 평가. 상세는 보충자료"
         }
        ]
       }
@@ -8605,6 +8605,286 @@
      "h": 140,
      "html": "\u003cb>RAFT 효과\u003c/b>: 같은 8B에 정답 문서를 준 조건에서 과제마다 -5.6에서 +18.3 (CRAFT, DKL). 27B급 비교 없음\u003cbr>\u003cb>순서\u003c/b>: 문서 수 줄이기, 리랭커, 조건 대조 지시를 먼저. 같은 오류가 반복되면 학습 전후를 비교",
      "fontSize": 18,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 400,
+     "color": "#262626",
+     "align": "left",
+     "valign": "middle",
+     "lineHeight": 1.6,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "id": "s-spec-wins",
+   "background": "#FFFFFF",
+   "transition": "none",
+   "notes": "특화 모델이 범용 모델을 앞선 공개 사례와, 그 우위가 사라진 사례입니다. ChipNeMo는 Llama 2 70B에 사내 칩 설계 문서를 추가 학습시킨 모델입니다. 사내 Python 도구 스크립트에서 GPT-4는 0%였고 ChipNeMo는 쉬운 문제 49%였습니다. 반면 버그 요약은 세 항목 모두 GPT-4가 앞섰습니다. 추가 사전학습에 A100 GPU 20,500시간이 들었고 평가는 70B만 했습니다. TcadGPT는 Llama 3.1 8B를 학습시켜 반도체 소자 시뮬레이션 질의응답 264문항에서 85.6%를 냈고 GPT-4o는 46.6%였습니다. 아래 두 줄은 반대 사례입니다. Verilog 코드 생성에서 GPT-4와 비슷했던 RTLCoder는 이듬해 독립 평가에서 GPT-4o에 크게 뒤졌고, 금융 전용 BloombergGPT도 GPT-4에 대부분 뒤졌습니다. 수치는 거의 모두 저자 자체 평가입니다. 반도체 제조 현장에서 소형 학습 모델이 최신 범용 모델을 앞선 공개 사례는 찾지 못했습니다. 상세와 출처는 13 문서에 있습니다.",
+   "elements": [
+    {
+     "id": "title",
+     "type": "text",
+     "x": 64,
+     "y": 32,
+     "w": 1152,
+     "h": 50,
+     "html": "특화가 이긴 사례와 뒤집힌 사례",
+     "fontSize": 34,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "left",
+     "valign": "top",
+     "lineHeight": 1.3,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "title"
+    },
+    {
+     "id": "summary",
+     "type": "text",
+     "x": 64,
+     "y": 92,
+     "w": 1152,
+     "h": 40,
+     "html": "\u003cu>범용 모델이 본 적 없는 사내 도구\u003c/u>와 \u003cu>형식이 고정된 출력\u003c/u>에서 이김. 우위는 다시 재야 함",
+     "fontSize": 24,
+     "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+     "fontWeight": 700,
+     "color": "#262626",
+     "align": "center",
+     "valign": "top",
+     "lineHeight": 1.4,
+     "rotation": 0,
+     "opacity": 1,
+     "role": "subtitle"
+    },
+    {
+     "id": "s-spec-wins-1",
+     "type": "table",
+     "x": 64,
+     "y": 160,
+     "w": 1152,
+     "h": 376,
+     "rotation": 0,
+     "opacity": 1,
+     "header": true,
+     "columns": [
+      {
+       "w": 0.7
+      },
+      {
+       "w": 1.9
+      },
+      {
+       "w": 2.1
+      },
+      {
+       "w": 2.0
+      },
+      {
+       "w": 2.6
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        {
+         "html": ""
+        },
+        {
+         "html": "사례"
+        },
+        {
+         "html": "업무"
+        },
+        {
+         "html": "특화 대 범용"
+        },
+        {
+         "html": "주의"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "이김",
+         "bold": true
+        },
+        {
+         "html": "ChipNeMo 70B (NVIDIA)"
+        },
+        {
+         "html": "사내 Python 도구 스크립트"
+        },
+        {
+         "html": "49% 대 GPT-4 0%"
+        },
+        {
+         "html": "버그 요약은 GPT-4 우위. GPU 20,500시간"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "TcadGPT 8B"
+        },
+        {
+         "html": "반도체 소자 시뮬레이션 질의응답"
+        },
+        {
+         "html": "85.6% 대 GPT-4o 46.6%"
+        },
+        {
+         "html": "평가 문제 264개를 저자가 만듦"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "ChatEDA (Llama 2 계열)"
+        },
+        {
+         "html": "칩 설계 흐름 스크립트"
+        },
+        {
+         "html": "82% 대 GPT-4 62%"
+        },
+        {
+         "html": "50과제, 작은 모델 아님"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "ServiceNow 12B"
+        },
+        {
+         "html": "업무 흐름 JSON 생성"
+        },
+        {
+         "html": "77.5 대 GPT-4o 70.5"
+        },
+        {
+         "html": "반복, 병렬 구조는 작은 모델이 짐"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "LoRA Land (7B 이하)"
+        },
+        {
+         "html": "분류 위주 31개 과제"
+        },
+        {
+         "html": "310개 중 224개가 GPT-4 초과"
+        },
+        {
+         "html": "GPT-4는 단순 프롬프트만 씀"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "뒤집힘",
+         "bold": true
+        },
+        {
+         "html": "RTLCoder 7B"
+        },
+        {
+         "html": "Verilog 코드 생성"
+        },
+        {
+         "html": "저자 평가는 GPT-4와 비슷"
+        },
+        {
+         "html": "이듬해 독립 평가 31.5% 대 GPT-4o 56.1%"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "html": "",
+         "bold": true
+        },
+        {
+         "html": "BloombergGPT 50B"
+        },
+        {
+         "html": "금융 감성 분류"
+        },
+        {
+         "html": "F1 0.51 대 GPT-4 0.86"
+        },
+        {
+         "html": "개체명 인식만 특화가 높음"
+        }
+       ]
+      }
+     ],
+     "style": {
+      "headerBg": "#D9D9D9",
+      "headerColor": "#262626",
+      "zebra": "#F2F2F2",
+      "borderColor": "#D0D0D0",
+      "borderWidth": 1,
+      "cellPadX": 14,
+      "cellPadY": 6,
+      "fontSize": 15,
+      "color": "#262626",
+      "radius": 6
+     }
+    },
+    {
+     "id": "s-spec-wins-2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 64,
+     "y": 556,
+     "w": 1152,
+     "h": 110,
+     "fill": "#E8F0FA",
+     "stroke": "#D0D0D0",
+     "strokeWidth": 1,
+     "radius": 8,
+     "rotation": 0,
+     "opacity": 1
+    },
+    {
+     "id": "s-spec-wins-3",
+     "type": "text",
+     "x": 88,
+     "y": 556,
+     "w": 1104,
+     "h": 110,
+     "html": "\u003cb>이긴 조건\u003c/b>: 범용 모델이 본 적 없는 사내 도구와 문법, 또는 출력 형식이 좁고 고정된 업무. 요약처럼 도메인 지식이 덜 드는 업무는 범용이 이김\u003cbr>\u003cb>한계\u003c/b>: 거의 모두 저자 자체 평가. 반도체 제조 현장에서 소형 학습 모델이 최신 범용 모델을 앞선 공개 사례는 찾지 못함",
+     "fontSize": 16,
      "fontFamily": "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
      "fontWeight": 400,
      "color": "#262626",
