@@ -32,12 +32,12 @@
 <rect x="535.4" y="239" width="125.4" height="10" rx="4" fill="#f47230"><title>열반사 이미징: 표면 0.2 µm, FDTR 약 3 µm</title></rect>
 <text x="669.9" y="249.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">표면 0.2 µm, FDTR 약 3 µm</text>
 <line x1="20" x2="930" y1="267" y2="267" stroke="#bdbdbd" stroke-dasharray="3 4"/>
-<text x="268.0" y="295.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">현수형 열측정 소자</text>
-<circle cx="503.3" cy="290" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>현수형 열측정 소자: 두께 100 nm</title></circle>
+<text x="268.0" y="295.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">시편을 띄워 재는 소자</text>
+<circle cx="503.3" cy="290" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>시편을 띄워 재는 소자: 두께 100 nm</title></circle>
 <text x="514.3" y="295.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">두께 100 nm</text>
-<rect x="695.1" y="285" width="28.0" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 폭 6~12 µm</title></rect>
+<rect x="695.1" y="285" width="28.0" height="10" rx="4" fill="#257de0"><title>시편을 띄워 재는 소자: 폭 6~12 µm</title></rect>
 <text x="709.1" y="280.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">폭 6~12 µm</text>
-<rect x="791.2" y="285" width="115.1" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 길이 50~600 µm</title></rect>
+<rect x="791.2" y="285" width="115.1" height="10" rx="4" fill="#257de0"><title>시편을 띄워 재는 소자: 길이 50~600 µm</title></rect>
 <text x="848.8" y="280.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">길이 50~600 µm</text>
 <text x="268.0" y="341.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">dual-domain 3ω</text>
 <circle cx="554.2" cy="336" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>dual-domain 3ω: Cu 막 두께 300 nm</title></circle>
