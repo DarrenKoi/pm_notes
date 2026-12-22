@@ -4,7 +4,6 @@
 배치, 색, 글꼴 helper 는 build_pptx.py 것을 그대로 쓴다.
     python my-task/arc-tf/deliverables/build_kpi_pptx.py
 """
-import re
 
 import build_pptx as B
 from pptx.chart.data import CategoryChartData
@@ -21,11 +20,6 @@ def panel(s, x, y, w, h, head, sections):
     B.section(s, x, y, w, head)
     text(s, x + Inches(0.08), y + B.HEAD_H + Inches(0.15), w - Inches(0.16), h - B.HEAD_H - Inches(0.15),
          sec_paras(sections), size=B.LV3, gap=0.35, spacing=1.05)
-
-
-def split_tbd(runs):
-    """<확인> 자리만 빨강으로: text() 는 '<' 가 든 조각 전체를 빨강으로 칠하므로 조각을 나눈다."""
-    return [(p, o) for t, o in runs for p in re.split(r"(<[^>]+>)", t) if p]
 
 
 def two_panels(s, left, right, h=COL_H):
@@ -67,7 +61,7 @@ def s_review():
             ("2. AI Agent MI 장비 ARC 개발", "CD-SEM 계측 Solution 1개 제품 Setup 자동화 30%",
              "Align Fail 자동 대응 Agent Offline 테스트 중. 현재 Setup 자동화 수준 측정 전", "과제 1 장비군별 목표로 재설정"),
             ("3. MI Recipe 생성 업무 환경 개선", "단계별 자동화, Data 이상 유무 판정 지능화",
-             "장비군별 개별 자동화 (CD Align Fail, Thickness Pipeline, Inspection DRB Tuning). Data 이상 판정 <확인: 진행 여부>", "과제 1, 2"),
+             "장비군별 개별 자동화 (CD Align Fail, Thickness Pipeline, Inspection DRB Tuning). Data 이상 판정의 진행 여부는 담당자 확인 필요", "과제 1, 2"),
             ("4. MI ARC 진척 점검과 진척률 관리", "주요 BP사 TRA*로 자동화 적용, 진척률 관리",
              "BP사 협업은 장비군별 선택으로 정리 (협업 시 개발 속도 저하). RCS 녹화 영상 다운로드 구현", "과제 아님. 현재 자동화 수준 측정과 진척률은 KPI 보조 지표로 관리")]
     table(s, rows, M, COL_Y, [Inches(2.9), Inches(2.9), Inches(4.2), W - 2 * M - Inches(10.0)],
@@ -93,13 +87,13 @@ PLAN = [
          "Thickness: Recipe 자동 생성 90% 이상, Film 10 layer 이하 (9월)",
          "Inspection (BF): ARC 파이프라인 구축 및 RCP 최적화에 ARC 적용 (9월)",
          "Workflow DB 10건 이상, 간단한 단위 작업 무수정 완료 90% 이상 (유형별 20회 이상)",
-         "공통 ARC 플랫폼 베타, 2차 장비군 <확인: N>개 합류"]),
+         "공통 ARC 플랫폼 베타, 2차 장비군 합류 (개수는 담당자 확인 필요)"]),
       ("정성", ["노하우의 지식 자산화, 생산라인 투입 검증 절차 확립"])]),
 ]
 
 
 def cell_paras(c, paras, size=9):
-    """표 칸에 여러 문단 쓰기. paras: [[(글, 옵션)]]. <확인> 자리는 빨강"""
+    """표 칸에 여러 문단 쓰기. paras: [[(글, 옵션)]]. ASK 문구는 주황"""
     tf = c.text_frame
     tf.word_wrap = True
     c.vertical_anchor = B.MSO_ANCHOR.TOP
@@ -108,11 +102,11 @@ def cell_paras(c, paras, size=9):
         p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
         if k == 0:
             p.text = ""
-        for t, o in split_tbd(runs):
+        for t, o in [(part, o) for t, o in runs for part in B.ask_parts(t)]:
             r = p.add_run(); r.text = t
             r.font.name, r.font.size = B.FONT, B.Pt(size)
             r.font.bold = o.get("bold", False)
-            r.font.color.rgb = B.TBD if "<" in t else o.get("color", INK)
+            r.font.color.rgb = B.TBD if t == B.ASK else o.get("color", INK)
 
 
 def sections(secs):
@@ -146,11 +140,11 @@ def s_summary():
     s = slide("2027 KPI 요약",
               "2026 Offline 테스트 단계에서 **3개 장비군 9월 인라인 적용**으로 한 단계 진전")
     rows = [("구분", "KPI", "비중", "2027 목표", "목표 설정 근거"), ("", "", "", "", "")]
-    widths = [Inches(1.3), Inches(2.5), Inches(0.9), Inches(3.6), W - 2 * M - Inches(8.3)]
+    widths = [Inches(1.65), Inches(2.15), Inches(0.9), Inches(3.6), W - 2 * M - Inches(8.3)]
     t = table(s, rows, M, COL_Y, widths, size=12, row_h=Inches(2.6))
     t.rows[0].height = Inches(0.4)
     cells = [
-        [[("<확인: 구분>", {"bold": True})]],
+        [[("담당자 확인 필요", {"bold": True})]],
         [[("계측/분석 장비 Setup 자동화 Agent", {"bold": True})], [("ARC Agentic AI (AI/DT)", {})]],
         [[("15%", {"bold": True, "color": BLUE})]],
         [[("3개 장비군 ARC 인라인 적용 @9월", {"bold": True})],  # 2026-12-08: @6월 → @9월, 장비군은 CD, THK, INS 로 줄여 씀
@@ -189,7 +183,7 @@ def sec_paras(sections):
             elif t.startswith("!"):
                 paras.append([("- " + t[1:].replace("**", ""), {"bold": True, "underline": True})])
             else:
-                paras.append([("- ", {"bold": True})] + split_tbd(runs_of(t)))
+                paras.append([("- ", {"bold": True})] + runs_of(t))
     return paras
 
 
@@ -325,7 +319,7 @@ def s_kpi():
             ("ARC TF 운영을 통한 공통 플랫폼 구축", "2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", "셋업 Workflow 지식 DB 등록", "1차 장비군 10건 이상", "2027-01 ~ 12"),
             ("", "", "단위 작업 Agent 수행 성공 (Eng'r 수정 없이 완료)", "90% 이상 (간단한 작업, 유형별 20회 이상 시행)", "2027-07 ~ 12"),
             ("", "", "공통 플랫폼 베타 운영", "1차 장비군 Eng'r PC 운영", "2027-01 ~ 06"),
-            ("", "", "2차 장비군 합류 (장비별 코드 없이)", "<확인: N>개 장비군", "2027-07 ~ 12")]
+            ("", "", "2차 장비군 합류 (장비별 코드 없이)", "장비군 수는 담당자 확인 필요", "2027-07 ~ 12")]
     widths = [Inches(1.9), Inches(2.4), Inches(3.4), Inches(2.8), W - 2 * M - Inches(10.5)]
     t = table(s, rows, M, COL_Y, widths, size=13, row_h=Inches(0.5), bold_col0=True, border=True, col0_color=INK)
     # 같은 전략, 같은 과제 칸은 합침. 과제 2는 지식 자산화와 공통 플랫폼을 합친 것, 진척 관리는 과제가 아니라 KPI 보조 지표 (2026-12-08)
@@ -344,8 +338,8 @@ def s_kpi():
 # 비중은 계획(안)이고 2027-07 현재 자동화 수준 측정 결과 확정 때 조정 (2026-12-07)
 PROGRESS = [
     ("1. 1차 장비군 ARC 단계적 현장 투입", [
-        (15, "모니터링 하 제한 투입 (장비 <N>대, Recipe 유형 한정)"), (30, "검증된 범위만 장비, 유형 확대"),
-        (60, "보조: 모니터링 축소, Agent 개입 범위 2027 측정치 대비 <N>배"), (100, "자율: 1차 장비군 ARC 적용 비율 90% 이상")]),
+        (15, "모니터링 하 제한 투입 (장비, Recipe 유형 한정)"), (30, "검증된 범위만 장비, 유형 확대"),
+        (60, "보조: 모니터링 축소, Agent 개입 범위 확대 (목표값 2027-07 확정)"), (100, "자율: 1차 장비군 ARC 적용 비율 90% 이상")]),
     ("2. 공통 플랫폼 기반 Recipe Setup 지식 자산화", [
         (20, "작업 녹화, Workflow 초안, 공통 플랫폼 베타"), (40, "Workflow 10건 이상 DB 등록, 간단한 단위 작업 무수정 완료 90%, 2차 장비군 합류"),
         (70, "2차 장비군 지식화, 복잡한 단위 작업으로 고도화, 보조 기능 정식 운영"), (100, "지식 DB 기반 자율 셋업, 공정 장비 확장 검토")]),
@@ -355,13 +349,13 @@ PROGRESS = [
 # 과제 1 장비군별 단계 기준 (2026-12-08 사용자): 장비군마다 목표가 달라도 거치는 단계는 같으므로, 단계는 공통으로 두고
 # 통과 기준만 장비군별로 둔다. 장비군 진척률 = 통과한 단계의 누적 비중, 과제 1 = 세 장비군 평균. 2028 보조, 2029 자율은 공통
 STAGES = [("단계 (누적 비중, 시점)", "CD", "THK", "INS"),
-          ("① Offline 검증 (5%)", "Offline 테스트 성공률 <확인>%",
-           "Offline 생성 Recipe 무수정 승인 <확인>%", "BF ARC 파이프라인 Offline 구축, 시험"),
-          ("② 제한 투입 (15%, 2027-06)", "모니터링 하 R3 <N>대 투입",
-           "대상 의뢰 일부 인라인 생성 (승인 후 적용)", "<N>개 디바이스 RCP 최적화에 ARC 적용"),
+          ("① Offline 검증 (5%)", "Offline 테스트 성공률 (담당자 확인 필요)",
+           "생성 Recipe 무수정 승인율 (담당자 확인 필요)", "BF ARC 파이프라인 Offline 구축, 시험"),
+          ("② 제한 투입 (15%, 2027-06)", "모니터링 하 R3 투입 (대수 담당자 확인 필요)",
+           "대상 의뢰 일부 인라인 생성 (승인 후 적용)", "RCP 최적화 적용 (디바이스 수 담당자 확인 필요)"),
           ("③ 2027 목표 (25%, 2027-09)", "R3 CD-SEM 전체 (현 26대) 투입", "Film 10 layer 이하 의뢰 90% 이상 자동화",
-           "RCP 최적화 작업에 ARC 적용 (범위 <확인>)"),
-          ("④ 범위 확대 (30%, 2027-12)", "검증된 범위만 장비, Recipe 유형 확대 (장비군별 범위 <확인>)", "", "")]
+           "RCP 최적화에 ARC 적용 (범위 담당자 확인 필요)"),
+          ("④ 범위 확대 (30%, 2027-12)", "검증된 범위만 장비, Recipe 유형 확대 (장비군별 범위는 담당자 확인 필요)", "", "")]
 
 
 def s_progress():
@@ -388,10 +382,10 @@ def s_progress():
             tf.paragraphs[0].runs[0].font.bold = True
             tf.paragraphs[0].runs[0].font.color.rgb = BLUE
             q = tf.add_paragraph()
-            for part, opt in split_tbd([(what, {})]):
+            for part in B.ask_parts(what):
                 r = q.add_run(); r.text = part
                 r.font.name, r.font.size = B.FONT, B.Pt(10)
-                r.font.color.rgb = B.TBD if "<" in part else INK
+                r.font.color.rgb = B.TBD if part == B.ASK else INK
 
     # 과제 1 장비군별 단계 기준 표
     y2 = COL_Y + sum(hs, Inches(0)) + Inches(0.12)
@@ -407,17 +401,6 @@ def s_progress():
         for c in r.cells:
             c.vertical_anchor = B.MSO_ANCHOR.MIDDLE
             c.margin_left = c.margin_right = Inches(0.08)
-    for i in range(1, len(STAGES)):  # <확인>, <N> 자리만 빨강 (table() 은 칸 전체를 칠함)
-        for j in range(1, 4):
-            p = t2.cell(i, j).text_frame.paragraphs[0]
-            hl = STAGES[i][0].startswith("③")
-            runs = [(r.text, {}) for r in p.runs]
-            for r in list(p.runs):
-                p._p.remove(r._r)
-            for part, _ in split_tbd(runs):
-                r = p.add_run(); r.text = part
-                r.font.name, r.font.size, r.font.bold = B.FONT, B.Pt(10), hl
-                r.font.color.rgb = B.TBD if "<" in part else INK
     m = t2.cell(4, 1)
     m.merge(t2.cell(4, 3))  # ④ 는 세 장비군 공통
     m.text_frame.paragraphs[0].alignment = B.PP_ALIGN.CENTER
@@ -426,7 +409,7 @@ def s_progress():
 
     text(s, M, ty + sum(shs, Inches(0)) + Inches(0.1), W - 2 * M, Inches(0.5), [
         [("산정 방식  ", {"bold": True, "color": BLUE})] + runs_of("장비군 진척률 = 통과한 단계의 __누적 비중__, 과제 1 = 세 장비군 평균 (예: CD ③, THK ②, INS ③ → 22%), 종합 = 두 과제 평균"),
-        [("판정, 확정  ", {"bold": True, "color": BLUE})] + split_tbd(runs_of("단계 통과는 담당 엔지니어가 확인해 월간 보고. 기준 수치 <확인>은 2027-01 말, 비중은 계획(안)으로 **2027-07** 측정 결과와 함께 조정"))],
+        [("판정, 확정  ", {"bold": True, "color": BLUE})] + runs_of("단계 통과는 담당 엔지니어가 확인해 월간 보고. 확인이 필요한 기준 수치는 2027-01 말 확정, 비중은 계획(안)으로 **2027-07** 측정 결과와 함께 조정")],
         size=12, gap=0.25)
 
 
@@ -489,10 +472,10 @@ def s_task1():
         [
         ("추진 방향: 3단계 투입", [
             "**① 단위 작업 자동화**: Recipe Copy, Parameter 추가, 삭제 등 __간단한 단위 작업부터__ 자동화하고 검증",
-            "**② 제한적 투입 (엔지니어 모니터링)**: 장비 <확인: N>대, 대상 Recipe 유형 한정",
+            "**② 제한적 투입 (엔지니어 모니터링)**: 장비 대수, 대상 Recipe 유형 한정 (대수는 담당자 확인 필요)",
             "**③ 검증 범위 확대**: __검증된 범위만__ 장비, Recipe 유형 확대. 엔지니어 승인과 즉시 중단은 모든 단계에 유지"]),
         ("기대효과", [
-            "**정량**: Align Fail 알람 뒤 장비 대기 <확인> 단축, Thickness Film 10 layer 이하 의뢰건 90% 이상 매뉴얼 Recipe 작성 불필요",
+            "**정량**: Align Fail 알람 뒤 장비 대기 단축 (단축 폭은 담당자 확인 필요), Thickness Film 10 layer 이하 의뢰건 90% 이상 매뉴얼 Recipe 작성 불필요",
             "**정성**: 생산 영향 없이 ARC 실효성 확인, 엔지니어의 반복 대응 감소"]),
         ("추진 기간", [
             "단위 작업 자동화, 제한적 투입 2027-01 ~ 09 (장비군별 목표 9월), 검증 범위 확대 2027-10 ~ 12"])])
@@ -511,7 +494,7 @@ def s_task2():
             "지식 자산화가 선행되어야 __AI Agent가 Recipe 생성 가능__, 단일 기술로는 구현 어려움 (2026 Lesson Learned)"]),
         ("과제 목표 (정량)", [
             "1차 장비군 셋업 Workflow 10건 이상 __지식 DB 등록__, 단위 작업 엔지니어 수정 없이 완료 90% 이상 (유형별 20회 이상 시행)",
-            "2027-06 공통 플랫폼 베타 (1차 장비군 엔지니어 PC), 2027-12 2차 장비군 <확인: N>개 합류"]),
+            "2027-06 공통 플랫폼 베타 (1차 장비군 엔지니어 PC), 2027-12 2차 장비군 합류 (개수는 담당자 확인 필요)"]),
         ("과제 목표 (정성)", [
             "셋업 절차를 __회사 지식 자산__으로 확보, 장비군 공통 ARC 개발 환경"])],
         [
