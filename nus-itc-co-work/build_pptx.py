@@ -26,7 +26,6 @@ rgb = RGBColor.from_string
 INK, SUB, DARK, GRAY, LINE = map(rgb, ("262626", "595959", "404040", "BFBFBF", "D0D0D0"))
 SILVER, MIST, WHITE = map(rgb, ("D9D9D9", "F2F2F2", "FFFFFF"))
 BLUE, BLUE_PALE = rgb("0B3C8F"), rgb("E8F0FA")  # 파랑: 요약문의 중요 문구, 그림 머리말 / 연한 파랑: 표 강조 행, 관심 범위 띠
-TBD = rgb("D7263D")                             # <확인> 자리
 
 I = Inches
 W, H, M = Emu(12192000), Emu(6858000), I(0.5)
@@ -51,16 +50,15 @@ def runs_of(t):
 
 
 def put(p, runs, size, color=INK, bold=False):
-    """문단 p 에 조각을 넣는다. <확인: ...> 자리는 빨강, 밑줄은 단어에만 긋고 띄어쓰기 자리는 비운다."""
+    """문단 p 에 조각을 넣는다. 밑줄은 단어에만 긋고 띄어쓰기 자리는 비운다."""
     for t, o in runs:
-        for part in re.split(r"(<[^>]+>)", t):
-            for piece in re.split(r"( +)", part) if o.get("underline") else [part]:
-                if piece:
-                    r = p.add_run()
-                    r.text, f = piece, r.font
-                    f.name, f.size, f.bold = FONT, Pt(size), o.get("bold", bold)
-                    f.underline = bool(o.get("underline")) and not piece.isspace()
-                    f.color.rgb = TBD if part.startswith("<") else o.get("color", color)
+        for piece in re.split(r"( +)", t) if o.get("underline") else [t]:
+            if piece:
+                r = p.add_run()
+                r.text, f = piece, r.font
+                f.name, f.size, f.bold = FONT, Pt(size), o.get("bold", bold)
+                f.underline = bool(o.get("underline")) and not piece.isspace()
+                f.color.rgb = o.get("color", color)
 
 
 def text(s, x, y, w, h, paras, size=LV2, color=INK, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
@@ -266,7 +264,7 @@ def fig_depth(s, x, y, w, h):
 def s_cover():
     s = prs.slides.add_slide(prs.slide_layouts[6])
     text(s, I(1), I(2.95), W - I(2), I(0.8), "NUS Shin Sunmi 교수팀 MI 협력 검토", size=40, bold=True, align=C).name = "Title"
-    text(s, I(1), I(3.85), W - I(2), I(0.5), "열 측정 기술의 반도체 계측(Metrology), 검사(Inspection) 활용 가능성", size=18, color=SUB, align=C)
+    text(s, I(1), I(3.85), W - I(2), I(0.5), "Thermal Measurement 기술의 반도체 MI (계측 & 검사) 활용 가능성", size=18, color=SUB, align=C)
 
 
 def s_result():
@@ -280,7 +278,7 @@ def s_result():
               ("깊은 층, 층간 결함의 웨이퍼 전수 검사", "부적합", "깊을수록 작은 결함 구분 불가. 웨이퍼 한 장 79시간 (센서 1개, 50 µm 간격, 점당 10 ms)"),
               ("10~20 nm pattern 결함 검사", "부적합", "시편 평균 측정으로 위치 구분 불가. 15 nm void의 추정 신호는 측정 하한의 1/180 이하")],
           M, BODY_TOP, (3.75, 1.5, 7.08), row_h=0.5, strong=(1,))
-    note_line(s, I(5.72), "다음 단계", "사내 수요 부서 확인 후 비기밀 시편 3~5종으로 **정답을 가린 검증(blind)** <확인: 수요 부서>")
+    note_line(s, I(5.72), "다음 단계", "사내 수요 부서 확인 후 비기밀 시편 3~5종으로 **정답을 가린 검증(blind)** (수요 부서는 자사 담당팀 확인 필요)")
     note_line(s, I(6.06), "조사 범위", "공개 논문, 홈페이지, 대표 인터뷰 (2026-12-22 기준). 유료 논문은 초록까지 확인, 장비 수치는 제조사 사양")
     source(s, "상세 근거와 참고 자료 66건: report.md")
 
@@ -338,11 +336,11 @@ def s_device():
     text(s, RX + I(0.08), I(5.95), iw, I(0.55), [
         "구조(a)와 SEM 사진(b~f, 눈금 30 µm). 두께 100 nm SiO₂ 리본, UC San Diego 시절 연구",
         "Shin 외, Nature Communications 10, 1377 (2019), CC BY 4.0, 원본 그대로 사용"], size=NOTE, color=SUB, gap=0.2)
-    source(s, "비교값: Li 외 (2024), Zheng 외 (2013), Kim 외 (2012)")
+    source(s, "mK, 열 컨덕턴스의 뜻: 별첨 측정 용어. 비교값: Li 외 (2024), Zheng 외 (2013), Kim 외 (2012)")
 
 
 def s_heat():
-    s = slide("측정 용어: 열전도와 열복사", "**열전도는 물질을 통해**, **열복사는 전자기파로** 이동. 기판 위 박막은 열전도 중심")
+    s = slide("별첨: 측정 용어 (열전도와 열복사)", "**열전도는 물질을 통해**, **열복사는 전자기파로** 이동. 기판 위 박막은 열전도 중심")
     column(s, LX, "열전도와 열복사 비교", None)
     pw = I(2.7)
     for x, name, sub in ((LX + I(0.08), "열전도", "맞닿은 물질을 따라 이동"), (LX + CW - I(0.08) - pw, "열복사", "떨어져 있어도 적외선으로 이동")):
@@ -392,7 +390,7 @@ def s_heat():
 
 
 def s_terms():
-    s = slide("측정 용어: 온도 분해능과 열 컨덕턴스", "**0.1 mK는 0.0001 ℃**, 표면 10 K 가열 시 **0.01% 결함 신호(1 mK)의 1/10**")
+    s = slide("별첨: 측정 용어 (온도 분해능과 열 컨덕턴스)", "**0.1 mK는 0.0001 ℃**, 표면 10 K 가열 시 **0.01% 결함 신호(1 mK)의 1/10**")
     column(s, LX, "온도 분해능 (K, mK)", [
         "○ **단위**: 온도 차이로는 1 K = 1 ℃, 1 mK = 0.001 ℃",
         "○ **온도 분해능**: 구분할 수 있는 가장 작은 온도 차이",
@@ -534,7 +532,7 @@ def s_time():
     fig_title(s, RX + I(0.08), I(4.92), "막 열물성 측정 방식 비교")
     table(s, [("구분", "레이저 열반사", "3ω (전기 측정)"),
               ("시료 준비", "얇은 금속막 증착", "막 위에 전극 제작"),
-              ("점당 시간", "1~90초 (제조사 사양)", "<확인: 시편당 시간>"),
+              ("점당 시간", "1~90초 (제조사 사양)", "미공개 (연구실 확인 필요)"),
               ("교수팀 실적", "열물성 측정 실적 미확인", "Cu 박막 300 nm")],
           RX + I(0.08), I(5.16), (1.1, 2.3, 2.3), size=NOTE, row_h=0.34, pad=0.08)
     source(s, "출처: Laser Thermal FASTR, Film Sense, Nova 자료, DTU 학위논문(열파 방식). 나머지는 자체 계산")
@@ -571,7 +569,8 @@ def s_hbm():
         "○ **판단 기준**: 결함 크기가 아닌 __깊이 대비 크기__",
         "- die 한 장(50 µm) 아래: 지름 약 10 µm에서 신호 0.01%, 50 µm에서 1%",
         "- 적층 완료 후(700 µm 가정): 약 140 µm에서 0.01%, 700 µm에서 1%",
-        "○ **측정 시점**: 한 장을 쌓은 직후가 유리 <확인: 적층 중 측정 가능 시점>"])
+        "○ **측정 시점**: 한 장을 쌓은 직후가 유리",
+        "- 적층 중 측정 가능 여부는 자사 담당팀 확인 필요"])
     fig_title(s, LX + I(0.08), I(3.85), "HBM 구조의 크기 비교")
     fig_log(s, LX + I(0.08), I(4.07), CW - I(0.16), [(100, "100 nm"), (1e3, "1 µm"), (1e4, "10 µm"), (1e5, "100 µm"), (1e6, "1 mm")], 100, 1e6,
             [("Hybrid bonding 패드층 두께", 450, 550, "450, 550 nm", True), ("TSV 지름", 2e3, 5e3, "2~5 µm", True), ("Microbump (HBM4 전망)", 1e4, None, "약 10 µm", True),
@@ -623,7 +622,7 @@ def s_beyond():
     fig_title(s, RX + I(0.08), I(4.02), "열처리별 방사율과 가열 시 막 온도 (20 nm MoSi₂ 막, 1.5 W/cm²)")
     fig_bars(s, RX + I(0.08), I(4.32), [("열처리 600 ℃ (막 온도 608 ℃)", 0.439, "0.439", True), ("열처리 없음 (막 온도 643 ℃)", 0.375, "0.375", False),
                                         ("열처리 900 ℃ (막 온도 729 ℃)", 0.277, "0.277", False)], unit=5.6, name_w=2.3, rh=0.36)
-    text(s, RX + I(0.08), I(5.52), CW - I(0.16), I(0.22), "**활용안**: 열처리 조건별 비교, 사용에 따른 변화는 추가 검증 <확인: 담당 부서>", size=LV3)
+    text(s, RX + I(0.08), I(5.52), CW - I(0.16), I(0.22), "**활용안**: 열처리 조건별 비교, 사용에 따른 변화는 추가 검증 (자사 담당팀 확인 필요)", size=LV3)
     source(s, "pellicle: Kim 외 (2025, 한양대). 배선층: Huang 외 (2026), IEEE Spectrum (2025, imec 기고)")
 
 
@@ -635,7 +634,7 @@ def s_plan():
         "- HBM은 접합층을 모사한 시편으로 재료, 공정 조건별 열저항 비교",
         "○ **기대효과**: 발열 해석에 __실측값 적용__, MI는 기공과 접합 상태의 감시 지표 확보",
         "○ **성공 기준**: 반복 측정 편차, 기준값과의 차이",
-        "- <확인: 허용 오차>"])
+        "- 허용 오차는 자사 담당팀 확인 필요"])
     fx, fw = LX + I(0.08), CW - I(0.16)
     fig_title(s, fx, I(4.28), "시편 구성안: 두께 3종")
     base = I(5.6)
@@ -654,7 +653,7 @@ def s_plan():
         "○ **제안**: 결함 정보를 가린 비기밀 시편 측정 후 초음파 결과와 대조",
         "○ **기대효과**: __기존 장비가 놓치는 결함의 검출 여부__ 확인",
         "○ **성공 기준**: 최소 검출 지름, 미검출률, 오검출률, 시편당 시간",
-        "- <확인: 필요 수준>"])
+        "- 필요 수준은 자사 담당팀 확인 필요"])
     fx = RX + I(0.08)
     fig_title(s, fx, I(4.28), "시편 구성안: void 지름 4종 (깊이 대비), 무결함 구역은 그림 생략")
     top, dep = I(4.9), I(0.42)
@@ -665,7 +664,7 @@ def s_plan():
         text(s, cx - I(0.7), top - I(0.24), I(1.4), I(0.2), f"깊이의 {r:g}배", size=NOTE, bold=True, align=C)
         if sig:
             text(s, cx - I(0.7), top + I(0.7), I(1.4), I(0.2), sig, size=NOTE, align=C)
-    text(s, fx, I(6.02), fw, I(0.4), ["**확인 내용**: 깊이 대비 지름에 따른 검출 한계 (신호 값은 8장의 계산 조건)", "**정답**: 시편 제작 때 확인한 위치와 크기, **비교 대상**: 초음파 검사 결과"], size=NOTE, align=C, gap=0.15)
+    text(s, fx, I(6.02), fw, I(0.4), [f"**확인 내용**: 깊이 대비 지름에 따른 검출 한계 (신호 값은 {SLIDES.index(s_deep) + 1}장의 계산 조건)", "**정답**: 시편 제작 때 확인한 위치와 크기, **비교 대상**: 초음파 검사 결과"], size=NOTE, align=C, gap=0.15)
 
 
 def s_step():
@@ -693,7 +692,12 @@ def s_step():
               ("측정 능력", "장비 목록과 칩 상태의 측정 성능 미공개", "연구실: 3ω 막 두께 하한, 시편당 시간 / 회사: 센서 접촉 여부, 칩에서의 분해능")],
           M, I(3.05), (1.5, 5.0, 5.83), size=LV3, row_h=0.42)
     note_line(s, I(6.1), "확대 기준", "**박막**: 반복 편차와 기준값 차이가 합의 범위 이내 / **접합**: 미검출률, 오검출률 확인 후 기존 검사보다 검출력 또는 속도 우위")
-    note_line(s, I(6.4), "일정", "사내 수요 부서 확정 후 단계별 시점 수립 <확인: 수요 부서, 단계별 시점>")
+    note_line(s, I(6.4), "일정", "사내 수요 부서 확정 후 단계별 시점 수립 (자사 담당팀 확인 필요)")
+
+
+def s_eod():
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    text(s, I(1), I(3.35), W - I(2), I(0.8), "E.O.D", size=40, bold=True, align=C, anchor=MID).name = "Title"
 
 
 def s_fields():
@@ -710,7 +714,10 @@ def s_fields():
     source(s, "사례 출처: report.md 5절과 참고 자료")
 
 
-SLIDES = [s_cover, s_result, s_team, s_heat, s_terms, s_device, s_scale, s_deep, s_range, s_time, s_company, s_hbm, s_beyond, s_plan, s_step, s_fields]
+# 항상 보여주는 본 장표, E.O.D, 별첨(보충 설명과 용어 설명) 순서
+SLIDES = [s_cover, s_result, s_team, s_device, s_scale, s_deep, s_range, s_time, s_company, s_hbm, s_beyond, s_plan, s_step,
+          s_eod,
+          s_heat, s_terms, s_fields]
 
 # report.md 에 그대로 있어야 하는 수치. 보고서를 고쳐 하나라도 없어지면 장표도 고쳐야 한다
 FACTS = ["38편", "웨이퍼 결함 검사를 다룬 논문은 없습니다", "약 0.1 mK", "0.25 pW/K", "6,500배", "길이 50~600 µm", "180~700배", "1/180 이하", "0.46~0.63", "약 0.34", "470 nm에서 0.5 mm²K/W", "약 100만 배", "약 140~700 µm", "2~5 µm", "30~50 µm", "20 µm bump", "0.277~0.439", "608~729 ℃", "최대 14 ℃", "약 100 nm 깊이", "100~400 K(최고 약 127 ℃)", "79시간", "10~20분", "약 10~50 µm",
@@ -738,7 +745,7 @@ def finish(path):
         for sh in sl.shapes:
             assert sh.top + sh.height <= BODY_BOTTOM + 2 and sh.left >= 0 and sh.left + sh.width <= W, f"{n}장 영역 밖: {sh.name}"
         for p in sl._element.iter(qn("a:p")):
-            assert not re.search("[—·⟨⟩]", "".join(t.text or "" for t in p.iter(qn("a:t")))), f"{n}장 금지 기호"
+            assert not re.search("[—·⟨⟩<>]", "".join(t.text or "" for t in p.iter(qn("a:t")))), f"{n}장 금지 기호"
             p.get_or_add_pPr().set("latinLnBrk", "0")  # 회사 마스터의 '한글 단어 잘림 허용'을 물려받지 않게
         # 교정 언어: 한글 run 은 ko-KR, 영문 run 은 en-US (PowerPoint 의 맞춤법 빨간 줄 방지)
         for r in list(sl._element.iter(qn("a:r"))):
