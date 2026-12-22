@@ -70,7 +70,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 (HERE / "report.html").write_text(
 	f'<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
 	f"<title>{title}</title>"
-	'<meta name="claude:search" content="NUS HEAT Lab의 열측정 연구를 반도체 계측과 검사(MI) 관점에서 검토한 한 페이지 조사 보고서. 논문 주제 분포, 길이 비교 도표, 협력 주제 제안, 위험과 다음 단계, 참고 자료를 담은 흰 배경 문서.">'
+	'<meta name="claude:search" content="NUS HEAT Lab의 열측정 연구와 창업 기업 히트메트릭엑스를 반도체 계측과 검사(MI) 관점에서 검토한 한 페이지 조사 보고서. 논문 주제 분포, 길이 비교 도표, 회사 개요, 협력 주제 제안, 위험과 다음 단계, 참고 자료를 담은 흰 배경 문서.">'
 	f"<style>{CSS}</style></head><body><main>{body}</main></body></html>\n",
 	encoding="utf-8",
 )
