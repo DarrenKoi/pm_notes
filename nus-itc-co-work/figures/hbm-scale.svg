@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="HBM 구조의 크기와 열로 구분 가능한 void 크기 비교" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="632.3" y="76" width="104.0" height="284" fill="#257de0" opacity="0.12"/>
+<rect x="320.2" y="76" width="28.8" height="284" fill="#8a8f96" opacity="0.25"/>
+<text x="684.3" y="50.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">die 한 장(50 µm) 아래에서</text>
+<text x="684.3" y="68.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">구분 가능한 void 약 10~50 µm</text>
+<text x="334.7" y="68.0" font-size="13" fill="#555" text-anchor="middle" font-weight="700">100 nm급 결함</text>
+<line x1="334.7" x2="334.7" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="334.7" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 nm</text>
+<line x1="483.5" x2="483.5" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="483.5" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 µm</text>
+<line x1="632.3" x2="632.3" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="632.3" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 µm</text>
+<line x1="781.2" x2="781.2" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="781.2" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 µm</text>
+<line x1="930.0" x2="930.0" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="930.0" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 mm</text>
+<text x="268.0" y="109.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">hybrid bonding 패드층 두께</text>
+<rect x="431.9" y="99" width="13.0" height="10" rx="4" fill="#191919"/>
+<text x="455.8" y="109.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">450, 550 nm</text>
+<text x="268.0" y="155.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">TSV 지름</text>
+<rect x="528.3" y="145" width="59.2" height="10" rx="4" fill="#191919"/>
+<text x="598.5" y="155.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">2~5 µm</text>
+<text x="268.0" y="201.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">microbump (HBM4)</text>
+<circle cx="632.3" cy="196" r="6" fill="#191919" stroke="#fff" stroke-width="2"/>
+<text x="643.3" y="201.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">약 10 µm</text>
+<text x="268.0" y="247.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">microbump (HBM3E)</text>
+<rect x="677.1" y="237" width="26.2" height="10" rx="4" fill="#191919"/>
+<text x="714.3" y="247.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">20~30 µm</text>
+<text x="268.0" y="293.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">DRAM die 두께</text>
+<rect x="703.3" y="283" width="33.0" height="10" rx="4" fill="#191919"/>
+<text x="747.4" y="293.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">30~50 µm</text>
+<text x="268.0" y="339.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">적층 높이 (HBM4)</text>
+<circle cx="913.5" cy="334" r="6" fill="#191919" stroke="#fff" stroke-width="2"/>
+<text x="902.5" y="339.0" font-size="12" fill="#444444" text-anchor="end" font-weight="400">775 µm</text>
+<text x="28.0" y="416.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">void 범위는 그림 5의 계산값 (신호 변화 0.01~1%). 구조 크기는 공개 자료의 값</text>
+</svg>

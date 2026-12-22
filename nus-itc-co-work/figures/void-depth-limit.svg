@@ -16,8 +16,8 @@
 <text x="303" y="410" font-size="12" fill="#555" text-anchor="middle" font-weight="400">10 µm</text>
 <text x="497" y="410" font-size="12" fill="#555" text-anchor="middle" font-weight="400">100 µm</text>
 <text x="690" y="410" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1 mm</text>
-<rect x="110" y="368.9" width="580" height="21.1" fill="#fbe3e1"/>
-<text x="702" y="384" font-size="13" fill="#8f1d14" text-anchor="start" font-weight="700">관심 pattern 크기 10~20 nm</text>
+<rect x="110" y="368.9" width="580" height="21.1" fill="#eceef0"/>
+<text x="702" y="384" font-size="13" fill="#555" text-anchor="start" font-weight="700">10~20 nm 영역</text>
 <path d="M110 390H690" stroke="#888"/>
 <path d="M110.0 250.0L690.0 40.0" stroke="#c4461a" stroke-width="2.5" fill="none"/>
 <text x="702" y="45" font-size="13" fill="#c4461a" text-anchor="start" font-weight="700">신호 변화 1%까지 구분</text>

@@ -6,6 +6,7 @@
 |---|---|
 | [report.md](report.md) | 조사 보고서 원본 |
 | [report.html](report.html) | 그림까지 넣은 단일 HTML. `python build_html.py`로 다시 만듦 (손으로 고치지 않음) |
+| [report.pptx](report.pptx) | 보고용 장표 15장 (16:9, 맑은 고딕). `python3 build_pptx.py`로 다시 만듦. 내용은 스크립트에 직접 적혀 있어 보고서를 고치면 같이 고침 |
 | [research/heat-lab.md](research/heat-lab.md) | 조사 원문 1: 교수팀 논문, 구성원, 그림 사용 조건 |
 | [research/heatmetricx.md](research/heatmetricx.md) | 조사 원문 2: 히트메트릭엑스 회사 정보 |
 | [research/thermal-mi.md](research/thermal-mi.md) | 조사 원문 3: 열 신호의 MI 활용 분야 |

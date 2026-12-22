@@ -1,49 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="길이 눈금 비교: 우리 대상 10~20 nm와 각 기술이 다룬 크기" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="기술별 관측 범위와 신 교수팀이 측정한 시편 범위의 길이 비교" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="396.7" y="56" width="32.1" height="344" fill="#ec4647" opacity="0.16"/>
-<text x="412.7" y="48.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">우리 대상 10~20 nm</text>
-<line x1="290.0" x2="290.0" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="290.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 nm</text>
-<line x1="396.7" x2="396.7" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="396.7" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 nm</text>
-<line x1="503.3" x2="503.3" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="503.3" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 nm</text>
-<line x1="610.0" x2="610.0" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="610.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 µm</text>
-<line x1="716.7" x2="716.7" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="716.7" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 µm</text>
-<line x1="823.3" x2="823.3" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="823.3" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 µm</text>
-<line x1="930.0" x2="930.0" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="930.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 mm</text>
-<text x="268.0" y="91.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">전자빔 (E-beam) 검사</text>
-<circle cx="396.7" cy="86" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>전자빔 (E-beam) 검사: 10 nm 미만 결함 감도</title></circle>
-<text x="407.7" y="91.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만 결함 감도</text>
-<text x="268.0" y="137.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">탐침 열현미경 (SThM)</text>
-<rect x="396.7" y="127" width="64.2" height="10" rx="4" fill="#f47230"><title>탐침 열현미경 (SThM): 10 nm 미만~40 nm</title></rect>
-<text x="469.9" y="137.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만~40 nm</text>
-<text x="268.0" y="183.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">피코초 초음파</text>
-<circle cx="503.3" cy="178" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>피코초 초음파: 막 아래 선폭 100 nm</title></circle>
-<text x="514.3" y="183.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">막 아래 선폭 100 nm</text>
-<text x="268.0" y="229.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">열반사 이미징</text>
-<rect x="535.4" y="219" width="125.4" height="10" rx="4" fill="#f47230"><title>열반사 이미징: 표면 0.2 µm, FDTR 약 3 µm</title></rect>
-<text x="669.9" y="229.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">표면 0.2 µm, FDTR 약 3 µm</text>
-<line x1="20" x2="930" y1="247" y2="247" stroke="#bdbdbd" stroke-dasharray="3 4"/>
-<text x="268.0" y="275.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">현수형 열측정 소자</text>
-<circle cx="503.3" cy="270" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>현수형 열측정 소자: 두께 100 nm</title></circle>
-<text x="514.3" y="275.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">두께 100 nm</text>
-<rect x="695.1" y="265" width="28.0" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 폭 6~12 µm</title></rect>
-<text x="709.1" y="260.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">폭 6~12 µm</text>
-<rect x="791.2" y="265" width="115.1" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 길이 50~600 µm</title></rect>
-<text x="848.8" y="260.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">길이 50~600 µm</text>
-<text x="268.0" y="321.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">dual-domain 3ω</text>
-<circle cx="554.2" cy="316" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>dual-domain 3ω: Cu 막 두께 300 nm</title></circle>
-<text x="565.2" y="321.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">Cu 막 두께 300 nm</text>
-<text x="268.0" y="367.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">단일 나노섬유 열전도</text>
-<circle cx="503.3" cy="362" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>단일 나노섬유 열전도: 지름 100 nm 미만</title></circle>
-<text x="514.3" y="367.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">지름 100 nm 미만</text>
-<circle cx="34" cy="448" r="6" fill="#f47230"/>
-<text x="46.0" y="453.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">다른 기관의 기술: 구분하거나 검출한 크기</text>
-<circle cx="400" cy="448" r="6" fill="#257de0"/>
-<text x="412.0" y="453.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">Shin Sunmi 교수 연구: 측정한 시편의 크기 (분해능이 아님)</text>
+<rect x="503.3" y="76" width="403.0" height="344" fill="#257de0" opacity="0.09"/>
+<text x="704.8" y="50.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">신 교수팀이 측정한 시편 범위</text>
+<text x="704.8" y="68.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">두께 100 nm ~ 길이 600 µm</text>
+<rect x="396.7" y="76" width="32.1" height="344" fill="#8a8f96" opacity="0.22"/>
+<text x="412.7" y="68.0" font-size="13" fill="#555" text-anchor="middle" font-weight="700">10~20 nm</text>
+<line x1="290.0" x2="290.0" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="290.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 nm</text>
+<line x1="396.7" x2="396.7" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="396.7" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 nm</text>
+<line x1="503.3" x2="503.3" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="503.3" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 nm</text>
+<line x1="610.0" x2="610.0" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="610.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 µm</text>
+<line x1="716.7" x2="716.7" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="716.7" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 µm</text>
+<line x1="823.3" x2="823.3" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="823.3" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 µm</text>
+<line x1="930.0" x2="930.0" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="930.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 mm</text>
+<text x="268.0" y="111.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">전자빔 (E-beam) 검사</text>
+<circle cx="396.7" cy="106" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>전자빔 (E-beam) 검사: 10 nm 미만 결함 감도</title></circle>
+<text x="407.7" y="111.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만 결함 감도</text>
+<text x="268.0" y="157.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">탐침 열현미경 (SThM)</text>
+<rect x="396.7" y="147" width="64.2" height="10" rx="4" fill="#f47230"><title>탐침 열현미경 (SThM): 10 nm 미만~40 nm</title></rect>
+<text x="469.9" y="157.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만~40 nm</text>
+<text x="268.0" y="203.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">피코초 초음파</text>
+<circle cx="503.3" cy="198" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>피코초 초음파: 막 아래 선폭 100 nm</title></circle>
+<text x="514.3" y="203.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">막 아래 선폭 100 nm</text>
+<text x="268.0" y="249.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">열반사 이미징</text>
+<rect x="535.4" y="239" width="125.4" height="10" rx="4" fill="#f47230"><title>열반사 이미징: 표면 0.2 µm, FDTR 약 3 µm</title></rect>
+<text x="669.9" y="249.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">표면 0.2 µm, FDTR 약 3 µm</text>
+<line x1="20" x2="930" y1="267" y2="267" stroke="#bdbdbd" stroke-dasharray="3 4"/>
+<text x="268.0" y="295.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">현수형 열측정 소자</text>
+<circle cx="503.3" cy="290" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>현수형 열측정 소자: 두께 100 nm</title></circle>
+<text x="514.3" y="295.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">두께 100 nm</text>
+<rect x="695.1" y="285" width="28.0" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 폭 6~12 µm</title></rect>
+<text x="709.1" y="280.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">폭 6~12 µm</text>
+<rect x="791.2" y="285" width="115.1" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 길이 50~600 µm</title></rect>
+<text x="848.8" y="280.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">길이 50~600 µm</text>
+<text x="268.0" y="341.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">dual-domain 3ω</text>
+<circle cx="554.2" cy="336" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>dual-domain 3ω: Cu 막 두께 300 nm</title></circle>
+<text x="565.2" y="341.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">Cu 막 두께 300 nm</text>
+<text x="268.0" y="387.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">단일 나노섬유 열전도</text>
+<circle cx="503.3" cy="382" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>단일 나노섬유 열전도: 지름 100 nm 미만</title></circle>
+<text x="514.3" y="387.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">지름 100 nm 미만</text>
+<circle cx="34" cy="478" r="6" fill="#f47230"/>
+<text x="46.0" y="483.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">다른 기관의 기술: 구분하거나 검출한 크기</text>
+<circle cx="400" cy="478" r="6" fill="#257de0"/>
+<text x="412.0" y="483.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">신 교수팀 연구: 측정한 시편의 크기 (결함 분해능이 아님)</text>
 </svg>

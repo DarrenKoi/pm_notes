@@ -22,7 +22,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 @media print{main{max-width:none;padding:0}h2{break-after:avoid}figure,tr{break-inside:avoid}}
 </style></head><body><main><h1>NUS Shin Sunmi 교수팀과의 MI 협력 가능성</h1>
 <blockquote>
-<p><strong>결론</strong>: 10~20 nm pattern 결함을 찾는 파트너로는 맞지 않습니다. 열로 깊은 층이나 층 사이의 결함을 보는 것은 가능하지만, <strong>구분할 수 있는 결함 크기가 깊이에 비례해 커집니다</strong>(자체 계산으로 깊이 50 µm면 약 10~50 µm). 따라서 웨이퍼 전체를 훑는 Inspection보다 <strong>접합 품질 선별, 불량 분석, 박막 열물성 측정</strong>에 맞습니다. 대상이 50~200 nm로 커져도 결함 크기나 선폭이라면 여전히 어렵고, <strong>막 두께가 50~200 nm인 절연막과 계면의 열물성</strong>이라면 쓸 수 있습니다. 신선미(Shin Sunmi) 교수가 2025년에 창업한 <strong>히트메트릭엑스</strong>가 적층 칩의 접합 결함 검사 장비를 개발하고 있으나 검출 성능을 공개하지 않아, 정답을 아는 시편으로 먼저 검증해야 합니다.</p>
+<p><strong>결론</strong>: 신선미(Shin Sunmi) 교수팀이 열을 측정해 온 시편은 <strong>두께 100 nm에서 길이 600 µm까지</strong>입니다. 이 범위에서 보면 <strong>절연막과 계면의 열물성 측정</strong>(막 두께 50~200 nm)이 가장 가까운 협력 주제입니다. 100~600 µm 결함도 그 크기보다 얕게 있으면 열로 볼 수 있습니다(자체 계산, 실제 검출 실적은 미확인). HBM에서는 <strong>접합층의 열저항 측정</strong>이 가장 알맞습니다(7절). 다만 <strong>구분할 수 있는 결함 크기는 깊이에 비례해 커지고</strong>(자체 계산으로 깊이 50 µm면 약 10~50 µm) 웨이퍼 전체를 훑기에는 느려서, 웨이퍼 Inspection보다 <strong>접합 품질 선별, 불량 분석</strong>에 맞습니다. 교수가 2025년에 창업한 <strong>히트메트릭엑스</strong>가 적층 칩의 접합 결함 검사 장비를 개발하고 있으나 검출 성능을 공개하지 않아, 정답을 아는 시편으로 먼저 검증해야 합니다.</p>
 </blockquote>
 <div class="tbl"><table>
 <thead>
@@ -34,24 +34,9 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </thead>
 <tbody>
 <tr>
-<td>10~20 nm pattern 결함 검사</td>
-<td><span class="pill no">맞지 않음</span></td>
-<td>관련 논문 0편, 열 신호로는 15 nm 결함 하나를 구분할 수 없음 (3절)</td>
-</tr>
-<tr>
-<td>깊은 층, 층간 결함의 웨이퍼 전수 검사</td>
-<td><span class="pill no">맞지 않음</span></td>
-<td>깊을수록 작은 결함이 안 보이고, 센서 하나로는 웨이퍼 한 장에 약 79시간 (5절)</td>
-</tr>
-<tr>
-<td>절연막, 계면 열물성 계측 (offline)</td>
+<td>절연막, HBM 접합층의 열물성 계측 (offline)</td>
 <td><span class="pill yes">가능성 높음</span></td>
-<td>100 nm SiO₂ 리본, 단일 나노리본을 직접 측정한 실적. 50~200 nm 두께도 측정 범위 안 (6절)</td>
-</tr>
-<tr>
-<td>막 두께, 선폭 등 dimension 계측</td>
-<td><span class="pill low">우선순위 낮음</span></td>
-<td>두께는 간접 측정만 가능하고 기존 장비가 유리, 선폭은 사례를 찾지 못함 (6절)</td>
+<td>100 nm SiO₂ 리본, 단일 나노리본을 직접 측정한 실적. 50~200 nm 막과 hybrid bonding 층은 다른 연구팀의 측정 사례가 있음 (6, 7절)</td>
 </tr>
 <tr>
 <td>적층 칩의 접합 결함 선별 (칩 단위)</td>
@@ -59,9 +44,24 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <td>히트메트릭엑스의 첫 제품 목표와 일치. 검출 크기와 속도는 미공개 (4, 5절)</td>
 </tr>
 <tr>
+<td>막 두께, 선폭 등 dimension 계측</td>
+<td><span class="pill low">우선순위 낮음</span></td>
+<td>두께는 간접 측정만 가능하고 기존 장비가 유리, 선폭은 사례를 찾지 못함 (6절)</td>
+</tr>
+<tr>
 <td>피코초 초음파로 매몰 구조 계측</td>
 <td><span class="pill low">우선순위 낮음</span></td>
 <td>공동 저자로 참여한 분석 연구, 상용 장비가 이미 있음</td>
+</tr>
+<tr>
+<td>깊은 층, 층간 결함의 웨이퍼 전수 검사</td>
+<td><span class="pill no">맞지 않음</span></td>
+<td>깊을수록 작은 결함이 안 보이고, 웨이퍼 한 장에 약 79시간 (센서 1개, 50 µm 간격, 점당 10 ms 가정, 5절)</td>
+</tr>
+<tr>
+<td>10~20 nm pattern 결함 검사</td>
+<td><span class="pill no">맞지 않음</span></td>
+<td>시편 평균을 재는 방식이라 위치가 나오지 않고, 15 nm void의 추정 신호는 측정 하한의 1/180 이하 (3절)</td>
 </tr>
 </tbody>
 </table></div>
@@ -127,13 +127,123 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </tr>
 <tr>
 <td>공간</td>
-<td>센서와 시편 크기로 정해짐. 2019년 시편은 폭 6~12 µm, 길이 100~800 µm <span class="cite">[<a href="#ref4">4</a>]</span></td>
+<td>센서와 시편 크기로 정해짐. 2019년 시편은 폭 6~12 µm, 길이 50~600 µm <span class="cite">[<a href="#ref4">4</a>]</span></td>
 <td>SThM 약 10 nm <span class="cite">[<a href="#ref32">32</a>]</span></td>
 </tr>
 </tbody>
 </table></div>
 <p>온도는 매우 세밀하게 재지만 <strong>위치를 세밀하게 나누는 기술은 아닙니다</strong>. 위 값은 진공에서 기판과 떼어 놓은 소자로 얻은 것이므로, 센서를 웨이퍼에 대면 그대로 나오지 않습니다. NUS에서 만든 소자의 온도 분해능은 논문 초록에 없어 직접 확인해야 합니다.</p>
-<p>MI와 닿는 최근 논문은 다음과 같습니다.</p>
+<p><strong>용어 설명: 열전도와 열복사</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>열전도 (conduction)</th>
+<th>열복사 (radiation)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>열이 움직이는 방식</td>
+<td>맞닿은 물질 안에서 원자의 진동과 전자가 전달</td>
+<td>물체 표면이 내보내는 적외선 같은 빛(전자기파)이 전달</td>
+</tr>
+<tr>
+<td>물질이 필요한지</td>
+<td>필요</td>
+<td>필요 없음. 진공에서도 전달</td>
+</tr>
+<tr>
+<td>재료의 값</td>
+<td>열전도도 (W/mK)</td>
+<td>방사율 (0~1)</td>
+</tr>
+<tr>
+<td>모양의 영향</td>
+<td>굵고 짧을수록 많이 흐름</td>
+<td>표면이 넓을수록 많이 나감</td>
+</tr>
+<tr>
+<td>온도의 영향</td>
+<td>온도 차이에 비례</td>
+<td>절대온도의 네제곱 차이에 비례</td>
+</tr>
+<tr>
+<td>생활 속 예</td>
+<td>뜨거운 국에 담근 숟가락 손잡이가 뜨거워짐</td>
+<td>떨어져 있어도 모닥불이 따뜻함</td>
+</tr>
+<tr>
+<td>MI에서의 쓰임</td>
+<td>막과 계면의 열물성, void가 막은 열 확인</td>
+<td>적외선 카메라로 닿지 않고 온도 측정</td>
+</tr>
+</tbody>
+</table></div>
+<p>웨이퍼 위의 막은 열이 대부분 기판으로 전도되므로 <strong>열전도가 중심</strong>입니다. 반대로 기판에서 띄운 나노 시편은 길고 얇을수록 열복사 비중이 커집니다. 두께 100 nm, 폭 10 µm SiO₂ 리본으로 직접 계산하면 길이 100 µm에서는 전도 14, 복사 2.4 nW/K이고, 600 µm에서는 전도 2.3, 복사 14.7 nW/K로 뒤바뀝니다(실온, 방사율 0.2, 표면 전체가 같은 온도라고 가정, 두 경로에 1 K 차이를 따로 준 계산 예). 신 교수팀은 이 둘을 나누어 재는 연구를 해 왔습니다 <span class="cite">[<a href="#ref4">4</a>, <a href="#ref6">6</a>, <a href="#ref11">11</a>]</span>.</p>
+<p><strong>용어 설명: 온도 분해능 (K, mK)</strong></p>
+<ul>
+<li><strong>단위</strong>: 온도 차이로는 1 K = 1 ℃. 1 mK는 0.001 ℃</li>
+<li><strong>온도 분해능</strong>: 구분할 수 있는 가장 작은 온도 차이. 실제 온도와 얼마나 맞는지를 뜻하는 <strong>정확도</strong>와 다른 지표</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>값</th>
+<th>℃로 바꾼 값</th>
+<th>해당 기술</th>
+<th>0.1 ℃까지 표시하는 체온계 대비</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 mK</td>
+<td>0.0001 ℃</td>
+<td>신 교수의 2019년 소자</td>
+<td>1,000배 세밀</td>
+</tr>
+<tr>
+<td>15 mK</td>
+<td>0.015 ℃</td>
+<td>탐침형 SThM</td>
+<td>약 7배 세밀</td>
+</tr>
+<tr>
+<td>200 mK</td>
+<td>0.2 ℃</td>
+<td>공정용 센서 웨이퍼 (분해능이 아닌 정확도)</td>
+<td>직접 비교 불가</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>결함 신호와 비교</strong>: 표면을 10 K 가열할 때 void가 만드는 온도 차이는 신호 변화 1%면 100 mK, 0.1%면 10 mK, 0.01%면 1 mK. 분해능 0.1 mK면 세 경우를 모두 읽을 수 있고, 15 mK면 신호 변화가 0.15%보다 커야 읽을 수 있음 (잡음과 배경 차이를 뺀 단순 비교)</li>
+</ul>
+<p><strong>용어 설명: 열 컨덕턴스 (W/K)</strong></p>
+<p>양쪽 온도가 1 K 다를 때 1초에 흐르는 열의 양입니다. 작을수록 열이 잘 흐르지 않습니다. "작다"는 말은 두 가지로 나누어 봐야 합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>작은 값의 뜻</th>
+<th>이점</th>
+<th>적용 분야</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>측정 하한</strong>이 작음 (0.25 pW/K, 장비 성능)</td>
+<td>열이 아주 조금 흐르는 시편도 측정</td>
+<td>나노리본, 나노섬유, 원자층 재료를 하나씩 평가</td>
+</tr>
+<tr>
+<td><strong>소자나 재료의 값</strong>이 작음 (단열)</td>
+<td>열이 갇혀 적은 전력으로 온도가 크게 오름. 1 nW를 흘리면 10 nW/K에서 0.1 K, 1 nW/K에서 1 K 차이</td>
+<td>적외선 센서 <span class="cite">[<a href="#ref55">55</a>]</span>, 상변화 메모리의 전환 에너지 절감 <span class="cite">[<a href="#ref56">56</a>]</span>, 열전 소자</td>
+</tr>
+</tbody>
+</table></div>
+<p>반대로 발열이 문제인 HBM과 logic 칩에서는 열이 빠져나가지 못해 불리합니다 <span class="cite">[<a href="#ref57">57</a>]</span>. 적외선 센서도 열 컨덕턴스가 작을수록 감도는 좋아지지만 응답은 느려집니다 <span class="cite">[<a href="#ref55">55</a>]</span>.</p>
+<p>MI와 닿는 최근 논문은 다음과 같습니다 (최근 순).</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -144,6 +254,36 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026</td>
+<td>h-BN/SiO₂ 이중층, Nano Letters <span class="cite">[<a href="#ref11">11</a>]</span></td>
+<td>단일층 h-BN 추가로 방사율 3.4배 증가</td>
+<td>원자층 한 겹의 차이를 열로 구분 (평균값)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>GaN/BAs 계면, Advanced Science <span class="cite">[<a href="#ref12">12</a>]</span></td>
+<td>계면 열전도 약 2,000 MW/m²K (<strong>계산만</strong>)</td>
+<td>접합 계면 해석 역량, 실측은 아님</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>준탄도 열전도, ACS Nano <span class="cite">[<a href="#ref9">9</a>]</span></td>
+<td>grating을 넣은 열측정 소자, 1.5 W/mK</td>
+<td>미세 구조를 설계해 측정 감도를 높인 사례</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>F₁₆CuPc 나노리본, Nanoscale <span class="cite">[<a href="#ref10">10</a>]</span></td>
+<td>나노리본 하나의 열전도도 약 0.3 W/mK</td>
+<td>나노 시편을 하나씩 옮겨 재는 기술</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>폴라리톤 열전달, ACS Nano <span class="cite">[<a href="#ref8">8</a>]</span></td>
+<td>나노 구조의 열 컨덕턴스 1.63 nW/K</td>
+<td>매우 작은 열 신호의 분리 측정</td>
+</tr>
 <tr>
 <td>2023</td>
 <td>Dual-domain 3ω, Appl. Phys. Lett. <span class="cite">[<a href="#ref5">5</a>]</span></td>
@@ -162,94 +302,91 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <td>금속막을 올린 GaAs의 초고속 분광</td>
 <td>피코초 초음파와 같은 계열의 신호 해석</td>
 </tr>
+</tbody>
+</table></div>
+<h2>3. 측정 가능한 크기 범위</h2>
+<p>기술마다 볼 수 있는 크기가 다릅니다. 그림 3은 다른 기술이 구분한 크기와 신 교수팀이 측정한 시편의 크기를 한 눈금에 놓은 것입니다.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="기술별 관측 범위와 신 교수팀이 측정한 시편 범위의 길이 비교" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="503.3" y="76" width="403.0" height="344" fill="#257de0" opacity="0.09"/>
+<text x="704.8" y="50.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">신 교수팀이 측정한 시편 범위</text>
+<text x="704.8" y="68.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">두께 100 nm ~ 길이 600 µm</text>
+<rect x="396.7" y="76" width="32.1" height="344" fill="#8a8f96" opacity="0.22"/>
+<text x="412.7" y="68.0" font-size="13" fill="#555" text-anchor="middle" font-weight="700">10~20 nm</text>
+<line x1="290.0" x2="290.0" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="290.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 nm</text>
+<line x1="396.7" x2="396.7" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="396.7" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 nm</text>
+<line x1="503.3" x2="503.3" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="503.3" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 nm</text>
+<line x1="610.0" x2="610.0" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="610.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 µm</text>
+<line x1="716.7" x2="716.7" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="716.7" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 µm</text>
+<line x1="823.3" x2="823.3" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="823.3" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 µm</text>
+<line x1="930.0" x2="930.0" y1="80" y2="420" stroke="#dcdcdc"/>
+<text x="930.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 mm</text>
+<text x="268.0" y="111.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">전자빔 (E-beam) 검사</text>
+<circle cx="396.7" cy="106" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>전자빔 (E-beam) 검사: 10 nm 미만 결함 감도</title></circle>
+<text x="407.7" y="111.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만 결함 감도</text>
+<text x="268.0" y="157.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">탐침 열현미경 (SThM)</text>
+<rect x="396.7" y="147" width="64.2" height="10" rx="4" fill="#f47230"><title>탐침 열현미경 (SThM): 10 nm 미만~40 nm</title></rect>
+<text x="469.9" y="157.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만~40 nm</text>
+<text x="268.0" y="203.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">피코초 초음파</text>
+<circle cx="503.3" cy="198" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>피코초 초음파: 막 아래 선폭 100 nm</title></circle>
+<text x="514.3" y="203.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">막 아래 선폭 100 nm</text>
+<text x="268.0" y="249.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">열반사 이미징</text>
+<rect x="535.4" y="239" width="125.4" height="10" rx="4" fill="#f47230"><title>열반사 이미징: 표면 0.2 µm, FDTR 약 3 µm</title></rect>
+<text x="669.9" y="249.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">표면 0.2 µm, FDTR 약 3 µm</text>
+<line x1="20" x2="930" y1="267" y2="267" stroke="#bdbdbd" stroke-dasharray="3 4"/>
+<text x="268.0" y="295.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">현수형 열측정 소자</text>
+<circle cx="503.3" cy="290" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>현수형 열측정 소자: 두께 100 nm</title></circle>
+<text x="514.3" y="295.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">두께 100 nm</text>
+<rect x="695.1" y="285" width="28.0" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 폭 6~12 µm</title></rect>
+<text x="709.1" y="280.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">폭 6~12 µm</text>
+<rect x="791.2" y="285" width="115.1" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 길이 50~600 µm</title></rect>
+<text x="848.8" y="280.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">길이 50~600 µm</text>
+<text x="268.0" y="341.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">dual-domain 3ω</text>
+<circle cx="554.2" cy="336" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>dual-domain 3ω: Cu 막 두께 300 nm</title></circle>
+<text x="565.2" y="341.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">Cu 막 두께 300 nm</text>
+<text x="268.0" y="387.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">단일 나노섬유 열전도</text>
+<circle cx="503.3" cy="382" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>단일 나노섬유 열전도: 지름 100 nm 미만</title></circle>
+<text x="514.3" y="387.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">지름 100 nm 미만</text>
+<circle cx="34" cy="478" r="6" fill="#f47230"/>
+<text x="46.0" y="483.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">다른 기관의 기술: 구분하거나 검출한 크기</text>
+<circle cx="400" cy="478" r="6" fill="#257de0"/>
+<text x="412.0" y="483.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">신 교수팀 연구: 측정한 시편의 크기 (결함 분해능이 아님)</text>
+</svg><figcaption>그림 3. 길이 비교(로그 눈금). 주황은 구분하거나 검출한 크기, 파랑은 측정한 시편의 크기라서 서로 다른 값입니다. 출처: E-beam <span class="cite">[<a href="#ref13">13</a>]</span>, SThM <span class="cite">[<a href="#ref14">14</a>, <a href="#ref15">15</a>]</span>, 피코초 초음파 <span class="cite">[<a href="#ref16">16</a>]</span>, 열반사 이미징 <span class="cite">[<a href="#ref17">17</a>, <a href="#ref23">23</a>]</span>, Shin 교수 연구 <span class="cite">[<a href="#ref4">4</a>, <a href="#ref5">5</a>, <a href="#ref18">18</a>]</span>.</figcaption></figure>
+<p>교수팀의 시편은 두께 100 nm에서 길이 600 µm까지 걸쳐 있습니다. 크기별로 나누면 다음과 같습니다.</p>
+<div class="tbl"><table>
+<thead>
 <tr>
-<td>2024</td>
-<td>폴라리톤 열전달, ACS Nano <span class="cite">[<a href="#ref8">8</a>]</span></td>
-<td>나노 구조의 열 컨덕턴스 1.63 nW/K</td>
-<td>매우 작은 열 신호의 분리 측정</td>
+<th>크기</th>
+<th>열로 관측</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100~600 µm</td>
+<td><strong>가능</strong></td>
+<td>현수형 소자로 길이 50~600 µm 시편을 측정 <span class="cite">[<a href="#ref4">4</a>]</span>. 결함이라면 지름보다 얕게 있을 때 신호 변화가 약 1% 이상 (자체 계산, 5절)</td>
 </tr>
 <tr>
-<td>2025</td>
-<td>준탄도 열전도, ACS Nano <span class="cite">[<a href="#ref9">9</a>]</span></td>
-<td>grating을 넣은 열측정 소자, 1.5 W/mK</td>
-<td>미세 구조를 설계해 측정 감도를 높인 사례</td>
+<td>100 nm~12 µm</td>
+<td><strong>조건부 가능</strong></td>
+<td>막 두께 100 nm와 300 nm, 리본 폭 6~12 µm 시편을 측정 <span class="cite">[<a href="#ref4">4</a>, <a href="#ref5">5</a>]</span>. 결함이라면 표면 가까이에 있을 때만 구분</td>
 </tr>
 <tr>
-<td>2025</td>
-<td>F₁₆CuPc 나노리본, Nanoscale <span class="cite">[<a href="#ref10">10</a>]</span></td>
-<td>나노리본 하나의 열전도도 약 0.3 W/mK</td>
-<td>나노 시편을 하나씩 옮겨 재는 기술</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>h-BN/SiO₂ 이중층, Nano Letters <span class="cite">[<a href="#ref11">11</a>]</span></td>
-<td>단일층 h-BN 추가로 방사율 3.4배 증가</td>
-<td>원자층 한 겹의 차이를 열로 구분 (평균값)</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>GaN/BAs 계면, Advanced Science <span class="cite">[<a href="#ref12">12</a>]</span></td>
-<td>계면 열전도 약 2,000 MW/m²K (<strong>계산만</strong>)</td>
-<td>접합 계면 해석 역량, 실측은 아님</td>
+<td>10~20 nm</td>
+<td><strong>어려움</strong></td>
+<td>교수팀의 시편은 가장 작은 것이 100 nm 안팎. 이 영역은 E-beam과 SThM이 다룸</td>
 </tr>
 </tbody>
 </table></div>
-<h2>3. 10~20 nm 결함 검사에 맞지 않는 이유</h2>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="길이 눈금 비교: 우리 대상 10~20 nm와 각 기술이 다룬 크기" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="396.7" y="56" width="32.1" height="344" fill="#ec4647" opacity="0.16"/>
-<text x="412.7" y="48.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="700">우리 대상 10~20 nm</text>
-<line x1="290.0" x2="290.0" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="290.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 nm</text>
-<line x1="396.7" x2="396.7" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="396.7" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 nm</text>
-<line x1="503.3" x2="503.3" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="503.3" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 nm</text>
-<line x1="610.0" x2="610.0" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="610.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 µm</text>
-<line x1="716.7" x2="716.7" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="716.7" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 µm</text>
-<line x1="823.3" x2="823.3" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="823.3" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 µm</text>
-<line x1="930.0" x2="930.0" y1="60" y2="400" stroke="#e4e4e4"/>
-<text x="930.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 mm</text>
-<text x="268.0" y="91.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">전자빔 (E-beam) 검사</text>
-<circle cx="396.7" cy="86" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>전자빔 (E-beam) 검사: 10 nm 미만 결함 감도</title></circle>
-<text x="407.7" y="91.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만 결함 감도</text>
-<text x="268.0" y="137.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">탐침 열현미경 (SThM)</text>
-<rect x="396.7" y="127" width="64.2" height="10" rx="4" fill="#f47230"><title>탐침 열현미경 (SThM): 10 nm 미만~40 nm</title></rect>
-<text x="469.9" y="137.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">10 nm 미만~40 nm</text>
-<text x="268.0" y="183.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">피코초 초음파</text>
-<circle cx="503.3" cy="178" r="6" fill="#f47230" stroke="#fff" stroke-width="2"><title>피코초 초음파: 막 아래 선폭 100 nm</title></circle>
-<text x="514.3" y="183.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">막 아래 선폭 100 nm</text>
-<text x="268.0" y="229.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">열반사 이미징</text>
-<rect x="535.4" y="219" width="125.4" height="10" rx="4" fill="#f47230"><title>열반사 이미징: 표면 0.2 µm, FDTR 약 3 µm</title></rect>
-<text x="669.9" y="229.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">표면 0.2 µm, FDTR 약 3 µm</text>
-<line x1="20" x2="930" y1="247" y2="247" stroke="#bdbdbd" stroke-dasharray="3 4"/>
-<text x="268.0" y="275.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">현수형 열측정 소자</text>
-<circle cx="503.3" cy="270" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>현수형 열측정 소자: 두께 100 nm</title></circle>
-<text x="514.3" y="275.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">두께 100 nm</text>
-<rect x="695.1" y="265" width="28.0" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 폭 6~12 µm</title></rect>
-<text x="709.1" y="260.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">폭 6~12 µm</text>
-<rect x="791.2" y="265" width="115.1" height="10" rx="4" fill="#257de0"><title>현수형 열측정 소자: 길이 50~600 µm</title></rect>
-<text x="848.8" y="260.0" font-size="12" fill="#444444" text-anchor="middle" font-weight="400">길이 50~600 µm</text>
-<text x="268.0" y="321.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">dual-domain 3ω</text>
-<circle cx="554.2" cy="316" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>dual-domain 3ω: Cu 막 두께 300 nm</title></circle>
-<text x="565.2" y="321.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">Cu 막 두께 300 nm</text>
-<text x="268.0" y="367.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">단일 나노섬유 열전도</text>
-<circle cx="503.3" cy="362" r="6" fill="#257de0" stroke="#fff" stroke-width="2"><title>단일 나노섬유 열전도: 지름 100 nm 미만</title></circle>
-<text x="514.3" y="367.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">지름 100 nm 미만</text>
-<circle cx="34" cy="448" r="6" fill="#f47230"/>
-<text x="46.0" y="453.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">다른 기관의 기술: 구분하거나 검출한 크기</text>
-<circle cx="400" cy="448" r="6" fill="#257de0"/>
-<text x="412.0" y="453.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">Shin Sunmi 교수 연구: 측정한 시편의 크기 (분해능이 아님)</text>
-</svg><figcaption>그림 3. 길이 비교(로그 눈금). 주황은 구분하거나 검출한 크기, 파랑은 측정한 시편의 크기라서 서로 다른 값입니다. 출처: E-beam <span class="cite">[<a href="#ref13">13</a>]</span>, SThM <span class="cite">[<a href="#ref14">14</a>, <a href="#ref15">15</a>]</span>, 피코초 초음파 <span class="cite">[<a href="#ref16">16</a>]</span>, 열반사 이미징 <span class="cite">[<a href="#ref17">17</a>, <a href="#ref23">23</a>]</span>, Shin 교수 연구 <span class="cite">[<a href="#ref4">4</a>, <a href="#ref5">5</a>, <a href="#ref18">18</a>]</span>.</figcaption></figure>
-<ol>
-<li><strong>평균값을 재는 기술</strong>: 시편 전체를 지나는 열 하나를 재므로 결함의 위치가 나오지 않음</li>
-<li><strong>신호가 너무 작음</strong>: 공개된 감도(약 0.25 pW/K <span class="cite">[<a href="#ref4">4</a>]</span>)로 직접 계산하면, 100 nm 두께 리본 안의 15 nm void 하나는 측정 한계보다 <strong>약 180~700배 작은 신호</strong>. 구분 가능한 void는 약 85~135 nm부터 (자체 추정, 리본 폭 6.28 µm, 길이 50~100 µm 기준)</li>
-<li><strong>검사 속도와 시편</strong>: 전용 소자를 만들어 하나씩 재는 방식. 생산 웨이퍼를 그대로 훑는 inline 검사와 목적이 다름</li>
-</ol>
-<p>열로 10 nm 미만을 구분한 사례는 있습니다. 탐침을 대는 SThM으로 동작 중인 소자의 온도를 잰 것이며 <span class="cite">[<a href="#ref14">14</a>]</span>, 이 연구실의 SThM 실적은 찾지 못했습니다.</p>
+<p><strong>시편의 크기는 결함 분해능이 아닙니다.</strong> 이 연구실의 방식은 시편 전체를 지나는 열을 재므로 평균값이 나오고, 결함의 위치는 나오지 않습니다. 100~600 µm 결함을 실제로 검출한 실적도 공개 자료에서는 찾지 못했습니다.</p>
+<p>10~20 nm 영역이 어려운 것은 신호가 너무 작기 때문입니다. 공개된 감도(약 0.25 pW/K <span class="cite">[<a href="#ref4">4</a>]</span>)로 직접 계산하면, 100 nm 두께 리본 안의 15 nm void 하나는 측정 한계보다 <strong>약 180~700배 작은 신호</strong>입니다(구형 void, 리본 폭 6.28 µm, 길이 50~100 µm 기준). 같은 계산으로 구분 가능한 void는 짧은 리본에서도 약 85 nm부터이고, 긴 리본에서는 막 두께인 100 nm를 넘어 막 안의 void를 구분할 수 없습니다. 열로 10 nm 미만을 구분한 사례는 탐침을 대는 SThM으로 동작 중인 소자의 온도를 잰 것이며 <span class="cite">[<a href="#ref14">14</a>]</span>, 이 연구실의 SThM 실적은 찾지 못했습니다.</p>
 <h2>4. 창업 기업 히트메트릭엑스(HeatMetricX)</h2>
 <p>NUS 연구실에서 나온 열측정 기술을 반도체 검사 장비로 만드는 회사입니다.</p>
 <div class="tbl"><table>
@@ -333,7 +470,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </svg><figcaption>그림 4. 주파수와 측정 깊이의 관계. 회사가 설명한 원리를 바탕으로 직접 계산하고 그린 개념도이며, 회사의 장비 사양이 아닙니다.</figcaption></figure>
 <p><strong>우리 관점의 해석</strong></p>
 <ul>
-<li><strong>10~20 nm pattern 결함과는 다른 문제</strong>: 회사가 겨냥하는 것은 칩과 칩 사이의 접합 불량. 앞의 판단은 그대로 유지</li>
+<li><strong>대상</strong>: 칩과 칩 사이의 접합 불량이며 회로 pattern의 결함이 아님</li>
 <li><strong>성능은 아직 확인 불가</strong>: 최소 void 크기, 깊이 분해능, 측정 시간, HBM 시편의 실측 결과가 모두 미공개. 공개된 장비 그림에는 탐침 모양의 센서가 웨이퍼 위에 있으나 <span class="cite">[<a href="#ref29">29</a>]</span>, 접촉식인지는 설명이 없음</li>
 <li><strong>물리적 한계</strong>: 깊이 볼수록 열이 옆으로도 번져, 깊은 층의 작은 void는 구분하기 어려움 (5절에서 계산)</li>
 <li><strong>비교 대상이 있음</strong>: 주파수를 바꿔 적층 칩의 결함 위치를 찾는 방식은 lock-in thermography로 이미 불량 분석에 쓰임 <span class="cite">[<a href="#ref30">30</a>]</span>. 마이크로 열센서를 쓰는 이점이 무엇인지 데이터로 확인 필요</li>
@@ -386,8 +523,8 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <text x="303" y="410" font-size="12" fill="#555" text-anchor="middle" font-weight="400">10 µm</text>
 <text x="497" y="410" font-size="12" fill="#555" text-anchor="middle" font-weight="400">100 µm</text>
 <text x="690" y="410" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1 mm</text>
-<rect x="110" y="368.9" width="580" height="21.1" fill="#fbe3e1"/>
-<text x="702" y="384" font-size="13" fill="#8f1d14" text-anchor="start" font-weight="700">관심 pattern 크기 10~20 nm</text>
+<rect x="110" y="368.9" width="580" height="21.1" fill="#eceef0"/>
+<text x="702" y="384" font-size="13" fill="#555" text-anchor="start" font-weight="700">10~20 nm 영역</text>
 <path d="M110 390H690" stroke="#888"/>
 <path d="M110.0 250.0L690.0 40.0" stroke="#c4461a" stroke-width="2.5" fill="none"/>
 <text x="702" y="45" font-size="13" fill="#c4461a" text-anchor="start" font-weight="700">신호 변화 1%까지 구분</text>
@@ -413,7 +550,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <text x="110" y="24" font-size="13" fill="#444" text-anchor="start" font-weight="600">구분할 수 있는 가장 작은 void 지름</text>
 <text x="400" y="432" font-size="13" fill="#444" text-anchor="middle" font-weight="600">void가 있는 깊이</text>
 <text x="110" y="456" font-size="12" fill="#777" text-anchor="start" font-weight="400">실리콘 속 원판 모양 void 하나를 가정한 자체 계산. 실제 적층 칩은 bump와 접합층 때문에 더 불리함</text>
-</svg><figcaption>그림 5. void 깊이와 구분 가능한 크기. 실리콘 안에 열이 통하지 않는 원판을 두고 직접 계산했습니다. 1%와 0.01%는 비교를 위해 정한 기준이며 회사의 사양이 아닙니다. 초음파 값은 300 mm 접합 웨이퍼용 inline 장비의 보고값입니다 <span class="cite">[<a href="#ref37">37</a>]</span>.</figcaption></figure>
+</svg><figcaption>그림 5. void 깊이와 구분 가능한 크기. 실리콘 안에 열이 통하지 않는 원판을 두고 직접 계산했으며, 센서 크기는 깊이와 비슷하다고 가정했습니다. 1%와 0.01%는 비교를 위해 정한 기준이며 회사의 사양이 아닙니다. 초음파 값은 300 mm 접합 웨이퍼용 inline 장비의 보고값입니다 <span class="cite">[<a href="#ref37">37</a>]</span>.</figcaption></figure>
 <ul>
 <li><strong>크기</strong>: 결함 신호는 (void 지름 ÷ 깊이)의 세제곱에 가깝게 줄어듦. 지름이 깊이의 1/5이면 신호 변화는 0.01%, 깊이와 같으면 약 1%</li>
 <li><strong>온도 분해능의 의미</strong>: 표면을 10 K 가열하면 0.01%는 1 mK. 0.1 mK급 온도계로 읽을 수 있는 크기지만, bump와 배선 때문에 생기는 자리별 차이가 이보다 크면 결함과 구분되지 않음</li>
@@ -441,8 +578,8 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <tr>
 <td>적층 칩의 열저항 지도</td>
 <td>TSV, 접합층의 자리별 열전도. 다른 기관이 0.2 µm 간격으로 측정한 사례 <span class="cite">[<a href="#ref40">40</a>]</span></td>
-<td>마이크로 히터와 센서 제작, 3ω</td>
-<td><span class="pill yes">가능성 높음</span></td>
+<td>마이크로 히터와 센서 제작, 3ω. 열저항 지도 실적은 없음</td>
+<td><span class="pill mid">사전 검토</span></td>
 </tr>
 <tr>
 <td>접합 결함 선별 (칩 단위)</td>
@@ -516,7 +653,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <li><strong>신 교수팀의 3ω</strong>: 두께 하한이 논문 초록에 없어 직접 확인 필요. 막이 50 nm로 얇아지면 막을 따라 흐르는 열이 300 nm일 때의 1/6로 줄어 측정이 어려워짐</li>
 <li><strong>Cu보다 절연막이 유리</strong>: Cu의 열전도도는 4점 저항 측정으로 대부분 추정 가능. Ru와 W는 전기저항만으로 추정하기 어려워 <span class="cite">[<a href="#ref52">52</a>]</span> 열 측정의 의미가 있음</li>
 </ul>
-<p><strong>부분 검사</strong>: 깊이 100 nm에 있는 void를 지름 1 µm 레이저로 볼 때 신호 변화는 void 지름 50 nm에서 약 0.02%, 100 nm에서 0.1%, 200 nm에서 1%입니다. void가 열을 완전히 막는다고 가정한 자체 계산이라 실제는 더 불리합니다. 탐침(SThM)으로 산화막 약 225 nm 아래의 void까지 본 사례가 있으나 <span class="cite">[<a href="#ref15">15</a>]</span>, 탐침 방식은 영상 한 장에 6~22분이 걸립니다 <span class="cite">[<a href="#ref53">53</a>]</span>.</p>
+<p><strong>부분 검사</strong>: 깊이 100 nm에 있는 void를 지름 1 µm 레이저로 볼 때 신호 변화는 void 지름 50 nm에서 약 0.02%, 100 nm에서 0.1%, 200 nm에서 1%입니다. 레이저 지름이 깊이의 10배라 그림 5보다 신호가 작습니다. void가 열을 완전히 막는다고 가정한 자체 계산이라 실제는 더 불리합니다. 탐침(SThM)으로 산화막 약 225 nm 아래의 void까지 본 사례가 있으나 <span class="cite">[<a href="#ref15">15</a>]</span>, 탐침 방식은 영상 한 장에 6~22분이 걸립니다 <span class="cite">[<a href="#ref53">53</a>]</span>.</p>
 <p><strong>길이와 dimension 측정</strong></p>
 <ul>
 <li><strong>두께</strong>: 레이저 방식으로 20~100 nm Au, Al 막의 두께와 열전도도를 함께 구해 AFM 값과 맞춘 사례가 있음 <span class="cite">[<a href="#ref46">46</a>]</span>. 유리처럼 열이 잘 퍼지지 않는 기판을 쓰고 막의 밀도를 안다고 가정한 결과</li>
@@ -582,7 +719,100 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <li><strong>상변화 재료</strong>: 신 교수팀이 Ge₂Sb₂Te₅를 다룬 경험이 있음 <span class="cite">[<a href="#ref6">6</a>]</span></li>
 <li><strong>Ru, W 배선 막</strong>: 전기저항만으로 알 수 없는 열전도도 확인 <span class="cite">[<a href="#ref52">52</a>]</span></li>
 </ol>
-<h2>7. 함께 해 볼 만한 주제</h2>
+<h2>7. HBM 후공정, 패키지에서의 활용</h2>
+<p><strong>HBM에서는 결함 찾기보다 접합층의 열저항 측정이 먼저입니다.</strong> HBM의 bump, TSV, die는 µm 단위라 10~20 nm pattern보다 훨씬 유리합니다. 다만 열 신호는 결함의 크기가 아니라 <strong>깊이에 견준 크기</strong>로 정해지므로, 100 nm는 막 두께로는 다룰 수 있어도 묻혀 있는 결함의 크기로는 여전히 어렵습니다.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="HBM 구조의 크기와 열로 구분 가능한 void 크기 비교" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="632.3" y="76" width="104.0" height="284" fill="#257de0" opacity="0.12"/>
+<rect x="320.2" y="76" width="28.8" height="284" fill="#8a8f96" opacity="0.25"/>
+<text x="684.3" y="50.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">die 한 장(50 µm) 아래에서</text>
+<text x="684.3" y="68.0" font-size="13" fill="#1b5fae" text-anchor="middle" font-weight="700">구분 가능한 void 약 10~50 µm</text>
+<text x="334.7" y="68.0" font-size="13" fill="#555" text-anchor="middle" font-weight="700">100 nm급 결함</text>
+<line x1="334.7" x2="334.7" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="334.7" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 nm</text>
+<line x1="483.5" x2="483.5" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="483.5" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 µm</text>
+<line x1="632.3" x2="632.3" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="632.3" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">10 µm</text>
+<line x1="781.2" x2="781.2" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="781.2" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100 µm</text>
+<line x1="930.0" x2="930.0" y1="80" y2="360" stroke="#dcdcdc"/>
+<text x="930.0" y="380.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">1 mm</text>
+<text x="268.0" y="109.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">hybrid bonding 패드층 두께</text>
+<rect x="431.9" y="99" width="13.0" height="10" rx="4" fill="#191919"/>
+<text x="455.8" y="109.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">450, 550 nm</text>
+<text x="268.0" y="155.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">TSV 지름</text>
+<rect x="528.3" y="145" width="59.2" height="10" rx="4" fill="#191919"/>
+<text x="598.5" y="155.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">2~5 µm</text>
+<text x="268.0" y="201.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">microbump (HBM4)</text>
+<circle cx="632.3" cy="196" r="6" fill="#191919" stroke="#fff" stroke-width="2"/>
+<text x="643.3" y="201.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">약 10 µm</text>
+<text x="268.0" y="247.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">microbump (HBM3E)</text>
+<rect x="677.1" y="237" width="26.2" height="10" rx="4" fill="#191919"/>
+<text x="714.3" y="247.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">20~30 µm</text>
+<text x="268.0" y="293.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">DRAM die 두께</text>
+<rect x="703.3" y="283" width="33.0" height="10" rx="4" fill="#191919"/>
+<text x="747.4" y="293.0" font-size="12" fill="#444444" text-anchor="start" font-weight="400">30~50 µm</text>
+<text x="268.0" y="339.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">적층 높이 (HBM4)</text>
+<circle cx="913.5" cy="334" r="6" fill="#191919" stroke="#fff" stroke-width="2"/>
+<text x="902.5" y="339.0" font-size="12" fill="#444444" text-anchor="end" font-weight="400">775 µm</text>
+<text x="28.0" y="416.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">void 범위는 그림 5의 계산값 (신호 변화 0.01~1%). 구조 크기는 공개 자료의 값</text>
+</svg><figcaption>그림 7. HBM 구조의 크기(로그 눈금)와 die 한 장 아래에서 구분 가능한 void. 출처: hybrid bonding 패드층(시험 시편) <span class="cite">[<a href="#ref20">20</a>]</span>, TSV <span class="cite">[<a href="#ref58">58</a>]</span>, bump와 적층 높이 <span class="cite">[<a href="#ref59">59</a>]</span>, die 두께 <span class="cite">[<a href="#ref60">60</a>]</span>, void 범위는 그림 5의 자체 계산.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>HBM 구조, 공정</th>
+<th>열로 얻는 정보</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>접합층 (bump와 underfill, hybrid bonding 층)</td>
+<td>재료와 공정 조건별 열저항 비교. 초음파와 X선은 모양을 보는 방법이라 이 값을 주지 않음</td>
+<td><span class="pill yes">가능성 높음</span></td>
+</tr>
+<tr>
+<td>접합 절연막 (두께 50~200 nm)</td>
+<td>열전도도, 기공에 따른 변화 (6절)</td>
+<td><span class="pill yes">가능성 높음</span></td>
+</tr>
+<tr>
+<td>층간 박리, 넓은 void, 약한 접합</td>
+<td>die 한 장 아래에서 약 10~50 µm 이상을 칩 단위로 선별</td>
+<td><span class="pill mid">사전 검토</span></td>
+</tr>
+<tr>
+<td>발열 분포, 열저항 지도</td>
+<td>TSV와 접합층의 자리별 차이 <span class="cite">[<a href="#ref40">40</a>]</span></td>
+<td><span class="pill mid">사전 검토</span></td>
+</tr>
+<tr>
+<td>개별 microbump의 crack, void</td>
+<td>지름 10 µm void가 50 µm 아래에 있으면 신호 변화 약 0.01%. X선은 8단 HBM의 20 µm bump 안에서 void와 crack을 영상화 <span class="cite">[<a href="#ref62">62</a>]</span></td>
+<td><span class="pill low">우선순위 낮음</span></td>
+</tr>
+<tr>
+<td>100 nm급 void (TSV 내부, hybrid bonding 계면)</td>
+<td>같은 깊이의 10 µm void보다 신호가 약 100만 배 작음</td>
+<td><span class="pill no">맞지 않음</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>접합층이 1순위인 이유</strong></p>
+<ul>
+<li><strong>열저항이 큼</strong>: hybrid bonding 패드층 두 장(450, 550 nm)의 열저항은 약 0.46~0.63 mm²K/W로, 두께 50 µm 실리콘(약 0.34 mm²K/W)보다 큼. 다른 연구팀의 측정값 <span class="cite">[<a href="#ref20">20</a>]</span>으로 직접 환산. 실리콘 웨이퍼끼리 붙인 접합층도 0.2~0.5 mm²K/W로 측정됨 <span class="cite">[<a href="#ref22">22</a>]</span></li>
+<li><strong>공개된 수요가 있음</strong>: HBM 제조사가 2026년 학회에서 열저항을 30% 넘게 줄이는 것을 목표로 발표 <span class="cite">[<a href="#ref61">61</a>]</span></li>
+<li><strong>느려도 됨</strong>: 재료와 공정 조건을 비교하는 개발 단계의 측정이라 웨이퍼 전수 검사의 시간 제약을 받지 않음</li>
+<li><strong>확인할 것</strong>: 신 교수팀이 HBM 접합층을 측정한 실적은 찾지 못함. 위 측정값은 모두 다른 기관이 레이저 방식(열반사)으로 얻은 것</li>
+</ul>
+<p><strong>접합 결함 선별의 조건</strong></p>
+<ul>
+<li><strong>측정 시점</strong>: 한 장을 쌓은 직후에는 깊이가 die 한 장(30~50 µm)이지만, 적층을 마친 뒤 700 µm 아래에서는 약 140~700 µm보다 큰 void만 구분 가능 (자체 계산). 공정 순서상 중간에 잴 수 있는지 확인 필요 ⟨확인: 적층 중 측정 가능 시점⟩</li>
+<li><strong>기존 장비와의 차이</strong>: 초음파 검사의 한계는 약 10 µm로 알려져 있어 <span class="cite">[<a href="#ref59">59</a>]</span> 크기만으로는 열 측정이 앞서지 않음. 물에 담그지 않아도 되는지, 틈이 없는 약한 접합을 열저항 차이로 찾는지가 확인할 이점</li>
+</ul>
+<p>HBM 전체의 열전도도를 잰 <a href="https://arxiv.org/abs/2303.06785">2023년 논문</a>은 저자가 길이 눈금 오류로 철회해 근거로 쓰지 않았습니다.</p>
+<h2>8. 함께 해 볼 만한 주제</h2>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="열로 볼 수 있는 결함과 볼 수 없는 결함 비교 개념도" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4461a"/></marker></defs>
 <rect width="960" height="330" fill="#ffffff"/>
@@ -606,21 +836,22 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <text x="540" y="292" font-size="13" fill="#444">결함 하나의 차이가 평균값에 묻힘</text>
 <text x="940" y="320" font-size="11" text-anchor="end" fill="#777">개념도, 크기 비율은 실제와 다름</text>
 </svg>
-<figcaption>그림 7. 열이 도움이 되는 문제와 아닌 문제 (직접 그린 개념도).</figcaption></figure>
+<figcaption>그림 8. 열이 도움이 되는 문제와 아닌 문제 (직접 그린 개념도).</figcaption></figure>
 <p><strong>주제 A: 적층 칩 접합 결함 검사 (히트메트릭엑스)</strong>. 관심사인 결함 검사에 가장 가깝지만 성능은 미검증. 웨이퍼 전수 검사가 아니라 칩 단위 선별로 범위를 한정</p>
 <ul>
 <li><strong>문제</strong>: 접합 계면의 void와 박리는 겉에서 보이지 않음. 1 µm void를 inline으로 찾는다는 상용 장비도 있어(제조사 발표 <span class="cite">[<a href="#ref19">19</a>]</span>), 새 방식은 기존 장비가 못 하는 것을 보여야 함</li>
-<li><strong>제안</strong>: void의 크기와 깊이를 알고 있는 비기밀 접합 시편을, 정답을 가린 채(blind) 측정하게 하고 초음파 검사 결과와 대조. void 지름은 깊이의 0.2배, 0.5배, 1배, 2배로 준비하면 그림 5의 한계를 바로 확인 가능</li>
+<li><strong>제안</strong>: void의 크기와 깊이를 알고 있는 비기밀 접합 시편을, 정답을 가린 채(blind) 측정하게 하고 초음파 검사 결과와 비교. 정답은 초음파가 아니라 시편을 만들 때 정하고 확인한 위치와 크기로 둠. void 지름은 깊이의 0.2배, 0.5배, 1배, 2배로 준비하면 그림 5의 한계를 바로 확인 가능</li>
 <li><strong>근거</strong>: 접합 계면에 일부러 만든 결함을 열 신호(FDTR)로 영상화한 사례 <span class="cite">[<a href="#ref22">22</a>]</span>, hybrid bonding 층의 열전도도를 깊이별로 잰 사례 <span class="cite">[<a href="#ref20">20</a>]</span>, 접합 계면의 열 컨덕턴스를 잰 사례 <span class="cite">[<a href="#ref21">21</a>]</span>. 모두 다른 기관의 연구</li>
 <li><strong>성공 기준</strong>: 검출한 최소 void 크기, 놓친 비율과 잘못 잡은 비율, 시편당 측정 시간 ⟨확인: 필요 수준⟩</li>
 </ul>
-<p><strong>주제 B: 박막과 적층 구조의 열물성 기준값 확보 (연구실 또는 회사의 측정 서비스)</strong>. 실적이 있어 시작하기 쉬움</p>
+<p><strong>주제 B: 박막과 HBM 접합층의 열물성 기준값 확보 (연구실 또는 회사의 측정 서비스)</strong>. 박막 측정 실적이 있어 시작하기 쉬움</p>
 <ul>
 <li><strong>문제</strong>: 막이 얇아질수록 열전도도가 bulk 값과 달라져, 발열 해석에 문헌값을 쓰면 오차 발생</li>
 <li><strong>제안</strong>: 비기밀 test 시편(절연막, 상변화 재료, Ru와 W 배선 막)을 50, 100, 200 nm 두께로 준비해 측정하고 기존 분석값과 대조. Cu는 전기저항 값과 맞는지 보는 기준 시편으로만 사용</li>
+<li><strong>HBM 확장</strong>: 접합층(bump와 underfill, hybrid bonding 층)을 흉내 낸 비기밀 시편으로 재료와 공정 조건별 열저항을 비교 (7절)</li>
 <li><strong>성공 기준</strong>: 같은 시편의 반복 측정 편차, 사내 또는 제3 기관 값과의 차이 ⟨확인: 허용 오차⟩</li>
 </ul>
-<h2>8. 위험과 확인할 것</h2>
+<h2>9. 위험과 확인할 것</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -662,15 +893,15 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </tr>
 </tbody>
 </table></div>
-<h2>9. 다음 단계</h2>
+<h2>10. 다음 단계</h2>
 <ol>
-<li><strong>사내 확인</strong>: 적층 칩의 접합 결함 검사나 박막 열물성 값이 필요한 부서 확인 ⟨확인: 수요 부서⟩. 수요가 없으면 여기서 종료</li>
+<li><strong>사내 확인</strong>: HBM 접합층의 열저항, 박막 열물성 값, 적층 칩의 접합 결함 검사가 필요한 부서 확인 ⟨확인: 수요 부서⟩. 수요가 없으면 여기서 종료</li>
 <li><strong>첫 연락</strong>: 결함 검사는 회사(sales@heatmetric.com), 열물성 연구는 교수(mpeshin@nus.edu.sg). 공개 정보만으로 30분 온라인 미팅</li>
 <li><strong>첫 미팅 질문</strong>: 검출한 최소 void 크기와 깊이, 3ω로 잴 수 있는 막 두께의 하한과 시편당 측정 시간, 센서를 칩에 댄 상태의 온도 분해능과 측정 시간, 센서가 칩에 닿아야 하는지, 적층 시편의 실측 데이터, 특허 권리자와 TSMC 과제의 제약</li>
-<li><strong>소규모 검증</strong>: NDA 후 비기밀 시편 3~5종을 blind로 측정, 기존 검사 결과와 대조</li>
-<li><strong>판단</strong>: 기존 장비가 못 찾는 결함을 찾거나 더 빠르면 공동 평가로 확대</li>
+<li><strong>소규모 검증</strong>: NDA 후 수요가 확인된 주제부터 비기밀 시편 3~5종을 blind로 측정, 기존 분석값이나 검사 결과와 대조. 접합 시편에는 결함이 없는 구역도 넣어 잘못 잡는 비율을 확인</li>
+<li><strong>판단</strong>: 박막은 반복 편차와 기준값과의 차이가 합의한 범위 안이면, 접합은 기존 장비가 못 찾는 결함을 찾거나 더 빠르면 공동 평가로 확대</li>
 </ol>
-<p><strong>10~20 nm 결함이 목적일 때의 대안 (싱가포르)</strong></p>
+<p><strong>참고: 10~20 nm 결함을 자세히 볼 수 있는 싱가포르 기관</strong></p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -750,4 +981,12 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <li id="ref52"><a href="https://doi.org/10.1002/adfm.202511592">Islam 외, Unveiling Phonon Contributions to Thermal Conductivity in Ruthenium and Tungsten Thin Films, Adv. Funct. Mater. (2025)</a></li>
 <li id="ref53"><a href="https://doi.org/10.1039/d2na00287f">Vera-Londono 외, Nanoscale heat transport analysis by scanning thermal microscopy, Nanoscale Adv. (2022, 영상 한 장에 6~22분)</a></li>
 <li id="ref54"><a href="https://semiengineering.com/advanced-metrology-for-backside-metallization-using-picosecond-laser-ultrasonics/">Onto Innovation, 피코초 초음파로 뒷면 금속 막을 재는 방법, Semiconductor Engineering (2026)</a></li>
+<li id="ref55"><a href="https://doi.org/10.3390/mi11090800">Yu 외, Low-Cost Microbolometer Type Infrared Detectors, Micromachines (2020)</a></li>
+<li id="ref56"><a href="https://arxiv.org/abs/2209.15227">Ning 외, Low Thermal Conductivity Phase Change Memory Superlattices, arXiv (2022, 열전도도를 낮춰 전환 에너지를 절반으로 줄임)</a></li>
+<li id="ref57"><a href="https://doi.org/10.3390/electronics14132682">Lee 외, Thermal Issues Related to Hybrid Bonding of 3D-Stacked High Bandwidth Memory, Electronics (2025)</a></li>
+<li id="ref58"><a href="https://semiengineering.com/tsv-complexity-leads-to-manufacturing-bottleneck/">TSV Complexity Leads To Manufacturing Bottleneck, Semiconductor Engineering (2026, HBM TSV 지름 2~5 µm, 깊이 30~60 µm)</a></li>
+<li id="ref59"><a href="https://semiengineering.com/hbm-leads-the-way-to-defect-free-bumps/">HBM Leads The Way To Defect-Free Bumps, Semiconductor Engineering (2025, bump 크기, 초음파 한계 10 µm는 Onto Innovation 발언)</a></li>
+<li id="ref60"><a href="https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/">HBM4 Sticks With Microbumps, Postponing Hybrid Bonding, Semiconductor Engineering (2026, die 두께 30~50 µm)</a></li>
+<li id="ref61"><a href="https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/">HBM packaging at Hot Chips 2026, ServeTheHome (2026)</a></li>
+<li id="ref62"><a href="https://www.excillum.com/metrology-for-hybrid-bonds-microbumps-and-tsvs-in-advanced-packaging-are-x-ray-methods-up-to-the-task/">Excillum, X선 nano-CT의 HBM microbump 관찰 사례 (2025)</a></li>
 </ol></section></main></body></html>
