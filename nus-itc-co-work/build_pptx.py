@@ -2,7 +2,8 @@
 """report.md 를 요약한 보고용 장표(report.pptx) 생성.  실행: python3 build_pptx.py  (필요: python-pptx)
 
 장표 하나 = 함수 하나, 맨 아래 SLIDES 가 순서다. 내용은 여기에 직접 적혀 있어 report.md 를 고치면 같이 고친다
-(FACTS 의 수치가 report.md 에서 사라지면 저장 전에 오류가 난다).
+(FACTS 의 수치가 report.md 에서 사라지면 저장 전에 오류가 난다). 마지막 장의 링크 주소는 report.md 의 참고 자료에서
+읽으므로, 거기에 자료를 더하거나 빼면 REFS 도 맞춘다. 장표에는 report.md 같은 파일 이름을 적지 않는다.
 
 배치: 16:9, Windows PowerPoint, 맑은 고딕. 회사 마스터에 옮겨 쓰므로 제목 아래 선, footer, 쪽 번호는 그리지 않는다.
   제목 26pt → 요약문 20pt 한 줄(**중요 문구** 만 파랑) → 본문 1.55~6.95 inch
@@ -17,6 +18,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml import parse_xml
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
@@ -143,9 +145,10 @@ def note_line(s, y, label, body):
     text(s, M, y, W - 2 * M, I(0.25), [[(label + "  ", {"bold": True, "color": BLUE})] + runs_of(body)], size=LV3)
 
 
-def source(s, t, x=M, w=W - 2 * M):
-    """본문 맨 아래 출처와 계산 조건 (9pt, 오른쪽 정렬)."""
-    text(s, x, BODY_BOTTOM - I(0.2), w, I(0.2), t, size=NOTE, color=SUB, align=R, anchor=MSO_ANCHOR.BOTTOM, spacing=1.0)
+def source(s, *lines, x=M, w=W - 2 * M):
+    """본문 맨 아래 출처와 계산 조건 (9pt, 오른쪽 정렬, 인자 하나가 한 줄)."""
+    h = I(0.18 * len(lines) + 0.02)
+    text(s, x, BODY_BOTTOM - h, w, h, list(lines), size=NOTE, color=SUB, align=R, anchor=MSO_ANCHOR.BOTTOM, spacing=1.0, gap=0)
 
 
 def table(s, rows, x, y, widths, size=LV2, row_h=0.45, strong=(), pad=0.12):
@@ -280,7 +283,7 @@ def s_result():
           M, BODY_TOP, (3.75, 1.5, 7.08), row_h=0.5, strong=(1,))
     note_line(s, I(5.72), "다음 단계", "사내 수요 부서 확인 후 비기밀 시편 3~5종으로 **정답을 가린 검증(blind)** (수요 부서는 자사 담당팀 확인 필요)")
     note_line(s, I(6.06), "조사 범위", "공개 논문, 홈페이지, 대표 인터뷰 (2026-12-22 기준). 유료 논문은 초록까지 확인, 장비 수치는 제조사 사양")
-    source(s, "상세 근거와 참고 자료 66건: report.md")
+    source(s, f"참고 자료 {sum(len(g) for _, g in REFS)}건과 원문 링크: {SLIDES.index(s_refs) + 1}장")
 
 
 def s_team():
@@ -451,7 +454,8 @@ def s_scale():
         "○ **유의점**: __시편 크기는 결함 분해능이 아님__",
         "- 시편 전체의 평균값을 재는 방식이라 결함 위치 정보 없음",
         "- 100~600 µm 결함의 실제 검출 실적은 미확인"], h=I(4.7))
-    source(s, "void 계산 조건: 리본 폭 6.28 µm, 길이 50~100 µm, 감도 0.25 pW/K (Nat. Commun. 2019). 빈 점은 표시값 미만. 나머지 출처: report.md 그림 3")
+    source(s, "void 계산 조건: 리본 폭 6.28 µm, 길이 50~100 µm, 감도 0.25 pW/K (Shin 외, 2019). 빈 점은 표시값 미만",
+           "비교 기술: Yang 외 (2025), Illienko 외 (2025), Bahk 외 (2019), Menges 외 (2016), Bonam 외 (2014), Mills (1999). 교수팀: Wang 외 (2024), Liu 외 (2023), Shin 외 (2019)")
 
 
 def s_deep():
@@ -501,7 +505,8 @@ def s_range():
               ("금속 막 두께", "20~100 nm Au, Al 사례", "피코초 초음파: 50 nm~3 µm"),
               ("선폭, pitch, 깊이", "직접 측정 사례 미확인", "OCD: 한 점 2초 미만")],
           RX + I(0.08), I(5.09), (1.25, 2.1, 2.35), size=NOTE, row_h=0.36, pad=0.08)
-    source(s, "void 신호는 열을 완전히 막는 조건의 자체 계산 (레이저 지름이 깊이의 10배라 앞 장보다 작음). 사례와 장비 사양 출처: report.md 6절")
+    source(s, "void 신호는 열을 완전히 막는 조건의 자체 계산 (레이저 지름이 깊이의 10배라 앞 장보다 작음). 장비 사양: Onto Innovation (2026), KLA-Tencor (2007), Film Sense",
+           "막 두께 사례: Islam 외 (2026), Islam 외 (2024), Liu 외 (2023), Paterson 외 (2020), Shin 외 (2019), Schmidt 외 (2010)")
 
 
 def s_time():
@@ -711,13 +716,118 @@ def s_fields():
               ("이온 주입, anneal 감시", "우선순위 낮음", "표면 근처의 손상과 활성화", "실적 없음, 상용 장비 존재"),
               ("깊은 hole의 형상 계측", "우선순위 낮음", "중적외선 흡수로 깊이별 CD 측정 (열이 아닌 빛 계측)", "중적외선 재료 연구만 있고 계측 실적 없음")],
           M, BODY_TOP, (3.1, 1.4, 4.1, 3.73), size=LV3, row_h=0.58, strong=(1,))
-    source(s, "사례 출처: report.md 5절과 참고 자료")
+    source(s, "사례: Guo 외 (2026), Bae 외 (2017). 장비: Onto Innovation (2022, 중적외선 CD), KLA-Tencor (2007, 이온 주입 계측), KLA-Tencor (식각용 센서 웨이퍼)")
 
 
-# 항상 보여주는 본 장표, E.O.D, 별첨(보충 설명과 용어 설명) 순서
+# 마지막 장의 참고 자료: (report.md 의 번호, 설명, 링크를 거는 매체 이름). 묶음마다 최근 순, 날짜 없는 자료는 뒤
+REFS = [
+    ("교수팀 논문", [
+        (11, "Wen 외 (2026), h-BN/SiO₂ 이중층의 열복사", "Nano Lett."),
+        (12, "Yu 외 (2026), GaN/BAs 계면 열전달 계산", "Adv. Sci."),
+        (9, "Li 외 (2025), 포논 폴라리톤의 열전도", "ACS Nano"),
+        (10, "Wen 외 (2025), F₁₆CuPc 나노리본의 열전도도", "Nanoscale"),
+        (8, "Li 외 (2024), 폴라리톤 열전달", "ACS Nano"),
+        (18, "Wang 외 (2024), 고분자 나노섬유의 열전도도", "Nano Lett."),
+        (6, "Li 외 (2023), Ge₂Sb₂Te₅/SiO₂ 나노리본 열복사", "Nanoscale"),
+        (5, "Liu 외 (2023), Cu 박막의 3ω 측정", "Appl. Phys. Lett."),
+        (7, "Zhang 외 (2023), 초고속 음향 신호 분석", "Photoacoustics"),
+        (4, "Shin 외 (2019), SiO₂ 리본의 열복사 측정", "Nat. Commun.")]),
+    ("교수팀, 회사, 기관 자료", [
+        (3, "NUS와 TSMC 공동 연구 시작 (2024-05-30)", "NUS CDE"),
+        (1, "HEAT Lab 교수 소개", "HEAT Lab"),
+        (2, "HEAT Lab 구성원", "HEAT Lab"),
+        (26, "히트메트릭엑스 회사 소개", "heatmetric.com"),
+        (27, "히트메트릭엑스 연혁, 측정 서비스", "heatmetric.com"),
+        (24, "싱가포르 전자현미경, X선 분석 시설", "NTU FACTS"),
+        (25, "싱가포르 나노 분석 시설", "A*STAR IMRE")]),
+    ("박막, 접합층 열물성 논문", [
+        (20, "Chen 외 (2026), hybrid bonding 층의 열전도도", "arXiv"),
+        (21, "Zhang 외 (2026), SiOx 접합 계면의 열전달", "arXiv"),
+        (65, "Huang 외 (2026), 배선층의 깊이별 열전도도", "arXiv"),
+        (44, "Islam 외 (2026), Mo, Co, Ir 배선 재료", "arXiv"),
+        (63, "Kim 외 (2025), EUV pellicle용 막의 방사율", "Nanomaterials"),
+        (57, "Lee 외 (2025), HBM hybrid bonding의 열 문제", "Electronics"),
+        (52, "Islam 외 (2025), Ru, W 박막의 열전도도", "Adv. Funct. Mater."),
+        (43, "Islam 외 (2024), Cu 박막의 열전도도", "Nat. Commun."),
+        (22, "Zandavi 외 (2024), 산화막 접합층의 열저항", "J. Appl. Phys."),
+        (66, "Guo 외 (2024), Si/SiC 접합 계면 열전달 지도", "arXiv"),
+        (56, "Ning 외 (2022), 저열전도 상변화 메모리", "arXiv"),
+        (45, "Paterson 외 (2020), Al₂O₃ 박막의 열전도도", "J. Appl. Phys."),
+        (51, "Alam 외 (2014), low-k 절연막의 열전도도", "J. Electron. Mater."),
+        (46, "Schmidt 외 (2010), 금속 박막 열반사 측정", "J. Appl. Phys.")]),
+    ("기사", [
+        (29, "히트메트릭엑스 대표 인터뷰 (2026-12)", "피렌체의식탁"),
+        (28, "히트메트릭엑스 대표 인터뷰 (2026-09-16)", "더벨"),
+        (58, "HBM TSV의 크기와 제조 과제 (2026)", "Semiconductor Engineering"),
+        (60, "HBM4의 microbump 유지 (2026)", "Semiconductor Engineering"),
+        (54, "Onto Innovation, 금속 막 초음파 계측 (2026)", "Semiconductor Engineering"),
+        (61, "Hot Chips 2026의 HBM 패키지 발표 (2026)", "ServeTheHome"),
+        (59, "HBM bump 결함과 검사 (2025)", "Semiconductor Engineering"),
+        (64, "미래 칩의 발열 문제, imec 기고 (2025)", "IEEE Spectrum"),
+        (42, "Onto Innovation, 중적외선 CD (2022)", "Semiconductor Engineering")]),
+    ("열 측정, 결함 검사 논문", [
+        (40, "Guo 외 (2026), 3D 적층 칩의 열저항 지도", "arXiv"),
+        (17, "Yang 외 (2025), 열반사 현미경", "arXiv"),
+        (16, "Illienko 외 (2025), 피코초 초음파 구조 계측", "Nano Lett."),
+        (37, "Nagano 외 (2023), 접합 계면 void의 원인", "ECS JSS"),
+        (53, "Vera-Londono 외 (2022), SThM 열 분석", "Nanoscale Adv."),
+        (55, "Yu 외 (2020), 적외선 센서 (볼로미터)", "Micromachines"),
+        (23, "Bahk 외 (2019), 열반사 이미징 리뷰", "NSF 저장소"),
+        (30, "Lin (2018), 적층 칩의 lock-in thermography", "ISTFA"),
+        (41, "Bae 외 (2017), 적층 구조 열원의 깊이 추정", "PMC"),
+        (14, "Menges 외 (2016), 동작 중인 소자의 SThM", "Nat. Commun."),
+        (13, "Bonam 외 (2014), EUV mask E-beam 검사", "IBM Research"),
+        (31, "Zheng 외 (2013), pW/K 미만의 열 측정", "Rev. Sci. Instrum."),
+        (32, "Kim 외 (2012), 초고진공 SThM", "ACS Nano"),
+        (33, "Sadat 외 (2011), pW 분해능 열량계", "Appl. Phys. Lett."),
+        (48, "Petersen (2009), 열파 방식 측정 시간", "DTU 학위논문"),
+        (15, "Mills (1999), SThM 분해능과 산화막 아래 void", "학위논문")]),
+    ("장비 회사 자료", [
+        (35, "Onto Innovation, HBM void의 초음파 검사 (2026)", "SPIE 초록"),
+        (62, "Excillum, X선의 HBM bump 관찰 (2025)", "Excillum"),
+        (19, "Onto Innovation, 3D interconnect 공정 관리 (2025)", "Nasdaq"),
+        (36, "KLA-Tencor, 이온 주입 계측 Therma-Probe (2007)", "AVS"),
+        (49, "KLA-Tencor, 2007 연차보고서 (OCD 속도)", "KLA"),
+        (39, "Nova, 3D NAND 계측의 과제", "Nova"),
+        (47, "Laser Thermal, FASTR 열반사 장비 사양", "Laser Thermal"),
+        (50, "Film Sense, 타원계측 장비 사양", "Film Sense"),
+        (34, "Thermo Fisher, ELITE DX 장비 사양", "Thermo Fisher"),
+        (38, "KLA-Tencor, 식각용 센서 웨이퍼", "KLA")]),
+]
+
+
+def link(run, url):
+    """글자에 원문 링크를 건다. hlinkClr 는 테마의 링크 색 대신 글자 색을 쓰게 하는 PowerPoint 확장이다."""
+    run.hyperlink.address = url
+    h = run._r.rPr.find(qn("a:hlinkClick"))
+    h.append(parse_xml('<a:extLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:ext uri="{A12FA001-AC4F-418D-AE19-62706E023703}">'
+                       '<ahyp:hlinkClr xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" val="tx"/></a:ext></a:extLst>'))
+
+
+def s_refs():
+    urls = {int(n): u for n, u in re.findall(r"^(\d+)\. \[.+\]\((\S+)\)$", (HERE / "report.md").read_text(encoding="utf8"), re.M)}
+    used = [n for _, g in REFS for n, _, _ in g]
+    assert sorted(used) == sorted(urls), f"report.md 참고 자료와 REFS 가 다름: {sorted(set(used) ^ set(urls))}"
+    papers = sum(len(g) for name, g in REFS if "논문" in name)
+    s = slide("별첨: 참고 자료", f"논문 {papers}건, 기사와 기관, 장비 자료 {len(used) - papers}건. **파란 글자를 누르면 원문으로 이동**")
+    gap, lh = I(0.3), 0.167
+    w = round((W - 2 * M - gap * 2) / 3)
+    for c in range(3):  # 한 열에 두 묶음
+        x, y = M + c * (w + gap), I(1.5)
+        for name, items in REFS[2 * c:2 * c + 2]:
+            column(s, x, f"{name} ({len(items)}건)", None, y=y, w=w)
+            y += HEAD_H + I(0.08)
+            tb = text(s, x, y, w, I(lh * len(items)), [[(t + ", ", {}), (where, {"color": BLUE})] for _, t, where in items], size=NOTE, gap=0)
+            for p, (n, _, _) in zip(tb.text_frame.paragraphs, items):
+                p.line_spacing = Pt(12)
+                link(p.runs[-1], urls[n])
+            y += I(lh * len(items) + 0.12)
+
+
+# 항상 보여주는 본 장표, E.O.D, 별첨(보충 설명과 용어 설명) 순서. 참고 자료가 맨 마지막 장
 SLIDES = [s_cover, s_result, s_team, s_device, s_scale, s_deep, s_range, s_time, s_company, s_hbm, s_beyond, s_plan, s_step,
           s_eod,
-          s_heat, s_terms, s_fields]
+          s_heat, s_terms, s_fields, s_refs]
 
 # report.md 에 그대로 있어야 하는 수치. 보고서를 고쳐 하나라도 없어지면 장표도 고쳐야 한다
 FACTS = ["38편", "웨이퍼 결함 검사를 다룬 논문은 없습니다", "약 0.1 mK", "0.25 pW/K", "6,500배", "길이 50~600 µm", "180~700배", "1/180 이하", "0.46~0.63", "약 0.34", "470 nm에서 0.5 mm²K/W", "약 100만 배", "약 140~700 µm", "2~5 µm", "30~50 µm", "20 µm bump", "0.277~0.439", "608~729 ℃", "최대 14 ℃", "약 100 nm 깊이", "100~400 K(최고 약 127 ℃)", "79시간", "10~20분", "약 10~50 µm",
