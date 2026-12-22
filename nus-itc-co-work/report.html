@@ -762,7 +762,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <circle cx="913.5" cy="334" r="6" fill="#191919" stroke="#fff" stroke-width="2"/>
 <text x="902.5" y="339.0" font-size="12" fill="#444444" text-anchor="end" font-weight="400">775 µm</text>
 <text x="28.0" y="416.0" font-size="13" fill="#444444" text-anchor="start" font-weight="400">void 범위는 그림 5의 계산값 (신호 변화 0.01~1%). 구조 크기는 공개 자료의 값</text>
-</svg><figcaption>그림 7. HBM 구조의 크기(로그 눈금)와 die 한 장 아래에서 구분 가능한 void. 출처: hybrid bonding 패드층(시험 시편) <span class="cite">[<a href="#ref20">20</a>]</span>, TSV <span class="cite">[<a href="#ref58">58</a>]</span>, bump와 적층 높이 <span class="cite">[<a href="#ref59">59</a>]</span>, die 두께 <span class="cite">[<a href="#ref60">60</a>]</span>, void 범위는 그림 5의 자체 계산.</figcaption></figure>
+</svg><figcaption>그림 7. HBM 구조의 크기(로그 눈금)와 die 한 장 아래에서 구분 가능한 void. 출처: hybrid bonding 패드층(시험 시편) <span class="cite">[<a href="#ref20">20</a>]</span>, TSV <span class="cite">[<a href="#ref58">58</a>]</span>, bump와 적층 높이 <span class="cite">[<a href="#ref59">59</a>]</span>, die 두께 <span class="cite">[<a href="#ref60">60</a>]</span>, void 범위는 그림 5의 자체 계산. HBM4의 bump 크기는 전망치이고, 775 µm는 규격이 정한 전체 높이의 상한입니다.</figcaption></figure>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -784,7 +784,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </tr>
 <tr>
 <td>층간 박리, 넓은 void, 약한 접합</td>
-<td>die 한 장 아래에서 약 10~50 µm 이상을 칩 단위로 선별</td>
+<td>die 한 장(50 µm) 아래에서 지름 약 10 µm(신호 변화 0.01%) 또는 50 µm(1%) 이상을 칩 단위로 선별 (자체 계산)</td>
 <td><span class="pill mid">사전 검토</span></td>
 </tr>
 <tr>
@@ -806,14 +806,14 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </table></div>
 <p><strong>접합층이 1순위인 이유</strong></p>
 <ul>
-<li><strong>열저항이 큼</strong>: hybrid bonding 패드층 두 장(450, 550 nm)의 열저항은 약 0.46~0.63 mm²K/W로, 두께 50 µm 실리콘(약 0.34 mm²K/W)보다 큼. 다른 연구팀의 측정값 <span class="cite">[<a href="#ref20">20</a>]</span>으로 직접 환산. 실리콘 웨이퍼끼리 붙인 접합층도 0.2~0.5 mm²K/W로 측정됨 <span class="cite">[<a href="#ref22">22</a>]</span></li>
+<li><strong>열저항이 큼</strong>: hybrid bonding 패드층 두 장(450, 550 nm)의 열저항은 약 0.46~0.63 mm²K/W로, 두께 50 µm 실리콘(약 0.34 mm²K/W)보다 큼. 다른 연구팀의 열전도도 측정값 <span class="cite">[<a href="#ref20">20</a>]</span>으로 직접 환산했으며, 위쪽 층은 논문이 대표값으로 쓴 3 W/mK로 고정. 실리콘 웨이퍼끼리 붙인 산화막 접합층은 두께 200 nm에서 0.2, 470 nm에서 0.5 mm²K/W로 측정됨 <span class="cite">[<a href="#ref22">22</a>]</span></li>
 <li><strong>공개된 수요가 있음</strong>: HBM 제조사가 2026년 학회에서 열저항을 30% 넘게 줄이는 것을 목표로 발표 <span class="cite">[<a href="#ref61">61</a>]</span></li>
 <li><strong>느려도 됨</strong>: 재료와 공정 조건을 비교하는 개발 단계의 측정이라 웨이퍼 전수 검사의 시간 제약을 받지 않음</li>
 <li><strong>확인할 것</strong>: 신 교수팀이 HBM 접합층을 측정한 실적은 찾지 못함. 위 측정값은 모두 다른 기관이 레이저 방식(열반사)으로 얻은 것</li>
 </ul>
 <p><strong>접합 결함 선별의 조건</strong></p>
 <ul>
-<li><strong>측정 시점</strong>: 한 장을 쌓은 직후에는 깊이가 die 한 장(30~50 µm)이지만, 적층을 마친 뒤 700 µm 아래에서는 약 140~700 µm보다 큰 void만 구분 가능 (자체 계산). 공정 순서상 중간에 잴 수 있는지 확인 필요 ⟨확인: 적층 중 측정 가능 시점⟩</li>
+<li><strong>측정 시점</strong>: 한 장을 쌓은 직후에는 깊이가 die 한 장(30~50 µm)이지만, 적층을 마친 뒤 깊이를 700 µm로 가정하면 약 140~700 µm보다 큰 void만 구분 가능 (자체 계산). 공정 순서상 중간에 잴 수 있는지 확인 필요 ⟨확인: 적층 중 측정 가능 시점⟩</li>
 <li><strong>기존 장비와의 차이</strong>: 초음파 검사의 한계는 약 10 µm로 알려져 있어 <span class="cite">[<a href="#ref59">59</a>]</span> 크기만으로는 열 측정이 앞서지 않음. 물에 담그지 않아도 되는지, 틈이 없는 약한 접합을 열저항 차이로 찾는지가 확인할 이점</li>
 </ul>
 <p>HBM 전체의 열전도도를 잰 <a href="https://arxiv.org/abs/2303.06785">2023년 논문</a>은 저자가 길이 눈금 오류로 철회해 근거로 쓰지 않았습니다.</p>
@@ -864,8 +864,8 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <p><strong>EUV pellicle이 맞는 이유</strong></p>
 <ul>
 <li><strong>열복사가 핵심</strong>: pellicle은 진공 안에 떠 있는 얇은 막이라 열이 주로 복사로 빠져나감. 방사율이 낮으면 막이 더 뜨거워져 주름과 손상의 원인이 됨 <span class="cite">[<a href="#ref63">63</a>]</span></li>
-<li><strong>공정에 따라 값이 바뀜</strong>: 20 nm MoSi₂를 올린 막(10×10 mm)의 방사율은 열처리 조건에 따라 0.277~0.439. 같은 열(1.5 W/cm²)을 줬을 때 막 온도는 약 608~729 ℃로 달라짐 <span class="cite">[<a href="#ref63">63</a>]</span>. 막의 품질과 노화를 방사율로 감시할 수 있는지 확인할 가치가 있음</li>
-<li><strong>확인할 것</strong>: 신 교수팀의 방사율 측정은 400 K(약 127 ℃) 이하로 보임(논문 검색 발췌로만 확인). 실제 막 온도에서 잴 수 있는지, 리본이 아닌 넓은 막도 되는지가 첫 질문</li>
+<li><strong>공정에 따라 값이 바뀜</strong>: 20 nm MoSi₂를 올린 막(10×10 mm)의 방사율은 열처리 조건에 따라 0.277~0.439. 같은 열(1.5 W/cm²)을 줬을 때 막 온도는 약 608~729 ℃로 달라짐 <span class="cite">[<a href="#ref63">63</a>]</span>. 열처리 조건의 차이는 방사율로 구분되지만, 사용에 따른 변화까지 감시할 수 있는지는 추가 검증이 필요</li>
+<li><strong>확인할 것</strong>: 신 교수팀의 2023년 리본 측정은 100~400 K(최고 약 127 ℃) 범위 <span class="cite">[<a href="#ref6">6</a>]</span>. 600 ℃가 넘는 막을 잰 실적은 찾지 못함. 실제 막 온도에서 잴 수 있는지, 리본이 아닌 넓은 막도 되는지가 첫 질문</li>
 </ul>
 <p><strong>나머지 후보의 근거</strong></p>
 <ul>
