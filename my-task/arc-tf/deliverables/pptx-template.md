@@ -44,7 +44,7 @@ last_updated: 2026-12-10
 | 연회색 `MIST` | F2F2F2 | 표 줄무늬, 그림용 상자 바탕. 글 컬럼 바탕에는 쓰지 않음 |
 | 짙은 파랑 `BLUE` | 0B3C8F | 요약문의 중요 문구, "운영" 같은 메모 머리말. 상자 채움에는 쓰지 않음 |
 | 연한 파랑 `BLUE_PALE` | E8F0FA | 표 강조 행 |
-| 주황 `ORANGE` | F38B1F | 관문, 최종 목표, `⟨확인⟩` 자리에만 |
+| 주황 `ORANGE` | F38B1F | 관문, 최종 목표, "담당자 확인 필요" 문구에만 |
 
 - 강조 상자는 장표에 한두 개만 둔다. 검정 바탕에 흰 글자다
 - 연결선은 얇고 진하게 그린다. 두껍고 희미한 회색 선은 쓰지 않는다
@@ -73,7 +73,7 @@ last_updated: 2026-12-10
 - 요약문은 그 장표의 무엇을, 어떻게, 언제까지를 한 문장으로 요약한다
 - 2 컬럼으로 전과 후를 나누는 구성을 먼저 고려한다. 좌는 이슈, 문제, 기존이고 우는 해결, 개선이다
 - 본문 문자열에 `**볼드**`, `__밑줄__` 표기를 직접 쓴다. 요약문에서는 `**문구**` 가 파랑이 된다
-- 근거 수치가 없으면 지어내지 않고 `⟨확인⟩` 으로 둔다. 이 글자는 자동으로 주황이 된다
+- 근거 수치가 없으면 지어내지 않고 "건당 시간은 담당자 확인 필요" 처럼 쓴다. "담당자 확인 필요" 는 자동으로 주황이 된다
 - 목록과 표 칸은 개조식(~임, ~함, 명사)으로 쓰고 마침표를 찍지 않는다
 
 ## 어떻게 사용하는가? (How)
@@ -112,7 +112,7 @@ SILVER = RGBColor(0xD9, 0xD9, 0xD9)     # 밝은 회색: 머리줄, 일반 상�
 MIST = RGBColor(0xF2, 0xF2, 0xF2)       # 연회색: 줄무늬, 텍스트 상자 바탕
 BLUE = RGBColor(0x0B, 0x3C, 0x8F)       # 짙은 파랑: 요약문의 중요 문구, 메모 머리말
 BLUE_PALE = RGBColor(0xE8, 0xF0, 0xFA)  # 표 강조 행
-ORANGE = RGBColor(0xF3, 0x8B, 0x1F)     # 관문, 최종 목표, ⟨확인⟩
+ORANGE = RGBColor(0xF3, 0x8B, 0x1F)     # 관문, 최종 목표, TBD 문구
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
 W, H = Emu(12192000), Emu(6858000)      # 16:9, 13.33 x 7.5 inch
@@ -128,6 +128,7 @@ prs = Presentation()
 prs.slide_width, prs.slide_height = W, H
 BLANK = prs.slide_layouts[6]
 MARK = re.compile(r"(\*\*.+?\*\*|__.+?__)")
+TBD = "담당자 확인 필요"                  # 빈칸 표시. 이 문구만 주황이 된다
 
 
 # ---------- 기본 도구 ----------
@@ -159,7 +160,7 @@ def text(s, x, y, w, h, paras, size=16, color=INK, bold=False, align=PP_ALIGN.LE
             p.space_before = Pt(size * gap)
         for t, opt in (runs_of(para) if isinstance(para, str) else para):
             # 밑줄은 단어에만 긋는다 (띄어쓰기 자리는 비움)
-            for piece in (re.split(r"( +)", t) if opt.get("underline") else [t]):
+            for piece in re.split(r"( +)" if opt.get("underline") else f"({TBD})", t):
                 if not piece:
                     continue
                 r = p.add_run()
@@ -168,7 +169,7 @@ def text(s, x, y, w, h, paras, size=16, color=INK, bold=False, align=PP_ALIGN.LE
                 f.name, f.size = FONT, Pt(opt.get("size", size))
                 f.bold = opt.get("bold", bold)
                 f.underline = opt.get("underline", False) and not piece.isspace()
-                f.color.rgb = opt.get("color", ORANGE if "⟨" in t else color)
+                f.color.rgb = opt.get("color", ORANGE if piece == TBD else color)
     return tb
 
 
@@ -246,11 +247,12 @@ def table(s, rows, y, widths, size=14, row_h=Inches(0.55), bold_col0=False, shad
             c.margin_left = c.margin_right = Inches(0.12)
             c.vertical_anchor = MSO_ANCHOR.MIDDLE
             p = c.text_frame.paragraphs[0]
-            r = p.add_run()
-            r.text = val
-            r.font.name, r.font.size = FONT, Pt(size)
-            r.font.bold = i == 0 or (bold_col0 and j == 0) or hl
-            r.font.color.rgb = ORANGE if (i and "⟨" in val) else INK
+            for piece in filter(None, re.split(f"({TBD})", val)):
+                r = p.add_run()
+                r.text = piece
+                r.font.name, r.font.size = FONT, Pt(size)
+                r.font.bold = i == 0 or (bold_col0 and j == 0) or hl
+                r.font.color.rgb = ORANGE if piece == TBD else INK
     return t
 
 
@@ -332,7 +334,7 @@ def s_cover():
 def s_before_after():  # 전/후 2 컬럼
     s = slide("추진 방향", "기존 방식의 **반복 작업**을 줄이고 **공통 도구**로 전환")
     two_col(s, "기존", [
-                "담당자마다 **수작업 반복**, 건당 ⟨확인⟩분",
+                "담당자마다 **수작업 반복**, 건당 시간은 담당자 확인 필요",
                 "판단 기준이 사람에게만 있어 __담당자가 바뀌면 사라짐__",
                 "대상이 늘면 인력도 같은 비율로 증가"],
             "변경", [
@@ -349,7 +351,7 @@ def s_flow_table():  # 흐름 상자 + 표
              ("③ 확인", "담당자 검토와 승인"), ("④ 적용", "현업 사용, 피드백 반영")],
          BODY_TOP, strong=(2,))
     rows = [("단계", "산출물", "시점"),
-            ("수집", "작업 기록 ⟨확인⟩건", "1분기"),
+            ("수집", "작업 기록 (건수는 담당자 확인 필요)", "1분기"),
             ("정리", "절차 문서, 판단 기준표", "2분기"),
             ("확인", "승인된 절차", "2분기"),
             ("적용", "현업 사용 결과와 개선 목록", "3분기")]
