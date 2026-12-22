@@ -12,6 +12,7 @@ note_kind: "조사 보고서"
 |---|---|---|
 | 절연막, HBM 접합층의 열물성 계측 (offline) | **가능성 높음** | 100 nm SiO₂ 리본, 단일 나노리본을 직접 측정한 실적. 50~200 nm 막과 hybrid bonding 층은 다른 연구팀의 측정 사례가 있음 (6, 7절) |
 | 적층 칩의 접합 결함 선별 (칩 단위) | **사전 검토** | 히트메트릭엑스의 첫 제품 목표와 일치. 검출 크기와 속도는 미공개 (4, 5절) |
+| EUV pellicle의 방사율 측정 | **사전 검토** | 100 nm 리본의 열복사를 직접 잰 실적과 구조가 비슷함. 실제 막 온도(600 ℃ 이상)에서 잴 수 있는지는 미확인 (8절) |
 | 막 두께, 선폭 등 dimension 계측 | **우선순위 낮음** | 두께는 간접 측정만 가능하고 기존 장비가 유리, 선폭은 사례를 찾지 못함 (6절) |
 | 피코초 초음파로 매몰 구조 계측 | **우선순위 낮음** | 공동 저자로 참여한 분석 연구, 상용 장비가 이미 있음 |
 | 깊은 층, 층간 결함의 웨이퍼 전수 검사 | **맞지 않음** | 깊을수록 작은 결함이 안 보이고, 웨이퍼 한 장에 약 79시간 (센서 1개, 50 µm 간격, 점당 10 ms 가정, 5절) |
@@ -262,7 +263,32 @@ NUS 연구실에서 나온 열측정 기술을 반도체 검사 장비로 만드
 
 HBM 전체의 열전도도를 잰 [2023년 논문](https://arxiv.org/abs/2303.06785)은 저자가 길이 눈금 오류로 철회해 근거로 쓰지 않았습니다.
 
-## 8. 함께 해 볼 만한 주제
+## 8. HBM 외 활용 분야
+
+**열 자체가 품질을 좌우하는 곳이라야 기존 장비보다 유리합니다.** 이 기준으로 고르면 교수팀의 기술과 가장 잘 맞는 새 후보는 EUV pellicle입니다. 5, 6절에서 다룬 절연막(low-k)과 상변화 재료는 그대로 유력한 후보입니다.
+
+| 분야 | MI에서 잴 것 | 신 교수 기술과의 접점 | 판단 |
+|---|---|---|---|
+| EUV pellicle | 얇은 막의 방사율, 열처리나 사용에 따른 변화 | 100 nm 리본의 열복사를 직접 측정 [4, 6, 11] | **사전 검토** |
+| 배선층, 후면 전력 배선(BSPDN) | 층별 열전도도 | 박막 열전도도 측정(3ω) [5]. 배선층 실적은 없음 | **사전 검토** |
+| 웨이퍼 테스트의 온도 제어 | 고전력 테스트 중 칩 온도 | NUS와 TSMC의 열전 냉각 과제 참여 [3]. 이해 충돌 확인 필요 | **사전 검토** |
+| 이종 기판 접합 (SiC 등) | 웨이퍼 위치별 계면 열저항 | 계면 열전달을 계산한 논문 [12]. 해당 제품이 있을 때만 의미 있음 | **우선순위 낮음** |
+| 3D NAND 적층막 | 산화막과 질화막을 쌓은 층의 열전도도 | 박막 측정 기술은 맞으나 직접 측정한 사례를 찾지 못함 | **우선순위 낮음** |
+
+**EUV pellicle이 맞는 이유**
+
+- **열복사가 핵심**: pellicle은 진공 안에 떠 있는 얇은 막이라 열이 주로 복사로 빠져나감. 방사율이 낮으면 막이 더 뜨거워져 주름과 손상의 원인이 됨 [63]
+- **공정에 따라 값이 바뀜**: 20 nm MoSi₂를 올린 막(10×10 mm)의 방사율은 열처리 조건에 따라 0.277~0.439. 같은 열(1.5 W/cm²)을 줬을 때 막 온도는 약 608~729 ℃로 달라짐 [63]. 막의 품질과 노화를 방사율로 감시할 수 있는지 확인할 가치가 있음
+- **확인할 것**: 신 교수팀의 방사율 측정은 400 K(약 127 ℃) 이하로 보임(논문 검색 발췌로만 확인). 실제 막 온도에서 잴 수 있는지, 리본이 아닌 넓은 막도 되는지가 첫 질문
+
+**나머지 후보의 근거**
+
+- **BSPDN**: 80코어 서버 칩을 계산한 결과, 전력 배선을 뒷면으로 옮기면 hotspot 온도가 최대 14 ℃ 오를 수 있음(imec [64]). 배선층의 열전도도를 약 100 nm 깊이 단위로 잰 사례가 있으나 [65] 다른 연구팀의 레이저 방식
+- **이종 기판 접합**: 4인치 Si/SiC 접합 웨이퍼에서 계면 열전달의 위치별 차이를 측정한 사례가 있음 [66]. 역시 다른 연구팀의 레이저 방식
+
+pattern 결함, 선폭, overlay는 어느 분야든 기존 광학, E-beam 장비가 맞습니다.
+
+## 9. 함께 해 볼 만한 주제
 
 ![열로 볼 수 있는 결함과 보기 어려운 결함](figures/thermal-principle.svg)
 
@@ -282,7 +308,7 @@ HBM 전체의 열전도도를 잰 [2023년 논문](https://arxiv.org/abs/2303.06
 - **HBM 확장**: 접합층(bump와 underfill, hybrid bonding 층)을 흉내 낸 비기밀 시편으로 재료와 공정 조건별 열저항을 비교 (7절)
 - **성공 기준**: 같은 시편의 반복 측정 편차, 사내 또는 제3 기관 값과의 차이 ⟨확인: 허용 오차⟩
 
-## 9. 위험과 확인할 것
+## 10. 위험과 확인할 것
 
 | 항목 | 내용 | 대응 |
 |---|---|---|
@@ -293,11 +319,11 @@ HBM 전체의 열전도도를 잰 [2023년 논문](https://arxiv.org/abs/2303.06
 | 기술 범위 | 공개 논문에 웨이퍼 단위 측정, 결함 검출 실적 없음. 회사의 검출 성능도 미공개 | 정답을 아는 시편으로 성능을 확인한 뒤 과제 범위 결정 |
 | 장비 | 보유 장비가 공개되지 않음 | 장비 목록과 측정 가능한 막 두께 범위 요청 |
 
-## 10. 다음 단계
+## 11. 다음 단계
 
-1. **사내 확인**: HBM 접합층의 열저항, 박막 열물성 값, 적층 칩의 접합 결함 검사가 필요한 부서 확인 ⟨확인: 수요 부서⟩. 수요가 없으면 여기서 종료
+1. **사내 확인**: HBM 접합층의 열저항, 박막 열물성 값, 적층 칩의 접합 결함 검사, EUV pellicle의 방사율 값이 필요한 부서 확인 ⟨확인: 수요 부서⟩. 수요가 없으면 여기서 종료
 2. **첫 연락**: 결함 검사는 회사(sales@heatmetric.com), 열물성 연구는 교수(mpeshin@nus.edu.sg). 공개 정보만으로 30분 온라인 미팅
-3. **첫 미팅 질문**: 검출한 최소 void 크기와 깊이, 3ω로 잴 수 있는 막 두께의 하한과 시편당 측정 시간, 센서를 칩에 댄 상태의 온도 분해능과 측정 시간, 센서가 칩에 닿아야 하는지, 적층 시편의 실측 데이터, 특허 권리자와 TSMC 과제의 제약
+3. **첫 미팅 질문**: 검출한 최소 void 크기와 깊이, 3ω로 잴 수 있는 막 두께의 하한과 시편당 측정 시간, 센서를 칩에 댄 상태의 온도 분해능과 측정 시간, 센서가 칩에 닿아야 하는지, 적층 시편의 실측 데이터, 600 ℃가 넘는 얇은 막의 방사율을 잴 수 있는지, 특허 권리자와 TSMC 과제의 제약
 4. **소규모 검증**: NDA 후 수요가 확인된 주제부터 비기밀 시편 3~5종을 blind로 측정, 기존 분석값이나 검사 결과와 대조. 접합 시편에는 결함이 없는 구역도 넣어 잘못 잡는 비율을 확인
 5. **판단**: 박막은 반복 편차와 기준값과의 차이가 합의한 범위 안이면, 접합은 기존 장비가 못 찾는 결함을 찾거나 더 빠르면 공동 평가로 확대
 
@@ -376,3 +402,7 @@ HBM 전체의 열전도도를 잰 [2023년 논문](https://arxiv.org/abs/2303.06
 60. [HBM4 Sticks With Microbumps, Postponing Hybrid Bonding, Semiconductor Engineering (2026, die 두께 30~50 µm)](https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/)
 61. [HBM packaging at Hot Chips 2026, ServeTheHome (2026)](https://www.servethehome.com/sk-hynix-hbm-packaging-at-hot-chips-2026/)
 62. [Excillum, X선 nano-CT의 HBM microbump 관찰 사례 (2025)](https://www.excillum.com/metrology-for-hybrid-bonds-microbumps-and-tsvs-in-advanced-packaging-are-x-ray-methods-up-to-the-task/)
+63. [Kim 외, Crystalline Phase-Dependent Emissivity of MoSi2 Nanomembranes for Extreme Ultraviolet Pellicle Applications, Nanomaterials (2025)](https://www.mdpi.com/2079-4991/15/19/1488)
+64. [Future Chips Will Be Hotter Than Ever, IEEE Spectrum (2025, imec 기고)](https://spectrum.ieee.org/hot-chips)
+65. [Huang 외, Predictive Structure to Thermal Conductivity Modeling Framework for BEOL Interconnect Stacks, arXiv (2026)](https://arxiv.org/abs/2609.20379)
+66. [Guo 외, Enhancing and Mapping Thermal Boundary Conductance across Bonded Si/SiC Interface, arXiv (2024)](https://arxiv.org/abs/2406.17275)
