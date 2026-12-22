@@ -38,7 +38,7 @@
 <text x="466" y="308" font-size="13" fill="#191919" text-anchor="start" font-weight="700">2.5분</text>
 <text x="276" y="350" font-size="14" fill="#191919" text-anchor="end" font-weight="700">초음파(SAM), 웨이퍼 전체</text>
 <text x="276" y="367" font-size="12" fill="#555" text-anchor="end" font-weight="400">비교용, 접합 결함</text>
-<rect x="496.7" y="342" width="22.4" height="18" rx="4" fill="#5a646e"/>
-<text x="527" y="356" font-size="13" fill="#191919" text-anchor="start" font-weight="700">10분 ~ 20분</text>
+<rect x="496.7" y="342" width="44.8" height="18" rx="4" fill="#5a646e"/>
+<text x="549.5" y="356" font-size="13" fill="#191919" text-anchor="start" font-weight="700">10분 ~ 40분</text>
 <text x="290" y="412" font-size="12" fill="#777" text-anchor="start" font-weight="400">로그 눈금. 열 측정은 센서 1개로 재는 시간만 더한 자체 계산이며 이동, 정렬, 웨이퍼 교체 시간은 빠져 있음</text>
 </svg>

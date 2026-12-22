@@ -6,17 +6,39 @@ note_kind: "조사 보고서"
 
 # NUS Shin Sunmi 교수팀과의 MI 협력 가능성
 
-> **결론**: 신선미(Shin Sunmi) 교수팀이 열을 측정해 온 시편은 **두께 100 nm에서 길이 600 µm까지**입니다. 이 범위에서 보면 **절연막과 계면의 열물성 측정**(막 두께 50~200 nm)이 가장 가까운 협력 주제입니다. 100~600 µm 결함도 그 크기보다 얕게 있으면 열로 볼 수 있습니다(자체 계산, 실제 검출 실적은 미확인). HBM에서는 **접합층의 열저항 측정**이 가장 알맞습니다(7절). 다만 **구분할 수 있는 결함 크기는 깊이에 비례해 커지고**(자체 계산으로 깊이 50 µm면 약 10~50 µm) 웨이퍼 전체를 훑기에는 느려서, 웨이퍼 Inspection보다 **접합 품질 선별, 불량 분석**에 맞습니다. 교수가 2025년에 창업한 **히트메트릭엑스**가 적층 칩의 접합 결함 검사 장비를 개발하고 있으나 검출 성능을 공개하지 않아, 정답을 아는 시편으로 먼저 검증해야 합니다.
+> **결론**: 신선미(Shin Sunmi) 교수팀이 열을 측정해 온 시편은 **두께 100 nm에서 길이 600 µm까지**입니다. 이 범위에서 보면 **절연막 시편의 열물성 비교**(막 두께 50~200 nm)가 가장 가까운 협력 주제입니다. 100~600 µm 결함도 그 크기보다 얕게 있으면 열로 볼 수 있습니다(자체 계산, 실제 검출 실적은 미확인). HBM에서는 **접합층의 열저항 측정**이 알맞은 주제이지만, 교수팀이 계면이나 접합층을 잰 실적이 없어 측정법 확인이 먼저입니다(7절). 다만 **구분할 수 있는 결함 크기는 깊이에 비례해 커지고**(자체 계산으로 깊이 50 µm면 약 10~50 µm) 웨이퍼 전체를 훑기에는 느려서, 웨이퍼 Inspection보다 **접합 품질 선별, 불량 분석**에 맞습니다. 교수가 2025년에 창업한 **히트메트릭엑스**가 적층 칩의 접합 결함 검사 장비를 개발하고 있으나 검출 성능을 공개하지 않아, 정답을 아는 시편으로 먼저 검증해야 합니다. 온도 기반 측정이 **양산에 적용할 만한 반복 재현성**을 갖는지도 공개 자료가 없어 질문지로 확인해야 합니다(12절).
 
 | 협력 주제 | 판단 | 근거 |
 |---|---|---|
-| 절연막, HBM 접합층의 열물성 계측 (offline) | **가능성 높음** | 100 nm SiO₂ 리본, 단일 나노리본을 직접 측정한 실적. 50~200 nm 막과 hybrid bonding 층은 다른 연구팀의 측정 사례가 있음 (6, 7절) |
+| 절연막의 열물성 계측 (시험 시편, offline) | **가능성 높음** | 100 nm SiO₂ 리본, 단일 나노리본을 직접 측정한 실적. 기판에 붙은 50~200 nm 막은 다른 연구팀의 측정 사례가 있음 (6절) |
+| HBM 접합층의 열저항 계측 (offline) | **사전 검토** | 다른 연구팀이 hybrid bonding 층을 레이저 방식으로 측정. 교수팀의 계면, 접합층 실적은 미확인 (7절) |
 | 적층 칩의 접합 결함 선별 (칩 단위) | **사전 검토** | 히트메트릭엑스의 첫 제품 목표와 일치. 검출 크기와 속도는 미공개 (4, 5절) |
+| 적층 칩의 열전도 지도, 공정 중 웨이퍼 온도 | **사전 검토** | 마이크로 히터와 센서 제작 기술과 이어짐. 열전도 지도 실적은 없고 센서 웨이퍼는 이미 상용화 |
 | EUV pellicle의 방사율 측정 | **사전 검토** | 100 nm 리본의 열복사를 직접 잰 실적과 구조가 비슷함. 실제 막 온도(600 ℃ 이상)에서 잴 수 있는지는 미확인 (8절) |
 | 막 두께, 선폭 등 dimension 계측 | **우선순위 낮음** | 두께는 간접 측정만 가능하고 기존 장비가 유리, 선폭은 사례를 찾지 못함 (6절) |
 | 피코초 초음파로 매몰 구조 계측 | **우선순위 낮음** | 공동 저자로 참여한 분석 연구, 상용 장비가 이미 있음 |
 | 깊은 층, 층간 결함의 웨이퍼 전수 검사 | **맞지 않음** | 깊을수록 작은 결함이 안 보이고, 웨이퍼 한 장에 약 79시간 (센서 1개, 50 µm 간격, 점당 10 ms 가정, 5절) |
 | 10~20 nm pattern 결함 검사 | **맞지 않음** | 시편 평균을 재는 방식이라 위치가 나오지 않고, 15 nm void의 추정 신호는 측정 하한의 1/180 이하 (3절) |
+
+## MI 적용 분야별 가능성
+
+MI(계측과 검사)에서 열 측정을 쓸 수 있는 분야를 한 표에 모았습니다. **박막 품질 모니터링**이 1순위이고, 접합층 열저항과 접합 결함 선별은 시편으로 검증한 뒤 판단할 후보입니다. 판단은 이 교수팀, 회사와의 협력 우선순위이며, 양산에 맞는지는 따로 평가해야 합니다(12절).
+
+| 구분 | 분야 | 판단 | 열로 얻는 정보 | 신 교수, 회사 기술과의 접점 | 기존 기술과 비교 |
+|---|---|---|---|---|---|
+| 계측 | 박막 품질 모니터링 (시험 시편) | **가능성 높음** | 공정, 기공에 따른 열전도도 변화. 두께와 계면의 영향이 섞이므로 같은 구조끼리 비교 | SiO₂ 리본 [4], Cu 박막 [5], Ge₂Sb₂Te₅ 나노리본 [6] 측정 | 초음파, X선은 모양을 보는 방법이라 열저항 값을 알 수 없음 |
+| 계측 | 접합층, 계면의 열저항 | **사전 검토** | 재료, 공정 조건별 열저항 비교 | 계면과 접합층을 직접 잰 실적은 미확인 | 다른 기관이 접합 시편을 레이저 방식으로 측정 [20, 21, 22] |
+| 계측 | 적층 칩의 열전도 지도 | **사전 검토** | TSV, 접합층의 자리별 열전도 | 마이크로 히터와 센서 제작, 3ω. 지도 실적은 없음 | 다른 기관이 칩을 층별로 갈아내고 0.2 µm 간격으로 측정, 분해능은 약 1.7 µm [40]. 완성된 칩을 그대로 본 것은 아님 |
+| 계측 | 공정 중 웨이퍼 온도 | **사전 검토** | 식각, 접합 공정의 온도 분포 | MEMS 온도계 제작. 회사도 in-situ 온도 모니터링을 계획 [29] | 식각용 센서 웨이퍼가 상용화되어 있음 (정확도 0.2 ℃ 이내, 제조사 사양 [38]) |
+| 계측 | 막 두께, 선폭 등 치수 | **우선순위 낮음** | 두께는 열 모델로 간접 추정 | 선폭 측정 사례를 찾지 못함 | 타원계측 [50], OCD [49]가 유리 (6절) |
+| 계측 | 이온 주입, anneal 모니터링 | **우선순위 낮음** | 표면 근처의 손상과 열처리 변화 | 실적 없음 | 열파 방식 inline 장비를 양산에 사용 [36, 67] |
+| 검사 | 접합 결함 선별 (칩 단위) | **사전 검토** | void, 박리. 틈이 없는 약한 접합은 추가 확인 필요 | 히트메트릭엑스의 첫 제품 목표 [29], 성능은 미공개 | 초음파 한계 약 10 µm [59], 1 µm void를 찾는다는 inline 장비 [19]. 둘 다 Onto Innovation의 발표 |
+| 검사 | 깊은 층 결함의 웨이퍼 전수 검사 | **맞지 않음** | 깊을수록 작은 결함을 구분할 수 없음 (5절) | 웨이퍼 단위 측정 실적 미확인 | 센서 1개로 차례로 재면 약 79시간(가정), 초음파는 10~40분 [39] |
+| 검사 | 10~20 nm pattern 결함 | **맞지 않음** | 시편 평균값이라 위치가 나오지 않음 (3절) | 최근 4년 논문 38편 중 결함 검사 0편 | E-beam이 10 nm 미만 감도를 보고 [13] |
+| 불량 분석 | short, leak 위치 찾기 | **우선순위 낮음** | 전기를 걸었을 때 발열 지점과 깊이. 시험 시편의 가장 좋은 조건에서 깊이 오차 약 1.7~2.5 µm [41] | 신호 해석은 비슷하나 불량 분석 실적 미확인 | lock-in thermography가 상용화되어 있음 [34] |
+| 불량 분석 | 동작 중인 소자의 발열 분포 | **우선순위 낮음** | 전류별 발열과 금속 접점의 열 차이 | 탐침 열현미경(SThM) 실적 미확인 | 다른 기관의 SThM 측정 사례 [14], 연구 단계 |
+
+깊은 hole의 형상(CD) 계측은 열이 아니라 중적외선 빛을 쓰는 기술이고 상용 장비가 있어 [42] 표에서 뺐습니다.
 
 ## 1. 교수와 연구실
 
@@ -132,22 +154,12 @@ NUS 연구실에서 나온 열측정 기술을 반도체 검사 장비로 만드
 
 - **크기**: 결함 신호는 (void 지름 ÷ 깊이)의 세제곱에 가깝게 줄어듦. 지름이 깊이의 1/5이면 신호 변화는 0.01%, 깊이와 같으면 약 1%
 - **온도 분해능의 의미**: 표면을 10 K 가열하면 0.01%는 1 mK. 0.1 mK급 온도계로 읽을 수 있는 크기지만, bump와 배선 때문에 생기는 자리별 차이가 이보다 크면 결함과 구분되지 않음
-- **속도**: 50 µm 간격으로 한 점에 10 ms씩 재면 10×10 mm 칩 하나에 약 7분, 300 mm 웨이퍼 전체는 약 79시간 (센서 1개 가정). 초음파 검사는 웨이퍼 한 장에 10~20분 [39]. 신호를 평균해 잡음을 줄이는 방식이라 빨리 잴수록 온도 분해능은 나빠짐
+- **속도**: 50 µm 간격으로 한 점에 10 ms씩 재면 10×10 mm 칩 하나에 약 7분, 300 mm 웨이퍼 전체는 약 79시간 (센서 1개 가정). 초음파 검사는 웨이퍼 한 장에 10~40분 [39] (같은 자료의 본문은 10~20분, 그림은 20~40분). 신호를 평균해 잡음을 줄이는 방식이라 빨리 잴수록 온도 분해능은 나빠짐
 - **유리한 조건**: 표면에서 수 µm 안의 얕은 계면, 넓게 퍼진 약한 접합, 열저항 자체가 관심인 경우
 
 열만으로 웨이퍼 전체에서 모르는 결함을 찾는 상용 장비는 이번 조사에서 찾지 못했습니다.
 
-**MI 적용 분야별 판단**
-
-| 분야 | 열로 얻는 정보 | 신 교수 기술과의 접점 | 판단 |
-|---|---|---|---|
-| 절연막, 상변화 재료, 계면의 품질 모니터링 | 두께, 공정, 기공에 따른 열전도도 변화 | SiO₂ 리본 [4], Ge₂Sb₂Te₅ 나노리본 [6] 측정 | **가능성 높음** |
-| 적층 칩의 열저항 지도 | TSV, 접합층의 자리별 열전도. 다른 기관이 0.2 µm 간격으로 측정한 사례 [40] | 마이크로 히터와 센서 제작, 3ω. 열저항 지도 실적은 없음 | **사전 검토** |
-| 접합 결함 선별 (칩 단위) | void, 박리, 약한 접합 | 히트메트릭엑스의 첫 제품 목표 [29] | **사전 검토** |
-| 공정 중 웨이퍼, chuck 온도 | 식각, 접합 공정의 온도 분포. 센서 웨이퍼가 상용화되어 있음 [38] | MEMS 온도계 제작. 회사도 in-situ 온도 모니터링을 계획 [29] | **사전 검토** |
-| short, leak 위치 찾기 | 발열 지점과 깊이. 시험 시편에서 깊이 오차 약 2 µm까지 보고 [41] | 신호 해석은 비슷하나 상용 장비가 있음 | **우선순위 낮음** |
-| 이온 주입, anneal 모니터링 | 표면 근처의 손상과 활성화 | 실적 없음, 상용 장비가 있음 [36] | **우선순위 낮음** |
-| 깊은 hole의 형상 계측 | 중적외선 흡수로 깊이별 CD 측정 [42] (열이 아닌 빛 계측) | 중적외선 재료 연구만 있고 계측 실적 없음 | **우선순위 낮음** |
+분야별 판단은 맨 앞의 "MI 적용 분야별 가능성" 표에 모았습니다.
 
 ## 6. 대상 크기가 50~200 nm일 때의 활용 범위
 
@@ -155,7 +167,7 @@ NUS 연구실에서 나온 열측정 기술을 반도체 검사 장비로 만드
 
 | 목적 | 판단 | 근거 |
 |---|---|---|
-| 절연막, 계면의 열물성 | **가능성 높음** | 3ω로 17~119 nm Al₂O₃ 막을 측정한 사례 [45] |
+| 절연막의 열물성 | **가능성 높음** | 3ω로 17~119 nm Al₂O₃ 막을 측정한 사례 [45]. 계면은 막과 나누어 재는 방법 확인 후 검토 |
 | 정해 둔 자리의 부분 검사 | **우선순위 낮음** | 100 nm void의 신호 변화가 약 0.1%. 표본 검사라 무작위로 생기는 결함은 놓침 |
 | 막 두께 측정 | **우선순위 낮음** | 측정은 가능하지만 간접 방식이고, 더 빠르고 정밀한 장비가 있음 |
 | 선폭, pitch, trench 깊이 측정 | **맞지 않음** | 열로 직접 잰 사례를 찾지 못함 |
@@ -204,14 +216,14 @@ NUS 연구실에서 나온 열측정 기술을 반도체 검사 장비로 만드
 
 | HBM 구조, 공정 | 열로 얻는 정보 | 판단 |
 |---|---|---|
-| 접합층 (bump와 underfill, hybrid bonding 층) | 재료와 공정 조건별 열저항 비교. 초음파와 X선은 모양을 보는 방법이라 이 값을 주지 않음 | **가능성 높음** |
+| 접합층 (bump와 underfill, hybrid bonding 층) | 재료와 공정 조건별 열저항 비교. 초음파와 X선은 모양을 보는 방법이라 이 값을 주지 않음. 교수팀 실적은 미확인 | **사전 검토** |
 | 접합 절연막 (두께 50~200 nm) | 열전도도, 기공에 따른 변화 (6절) | **가능성 높음** |
 | 층간 박리, 넓은 void, 약한 접합 | die 한 장(50 µm) 아래에서 지름 약 10 µm(신호 변화 0.01%) 또는 50 µm(1%) 이상을 칩 단위로 선별 (자체 계산) | **사전 검토** |
-| 발열 분포, 열저항 지도 | TSV와 접합층의 자리별 차이 [40] | **사전 검토** |
+| 발열 분포, 열전도 지도 | TSV와 접합층의 자리별 차이 [40] | **사전 검토** |
 | 개별 microbump의 crack, void | 지름 10 µm void가 50 µm 아래에 있으면 신호 변화 약 0.01%. X선은 8단 HBM의 20 µm bump 안에서 void와 crack을 영상화 [62] | **우선순위 낮음** |
 | 100 nm급 void (TSV 내부, hybrid bonding 계면) | 같은 깊이의 10 µm void보다 신호가 약 100만 배 작음 | **맞지 않음** |
 
-**접합층이 1순위인 이유**
+**접합층을 먼저 보는 이유**
 
 - **열저항이 큼**: hybrid bonding 패드층 두 장(450, 550 nm)의 열저항은 약 0.46~0.63 mm²K/W로, 두께 50 µm 실리콘(약 0.34 mm²K/W)보다 큼. 다른 연구팀의 열전도도 측정값 [20]으로 직접 환산했으며, 위쪽 층은 논문이 대표값으로 쓴 3 W/mK로 고정. 실리콘 웨이퍼끼리 붙인 산화막 접합층은 두께 200 nm에서 0.2, 470 nm에서 0.5 mm²K/W로 측정됨 [22]
 - **공개된 수요가 있음**: HBM 제조사가 2026년 학회에서 열저항을 30% 넘게 줄이는 것을 목표로 발표 [61]
@@ -227,7 +239,7 @@ HBM 전체의 열전도도를 잰 [2023년 논문](https://arxiv.org/abs/2303.06
 
 ## 8. HBM 외 활용 분야
 
-**열 자체가 품질을 좌우하는 곳이라야 기존 장비보다 유리합니다.** 이 기준으로 고르면 교수팀의 기술과 가장 잘 맞는 새 후보는 EUV pellicle입니다. 5, 6절에서 다룬 절연막(low-k)과 상변화 재료는 그대로 유력한 후보입니다.
+**열 자체가 품질을 좌우하는 곳이라야 기존 장비보다 유리합니다.** 이 기준으로 고르면 교수팀의 기술과 가장 잘 맞는 추가 후보는 EUV pellicle입니다. 우선순위는 앞에서 다룬 MI 적용 분야가 먼저이고, 여기의 후보는 그다음입니다.
 
 | 분야 | MI에서 잴 것 | 신 교수 기술과의 접점 | 판단 |
 |---|---|---|---|
@@ -279,17 +291,91 @@ pattern 결함, 선폭, overlay는 어느 분야든 기존 광학, E-beam 장비
 | 회사 규모 | 매출이 없는 초기 기업, 장비는 개발 중 | 장비 구매가 아니라 시편 검증부터 시작 |
 | 정보 유출 | 방문 연구자가 많은 대학 연구실, 졸업생이 Applied Materials, Huawei 등 반도체 관련 기업으로 진출 [2] | NDA 전에는 공개 정보만 논의, 시편은 비기밀 test 구조로 한정 |
 | 기술 범위 | 공개 논문에 웨이퍼 단위 측정, 결함 검출 실적 없음. 회사의 검출 성능도 미공개 | 정답을 아는 시편으로 성능을 확인한 뒤 과제 범위 결정 |
-| 장비 | 보유 장비가 공개되지 않음 | 장비 목록과 측정 가능한 막 두께 범위 요청 |
+| 측정 품질 | 보유 장비와 정확도, 정밀도, 장비 간 일치가 공개되지 않음 | 12절의 질문지로 확인 |
 
 ## 11. 다음 단계
 
 1. **사내 확인**: HBM 접합층의 열저항, 박막 열물성 값, 적층 칩의 접합 결함 검사, EUV pellicle의 방사율 값이 필요한 부서 확인 (자사 담당팀 확인 필요). 수요가 없으면 여기서 종료
 2. **첫 연락**: 결함 검사는 회사(sales@heatmetric.com), 열물성 연구는 교수(mpeshin@nus.edu.sg). 공개 정보만으로 30분 온라인 미팅
-3. **첫 미팅 질문**: 검출한 최소 void 크기와 깊이, 3ω로 잴 수 있는 막 두께의 하한과 시편당 측정 시간, 센서를 칩에 댄 상태의 온도 분해능과 측정 시간, 센서가 칩에 닿아야 하는지, 적층 시편의 실측 데이터, 600 ℃가 넘는 얇은 막의 방사율을 잴 수 있는지, 특허 권리자와 TSMC 과제의 제약
+3. **확인 요청**: 12절의 질문지를 교수와 회사에 보내 측정 품질과 기술 진척도를 확인. 특허 권리자와 TSMC 과제의 제약도 첫 미팅에서 함께 확인
 4. **소규모 검증**: NDA 후 수요가 확인된 주제부터 비기밀 시편 3~5종을 blind로 측정, 기존 분석값이나 검사 결과와 대조. 접합 시편에는 결함이 없는 구역도 넣어 잘못 잡는 비율을 확인
-5. **판단**: 박막은 반복 편차와 기준값과의 차이가 합의한 범위 안이면, 접합은 기존 장비가 못 찾는 결함을 찾거나 더 빠르면 공동 평가로 확대
+5. **판단**: 시편 3~5종은 가능성 확인용이며, 양산 적용은 12절의 반복 재현성 평가 뒤에 판단. 박막은 반복 편차와 기준값과의 차이가 합의한 범위 안이면, 접합은 기존 장비가 못 찾는 결함을 찾거나 더 빠르면 공동 평가로 확대
+
+## 12. 확인 요청 사항
+
+반도체 계측에서는 정확도, 정밀도, 반복성, 장비 간 일치가 모두 맞아야 합니다. 특히 온도를 재는 방식은 주변 온도와 접촉 상태에 따라 값이 흔들리기 쉬워, **양산에 적용할 만한 반복 재현성이 있는지**가 첫 질문입니다. 공개 자료에는 이 값들이 없어 교수팀과 회사에 실측 자료를 요청합니다. 허용 기준(오차, 3σ, 장비 간 차이, 최소 검출 크기)은 자사 담당팀 확인이 필요하고, 미공개 자료는 NDA 후에 요청합니다.
+
+**공통 질문: 측정 품질**
+
+| 항목 | 뜻 | 질문 | 요청 자료 |
+|---|---|---|---|
+| **양산 반복 재현성** | 양산 조건에서도 같은 값이 나오는 정도 | 온도를 재는 방식이 주변 온도, 접촉 상태가 변해도 양산에 쓸 만큼 반복, 재현되는지 | 아래 조건의 평가 결과 또는 계획 |
+| 정확도 | 기준값에 가까운 정도 | 기준 시편의 알려진 값과 평균 몇 % 차이인지, 교정 방법과 주기 | 기준 시편 측정값, 측정 불확도 |
+| 정밀도 | 반복성과 재현성을 합친 측정값의 흔들림 | 흔들림이 허용 공차와 구분하려는 공정 차이보다 충분히 작은지 | GR&R 결과, 공차 대비 비율(P/T) |
+| 반복성 | 같은 조건에서 연속 측정할 때의 흔들림 | 그대로 두고 10회, 시편을 다시 올리며 10회 측정한 값의 3σ | 회차별 원본 측정값 |
+| 재현성 | 조건이 바뀔 때의 흔들림 | 날짜, 작업자가 바뀔 때의 3σ | 조건별 원본 측정값 |
+| Tool to tool matching | 같은 시편이면 어느 장비로 재도 같은 값 | 장비(연구실은 소자) 2대 이상으로 같은 위치를 잰 값의 차이, 보정 전후 비교 | 보유 대수, 장비별 측정값 |
+
+**교수팀: 기술적 가능성**
+
+| 항목 | 질문 | 공개 자료로 확인한 내용 |
+|---|---|---|
+| 막 두께 하한 | 기판에 붙은 50, 100, 200 nm 절연막의 측정 가능 여부와 오차 | Cu 300 nm 실적 [5], 절연막 하한은 미확인 |
+| 막과 계면 | 막의 열전도도와 계면 열저항을 나누어 측정하는 방법 | SiO₂ 막 실적 [4], 계면 측정 실적은 미확인 |
+| 실제 시편 | 웨이퍼, 칩에 센서를 댄 상태의 온도 분해능 | 0.1 mK는 진공에서 띄운 시편 기준 [4] |
+| 고온 측정 | 600 ℃ 이상에서 얇고 넓은 막의 방사율 측정 가능 여부 | 100~400 K 실적만 확인 [6] |
+| 시료와 시간 | 필요한 전극, 시편 크기, 시편당 준비와 측정 시간 | 전극 제작 필요 [5], 시간은 미공개 |
+
+**히트메트릭엑스: 기술 진척도**
+
+| 항목 | 질문 | 공개 자료로 확인한 내용 |
+|---|---|---|
+| 개발 단계 | 원리 검증, 시제품, 고객 평가 중 현재 단계와 단계별 목표 시점 | 장비 개발 중 (2026-09 기준 [28]) |
+| 검출 성능 | void 깊이와 크기별 검출확률, 정상 칩 오판율 | 미공개 |
+| 실측 자료 | 단면 분석으로 확인한 정답 대비 검출, 누락, 오검출 건수 | 미공개, 제3자 검증 자료 미확인 |
+| 측정 조건 | 칩 접촉 여부, 접촉 시 손상과 오염, 센서 수명 | 접촉 여부 설명 없음 [29] |
+| 속도와 양산 | 정렬, 냉각을 포함한 칩당 시간, inline 전환 계획 | inline 확장 목표만 공개 [29] |
+
+**양산 반복 재현성 평가**
+
+온도 분해능 0.1 mK는 띄운 소자 하나가 구분한 온도 차이이고, 반복 재현성이 아닙니다. 열전도도와 결함 판정이 매번 같게 나오는지는 공개 자료가 없습니다.
+
+| 값이 흔들리는 요인 | 측정값에 주는 영향 | 요청 자료 |
+|---|---|---|
+| 주변, 웨이퍼 온도 | 기준 온도와 남은 열에 따라 온도 상승값이 달라짐 | 주변, chuck, 시편의 온도 기록과 안정화 조건 |
+| 센서 접촉, 재장착 | 접촉 열저항과 위치 차이가 신호에 섞임 [14] | 접촉 압력, 재장착 전후 측정값 |
+| 센서 drift, 교정 | 저항과 가열 전력이 변해 온도 환산값이 움직임 | 기준 시편 추이, 교정 주기, 센서 교체 이력 |
+| 시편 표면, 금속막 | 거칠기, 오염, 금속막 두께에 따라 결과가 달라짐 | 표면 상태별 측정값, 금속막을 다시 입힌 결과 |
+| 계산에 넣는 값 | 막 두께, 비열의 오차가 열전도도에 반영됨 | 입력값 목록과 결과에 주는 영향 |
+
+| 평가 | 조건 (제안) | 확인할 지표 |
+|---|---|---|
+| 단기 반복 | 같은 시편, 같은 위치에서 고정 10회, 재장착 10회 | 반복성 3σ |
+| 조건 간 재현 | 시편 10개 × 장비 2대 × 3일 × 작업자 2명 × 재장착 2회 (240회) | GR&R, P/T, 장비 간 차이 |
+| 장기 안정성 | 4주 동안 교대마다 기준 시편 측정 | 장기 drift, 교정 전후 차이 |
+| 결함 판정 | 정답을 가린 결함 칩과 정상 칩 | 검출확률, 정상 칩 오판율. 서로 다른 정상 칩 299개에서 오판이 0건이면 오판율 1% 미만으로 판단 가능 (95% 신뢰수준, 자체 계산) |
+
+열을 쓰는 상용 장비의 공개 수치는 참고가 됩니다. 레이저 열반사 장비 FASTR은 동적 반복성 0.5% 미만(제조사 사양 [47]), 열파 방식 Therma-Probe는 이온 주입 후 열처리한 웨이퍼에서 장기 반복성 0.3% 미만(1σ)을 보고했습니다(제조사 발표 [67]). 대상과 통계 기준이 서로 달라 수치끼리 바로 비교할 수는 없습니다. 흔들리는 요인과 평가 조건은 직접 정리한 제안입니다.
 
 ## 별첨 A. 측정 용어 설명
+
+**SiO₂ 리본**
+
+SiO₂ 산화막을 얇고 긴 띠 모양으로 만들어 기판에서 띄운 시편입니다. 두께 100 nm, 폭 6~12 µm, 길이 50~600 µm입니다 [4]. 기판에 붙어 있으면 열이 대부분 기판으로 빠져나가므로 띄워서 잽니다. 진공에서 한쪽 끝을 가열하고 양 끝의 온도 상승을 비교하며, 짧은 리본에서는 열전도도를, 긴 리본에서는 열복사로 나가는 열을 확인합니다. 측정한 열전도도는 약 1.4 W/mK로 알려진 SiO₂ 값과 맞습니다.
+
+이 값은 **막 자체의 값이고 계면 열저항은 들어 있지 않습니다**. 접촉 열저항의 영향을 없애려고 띠와 전극을 한 몸으로 만들었기 때문입니다. 제품 웨이퍼의 막이 아니라 따로 만든 시편이고, 논문의 원래 목적은 열복사 연구입니다.
+
+**절연막과 계면**
+
+| 구분 | 절연막 | 계면 |
+|---|---|---|
+| 뜻 | 전기를 막는 재료의 층 (SiO₂, low-k 등) | 두 층이 맞닿은 면 |
+| 두께 | 있음 (관심 범위 50~200 nm) | 거의 없음 |
+| 재는 값 | 열전도도 (W/mK) | 계면 열저항 (mm²K/W) |
+| 확인 내용 | 기공, 조성, 공정 차이 | 접합 상태, 박리, 약한 접합 |
+| 교수팀 실적 | SiO₂ 100 nm 측정 [4] | 측정 실적 미확인, 계산 논문 1편 [12] |
+
+HBM 접합층은 접합막과 위아래 계면을 합친 층이라 열저항도 합쳐진 값으로 나옵니다.
 
 **열전도와 열복사**
 
@@ -354,24 +440,24 @@ pattern 결함, 선폭, overlay는 어느 분야든 기존 광학, E-beam 장비
 10. [Wen 외, Thermal conductivity of individual single-crystalline F16CuPc nanoribbons, Nanoscale (2025)](https://doi.org/10.1039/d5nr02286j)
 11. [Wen 외, Enhanced Far-Field Emission Via Dual Reststrahlen Bands in h-BN/SiO2 Bilayer, Nano Lett. (2026)](https://doi.org/10.1021/acs.nanolett.6c00126)
 12. [Yu 외, Ultrahigh Interfacial Thermal Conductance across GaN/BAs Interfaces, Adv. Sci. (2026)](https://doi.org/10.1002/advs.77516)
-13. [E-beam inspection of EUV mask defects, IBM Research (10 nm 미만 결함 감도)](https://research.ibm.com/publications/e-beam-inspection-of-euv-mask-defects-to-etch-or-not-to-etch)
+13. [Bonam 외, E-beam inspection of EUV mask defects, IBM Research (2014, 10 nm 미만 결함 감도)](https://research.ibm.com/publications/e-beam-inspection-of-euv-mask-defects-to-etch-or-not-to-etch)
 14. [Menges 외, Temperature mapping of operating nanoscale devices by scanning probe thermometry, Nat. Commun. (2016)](https://doi.org/10.1038/ncomms10874)
 15. [Mills, Scanning thermal microscopy using nanofabricated probes, 학위논문 (1999, 40 nm 분해능, SiO2 아래 void)](https://theses.gla.ac.uk/3134/)
-16. [Characterization of Sub-Optical-Wavelength Structures through Optically Opaque Films Using Picosecond Ultrasonics, Nano Lett. (2025)](https://doi.org/10.1021/acs.nanolett.5c00800)
-17. [Compressive Sensing Frequency-Domain Thermoreflectance, arXiv (2025)](https://arxiv.org/abs/2506.04728)
+16. [Illienko 외, Characterization of Sub-Optical-Wavelength Structures through Optically Opaque Films Using Picosecond Ultrasonics, Nano Lett. (2025)](https://doi.org/10.1021/acs.nanolett.5c00800)
+17. [Yang 외, Thermal Property Microscopy with Compressive Sensing Frequency-Domain Thermoreflectance, arXiv (2025)](https://arxiv.org/abs/2506.04728)
 18. [Wang 외, High Thermal Conductive Liquid Crystal Elastomer Nanofibers, Nano Lett. (2024)](https://doi.org/10.1021/acs.nanolett.4c02752)
 19. [Onto Innovation, 3D interconnect 공정 관리 제품 발표 (2025-01-14)](https://www.nasdaq.com/press-release/innovation-advances-process-control-suite-3d-interconnect-yields-2025-01-14)
-20. [Thermal and Acoustic Measurements of Hybrid Bonding Stacks, arXiv (2026)](https://arxiv.org/abs/2611.22694)
-21. [Thermal conductance across bonded SiOx-SiOx interfaces in hybrid bonding process, arXiv (2026)](https://arxiv.org/abs/2601.03106)
+20. [Chen 외, Thermal and Acoustic Measurements of Hybrid Bonding Stacks, arXiv (2026)](https://arxiv.org/abs/2611.22694)
+21. [Zhang 외, Thermal conductance across bonded SiOx-SiOx interfaces in hybrid bonding process, arXiv (2026)](https://arxiv.org/abs/2601.03106)
 22. [Zandavi 외, Assessing thermal resistance in fusion bond layers of 3D heterogeneous electronics packaging (2024)](https://doi.org/10.1063/5.0224398)
-23. [광학 열반사 이미징 리뷰, NSF 공개 저장소 (표면 분해능 200~250 nm)](https://par.nsf.gov/servlets/purl/10180296)
+23. [Bahk 외, Ultra-fast Thermoreflectance Imaging 리뷰, NSF 공개 저장소 (2019, 표면 분해능 200~250 nm)](https://par.nsf.gov/servlets/purl/10180296)
 24. [NTU FACTS, 전자현미경과 X선 분석 공용 시설](https://www.ntu.edu.sg/facts)
 25. [A*STAR IMRE, Advanced Nanoanalysis](https://www.a-star.edu.sg/imre/research-departments/advanced-characterization-and-instrumentation/advanced-nanoanalysis)
 26. [히트메트릭엑스, 회사소개](https://www.heatmetric.com/page/company.php)
 27. [히트메트릭엑스, 홈페이지 (연혁과 측정 서비스)](https://heatmetric.com/)
 28. [신선미 히트메트릭엑스 대표 "갇힌 열 읽어 불량 판정", 더벨 (2026-09-16)](https://www.thebell.co.kr/front/newsview.asp?key=202609161040301400101080)
 29. [히트메트릭엑스, "열 데이터를 제조 품질의 새 지표로", 피렌체의식탁 (2026-12)](http://www.firenzedt.com/news/articleView.html?idxno=33365)
-30. [Accurate Defect Localization of Stacked Die Devices by Lock-in Thermography, ISTFA (2018)](https://asm.confex.com/asm/istfa18/webprogram/Paper46354.html)
+30. [Lin, Accurate Defect Localization of Stacked Die Devices by Lock-in Thermography, ISTFA (2018)](https://asm.confex.com/asm/istfa18/webprogram/Paper46354.html)
 31. [Zheng 외, Sub-picowatt/kelvin resistive thermometry for probing nanoscale thermal transport, Rev. Sci. Instrum. (2013)](https://doi.org/10.1063/1.4826493)
 32. [Kim 외, Ultra-High Vacuum Scanning Thermal Microscopy, ACS Nano (2012)](https://doi.org/10.1021/nn300774n)
 33. [Sadat 외, Room temperature picowatt-resolution calorimetry, Appl. Phys. Lett. (2011)](https://doi.org/10.1063/1.3617473)
@@ -380,12 +466,12 @@ pattern 결함, 선폭, overlay는 어느 분야든 기존 광학, E-beam 장비
 36. [KLA-Tencor, Therma-Probe 이온 주입 계측 발표 자료 (2007)](https://nccavs-usergroups.avs.org/wp-content/uploads/JTG2007/JTG_2007_07_7Mitchell.pdf)
 37. [Nagano 외, Origin of Voids at the SiO2/SiO2 and SiCN/SiCN Bonding Interface, ECS J. Solid State Sci. Technol. (2023)](https://doi.org/10.1149/2162-8777/acbe18)
 38. [KLA-Tencor, 식각용 센서 웨이퍼 발표](https://ir.kla.com/news-events/press-releases/detail/348/kla-tencor-extends-metrology-portfolio-with-sensarray-etch)
-39. [Nova, 3D NAND 계측의 과제 (초음파 검사 시간 10~20분)](https://www.novami.com/wp-content/uploads/2025/04/challenges-and-responses-of-metrology-technologies-for-the-new-wave-of-3d-nand-devices.pdf)
+39. [Nova, 3D NAND 계측의 과제 (초음파 검사 시간: 본문 10~20분, 그림 5는 20~40분)](https://www.novami.com/wp-content/uploads/2025/04/challenges-and-responses-of-metrology-technologies-for-the-new-wave-of-3d-nand-devices.pdf)
 40. [Guo 외, Resolving the "Thermal Labyrinth" inside 3D-IC Stacks, arXiv (2026)](https://arxiv.org/abs/2610.26647)
-41. [Lock-in thermography로 적층 실리콘 열원의 깊이를 추정한 연구 (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5677311/)
+41. [Bae 외, Lock-in thermography로 적층 실리콘 열원의 깊이를 추정한 연구 (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5677311/)
 42. [Onto Innovation, 중적외선 CD 계측(IRCD) 소개, Semiconductor Engineering (2022)](https://semiengineering.com/critical-moves-advanced-logic-devices-and-cis-benefit-from-applications-using-ircd-metrology)
 43. [Islam 외, Evaluating size effects on the thermal conductivity of copper thin films, Nat. Commun. (2024)](https://doi.org/10.1038/s41467-024-53441-9)
-44. [A Transport Framework for Evaluating Nanoscale Interconnect Materials, arXiv (2026)](https://arxiv.org/abs/2609.06170)
+44. [Islam 외, A Transport Framework for Evaluating Nanoscale Interconnect Materials, arXiv (2026)](https://arxiv.org/abs/2609.06170)
 45. [Paterson 외, Thermal conductivity and thermal boundary resistance of amorphous Al2O3 thin films, J. Appl. Phys. (2020)](https://doi.org/10.1063/5.0004576)
 46. [Schmidt 외, Characterization of thin metal films via frequency-domain thermoreflectance, J. Appl. Phys. (2010)](https://doi.org/10.1063/1.3289907)
 47. [Laser Thermal, FASTR 열반사 측정 장비 사양](https://laserthermal.com/products/fastr-thermal-metrology-instrument/)
@@ -408,3 +494,4 @@ pattern 결함, 선폭, overlay는 어느 분야든 기존 광학, E-beam 장비
 64. [Future Chips Will Be Hotter Than Ever, IEEE Spectrum (2025, imec 기고)](https://spectrum.ieee.org/hot-chips)
 65. [Huang 외, Predictive Structure to Thermal Conductivity Modeling Framework for BEOL Interconnect Stacks, arXiv (2026)](https://arxiv.org/abs/2609.20379)
 66. [Guo 외, Enhancing and Mapping Thermal Boundary Conductance across Bonded Si/SiC Interface, arXiv (2024)](https://arxiv.org/abs/2406.17275)
+67. [Bakshi 외, Non-destructive Therma-Probe Measurements on Annealed USJ Samples, ECS 학회 초록 (2002, 장기 반복성 0.3% 미만)](https://www.electrochem.org/dl/ma/201/pdfs/0738.pdf)
