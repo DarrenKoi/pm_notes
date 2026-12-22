@@ -9,6 +9,7 @@
 | [research/heat-lab.md](research/heat-lab.md) | 조사 원문 1: 교수팀 논문, 구성원, 그림 사용 조건 |
 | [research/heatmetricx.md](research/heatmetricx.md) | 조사 원문 2: 히트메트릭엑스 회사 정보 |
 | [research/thermal-mi.md](research/thermal-mi.md) | 조사 원문 3: 열 신호의 MI 활용 분야 |
+| [research/thermal-metrology.md](research/thermal-metrology.md) | 조사 원문 4: 50~200 nm 대상의 측정 시간, 막 두께 하한, dimension 계측 |
 
 `research/`는 Codex가 영어로 쓴 조사 원문을 고치지 않고 보관한 것입니다. 보고서와 내용이 다르면 보고서를 따릅니다.
 

@@ -22,7 +22,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 @media print{main{max-width:none;padding:0}h2{break-after:avoid}figure,tr{break-inside:avoid}}
 </style></head><body><main><h1>NUS Shin Sunmi 교수팀과의 MI 협력 가능성</h1>
 <blockquote>
-<p><strong>결론</strong>: 10~20 nm pattern 결함을 찾는 파트너로는 맞지 않습니다. 열로 깊은 층이나 층 사이의 결함을 보는 것은 가능하지만, <strong>구분할 수 있는 결함 크기가 깊이에 비례해 커집니다</strong>(자체 계산으로 깊이 50 µm면 약 10~50 µm). 따라서 웨이퍼 전체를 훑는 Inspection보다 <strong>접합 품질 선별, 불량 분석, 박막 열물성 모니터링</strong>에 맞습니다. 신선미(Shin Sunmi) 교수가 2025년에 창업한 <strong>히트메트릭엑스</strong>가 적층 칩의 접합 결함 검사 장비를 개발하고 있으나 검출 성능을 공개하지 않아, 정답을 아는 시편으로 먼저 검증해야 합니다.</p>
+<p><strong>결론</strong>: 10~20 nm pattern 결함을 찾는 파트너로는 맞지 않습니다. 열로 깊은 층이나 층 사이의 결함을 보는 것은 가능하지만, <strong>구분할 수 있는 결함 크기가 깊이에 비례해 커집니다</strong>(자체 계산으로 깊이 50 µm면 약 10~50 µm). 따라서 웨이퍼 전체를 훑는 Inspection보다 <strong>접합 품질 선별, 불량 분석, 박막 열물성 측정</strong>에 맞습니다. 대상이 50~200 nm로 커져도 결함 크기나 선폭이라면 여전히 어렵고, <strong>막 두께가 50~200 nm인 절연막과 계면의 열물성</strong>이라면 쓸 수 있습니다. 신선미(Shin Sunmi) 교수가 2025년에 창업한 <strong>히트메트릭엑스</strong>가 적층 칩의 접합 결함 검사 장비를 개발하고 있으나 검출 성능을 공개하지 않아, 정답을 아는 시편으로 먼저 검증해야 합니다.</p>
 </blockquote>
 <div class="tbl"><table>
 <thead>
@@ -44,9 +44,14 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <td>깊을수록 작은 결함이 안 보이고, 센서 하나로는 웨이퍼 한 장에 약 79시간 (5절)</td>
 </tr>
 <tr>
-<td>박막, 계면 열물성 계측 (offline)</td>
+<td>절연막, 계면 열물성 계측 (offline)</td>
 <td><span class="pill yes">가능성 높음</span></td>
-<td>300 nm Cu 박막, 단일 나노리본을 직접 측정한 실적</td>
+<td>100 nm SiO₂ 리본, 단일 나노리본을 직접 측정한 실적. 50~200 nm 두께도 측정 범위 안 (6절)</td>
+</tr>
+<tr>
+<td>막 두께, 선폭 등 dimension 계측</td>
+<td><span class="pill low">우선순위 낮음</span></td>
+<td>두께는 간접 측정만 가능하고 기존 장비가 유리, 선폭은 사례를 찾지 못함 (6절)</td>
 </tr>
 <tr>
 <td>적층 칩의 접합 결함 선별 (칩 단위)</td>
@@ -143,7 +148,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <td>2023</td>
 <td>Dual-domain 3ω, Appl. Phys. Lett. <span class="cite">[<a href="#ref5">5</a>]</span></td>
 <td>300 nm Cu 박막의 면 방향 열전도도 346 W/mK</td>
-<td><strong>가장 직접적인 접점</strong>. 금속 박막에 바로 적용 가능한 방법</td>
+<td>금속 박막 측정 실적. Cu는 4점 저항 측정으로 대부분 추정할 수 있어 이점이 작음 (6절)</td>
 </tr>
 <tr>
 <td>2023</td>
@@ -428,9 +433,9 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </thead>
 <tbody>
 <tr>
-<td>박막, 배선 재료의 품질 감시</td>
-<td>두께와 공정에 따른 열전도도 변화</td>
-<td>300 nm Cu 박막을 3ω로 측정 <span class="cite">[<a href="#ref5">5</a>]</span></td>
+<td>절연막, 상변화 재료, 계면의 품질 감시</td>
+<td>두께, 공정, 기공에 따른 열전도도 변화</td>
+<td>SiO₂ 리본 <span class="cite">[<a href="#ref4">4</a>]</span>, Ge₂Sb₂Te₅ 나노리본 <span class="cite">[<a href="#ref6">6</a>]</span> 측정</td>
 <td><span class="pill yes">가능성 높음</span></td>
 </tr>
 <tr>
@@ -471,7 +476,113 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </tr>
 </tbody>
 </table></div>
-<h2>6. 함께 해 볼 만한 주제</h2>
+<h2>6. 대상 크기가 50~200 nm일 때의 활용 범위</h2>
+<p><strong>50~200 nm가 막 두께를 뜻하면 쓸 곳이 있고, 결함 크기나 선폭을 뜻하면 여전히 어렵습니다.</strong> 시간 조건을 맞추려면 웨이퍼 전체가 아니라 정해 둔 몇 점만 재야 합니다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>목적</th>
+<th>판단</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>절연막, 계면의 열물성</td>
+<td><span class="pill yes">가능성 높음</span></td>
+<td>3ω로 17~119 nm Al₂O₃ 막을 측정한 사례 <span class="cite">[<a href="#ref45">45</a>]</span></td>
+</tr>
+<tr>
+<td>정해 둔 자리의 부분 검사</td>
+<td><span class="pill low">우선순위 낮음</span></td>
+<td>100 nm void의 신호 변화가 약 0.1%. 표본 검사라 무작위로 생기는 결함은 놓침</td>
+</tr>
+<tr>
+<td>막 두께 측정</td>
+<td><span class="pill low">우선순위 낮음</span></td>
+<td>측정은 가능하지만 간접 방식이고, 더 빠르고 정밀한 장비가 있음</td>
+</tr>
+<tr>
+<td>선폭, pitch, trench 깊이 측정</td>
+<td><span class="pill no">맞지 않음</span></td>
+<td>열로 직접 잰 사례를 찾지 못함</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>막 두께의 하한</strong>: 200 nm보다 얇아도 측정할 수 있습니다. 300 nm는 신 교수팀 논문이 시험한 Cu 시편 하나의 두께입니다 <span class="cite">[<a href="#ref5">5</a>]</span>.</p>
+<ul>
+<li><strong>금속 막</strong>: 다른 연구팀이 레이저 방식(열반사)으로 Cu 27 nm~5 µm <span class="cite">[<a href="#ref43">43</a>]</span>, Mo, Co, Ir 25~100 nm <span class="cite">[<a href="#ref44">44</a>]</span>를 측정. 약 50 nm보다 얇으면 오차가 커짐 <span class="cite">[<a href="#ref44">44</a>]</span></li>
+<li><strong>상용 장비의 기준</strong>: 열저항은 1 nm 이상, 열전도도는 100 nm 이상 (제조사 사양 <span class="cite">[<a href="#ref47">47</a>]</span>)</li>
+<li><strong>신 교수팀의 3ω</strong>: 두께 하한이 논문 초록에 없어 직접 확인 필요. 막이 50 nm로 얇아지면 막을 따라 흐르는 열이 300 nm일 때의 1/6로 줄어 측정이 어려워짐</li>
+<li><strong>Cu보다 절연막이 유리</strong>: Cu의 열전도도는 4점 저항 측정으로 대부분 추정 가능. Ru와 W는 전기저항만으로 추정하기 어려워 <span class="cite">[<a href="#ref52">52</a>]</span> 열 측정의 의미가 있음</li>
+</ul>
+<p><strong>부분 검사</strong>: 깊이 100 nm에 있는 void를 지름 1 µm 레이저로 볼 때 신호 변화는 void 지름 50 nm에서 약 0.02%, 100 nm에서 0.1%, 200 nm에서 1%입니다. void가 열을 완전히 막는다고 가정한 자체 계산이라 실제는 더 불리합니다. 탐침(SThM)으로 산화막 약 225 nm 아래의 void까지 본 사례가 있으나 <span class="cite">[<a href="#ref15">15</a>]</span>, 탐침 방식은 영상 한 장에 6~22분이 걸립니다 <span class="cite">[<a href="#ref53">53</a>]</span>.</p>
+<p><strong>길이와 dimension 측정</strong></p>
+<ul>
+<li><strong>두께</strong>: 레이저 방식으로 20~100 nm Au, Al 막의 두께와 열전도도를 함께 구해 AFM 값과 맞춘 사례가 있음 <span class="cite">[<a href="#ref46">46</a>]</span>. 유리처럼 열이 잘 퍼지지 않는 기판을 쓰고 막의 밀도를 안다고 가정한 결과</li>
+<li><strong>간접 측정의 한계</strong>: 열로 얻는 값은 두께와 열전도도가 섞인 열저항. 열전도도를 5% 틀리면 100 nm 막에서 약 5 nm 오차 (자체 계산). 상용 열 측정 장비도 두께를 다른 장비로 먼저 재서 입력하도록 안내 <span class="cite">[<a href="#ref47">47</a>]</span></li>
+<li><strong>기존 장비</strong>: 투명 막은 타원계측이 두께 반복성 0.002 nm (제조사 사양 <span class="cite">[<a href="#ref50">50</a>]</span>), 금속 막은 피코초 초음파가 50 nm~3 µm 측정에 쓰임 <span class="cite">[<a href="#ref54">54</a>]</span></li>
+<li><strong>선폭</strong>: 레이저가 약 1 µm 영역을 평균하고 열도 옆으로 번져 선 하나를 구분하기 어려움. OCD 장비는 한 점을 2초 안에 측정 <span class="cite">[<a href="#ref49">49</a>]</span></li>
+</ul>
+<p><strong>측정 시간</strong></p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="측정 방식별 웨이퍼 한 장 측정 시간" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="960" height="440" fill="#fff"/>
+<path d="M290.0 34V384" stroke="#e4e8ec"/>
+<text x="290" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1초</text>
+<path d="M422.3 34V384" stroke="#e4e8ec"/>
+<text x="422" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1분</text>
+<path d="M554.6 34V384" stroke="#e4e8ec"/>
+<text x="555" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1시간</text>
+<path d="M657.2 34V384" stroke="#e4e8ec"/>
+<text x="657" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1일</text>
+<path d="M767.1 34V384" stroke="#e4e8ec"/>
+<text x="767" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1개월</text>
+<path d="M847.8 34V384" stroke="#e4e8ec"/>
+<text x="848" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1년</text>
+<text x="276" y="62" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 9점 표본</text>
+<text x="276" y="79" font-size="12" fill="#555" text-anchor="end" font-weight="400">점당 1~90초</text>
+<rect x="361.0" y="54" width="145.4" height="18" rx="4" fill="#2e7d4f"/>
+<text x="514" y="68" font-size="13" fill="#191919" text-anchor="start" font-weight="700">9초 ~ 14분</text>
+<text x="276" y="110" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 49점 표본</text>
+<text x="276" y="127" font-size="12" fill="#555" text-anchor="end" font-weight="400">점당 1~90초</text>
+<rect x="415.7" y="102" width="145.4" height="18" rx="4" fill="#2e7d4f"/>
+<text x="569" y="116" font-size="13" fill="#191919" text-anchor="start" font-weight="700">49초 ~ 74분</text>
+<text x="276" y="158" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 칩 전체</text>
+<text x="276" y="175" font-size="12" fill="#555" text-anchor="end" font-weight="400">10×10 mm, 50 µm 간격, 점당 10 ms</text>
+<circle cx="483.6" cy="159" r="8" fill="#b7791f"/>
+<text x="498" y="164" font-size="13" fill="#191919" text-anchor="start" font-weight="700">7분</text>
+<text x="276" y="206" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 웨이퍼 전체</text>
+<text x="276" y="223" font-size="12" fill="#555" text-anchor="end" font-weight="400">50 µm 간격, 점당 10 ms</text>
+<circle cx="695.5" cy="207" r="8" fill="#c4461a"/>
+<text x="710" y="212" font-size="13" fill="#191919" text-anchor="start" font-weight="700">79시간</text>
+<text x="276" y="254" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 웨이퍼 전체</text>
+<text x="276" y="271" font-size="12" fill="#555" text-anchor="end" font-weight="400">1 µm 간격, 점당 1 ms</text>
+<circle cx="873.9" cy="255" r="8" fill="#c4461a"/>
+<text x="860" y="260" font-size="13" fill="#191919" text-anchor="end" font-weight="700">2.2년</text>
+<text x="276" y="302" font-size="14" fill="#191919" text-anchor="end" font-weight="700">타원계측, 49점 표본</text>
+<text x="276" y="319" font-size="12" fill="#555" text-anchor="end" font-weight="400">비교용, 투명 막 두께</text>
+<circle cx="451.9" cy="303" r="8" fill="#5a646e"/>
+<text x="466" y="308" font-size="13" fill="#191919" text-anchor="start" font-weight="700">2.5분</text>
+<text x="276" y="350" font-size="14" fill="#191919" text-anchor="end" font-weight="700">초음파(SAM), 웨이퍼 전체</text>
+<text x="276" y="367" font-size="12" fill="#555" text-anchor="end" font-weight="400">비교용, 접합 결함</text>
+<rect x="496.7" y="342" width="22.4" height="18" rx="4" fill="#5a646e"/>
+<text x="527" y="356" font-size="13" fill="#191919" text-anchor="start" font-weight="700">10분 ~ 20분</text>
+<text x="290" y="412" font-size="12" fill="#777" text-anchor="start" font-weight="400">로그 눈금. 열 측정은 센서 1개로 재는 시간만 더한 자체 계산이며 이동, 정렬, 웨이퍼 교체 시간은 빠져 있음</text>
+</svg><figcaption>그림 6. 웨이퍼 한 장의 측정 시간. 점당 1~90초는 상용 열반사 장비의 사양 <span class="cite">[<a href="#ref47">47</a>]</span>, 타원계측은 제조사 사양 <span class="cite">[<a href="#ref50">50</a>]</span>, 초음파는 보고값입니다 <span class="cite">[<a href="#ref39">39</a>]</span>. 나머지는 직접 계산했습니다.</figcaption></figure>
+<ul>
+<li><strong>몇 점만 재면 시간은 맞출 수 있음</strong>: 9점 기준 9초~14분. 열파 방식 inline 장비도 점당 약 1초 <span class="cite">[<a href="#ref48">48</a>]</span></li>
+<li><strong>시료 준비가 더 큰 걸림돌</strong>: 열반사 장비는 보통 시료 위에 얇은 금속막을 입혀야 하고 <span class="cite">[<a href="#ref47">47</a>]</span>, 3ω는 전극을 만들어야 함. 두 방식 모두 제품 웨이퍼가 아니라 monitor 웨이퍼나 시편에 맞음</li>
+<li><strong>웨이퍼 크기</strong>: 위 상용 장비는 300 mm 웨이퍼에서 150×150 mm 영역만 측정 <span class="cite">[<a href="#ref47">47</a>]</span></li>
+<li><strong>신 교수팀과의 거리</strong>: 양산에 가까운 쪽은 비접촉 레이저 방식인데, 이 연구실이 레이저로 열물성을 잰 실적은 찾지 못함</li>
+</ul>
+<p><strong>먼저 볼 만한 대상</strong></p>
+<ol>
+<li><strong>low-k 절연막</strong>: 기공이 30%가 되면 열전도도가 약 0.7에서 0.1 W/mK로 감소 <span class="cite">[<a href="#ref51">51</a>]</span>. 기공률 변화에 민감한 지표</li>
+<li><strong>접합 절연막과 계면</strong>: 두께가 같아도 접합이 약하면 열저항이 달라짐</li>
+<li><strong>상변화 재료</strong>: 신 교수팀이 Ge₂Sb₂Te₅를 다룬 경험이 있음 <span class="cite">[<a href="#ref6">6</a>]</span></li>
+<li><strong>Ru, W 배선 막</strong>: 전기저항만으로 알 수 없는 열전도도 확인 <span class="cite">[<a href="#ref52">52</a>]</span></li>
+</ol>
+<h2>7. 함께 해 볼 만한 주제</h2>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="열로 볼 수 있는 결함과 볼 수 없는 결함 비교 개념도" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4461a"/></marker></defs>
 <rect width="960" height="330" fill="#ffffff"/>
@@ -495,7 +606,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <text x="540" y="292" font-size="13" fill="#444">결함 하나의 차이가 평균값에 묻힘</text>
 <text x="940" y="320" font-size="11" text-anchor="end" fill="#777">개념도, 크기 비율은 실제와 다름</text>
 </svg>
-<figcaption>그림 6. 열이 도움이 되는 문제와 아닌 문제 (직접 그린 개념도).</figcaption></figure>
+<figcaption>그림 7. 열이 도움이 되는 문제와 아닌 문제 (직접 그린 개념도).</figcaption></figure>
 <p><strong>주제 A: 적층 칩 접합 결함 검사 (히트메트릭엑스)</strong>. 관심사인 결함 검사에 가장 가깝지만 성능은 미검증. 웨이퍼 전수 검사가 아니라 칩 단위 선별로 범위를 한정</p>
 <ul>
 <li><strong>문제</strong>: 접합 계면의 void와 박리는 겉에서 보이지 않음. 1 µm void를 inline으로 찾는다는 상용 장비도 있어(제조사 발표 <span class="cite">[<a href="#ref19">19</a>]</span>), 새 방식은 기존 장비가 못 하는 것을 보여야 함</li>
@@ -506,10 +617,10 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <p><strong>주제 B: 박막과 적층 구조의 열물성 기준값 확보 (연구실 또는 회사의 측정 서비스)</strong>. 실적이 있어 시작하기 쉬움</p>
 <ul>
 <li><strong>문제</strong>: 막이 얇아질수록 열전도도가 bulk 값과 달라져, 발열 해석에 문헌값을 쓰면 오차 발생</li>
-<li><strong>제안</strong>: 비기밀 test 시편(금속, 절연막, 상변화 재료)을 측정하고 기존 분석값과 대조</li>
+<li><strong>제안</strong>: 비기밀 test 시편(절연막, 상변화 재료, Ru와 W 배선 막)을 50, 100, 200 nm 두께로 준비해 측정하고 기존 분석값과 대조. Cu는 전기저항 값과 맞는지 보는 기준 시편으로만 사용</li>
 <li><strong>성공 기준</strong>: 같은 시편의 반복 측정 편차, 사내 또는 제3 기관 값과의 차이 ⟨확인: 허용 오차⟩</li>
 </ul>
-<h2>7. 위험과 확인할 것</h2>
+<h2>8. 위험과 확인할 것</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -551,11 +662,11 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 </tr>
 </tbody>
 </table></div>
-<h2>8. 다음 단계</h2>
+<h2>9. 다음 단계</h2>
 <ol>
 <li><strong>사내 확인</strong>: 적층 칩의 접합 결함 검사나 박막 열물성 값이 필요한 부서 확인 ⟨확인: 수요 부서⟩. 수요가 없으면 여기서 종료</li>
 <li><strong>첫 연락</strong>: 결함 검사는 회사(sales@heatmetric.com), 열물성 연구는 교수(mpeshin@nus.edu.sg). 공개 정보만으로 30분 온라인 미팅</li>
-<li><strong>첫 미팅 질문</strong>: 검출한 최소 void 크기와 깊이, 센서를 칩에 댄 상태의 온도 분해능과 측정 시간, 센서가 칩에 닿아야 하는지, 적층 시편의 실측 데이터, 특허 권리자와 TSMC 과제의 제약</li>
+<li><strong>첫 미팅 질문</strong>: 검출한 최소 void 크기와 깊이, 3ω로 잴 수 있는 막 두께의 하한과 시편당 측정 시간, 센서를 칩에 댄 상태의 온도 분해능과 측정 시간, 센서가 칩에 닿아야 하는지, 적층 시편의 실측 데이터, 특허 권리자와 TSMC 과제의 제약</li>
 <li><strong>소규모 검증</strong>: NDA 후 비기밀 시편 3~5종을 blind로 측정, 기존 검사 결과와 대조</li>
 <li><strong>판단</strong>: 기존 장비가 못 찾는 결함을 찾거나 더 빠르면 공동 평가로 확대</li>
 </ol>
@@ -599,7 +710,7 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <li id="ref12"><a href="https://doi.org/10.1002/advs.77516">Yu 외, Ultrahigh Interfacial Thermal Conductance across GaN/BAs Interfaces, Adv. Sci. (2026)</a></li>
 <li id="ref13"><a href="https://research.ibm.com/publications/e-beam-inspection-of-euv-mask-defects-to-etch-or-not-to-etch">E-beam inspection of EUV mask defects, IBM Research (10 nm 미만 결함 감도)</a></li>
 <li id="ref14"><a href="https://doi.org/10.1038/ncomms10874">Menges 외, Temperature mapping of operating nanoscale devices by scanning probe thermometry, Nat. Commun. (2016)</a></li>
-<li id="ref15"><a href="https://www.osti.gov/etdeweb/biblio/20051058">Scanning thermal microscopy using nanofabricated probes, 학위논문 (40 nm 분해능, SiO2 아래 void)</a></li>
+<li id="ref15"><a href="https://theses.gla.ac.uk/3134/">Mills, Scanning thermal microscopy using nanofabricated probes, 학위논문 (1999, 40 nm 분해능, SiO2 아래 void)</a></li>
 <li id="ref16"><a href="https://doi.org/10.1021/acs.nanolett.5c00800">Characterization of Sub-Optical-Wavelength Structures through Optically Opaque Films Using Picosecond Ultrasonics, Nano Lett. (2025)</a></li>
 <li id="ref17"><a href="https://arxiv.org/abs/2506.04728">Compressive Sensing Frequency-Domain Thermoreflectance, arXiv (2025)</a></li>
 <li id="ref18"><a href="https://doi.org/10.1021/acs.nanolett.4c02752">Wang 외, High Thermal Conductive Liquid Crystal Elastomer Nanofibers, Nano Lett. (2024)</a></li>
@@ -627,4 +738,16 @@ figcaption{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--sub)}
 <li id="ref40"><a href="https://arxiv.org/abs/2610.26647">Guo 외, Resolving the "Thermal Labyrinth" inside 3D-IC Stacks, arXiv (2026)</a></li>
 <li id="ref41"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5677311/">Lock-in thermography로 적층 실리콘 열원의 깊이를 추정한 연구 (2017)</a></li>
 <li id="ref42"><a href="https://semiengineering.com/critical-moves-advanced-logic-devices-and-cis-benefit-from-applications-using-ircd-metrology">Onto Innovation, 중적외선 CD 계측(IRCD) 소개, Semiconductor Engineering (2022)</a></li>
+<li id="ref43"><a href="https://doi.org/10.1038/s41467-024-53441-9">Islam 외, Evaluating size effects on the thermal conductivity of copper thin films, Nat. Commun. (2024)</a></li>
+<li id="ref44"><a href="https://arxiv.org/abs/2609.06170">A Transport Framework for Evaluating Nanoscale Interconnect Materials, arXiv (2026)</a></li>
+<li id="ref45"><a href="https://doi.org/10.1063/5.0004576">Paterson 외, Thermal conductivity and thermal boundary resistance of amorphous Al2O3 thin films, J. Appl. Phys. (2020)</a></li>
+<li id="ref46"><a href="https://doi.org/10.1063/1.3289907">Schmidt 외, Characterization of thin metal films via frequency-domain thermoreflectance, J. Appl. Phys. (2010)</a></li>
+<li id="ref47"><a href="https://laserthermal.com/products/fastr-thermal-metrology-instrument/">Laser Thermal, FASTR 열반사 측정 장비 사양</a></li>
+<li id="ref48"><a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/7831934/Dirch_Hjorth_Petersen_phdthesis_2009.pdf">Petersen, Micro Four-Point Probe and Micro Hall Effect, DTU 학위논문 (2009, Therma-Probe 측정 시간 약 1초)</a></li>
+<li id="ref49"><a href="https://d1io3yog0oux5.cloudfront.net/_3695b1767b1d7e5550a3c21cb5c3e250/klatencor/db/1157/9971/annual_report/2007_AR.pdf">KLA-Tencor, 2007 연차보고서 (SpectraCD-XT, 이동 포함 2초 미만, 시간당 100장 이상)</a></li>
+<li id="ref50"><a href="https://film-sense.com/film-sense-automated-mapping-systems/">Film Sense, 자동 mapping 타원계측 장비 사양 (300 mm 웨이퍼 49점에 2.5분)</a></li>
+<li id="ref51"><a href="https://doi.org/10.1007/s11664-013-2949-5">Alam 외, Thermal Conductivity Measurement of Low-k Dielectric Films, J. Electron. Mater. (2014)</a></li>
+<li id="ref52"><a href="https://doi.org/10.1002/adfm.202511592">Islam 외, Unveiling Phonon Contributions to Thermal Conductivity in Ruthenium and Tungsten Thin Films, Adv. Funct. Mater. (2025)</a></li>
+<li id="ref53"><a href="https://doi.org/10.1039/d2na00287f">Vera-Londono 외, Nanoscale heat transport analysis by scanning thermal microscopy, Nanoscale Adv. (2022, 영상 한 장에 6~22분)</a></li>
+<li id="ref54"><a href="https://semiengineering.com/advanced-metrology-for-backside-metallization-using-picosecond-laser-ultrasonics/">Onto Innovation, 피코초 초음파로 뒷면 금속 막을 재는 방법, Semiconductor Engineering (2026)</a></li>
 </ol></section></main></body></html>

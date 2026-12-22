@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="측정 방식별 웨이퍼 한 장 측정 시간" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="960" height="440" fill="#fff"/>
+<path d="M290.0 34V384" stroke="#e4e8ec"/>
+<text x="290" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1초</text>
+<path d="M422.3 34V384" stroke="#e4e8ec"/>
+<text x="422" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1분</text>
+<path d="M554.6 34V384" stroke="#e4e8ec"/>
+<text x="555" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1시간</text>
+<path d="M657.2 34V384" stroke="#e4e8ec"/>
+<text x="657" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1일</text>
+<path d="M767.1 34V384" stroke="#e4e8ec"/>
+<text x="767" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1개월</text>
+<path d="M847.8 34V384" stroke="#e4e8ec"/>
+<text x="848" y="26" font-size="12" fill="#555" text-anchor="middle" font-weight="400">1년</text>
+<text x="276" y="62" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 9점 표본</text>
+<text x="276" y="79" font-size="12" fill="#555" text-anchor="end" font-weight="400">점당 1~90초</text>
+<rect x="361.0" y="54" width="145.4" height="18" rx="4" fill="#2e7d4f"/>
+<text x="514" y="68" font-size="13" fill="#191919" text-anchor="start" font-weight="700">9초 ~ 14분</text>
+<text x="276" y="110" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 49점 표본</text>
+<text x="276" y="127" font-size="12" fill="#555" text-anchor="end" font-weight="400">점당 1~90초</text>
+<rect x="415.7" y="102" width="145.4" height="18" rx="4" fill="#2e7d4f"/>
+<text x="569" y="116" font-size="13" fill="#191919" text-anchor="start" font-weight="700">49초 ~ 74분</text>
+<text x="276" y="158" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 칩 전체</text>
+<text x="276" y="175" font-size="12" fill="#555" text-anchor="end" font-weight="400">10×10 mm, 50 µm 간격, 점당 10 ms</text>
+<circle cx="483.6" cy="159" r="8" fill="#b7791f"/>
+<text x="498" y="164" font-size="13" fill="#191919" text-anchor="start" font-weight="700">7분</text>
+<text x="276" y="206" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 웨이퍼 전체</text>
+<text x="276" y="223" font-size="12" fill="#555" text-anchor="end" font-weight="400">50 µm 간격, 점당 10 ms</text>
+<circle cx="695.5" cy="207" r="8" fill="#c4461a"/>
+<text x="710" y="212" font-size="13" fill="#191919" text-anchor="start" font-weight="700">79시간</text>
+<text x="276" y="254" font-size="14" fill="#191919" text-anchor="end" font-weight="700">열 측정, 웨이퍼 전체</text>
+<text x="276" y="271" font-size="12" fill="#555" text-anchor="end" font-weight="400">1 µm 간격, 점당 1 ms</text>
+<circle cx="873.9" cy="255" r="8" fill="#c4461a"/>
+<text x="860" y="260" font-size="13" fill="#191919" text-anchor="end" font-weight="700">2.2년</text>
+<text x="276" y="302" font-size="14" fill="#191919" text-anchor="end" font-weight="700">타원계측, 49점 표본</text>
+<text x="276" y="319" font-size="12" fill="#555" text-anchor="end" font-weight="400">비교용, 투명 막 두께</text>
+<circle cx="451.9" cy="303" r="8" fill="#5a646e"/>
+<text x="466" y="308" font-size="13" fill="#191919" text-anchor="start" font-weight="700">2.5분</text>
+<text x="276" y="350" font-size="14" fill="#191919" text-anchor="end" font-weight="700">초음파(SAM), 웨이퍼 전체</text>
+<text x="276" y="367" font-size="12" fill="#555" text-anchor="end" font-weight="400">비교용, 접합 결함</text>
+<rect x="496.7" y="342" width="22.4" height="18" rx="4" fill="#5a646e"/>
+<text x="527" y="356" font-size="13" fill="#191919" text-anchor="start" font-weight="700">10분 ~ 20분</text>
+<text x="290" y="412" font-size="12" fill="#777" text-anchor="start" font-weight="400">로그 눈금. 열 측정은 센서 1개로 재는 시간만 더한 자체 계산이며 이동, 정렬, 웨이퍼 교체 시간은 빠져 있음</text>
+</svg>
