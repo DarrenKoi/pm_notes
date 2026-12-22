@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="열로 볼 수 있는 결함과 볼 수 없는 결함 비교 개념도" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4461a"/></marker></defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="235" y="28" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">접합 계면 void, 박리: 열로 볼 여지 있음</text>
+<text x="725" y="28" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">10~20 nm pattern 결함: 열로 보기 어려움</text>
+<line x1="480" x2="480" y1="14" y2="316" stroke="#dcdcdc"/>
+<!-- left: bonded stack -->
+<rect x="60" y="80" width="350" height="70" fill="#dbe8f8" stroke="#8fb3de"/><text x="68" y="100" font-size="13" fill="#333">상부 칩</text>
+<rect x="60" y="150" width="350" height="70" fill="#e9edf2" stroke="#a9b4c0"/><text x="68" y="212" font-size="13" fill="#333">하부 칩</text>
+<rect x="200" y="143" width="86" height="14" rx="7" fill="#ffffff" stroke="#c4461a" stroke-width="2"/>
+<g stroke="#c4461a" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M136 56V240"/><path d="M166 56V240"/><path d="M222 56V126C222 142 186 138 186 160V240"/><path d="M264 56V126C264 142 300 138 300 160V240"/><path d="M340 56V240"/><path d="M385 56V240"/></g>
+<text x="243" y="176" font-size="13" text-anchor="middle" fill="#191919" font-weight="600">void</text>
+<text x="60" y="270" font-size="13" fill="#444">열이 void를 돌아가면서 그 자리의 열저항이 커짐</text>
+<text x="60" y="292" font-size="13" fill="#444">void가 µm급이면 FDTR 측정 영역(약 3 µm)과 크기가 비슷함</text>
+<!-- right: fine lines under spot -->
+<rect x="540" y="180" width="360" height="40" fill="#e9edf2" stroke="#a9b4c0"/>
+<ellipse cx="720" cy="140" rx="150" ry="62" fill="#f47230" opacity="0.18" stroke="#f47230" stroke-dasharray="5 4"/>
+<text x="720" y="66" font-size="13" text-anchor="middle" fill="#444">FDTR 측정 영역 약 3 µm (평균값 하나만 나옴)</text>
+<rect x="550" y="150" width="5" height="30" fill="#8fb3de"/><rect x="560" y="150" width="5" height="30" fill="#8fb3de"/><rect x="570" y="150" width="5" height="30" fill="#8fb3de"/><rect x="580" y="150" width="5" height="30" fill="#8fb3de"/><rect x="590" y="150" width="5" height="30" fill="#8fb3de"/><rect x="600" y="150" width="5" height="30" fill="#8fb3de"/><rect x="610" y="150" width="5" height="30" fill="#8fb3de"/><rect x="620" y="150" width="5" height="30" fill="#8fb3de"/><rect x="630" y="150" width="5" height="30" fill="#8fb3de"/><rect x="640" y="150" width="5" height="30" fill="#8fb3de"/><rect x="650" y="150" width="5" height="30" fill="#8fb3de"/><rect x="660" y="150" width="5" height="30" fill="#8fb3de"/><rect x="670" y="150" width="5" height="30" fill="#8fb3de"/><rect x="680" y="150" width="5" height="30" fill="#8fb3de"/><rect x="690" y="150" width="5" height="30" fill="#8fb3de"/><rect x="700" y="150" width="5" height="30" fill="#8fb3de"/><rect x="710" y="150" width="5" height="30" fill="#8fb3de"/><rect x="720" y="162" width="5" height="18" fill="#ec4647"/><rect x="730" y="150" width="5" height="30" fill="#8fb3de"/><rect x="740" y="150" width="5" height="30" fill="#8fb3de"/><rect x="750" y="150" width="5" height="30" fill="#8fb3de"/><rect x="760" y="150" width="5" height="30" fill="#8fb3de"/><rect x="770" y="150" width="5" height="30" fill="#8fb3de"/><rect x="780" y="150" width="5" height="30" fill="#8fb3de"/><rect x="790" y="150" width="5" height="30" fill="#8fb3de"/><rect x="800" y="150" width="5" height="30" fill="#8fb3de"/><rect x="810" y="150" width="5" height="30" fill="#8fb3de"/><rect x="820" y="150" width="5" height="30" fill="#8fb3de"/><rect x="830" y="150" width="5" height="30" fill="#8fb3de"/><rect x="840" y="150" width="5" height="30" fill="#8fb3de"/><rect x="850" y="150" width="5" height="30" fill="#8fb3de"/><rect x="860" y="150" width="5" height="30" fill="#8fb3de"/><rect x="870" y="150" width="5" height="30" fill="#8fb3de"/><rect x="880" y="150" width="5" height="30" fill="#8fb3de"/><rect x="890" y="150" width="5" height="30" fill="#8fb3de"/>
+<text x="540" y="270" font-size="13" fill="#444">측정 영역 안에 pattern이 100개 이상 들어감</text>
+<text x="540" y="292" font-size="13" fill="#444">결함 하나의 차이가 평균값에 묻힘</text>
+<text x="940" y="320" font-size="11" text-anchor="end" fill="#777">개념도, 크기 비율은 실제와 다름</text>
+</svg>

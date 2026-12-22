@@ -1,0 +1,16 @@
+# nus-itc-co-work
+
+> NUS 기계공학과 Shin Sunmi 교수팀(HEAT Lab)과 반도체 계측, 검사(MI) 분야에서 협력할 수 있는지 공개 자료로 조사한 폴더.
+
+| 파일 | 내용 |
+|---|---|
+| [report.md](report.md) | 조사 보고서 원본 |
+| [report.html](report.html) | 그림까지 넣은 단일 HTML. `python build_html.py`로 다시 만듦 (손으로 고치지 않음) |
+
+## 휴대폰, 태블릿에서 읽기
+
+[claude.ai Artifact (비공개)](https://claude.ai/artifact/47RDjdURvZKzCyagyrJwg5)
+
+## 그림 출처
+
+`figures/shin-2019-suspended-device.png`: Shin 외, Nature Communications 10, 1377 (2019), [doi:10.1038/s41467-019-09378-5](https://doi.org/10.1038/s41467-019-09378-5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), 원본 그대로 사용. 나머지 그림은 직접 작성.

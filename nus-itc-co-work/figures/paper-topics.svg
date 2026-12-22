@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" role="img" aria-label="최근 4년 논문 38편의 주제 분포" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="268" y="38" font-size="14" text-anchor="end" fill="#191919" font-weight="400">열전 소재와 소자</text>
+<path d="M280 23h518a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-518z" fill="#b9c0c7"><title>열전 소재와 소자: 9편</title></path>
+<text x="812" y="38" font-size="14" fill="#191919" font-weight="600">9편</text>
+<text x="268" y="74" font-size="14" text-anchor="end" fill="#191919" font-weight="600">나노 시편, 박막, 계면 열전도</text>
+<path d="M280 59h344a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-344z" fill="#257de0"><title>나노 시편, 박막, 계면 열전도: 6편</title></path>
+<text x="638" y="74" font-size="14" fill="#191919" font-weight="600">6편</text>
+<text x="268" y="110" font-size="14" text-anchor="end" fill="#191919" font-weight="600">초고속 분광 (공동 저자 중심)</text>
+<path d="M280 95h344a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-344z" fill="#257de0"><title>초고속 분광 (공동 저자 중심): 6편</title></path>
+<text x="638" y="110" font-size="14" fill="#191919" font-weight="600">6편</text>
+<text x="268" y="146" font-size="14" text-anchor="end" fill="#191919" font-weight="600">포논 폴라리톤, 열복사</text>
+<path d="M280 131h286a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-286z" fill="#257de0"><title>포논 폴라리톤, 열복사: 5편</title></path>
+<text x="580" y="146" font-size="14" fill="#191919" font-weight="600">5편</text>
+<text x="268" y="182" font-size="14" text-anchor="end" fill="#191919" font-weight="400">방열, 단열 복합재</text>
+<path d="M280 167h286a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-286z" fill="#b9c0c7"><title>방열, 단열 복합재: 5편</title></path>
+<text x="580" y="182" font-size="14" fill="#191919" font-weight="600">5편</text>
+<text x="268" y="218" font-size="14" text-anchor="end" fill="#191919" font-weight="400">건축 단열, 냉각 에너지</text>
+<path d="M280 203h228a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-228z" fill="#b9c0c7"><title>건축 단열, 냉각 에너지: 4편</title></path>
+<text x="522" y="218" font-size="14" fill="#191919" font-weight="600">4편</text>
+<text x="268" y="254" font-size="14" text-anchor="end" fill="#191919" font-weight="400">기타</text>
+<path d="M280 239h170a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-170z" fill="#b9c0c7"><title>기타: 3편</title></path>
+<text x="464" y="254" font-size="14" fill="#191919" font-weight="600">3편</text>
+<text x="268" y="290" font-size="14" text-anchor="end" fill="#191919" font-weight="600">웨이퍼 결함 검사</text>
+<text x="290" y="290" font-size="14" fill="#191919" font-weight="600">0편</text>
+<line x1="280" x2="280" y1="16" y2="308" stroke="#9aa0a6"/>
+<rect x="280" y="333" width="12" height="12" rx="2" fill="#257de0"/><text x="298" y="344" font-size="13" fill="#444">측정과 분석 기술이 MI와 닿는 주제</text><rect x="560" y="333" width="12" height="12" rx="2" fill="#b9c0c7"/><text x="578" y="344" font-size="13" fill="#444">MI와 거리가 먼 주제</text></svg>
