@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 폴더 | 내용 | 깊은 가이드 |
 |------|------|------------|
 | `AIX_POC/` | SK Hynix "New AI Design Camp" 방법론 표준 + 우리 부문 AIX POC 프로젝트. **3축 구조**: `lectures/`(표준 강의 덱, captures), `_가이드/`(재사용 틀 01, 02 + 00-템플릿), `프로젝트_<이름>/`(과제별 폴더, 현재 `프로젝트_smart_align_agent`). 무게중심이 여기 있다. | **반드시 [`AIX_POC/AGENTS.md`](AIX_POC/AGENTS.md) 먼저 읽기** |
-| `2026_report/` | 상반기 리뷰 + 하반기 계획 등 분기 보고 문서 (Align Fail 자동화, SKEWNONO, OSS-Cube 추진 현황) | (단순 보고 문서, 별도 규칙 없음) |
+| `2026_reports/` | 2026년 회고, 계획, 성과 Review 통합본과 솔루션별 연말 보고 장표 (Align Fail 자동 대응 Agent, SKEWNONO). 공개용 `2026-report.md`와 로컬 전용 `2026-report_사내용.md`를 섞지 않는다 | 폴더 `README.md` |
 | `arc-tf/` | ARC TF 제안서, 장표. `deliverables/`에 docx, pptx 빌드 스크립트와 최종본 | `arc-tf/deliverables/pptx-template.md` |
 | `ai-dt-curriculum/` | AI/DT 교육 커리큘럼, 업체 교육 요청서 (.md 원본 + 미팅용 HTML, docx) | 폴더 `README.md` |
 

@@ -215,4 +215,4 @@ Agent가 대신하는 부분은 "이름과 값을 보고 뜻을 추정하는 일
 - [지도 만들기 설계](./02-map-design.md)
 - [비교·관리·운영 설계](./03-compare-operate-design.md)
 - [단계별 실행 계획](./04-phased-plan.md)
-- [2026 하반기 회고·2027 계획](../2026_report/2026_2nd_lookback.md)
+- [2026 업무 보고와 성과 Review의 2027년 계획 절](../2026_reports/2026-report.md)

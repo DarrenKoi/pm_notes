@@ -427,6 +427,6 @@ ARC TF와 맞물리는 일정은 아래와 같습니다. 승격이 늦어지면 
 
 - ARC TF 구성 기획안: `arc-tf/01-tf-proposal.md`
 - AI/DT 교육 커리큘럼: `ai-dt-curriculum/README.md`
-- 2026 분기 보고: `2026_report/`
+- 2026 분기 보고: `2026_reports/`
 - FDE 외부 사례: The Pragmatic Engineer, "Forward Deployed Engineers" (https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
 - 작업 기록 (근거, Codex 상의, 카운슬, 가정): `as-a-team/_work/`

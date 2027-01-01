@@ -60,7 +60,7 @@ last_updated: 2026-11-25
 1. `my-task/CLAUDE.md`, `my-task/style-guide.md` (문체와 표현 규칙. 쓰기 전에 반드시)
 2. `arc-tf/01-tf-proposal.md`와 `arc-tf/deliverables/build_docx.py` (닮을 형태. `arc-tf-proposal.docx`는 이 md로 만든 것)
 3. `ai-dt-curriculum/build_docx.py` (다른 폴더에서 docx를 만드는 얇은 래퍼의 본보기)
-4. AX Part가 지금까지 한 일의 근거: `2026_report/`, `achievement_review/`, `arc-tf/`, `AIX_POC/`, `ai-dt-curriculum/`, `2H_expansion/`, `organization-log.md`. 읽기만 하고 고치지 않는다. 근거로 쓴 문장은 어느 파일에서 왔는지 `_work/evidence.md`에 적는다
+4. AX Part가 지금까지 한 일의 근거: `2026_reports/`, `arc-tf/`, `AIX_POC/`, `ai-dt-curriculum/`, `organization-log.md`. 읽기만 하고 고치지 않는다. 근거로 쓴 문장은 어느 파일에서 왔는지 `_work/evidence.md`에 적는다
 
 ## 진행 순서
 

@@ -24,7 +24,7 @@ classified_on: "2026-10-05"
 | [AIX 방법론](#AIX%20%EB%B0%A9%EB%B2%95%EB%A1%A0) | 4 | 37 |
 | [AIX 과제 기획](#AIX%20%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%ED%9A%8D) | 1 | 1 |
 | [AIX 적용 사례](#AIX%20%EC%A0%81%EC%9A%A9%20%EC%82%AC%EB%A1%80) | 5 | 25 |
-| [업무 보고](#%EC%97%85%EB%AC%B4%20%EB%B3%B4%EA%B3%A0) | 2 | 9 |
+| [업무 보고](#%EC%97%85%EB%AC%B4%20%EB%B3%B4%EA%B3%A0) | 2 | 6 |
 | [주제 안내](#%EC%A3%BC%EC%A0%9C%20%EC%95%88%EB%82%B4) | 1 | 1 |
 | [문서 관리](#%EB%AC%B8%EC%84%9C%20%EA%B4%80%EB%A6%AC) | 2 | 4 |
 
@@ -153,11 +153,8 @@ classified_on: "2026-10-05"
 
 | 문서 | 유형 |
 |---|---|
-| [2026년 상반기 Look-back](./2026_report/2026_1st_lookback.md) | 업무 기록 |
-| [2026년 하반기 Look-back & 2027 계획](./2026_report/2026_2nd_lookback.md) | 업무 기록 |
-| [2026년 하반기 계획 (2nd Plan)](./2026_report/2026_2nd_plan.md) | 업무 기록 |
-| [2026년 업무 중간 리뷰 및 하반기 운영 보고](./2026_report/2026_%EC%83%81%EB%B0%98%EA%B8%B0_%EB%A6%AC%EB%B7%B0_%EB%B0%8F_%ED%95%98%EB%B0%98%EA%B8%B0_%EA%B3%84%ED%9A%8D.md) | 업무 기록 |
-| [2026 업무 보고 기록](./2026_report/README.md) | 목차 |
+| [2026년 업무 보고와 성과 Review (공개용)](./2026_reports/2026-report.md) | 업무 기록 |
+| [2026 업무 보고](./2026_reports/README.md) | 목차 |
 
 ### AI Agent 보고 양식
 
