@@ -31,9 +31,7 @@ document_type: agent_guidance
 | `sllm-finetuning-research/` | sLLM, VLM 파인튜닝 실효성 조사 (Bento deck 원본은 `tools/build_deck.py`) |
 | `ai-coding-dictionary/` | AI 코딩 용어 사전 |
 | `ai-terms-and-technologies/` | AI 용어·기술 해설 |
-| `openwiki/` | OpenWiki 가이드 |
 | `roadmap/` | ITC AI/DT 로드맵 (`CONTEXT.md` 보유) |
-| `llm_question/` | LLM 리포트 경진대회 출제 (`CONTEXT_CODEX.md` 보유) |
 
 > `ai-dt/` 안의 주제 폴더끼리도 서로 독립적이다. 아래 폴더 독립성 원칙을 주제 폴더 단위로 그대로 적용한다.
 
