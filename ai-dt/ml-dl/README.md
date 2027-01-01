@@ -73,4 +73,3 @@ classified_on: "2026-10-05"
 ## 관련 문서
 - [상위: AI/DT 학습 노트](../README.md)
 - FastAPI 관련 구현은 다른 독립 주제의 자료이며 이 목차에서 깨진 외부 폴더 참조를 제거했다.
-- [RAG 파이프라인](../rag/langgraph/README.md)

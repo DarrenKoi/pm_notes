@@ -37,5 +37,3 @@ classified_on: "2026-10-05"
 - _MCP Transport 심화_ - SSE, Streamable HTTP, 인증/보안
 
 ## 관련 문서
-- [LangGraph 기초](../rag/langgraph/langgraph-basics.md)
-- [LangGraph RAG](../rag/langgraph/langgraph-rag.md)

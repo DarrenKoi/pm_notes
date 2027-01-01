@@ -275,5 +275,3 @@ async def load_remote_agent() -> Any:
 ## 관련 문서
 - [MCP 기초](./mcp-basics.md)
 - [MCP 시리즈 목차](./README.md)
-- [LangGraph 기초](../rag/langgraph/langgraph-basics.md)
-- [LangGraph RAG](../rag/langgraph/langgraph-rag.md)

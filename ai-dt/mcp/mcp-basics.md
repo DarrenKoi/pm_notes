@@ -218,4 +218,3 @@ uv run mcp dev server.py
 ## 관련 문서
 - [MCP + LangGraph 연동](./mcp-langgraph-integration.md)
 - [MCP 시리즈 목차](./README.md)
-- [LangGraph 기초](../rag/langgraph/langgraph-basics.md)
