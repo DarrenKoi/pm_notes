@@ -6,7 +6,10 @@ nul
 node_modules/
 .DS_Store
 **/.DS_Store
-
+.pytest_cache/
+.remember/
+.claude/
+.archify/
 # Screenshot images
 screenshots/*.jpg
 screenshots/*.jpeg
