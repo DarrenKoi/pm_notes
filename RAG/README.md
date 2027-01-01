@@ -100,6 +100,13 @@ RAG는 외부 근거를 검색해 모델 입력에 넣는 방식이다. 검색 �
 | [벤치마크를 읽고 적용하는 방법](./evaluation/benchmark-reading.md) | MRR, Hit@K, judge 점수의 뜻과 재현 조건 |
 | [BAEUM.AI RAG Bench 관찰 기록](./evaluation/rag_baeum_site_analysis.md) | 2026-07-09 화면 기록. 현재 순위와 가격은 미확인 |
 
+## 휴대폰, 태블릿에서 읽기
+
+이 폴더의 문서 전체를 한 페이지로 묶은 HTML이 claude.ai에 있다: <https://claude.ai/artifact/HxRpLhJdwQqLNPcTTFtdc2>
+
+- 비공개 링크다. 본인 claude.ai 계정으로 로그인해야 열린다.
+- `.md`를 고쳐도 자동으로 반영되지 않는다. 저장소 루트에서 `python scripts/build_folder_html.py RAG`로 `reading.html`을 다시 만든 뒤, Claude Code에 같은 링크로 다시 게시해 달라고 요청한다.
+
 ## 읽을 때 주의할 점
 
 - 예제는 로컬 fixture나 모의 서버로 확인한 학습용 코드다. 실제 사내 서버, 모델 품질, 운영 부하는 확인하지 않았다.
