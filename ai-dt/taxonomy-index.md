@@ -26,11 +26,11 @@ classified_on: "2026-10-05"
 | [모델 학습](#%EB%AA%A8%EB%8D%B8%20%ED%95%99%EC%8A%B5) | 1 | 6 |
 | [데이터 엔지니어링](#%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81) | 4 | 32 |
 | [RAG](#RAG) | 9 | 39 |
-| [에이전트 개발](#%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B0%9C%EB%B0%9C) | 8 | 22 |
+| [에이전트 개발](#%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B0%9C%EB%B0%9C) | 7 | 21 |
 | [LLM 평가·운영](#LLM%20%ED%8F%89%EA%B0%80%C2%B7%EC%9A%B4%EC%98%81) | 7 | 18 |
-| [AI·DT 적용 기획](#AI%C2%B7DT%20%EC%A0%81%EC%9A%A9%20%EA%B8%B0%ED%9A%8D) | 7 | 26 |
+| [AI·DT 적용 기획](#AI%C2%B7DT%20%EC%A0%81%EC%9A%A9%20%EA%B8%B0%ED%9A%8D) | 5 | 14 |
 | [주제 안내](#%EC%A3%BC%EC%A0%9C%20%EC%95%88%EB%82%B4) | 1 | 1 |
-| [문서 관리](#%EB%AC%B8%EC%84%9C%20%EA%B4%80%EB%A6%AC) | 2 | 19 |
+| [문서 관리](#%EB%AC%B8%EC%84%9C%20%EA%B4%80%EB%A6%AC) | 2 | 17 |
 
 ## AI 기초
 
@@ -382,12 +382,6 @@ classified_on: "2026-10-05"
 |---|---|
 | [Harness Engineering for LLM](./mcp/harness-engineering-llm.md) | 학습 |
 
-### 코드 문서화
-
-| 문서 | 유형 |
-|---|---|
-| [OpenWiki 사용법](./openwiki/README.md) | 목차 |
-
 ## LLM 평가·운영
 
 ### 운영 기초·관측
@@ -444,28 +438,6 @@ classified_on: "2026-10-05"
 | [공통 적용 조건과 근거](./LLMOps/verified-conditions.md) | 검토 기록 |
 
 ## AI·DT 적용 기획
-
-### 리포트 경진대회 초안
-
-| 문서 | 유형 |
-|---|---|
-| [LLM Report Contest](./llm_question/CONTEXT_CODEX.md) | 설계·계획 |
-| [LLM 리포트 경진대회 설계 기록](./llm_question/README.md) | 목차 |
-| [ITC AIX 리포트 경진대회 — 출제 spec (v0.2)](./llm_question/contest-spec.md) | 설계·계획 |
-| [ITC AIX 리포트 경진대회 — 답안지](./llm_question/exam-paper.md) | 템플릿 |
-| [출제 기록 검토 안내](./llm_question/review-notes.md) | 검토 기록 |
-| [\[캘리브레이션 샘플\] LLM-only 답안](./llm_question/sample-llm-only-answer.md) | 예시 |
-| [\[캘리브레이션 샘플\] 모범 답안 (upper-bound)](./llm_question/sample-model-answer.md) | 예시 |
-
-### 리포트 경진대회 50분 개정판
-
-| 문서 | 유형 |
-|---|---|
-| [50분 개정 자료](./llm_question/v2-50min/README.md) | 목차 |
-| [ITC AIX 리포트 경진대회 — 출제 spec (v0.2)](./llm_question/v2-50min/contest-spec.md) | 설계·계획 |
-| [ITC AIX 리포트 경진대회 — 답안지 (50분 개정판)](./llm_question/v2-50min/exam-paper.md) | 템플릿 |
-| [\[캘리브레이션 샘플\] LLM-only 답안 (lower-bound) — 50분 개정판](./llm_question/v2-50min/sample-llm-only-answer.md) | 예시 |
-| [\[캘리브레이션 샘플\] 모범 답안 (upper-bound) — 50분 개정판](./llm_question/v2-50min/sample-model-answer.md) | 예시 |
 
 ### 역할·의사결정
 
@@ -532,14 +504,12 @@ classified_on: "2026-10-05"
 | [데이터 처리 문서 정리 기록](./data-handling/organization-log.md) | 관리 기록 |
 | [Foundation model 문서 정리 기록](./foundation%20model/organization-log.md) | 관리 기록 |
 | [LangChain 커리큘럼 정리 기록](./langchain/organization-log.md) | 관리 기록 |
-| [LLM 경진대회 자료 정리 기록](./llm_question/organization-log.md) | 관리 기록 |
 | [MCP 문서 정리 기록](./mcp/organization-log.md) | 관리 기록 |
 | [클래식 ML 정리 기록](./ml-dl/classic-ml/organization-log.md) | 관리 기록 |
 | [데이터 처리 문서 정리 기록](./ml-dl/data-processing/organization-log.md) | 관리 기록 |
 | [딥러닝 정리 기록](./ml-dl/deep-learning/organization-log.md) | 관리 기록 |
 | [모델 배포 정리 기록](./ml-dl/deployment/organization-log.md) | 관리 기록 |
 | [ML/DL 정리 진행 기록](./ml-dl/organization-log.md) | 관리 기록 |
-| [OpenWiki 문서 정리 기록](./openwiki/organization-log.md) | 관리 기록 |
 | [AI/DT 문서 정리 기록](./organization-log.md) | 관리 기록 |
 | [RAG 정리 기록](./rag/organization-log.md) | 관리 기록 |
 | [로드맵 자료 정리 기록](./roadmap/organization-log.md) | 관리 기록 |
@@ -558,6 +528,6 @@ path:"ai-dt/" [note_kind:"학습"]
 
 목차·검토·관리 기록은 학습 문서와 유형을 구분했다. 불변 원문과 작업 지침은 속성을 추가하지 않고 이 목차에서 분류한다. 따라서 속성 검색만으로 원본 보존 문서 전체를 찾을 수는 없다.
 
-분류 대상은 기존 Markdown 213개이며, 그중 원본 보존 1개다. 이 목차 자체는 대상 수에 포함하지 않는다.
+분류 대상은 기존 Markdown 198개이며, 그중 원본 보존 1개다. 이 목차 자체는 대상 수에 포함하지 않는다.
 
 분류일: 2026-10-05. 링크·문법과 실제 읽기 화면의 확인 범위는 [분류 검증 기록](./classification-review.md)에 남긴다.
