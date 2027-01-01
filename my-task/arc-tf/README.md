@@ -5,25 +5,27 @@ category_middle: "ARC TF (Auto Recipe Creation)"
 category_minor: "전체 목차"
 note_kind: "목차"
 classified_on: "2026-10-29"
-last_updated: 2026-11-09
+last_updated: 2027-01-01
 ---
 
-# ARC TF: 레시피 자동 생성 태스크포스
+# ARC 협의체: 레시피 자동 생성
 
-> 장비 레시피(Recipe) 셋업을 컴퓨터 사용(Computer-use) Agent로 자동화하려고, MI 현업 엔지니어와 공통 플랫폼 팀을 묶어 운영하는 TF의 작업공간. 본인이 리드한다.
+> 장비 레시피(Recipe) 셋업을 컴퓨터 사용(Computer-use) Agent로 자동화하려고, MI 현업 엔지니어와 공통 플랫폼 팀을 묶어 운영하는 협의체의 작업공간. 본인이 간사로 리드한다.
+>
+> 표기: 2027-01-01부터 "ARC 협의체", "ARC 협의체 간사"로 쓴다 (이전 표기 "ARC TF", "ARC TF Champion"). 조직으로 생긴 AI Accel. TF와 헷갈리지 않게 하려는 것이며, ARC 협의체는 조직이 아니라 업무를 위한 협의체다. 2026-12에 제출한 문서(01 기획안, 08 한 장 요약, 09 KPI, `deliverables/`)와 그 이전 결정 기록은 제출 당시 표기를 그대로 둔다.
 
 ## 한 문단 요약
 
-2026년 현재 CD(Align Fail 자동 대응 Agent), Thickness(의뢰부터 Recipe 생성까지 ARC Pipeline), Inspection(ARC용 DB 구축, DRB 기반 ARC 생성)이 각자 ARC를 추진 중이고, 생성형 AI 모델에게 Recipe 작업 방식을 학습시키는 방법의 구체화와, Rule 기반 자동화, 이미지 처리(CV), ML/DL을 생성형 AI 모델과 함께 쓰는 구조가 공통 과제로 남았다. PoC(Align Fail 자동 대응)에서 Agent가 Recipe를 다루는 장비군 공통 방식 두 가지(VLM, PyAutoGUI, Win32를 조합한 Computer Use, 장비 밖에서 Recipe 파일을 편집하는 생성)를 확보했다. 동시에 현업 MI 엔지니어의 노하우를 AI가 쓰는 구조로 개발자가 구현하는 두 역할의 유기적인 협업이 필요하고, 조작, 모델 최적화와 운영, 녹화 DB 추출은 공통 플랫폼으로 풀고, ARC를 위한 효율적인 작업 방법(자동화 방법, 사내 DB 테이블 등)은 Weekly 미팅에서 공유해야 한다는 것도 배웠다. LLM 모델만으로는 정밀 좌표, 장비 절차, 반복 가능한 판정, 화면 조작을 해결하지 못하므로 그 바깥을 채우는 **공통 플랫폼**이 필요하다. 그래서 **공통 플랫폼 팀**이 엔진을 만들고 **장비군 담당**(MI 엔지니어)이 절차와 판정 기준을 맡는 TF를 꾸린다. 2027 상반기에는 1차 장비군 CD-SEM, Thickness, Inspection 위주로 장비군별 목표와 공통 플랫폼 베타까지 가고, 같은 기간 다른 MI 장비군은 장비 특징, 작업 절차, 필요한 기능을 파악한다. 6월 베타 배포 확인 뒤 하반기에 본격 참여한다. 엔지니어는 합류 시점마다 교육을 받으며 참여한다.
+2026년 현재 CD(Align Fail 자동 대응 Agent), Thickness(의뢰부터 Recipe 생성까지 ARC Pipeline), Inspection(ARC용 DB 구축, DRB 기반 ARC 생성)이 각자 ARC를 추진 중이고, 생성형 AI 모델에게 Recipe 작업 방식을 학습시키는 방법의 구체화와, Rule 기반 자동화, 이미지 처리(CV), ML/DL을 생성형 AI 모델과 함께 쓰는 구조가 공통 과제로 남았다. PoC(Align Fail 자동 대응)에서 Agent가 Recipe를 다루는 장비군 공통 방식 두 가지(VLM, PyAutoGUI, Win32를 조합한 Computer Use, 장비 밖에서 Recipe 파일을 편집하는 생성)를 확보했다. 동시에 현업 MI 엔지니어의 노하우를 AI가 쓰는 구조로 개발자가 구현하는 두 역할의 유기적인 협업이 필요하고, 조작, 모델 최적화와 운영, 녹화 DB 추출은 공통 플랫폼으로 풀고, ARC를 위한 효율적인 작업 방법(자동화 방법, 사내 DB 테이블 등)은 Weekly 미팅에서 공유해야 한다는 것도 배웠다. LLM 모델만으로는 정밀 좌표, 장비 절차, 반복 가능한 판정, 화면 조작을 해결하지 못하므로 그 바깥을 채우는 **공통 플랫폼**이 필요하다. 그래서 **공통 플랫폼 팀**이 엔진을 만들고 **장비군 담당**(MI 엔지니어)이 절차와 판정 기준을 맡는 협의체를 꾸린다. 2027 상반기에는 1차 장비군 CD-SEM, Thickness, Inspection 위주로 장비군별 목표와 공통 플랫폼 베타까지 가고, 같은 기간 다른 MI 장비군은 장비 특징, 작업 절차, 필요한 기능을 파악한다. 6월 베타 배포 확인 뒤 하반기에 본격 참여한다. 엔지니어는 합류 시점마다 교육을 받으며 참여한다.
 
 ## 문서
 
 | 순서 | 문서 | 독자 | 내용 | 상태 |
 |---|---|---|---|---|
-| 0 | [문제 정의](./00-problem-statement.md) | 임원, TF 전원 | 누가 무엇을 하려다 왜 막히는가, 한 문장 문제 정의와 판단 지표 | 초안, 담당 엔지니어 확인 전 |
+| 0 | [문제 정의](./00-problem-statement.md) | 임원, 협의체 전원 | 누가 무엇을 하려다 왜 막히는가, 한 문장 문제 정의와 판단 지표 | 초안, 담당 엔지니어 확인 전 |
 | 1 | [TF 구성 기획안](./01-tf-proposal.md) | 임원 | 업무 전략(PoC에서 확인한 것), 선발대에서 확장으로, 교육하며 운영, 타임라인, 요청 사항 | 초안, 2026-12 보고용 (2026-11-09 흐름 변경) |
-| 2 | [참여 팀과 역할](./02-roles-and-teams.md) | TF 전원 | 플랫폼 팀, 장비군 담당 구성, 장비군 담당 명단, 책임 분담표(RACI) | 초안 |
-| 3 | [운영 방식](./03-operating-rhythm.md) | TF 전원 | 회의, 월간 보고 형식, 의사결정, 작업 관리, 안전 원칙 | 초안 |
+| 2 | [참여 팀과 역할](./02-roles-and-teams.md) | 협의체 전원 | 플랫폼 팀, 장비군 담당 구성, 장비군 담당 명단, 책임 분담표(RACI) | 초안 |
+| 3 | [운영 방식](./03-operating-rhythm.md) | 협의체 전원 | 회의, 월간 보고 형식, 의사결정, 작업 관리, 안전 원칙 | 초안 |
 | 4 | [Weekly 미팅과 노하우 공유](./04-onboarding.md) | 담당 엔지니어 | Weekly 미팅 운영, 노하우 공유 주제, 기준선 측정 양식 | 초안 |
 | 5 | [PoC 자산과 남은 과제](./05-poc-assets.md) | 플랫폼 팀, 임원 | PoC에서 가져오는 공통 자산, 시사점, 새로 풀어야 하는 것 | 초안 |
 | 6 | [플랫폼 1차 PRD](./06-platform-prd.md) | 플랫폼 팀, 담당 엔지니어 | 무엇을 만드나: 사용자 스토리와 수용 기준, 성공, 가드레일 지표, 범위 밖, 열린 질문 | 초안, 일정 기획안과 맞춤 (2026-11-08) |
@@ -31,9 +33,9 @@ last_updated: 2026-11-09
 | 8 | [한 장 요약](./08-exec-summary.md) | 최고 임원 | 2026 추진 현황과 Lesson Learned, 핵심 개발 방향, TF 구성, 개발 로드맵, 요청 사항 | 초안, 2026-12 최종 승인용 |
 | 9 | [2027 중점 추진 과제와 KPI](./09-kpi-2027.md) | 임원 | 2026 ARC 추진 현황, 2026 과제 점검, KPI 요약, 2027 추진 방향, KPI 목표 7개, 중점 추진 과제 2개(장비군 ARC 단계적 현장 투입, 공통 플랫폼 기반 Recipe Setup 지식 자산화). pptx: [arc-tf-kpi.pptx](https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/deliverables/arc-tf-kpi.pptx) (10장, `build_kpi_pptx.py`) | 초안, 2026-12-08 |
 | - | [Codex 설계 원문](./codex/README.md) | 플랫폼 팀 | MP4 기반 Video-to-Workflow Agent 발표자료 22장의 본문과 이미지 (원문 보존, 수정하지 않음) | 보관 |
-| - | [팀장 피드백 대응표](./feedback-response-map.md) | 팀장, ARC TF Champion | 피드백 8건이 rev2 장표의 어디에서 답해지는지, 팀장에게 확인할 것. pptx: [arc-tf-feedback-map.pptx](https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/deliverables/arc-tf-feedback-map.pptx) (12장: 대응표, 피드백별 답변 내용 9장, 팀장에게 확인할 것. `build_pptx.py map`) | 2026-11-23 |
-| - | [결정 기록](./decision-log.md) | ARC TF Champion | 날짜별 결정과 이유 | 2026-10-29 |
-| - | [위험 목록](./risk-register.md) | ARC TF Champion | 위험, 대응, 담당 | 2026-10-29 |
+| - | [팀장 피드백 대응표](./feedback-response-map.md) | 팀장, ARC 협의체 간사 | 피드백 8건이 rev2 장표의 어디에서 답해지는지, 팀장에게 확인할 것. pptx: [arc-tf-feedback-map.pptx](https://github.com/DarrenKoi/pm_notes/blob/main/my-task/arc-tf/deliverables/arc-tf-feedback-map.pptx) (12장: 대응표, 피드백별 답변 내용 9장, 팀장에게 확인할 것. `build_pptx.py map`) | 2026-11-23 |
+| - | [결정 기록](./decision-log.md) | ARC 협의체 간사 | 날짜별 결정과 이유 | 2026-10-29 |
+| - | [위험 목록](./risk-register.md) | ARC 협의체 간사 | 위험, 대응, 담당 | 2026-10-29 |
 
 ## 최종 산출물 (docx, pptx)
 
@@ -74,7 +76,7 @@ python my-task/arc-tf/deliverables/build_kpi_pptx.py      # 2027 KPI deck (arc-t
 |---|---|
 | 1차 장비군 (선발대) | CD-SEM, Thickness, Inspection (2026-11-09 변경, 2차: 다른 MI 장비군) |
 | 참여 시간 | 정해 두지 않고 탄력적으로 운영 |
-| 공통 플랫폼 팀 | 개발 3명 (백엔드 2, 프론트엔드 1, 기반기술전략 AX 파트). 본인(ARC TF Champion)이 백엔드 2명 가운데 1명. 1차 장비군 담당 6명(장비군마다 2명)과 함께 1차 9명 (2026-11-18 변경) |
+| 공통 플랫폼 팀 | 개발 3명 (백엔드 2, 프론트엔드 1, 기반기술전략 AX 파트). 본인(ARC 협의체 간사)이 백엔드 2명 가운데 1명. 1차 장비군 담당 6명(장비군마다 2명)과 함께 1차 9명 (2026-11-18 변경) |
 | 보고 대상 임원 | AI TF 담당 임원(1차 승인) → 기반기술센터장(2차 최종 승인) |
 | 비생산 검증 | 담당 엔지니어가 그때그때 판단해 실장비 테스트 |
 | 화면 조작 보안 | 설치형 프로그램을 배포해 엔지니어 본인 PC에서 실행. 장비 PC에는 설치하지 않는다 |
@@ -95,4 +97,4 @@ python my-task/arc-tf/deliverables/build_kpi_pptx.py      # 2027 KPI deck (arc-t
 
 ## 휴대폰, 태블릿에서 읽기
 
-[ARC TF 문서 모음 (claude.ai Artifact, 비공개)](https://claude.ai/artifact/PUq6fvLRzbF7sP6DciTovo), `reading.html`은 `python scripts/build_folder_html.py my-task/arc-tf`로 다시 만든다. 손으로 고치지 않는다.
+[ARC 협의체 문서 모음 (claude.ai Artifact, 비공개)](https://claude.ai/artifact/PUq6fvLRzbF7sP6DciTovo), `reading.html`은 `python scripts/build_folder_html.py my-task/arc-tf`로 다시 만든다. 손으로 고치지 않는다.
